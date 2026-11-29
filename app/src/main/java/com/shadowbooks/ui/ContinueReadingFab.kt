@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material3.Icon
@@ -76,7 +76,7 @@ fun ContinueReadingLayer(onContinue: () -> Unit) {
         val marginPx = with(density) { 12.dp.toPx() }
         val travelX = (maxWidth - with(density) { fabWidthPx.toDp() }).coerceAtLeast(0.dp)
         val travelY = (maxHeight - with(density) { fabHeightPx.toDp() }).coerceAtLeast(0.dp)
-        Column(
+        Box(
             Modifier.offset {
                 val maxX = (with(density) { travelX.toPx() } - marginPx * 2).coerceAtLeast(0f)
                 val maxY = (with(density) { travelY.toPx() } - marginPx * 2).coerceAtLeast(0f)
@@ -109,42 +109,34 @@ fun ContinueReadingLayer(onContinue: () -> Unit) {
                         dragMoved = true
                     }
                 }
-                .shadow(8.dp, RoundedCornerShape(16.dp))
-                .clip(RoundedCornerShape(16.dp))
-                .background(FabBlue)
-                .border(1.dp, FabCyan.copy(alpha = 0.7f), RoundedCornerShape(16.dp))
+                .shadow(6.dp, CircleShape)
+                .clip(CircleShape)
+                .background(FabBlue.copy(alpha = 0.55f))
+                .border(1.dp, FabCyan.copy(alpha = 0.65f), CircleShape)
                 .clickable(role = Role.Button, onClickLabel = "متابعة القراءة") {
                     // A drag must not also resume reading on release.
                     val wasDrag = dragMoved
                     dragMoved = false
                     if (!wasDrag) onContinue()
                 }
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .size(56.dp),
+        contentAlignment = androidx.compose.ui.Alignment.Center,
         ) {
-            Icon(
-                Icons.Filled.MenuBook,
-                contentDescription = null,
-                tint = FabCyan,
-                modifier = Modifier.size(20.dp),
-            )
-            Text(
-                "متابعة القراءة",
-                color = FabCyan,
-                fontFamily = FabFont,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 12.sp,
-            )
-            Text(
-                buildString {
-                    append(lastRead.title)
-                    append(" · صفحة ${lastRead.page + 1}")
-                },
-                color = Color(0xFFB9C6D8),
-                fontFamily = FabFont,
-                fontSize = 10.sp,
-                maxLines = 1,
-                modifier = Modifier.width(110.dp),
-            )
+            Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+                Icon(
+                    Icons.Filled.MenuBook,
+                    contentDescription = "متابعة القراءة",
+                    tint = FabCyan,
+                    modifier = Modifier.size(21.dp),
+                )
+                Text(
+                    "صفحة ${lastRead.page + 1}",
+                    color = Color.White.copy(alpha = 0.9f),
+                    fontFamily = FabFont,
+                    fontSize = 8.sp,
+                    maxLines = 1,
+                )
+            }
         }
     }
 }
