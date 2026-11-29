@@ -69,6 +69,39 @@ final class VersionCheck {
         }
     }
 
+    /**
+     * The release title the publish step stamps with the app version
+     * (e.g. "ShadowBooks — بناء 13"), so the downloader can show the student
+     * exactly which version it is about to download. Null when unreachable.
+     */
+    static String fetchReleaseTitle() {
+        HttpURLConnection connection = null;
+        try {
+            connection = (HttpURLConnection) new URL(RELEASE_API_URL).openConnection();
+            connection.setConnectTimeout(20_000);
+            connection.setReadTimeout(20_000);
+            connection.setRequestProperty("User-Agent", "ShadowBooks-Downloader/2.0");
+            connection.setRequestProperty("Accept", "application/vnd.github+json");
+            if (connection.getResponseCode() / 100 != 2) return null;
+            String json;
+            try (InputStream input = connection.getInputStream()) {
+                ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+                byte[] chunk = new byte[8192];
+                int read;
+                while ((read = input.read(chunk)) != -1) buffer.write(chunk, 0, read);
+                json = buffer.toString(StandardCharsets.UTF_8.name());
+            }
+            Matcher matcher = Pattern
+                    .compile("\"name\"\\s*:\\s*\"([^\"]+)\"")
+                    .matcher(json);
+            return matcher.find() ? matcher.group(1) : null;
+        } catch (Exception error) {
+            return null;
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
+    }
+
     /** SHA-256 of the installed ShadowBooks APK bytes on this phone, or null. */
     static String installedDigest(PackageInfo installed) {
         try {

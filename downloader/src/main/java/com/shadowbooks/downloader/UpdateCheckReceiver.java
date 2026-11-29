@@ -86,14 +86,15 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
                             != PackageManager.PERMISSION_GRANTED) {
                 return;
             }
-            notifyNewVersion(context);
+            String title = VersionCheck.fetchReleaseTitle();
+            notifyNewVersion(context, title);
             prefs.edit().putString(KEY_LAST_NOTIFIED, releaseDigest).apply();
         } catch (Exception ignored) {
             // A missed check is retried at the next scheduled tick.
         }
     }
 
-    private void notifyNewVersion(Context context) {
+    private void notifyNewVersion(Context context, String releaseTitle) {
         NotificationManager manager = (NotificationManager)
                 context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager == null) return;
@@ -113,7 +114,10 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
                 : new Notification.Builder(context);
         builder.setSmallIcon(android.R.drawable.stat_sys_download_done)
                 .setContentTitle("يتوفر إصدار جديد من ShadowBooks 📚")
-                .setContentText("نُشرت نسخة جديدة في قناة المنزّل. اضغط لتنزيلها وتثبيتها.")
+                .setContentText(
+                        releaseTitle != null && !releaseTitle.trim().isEmpty()
+                                ? "نُشر " + releaseTitle.trim() + " في قناة المنزّل. اضغط لتنزيله وتثبيته."
+                                : "نُشرت نسخة جديدة في قناة المنزّل. اضغط لتنزيلها وتثبيتها.")
                 .setAutoCancel(true)
                 .setContentIntent(pending);
         manager.notify(NOTIFICATION_ID, builder.build());

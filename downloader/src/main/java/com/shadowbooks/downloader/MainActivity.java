@@ -56,6 +56,8 @@ public final class MainActivity extends Activity {
     };
 
     private SharedPreferences prefs;
+    private TextView versionView;
+    private volatile String releaseTitle = "";
     private TextView statusView;
     private ProgressBar progressBar;
     private Button actionButton;
@@ -79,6 +81,12 @@ public final class MainActivity extends Activity {
         title.setTextSize(26);
         title.setGravity(Gravity.CENTER);
         layout.addView(title, matchWrap(0));
+
+        versionView = new TextView(this);
+        versionView.setTextSize(15);
+        versionView.setGravity(Gravity.CENTER);
+        versionView.setText("جارٍ التحقق من أحدث إصدار…");
+        layout.addView(versionView, matchWrap(dp(22)));
 
         TextView intro = new TextView(this);
         intro.setText("هذا المنزّل الصغير يحمّل تطبيق ShadowBooks بسرعة عالية "
@@ -171,6 +179,10 @@ public final class MainActivity extends Activity {
                 if (installed == null) {
                     verdict = "none";
                 } else {
+                    String foundTitle = VersionCheck.fetchReleaseTitle();
+                    if (foundTitle != null && !foundTitle.trim().isEmpty()) {
+                        releaseTitle = foundTitle.trim();
+                    }
                     String digest = VersionCheck.fetchReleaseDigest();
                     if (digest != null) {
                         String installedDigest = VersionCheck.installedDigest(installed);
@@ -277,6 +289,17 @@ public final class MainActivity extends Activity {
     }
 
     private void render() {
+        // Always state exactly which app version the download fetches, so
+        // nobody ever installs a stale build by surprise.
+        if (versionView != null) {
+            if (releaseTitle != null && !releaseTitle.isEmpty()) {
+                versionView.setText("إصدار التطبيق الذي سيتم تنزيله: " + releaseTitle);
+            } else if ("latest".equals(versionVerdict)) {
+                versionView.setText("لديك أحدث إصدار من التطبيق.");
+            } else if ("none".equals(versionVerdict)) {
+                versionView.setText("التطبيق غير مثبّت بعد — التنزيل يجلب أحدث إصدار منشور.");
+            }
+        }
         String status = prefs.getString("status", "idle");
         String message = prefs.getString("message", "");
         long downloaded = prefs.getLong("downloaded", 0);
