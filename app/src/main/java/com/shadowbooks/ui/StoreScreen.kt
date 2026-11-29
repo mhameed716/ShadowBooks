@@ -641,9 +641,10 @@ private fun StoreEntryRow(
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = StoreCard),
     ) {
+      Box(Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth()) {
             Box(Modifier.fillMaxWidth()) {
-                StoreCover(entry, Modifier.fillMaxWidth().aspectRatio(1.35f))
+                StoreCover(entry, Modifier.fillMaxWidth().height(118.dp))
                 if (entry.isNew()) {
                     Text(
                         "New",
@@ -700,17 +701,24 @@ private fun StoreEntryRow(
                     }
                 }
             }
-            Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 9.dp)) {
+            // One small transparent strip directly under the cover: the
+            // file's name and its size share it, nothing heavy behind them.
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 7.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color.White.copy(alpha = 0.07f))
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+            ) {
                 Text(
                     title,
                     color = Color.White,
                     fontFamily = StoreFont,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 13.sp,
+                    fontSize = 12.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Spacer(Modifier.height(3.dp))
+                Spacer(Modifier.height(2.dp))
                 val detail = when {
                     running != null ->
                         "${formatStoreSize(running.done)} من ${formatStoreSize(running.total)}"
@@ -724,67 +732,48 @@ private fun StoreEntryRow(
                     detail,
                     color = if (state is StoreDownloadState.Failed) Color(0xFFFF9D9D) else StoreMuted,
                     fontFamily = StoreFont,
-                    fontSize = 11.sp,
-                    maxLines = 2,
+                    fontSize = 10.sp,
+                    maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Spacer(Modifier.height(6.dp))
-                Row(
-                    Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(Modifier.weight(1f)) {
+                if (installed && update || partial > 0L || state is StoreDownloadState.Failed) {
+                    Text(
                         when {
-                            running != null -> TextButton(
-                                onClick = { StoreDownloader.pause(entry.dest) },
-                            ) {
-                                Icon(
-                                    Icons.Filled.Pause,
-                                    contentDescription = null,
-                                    tint = StoreCyan,
-                                    modifier = Modifier.size(16.dp),
-                                )
-                                Spacer(Modifier.width(4.dp))
-                                Text("إيقاف", color = StoreCyan, fontFamily = StoreFont, fontSize = 12.sp)
-                            }
-                            installed && !update -> TextButton(onClick = onOpen) {
-                                Text("فتح", color = StoreCyan, fontFamily = StoreFont, fontSize = 13.sp)
-                            }
-                            else -> TextButton(onClick = onDownload) {
-                                Icon(
-                                    Icons.Filled.Download,
-                                    contentDescription = null,
-                                    tint = StoreCyan,
-                                    modifier = Modifier.size(16.dp),
-                                )
-                                Spacer(Modifier.width(4.dp))
-                                Text(
-                                    when {
-                                        update -> "تحديث"
-                                        partial > 0L || state is StoreDownloadState.Paused -> "استئناف"
-                                        state is StoreDownloadState.Failed -> "إعادة المحاولة"
-                                        else -> "تنزيل"
-                                    },
-                                    color = StoreCyan,
-                                    fontFamily = StoreFont,
-                                    fontSize = 12.sp,
-                                )
-                            }
-                        }
-                    }
-                    if (downloadedMode && installed) {
-                        IconButton(onClick = onDelete, modifier = Modifier.size(34.dp)) {
-                            Icon(
-                                Icons.Filled.DeleteOutline,
-                                contentDescription = "حذف",
-                                tint = Color(0xFFFF9D9D),
-                                modifier = Modifier.size(19.dp),
-                            )
-                        }
-                    }
+                            update -> "اضغط السهم لتحديثه"
+                            state is StoreDownloadState.Failed -> "اضغط السهم للمحاولة من جديد"
+                            else -> "اضغط السهم لإكمال التنزيل"
+                        },
+                        color = StoreCyan,
+                        fontFamily = StoreFont,
+                        fontSize = 10.sp,
+                    )
                 }
             }
+            Spacer(Modifier.height(4.dp))
         }
+        // The download arrow lives at the file's bottom-left corner (visual
+        // left = End in RTL), floating transparent over the card.
+        val showArrow = running != null || !installed || update
+        if (showArrow) {
+            IconButton(
+                onClick = {
+                    if (running != null) StoreDownloader.pause(entry.dest) else onDownload()
+                },
+                modifier = Modifier.align(
+                    androidx.compose.ui.Alignment.BottomEnd,
+                ).padding(5.dp).size(30.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(Color.Black.copy(alpha = 0.35f)),
+            ) {
+                Icon(
+                    if (running != null) Icons.Filled.Pause else Icons.Filled.Download,
+                    contentDescription = if (running != null) "إيقاف مؤقت" else "تنزيل",
+                    tint = StoreCyan,
+                    modifier = Modifier.size(17.dp),
+                )
+            }
+        }
+      }
     }
 }
 
@@ -820,11 +809,13 @@ private fun StoreCover(entry: StoreEntry, modifier: Modifier = Modifier) {
     ) {
         val cover = bitmap
         if (cover != null) {
+            // The WHOLE cover, never cropped — like the books on the library
+            // shelves. Any spare width stays the calm dark backing.
             Image(
                 cover.asImageBitmap(),
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop,
+                contentScale = ContentScale.Fit,
             )
         } else {
             Icon(

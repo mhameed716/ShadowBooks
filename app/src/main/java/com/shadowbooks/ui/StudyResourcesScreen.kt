@@ -446,7 +446,8 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
                     bitmap.asImageBitmap(),
                     contentDescription = null,
                     modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop,
+                    // The entire cover page, uncropped like the library's.
+                    contentScale = ContentScale.Fit,
                 )
                 else -> Icon(
                     Icons.Filled.Description,
@@ -468,15 +469,52 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
             }
         }
         Spacer(Modifier.height(6.dp))
-        Text(
-            file.title,
-            color = Color.White,
-            fontFamily = StudyFont,
-            fontWeight = FontWeight.Bold,
-            fontSize = 12.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
+        // Name + size in one small transparent strip under the cover.
+        Column(
+            Modifier.fillMaxWidth()
+                .clip(RoundedCornerShape(8.dp))
+                .background(Color.White.copy(alpha = 0.07f))
+                .padding(horizontal = 7.dp, vertical = 5.dp),
+        ) {
+            Text(
+                file.title,
+                color = Color.White,
+                fontFamily = StudyFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            val sizeText = remember(file.assetPath) { studyFileSizeText(context, file) }
+            if (sizeText != null) {
+                Text(
+                    sizeText,
+                    color = Color(0xFF9DADC0),
+                    fontFamily = StudyFont,
+                    fontSize = 10.sp,
+                )
+            }
+        }
+    }
+}
+
+private fun studyFileSizeText(context: android.content.Context, file: StudyMaterialFile): String? {
+    val bytes = try {
+        val local = StoreContent.localFile(context, "books/${file.assetPath}")
+        if (local.isFile) {
+            local.length()
+        } else {
+            context.assets.openFd("books/${file.assetPath}").length
+        }
+    } catch (e: Exception) {
+        0L
+    }
+    if (bytes <= 0L) return null
+    val megabytes = bytes / 1_048_576.0
+    return if (megabytes < 1.0) {
+        "${bytes / 1024} كيلوبايت"
+    } else {
+        String.format(java.util.Locale.US, "%.1f ميجا", megabytes)
     }
 }
 
