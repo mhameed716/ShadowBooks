@@ -420,6 +420,7 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
     // (the antique blue book) instead of the PDF's first page.
     val goldenCover = remember(file.assetPath) {
         when (StudyMaterialCatalog.goldenUnitNumber(file.assetPath)) {
+            1 -> R.drawable.golden_english_unit1
             2 -> R.drawable.golden_english_unit2
             3 -> R.drawable.golden_english_unit3
             else -> null

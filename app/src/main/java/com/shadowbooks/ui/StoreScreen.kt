@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteOutline
@@ -81,6 +80,9 @@ import com.shadowbooks.data.StudyMaterialKind
 import com.shadowbooks.store.LibraryPack
 import com.shadowbooks.store.TrashBin
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.ui.window.Dialog
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import com.shadowbooks.store.PackImportRequest
@@ -134,6 +136,8 @@ fun StoreScreen(
     var refreshTick by remember { mutableIntStateOf(0) }
     var showSettings by remember { mutableStateOf(false) }
     var trashTarget by remember { mutableStateOf<StoreEntry?>(null) }
+    // «قراءة الملف»: the small reader that opens when a store file is tapped.
+    var previewTarget by remember { mutableStateOf<FilePreviewTarget?>(null) }
     LaunchedEffect(Unit) { Favorites.load(context) }
 
     val notificationPermission = rememberLauncherForActivityResult(
@@ -462,6 +466,13 @@ fun StoreScreen(
                                                         onOpen = { onOpenBook(volume) },
                                                         onDownload = { enqueue(entry) },
                                                         onDelete = { trashTarget = entry },
+                                                        onPreview = {
+                                                            previewTarget = FilePreviewTarget(
+                                                                entry = entry,
+                                                                title = volume.title,
+                                                                onOpenFull = { onOpenBook(volume) },
+                                                            )
+                                                        },
                                                     )
                                                 }
                                             }
@@ -540,6 +551,21 @@ fun StoreScreen(
                                                         },
                                                         onDownload = { enqueue(entry) },
                                                         onDelete = { trashTarget = entry },
+                                                        onPreview = {
+                                                            previewTarget = FilePreviewTarget(
+                                                                entry = entry,
+                                                                title = material.title,
+                                                                onOpenFull = {
+                                                                    onOpenStudy(
+                                                                        BookVolume(
+                                                                            material.title,
+                                                                            material.assetPath,
+                                                                            kind.label,
+                                                                        ),
+                                                                    )
+                                                                },
+                                                            )
+                                                        },
                                                     )
                                                 }
                                             }
@@ -563,6 +589,14 @@ fun StoreScreen(
         )
     }
 
+    previewTarget?.let { target ->
+        FilePreviewDialog(
+            target = target,
+            onDownload = { enqueue(target.entry) },
+            onDismiss = { previewTarget = null },
+        )
+    }
+
     trashTarget?.let { entry ->
         ConfirmTwiceDialog(
             what = entry.fileName.removeSuffix(".pdf").replace('_', ' '),
@@ -578,6 +612,197 @@ fun StoreScreen(
 
     if (showSettings) {
         SettingsSheet(onDismiss = { showSettings = false })
+    }
+}
+
+
+/** A store file tapped in the shelf, with the way into the full reader. */
+private data class FilePreviewTarget(
+    val entry: StoreEntry,
+    val title: String,
+    val onOpenFull: () -> Unit,
+)
+
+/**
+ * «قراءة الملف» — a small reader bound to the very same page renderer as
+ * the full reader: up to six real pages of the tapped file, swiped through
+ * with a page counter. The pages can only be drawn once the file's bytes
+ * are on the phone, so an undownloaded file offers its download right
+ * here; the moment it lands, its pages appear in this same window.
+ */
+@Composable
+private fun FilePreviewDialog(
+    target: FilePreviewTarget,
+    onDownload: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
+    val entry = target.entry
+    // Subscribing refreshes the dialog the moment a download lands.
+    val installedVersion = StoreContent.installedVersion
+    val installed = StoreContent.isInstalled(context, entry)
+    val state = StoreDownloader.states[entry.dest]
+    val running = state as? StoreDownloadState.Running
+    var pages by remember(entry.dest) { mutableStateOf<List<android.graphics.Bitmap>>(emptyList()) }
+    var loading by remember(entry.dest) { mutableStateOf(true) }
+    LaunchedEffect(entry.dest, installedVersion, installed) {
+        loading = true
+        pages = StoreCovers.loadPreviewPages(context, entry)
+        loading = false
+    }
+    Dialog(onDismissRequest = onDismiss) {
+        Card(
+            shape = RoundedCornerShape(18.dp),
+            colors = CardDefaults.cardColors(containerColor = StoreCard),
+        ) {
+            Column(
+                Modifier.fillMaxWidth().padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(9.dp),
+            ) {
+                Text(
+                    "قراءة الملف",
+                    color = Color.White,
+                    fontFamily = StoreFont,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 17.sp,
+                )
+                Text(
+                    target.title,
+                    color = StoreMuted,
+                    fontFamily = StoreFont,
+                    fontSize = 12.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                when {
+                    pages.isNotEmpty() -> {
+                        val pagerState = rememberPagerState(pageCount = { pages.size })
+                        val scope = rememberCoroutineScope()
+                        Box(
+                            Modifier.fillMaxWidth().aspectRatio(0.72f)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(Color(0xFF1B2C47)),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            HorizontalPager(
+                                state = pagerState,
+                                modifier = Modifier.fillMaxSize(),
+                            ) { page ->
+                                Image(
+                                    pages[page].asImageBitmap(),
+                                    contentDescription = null,
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentScale = ContentScale.Fit,
+                                )
+                            }
+                        }
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            TextButton(
+                                onClick = {
+                                    scope.launch {
+                                        pagerState.animateScrollToPage(
+                                            (pagerState.currentPage - 1).coerceAtLeast(0),
+                                        )
+                                    }
+                                },
+                            ) { Text("السابق", color = StoreCyan, fontFamily = StoreFont, fontSize = 12.sp) }
+                            Text(
+                                "صفحة ${pagerState.currentPage + 1} من ${pages.size}",
+                                color = StoreMuted,
+                                fontFamily = StoreFont,
+                                fontSize = 12.sp,
+                                modifier = Modifier.weight(1f),
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            )
+                            TextButton(
+                                onClick = {
+                                    scope.launch {
+                                        pagerState.animateScrollToPage(
+                                            (pagerState.currentPage + 1).coerceAtMost(pages.size - 1),
+                                        )
+                                    }
+                                },
+                            ) { Text("التالي", color = StoreCyan, fontFamily = StoreFont, fontSize = 12.sp) }
+                        }
+                    }
+                    loading -> {
+                        Column(
+                            Modifier.fillMaxWidth().padding(vertical = 26.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            CircularProgressIndicator(Modifier.size(26.dp), strokeWidth = 2.dp, color = StoreCyan)
+                            Text(
+                                "جارٍ تجهيز الصفحات...",
+                                color = StoreMuted,
+                                fontFamily = StoreFont,
+                                fontSize = 12.sp,
+                            )
+                        }
+                    }
+                    else -> {
+                        StoreCover(entry, Modifier.fillMaxWidth().aspectRatio(0.72f))
+                        if (running != null) {
+                            LinearProgressIndicator(
+                                progress = {
+                                    if (running.total > 0) {
+                                        (running.done.toFloat() / running.total).coerceIn(0f, 1f)
+                                    } else {
+                                        0f
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                color = StoreCyan,
+                            )
+                            Text(
+                                "جارٍ التنزيل... ${formatStoreSize(running.done)} من ${formatStoreSize(running.total)}",
+                                color = StoreMuted,
+                                fontFamily = StoreFont,
+                                fontSize = 11.sp,
+                            )
+                        } else {
+                            Text(
+                                "نزّل الملف أولًا، وستظهر هنا أول ٦ صفحات منه للقراءة.",
+                                color = StoreMuted,
+                                fontFamily = StoreFont,
+                                fontSize = 12.sp,
+                            )
+                        }
+                    }
+                }
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (pages.isNotEmpty() || installed) {
+                        TextButton(onClick = { onDismiss(); target.onOpenFull() }) {
+                            Text("فتح في القارئ", color = StoreCyan, fontFamily = StoreFont, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                    if (!installed) {
+                        TextButton(
+                            onClick = {
+                                if (running != null) StoreDownloader.pause(entry.dest) else onDownload()
+                            },
+                        ) {
+                            Text(
+                                if (running != null) "إيقاف مؤقت" else "تنزيل",
+                                color = StoreCyan,
+                                fontFamily = StoreFont,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                    }
+                    TextButton(onClick = onDismiss) {
+                        Text("إغلاق", color = StoreMuted, fontFamily = StoreFont)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -625,6 +850,7 @@ private fun StoreEntryRow(
     onOpen: () -> Unit,
     onDownload: () -> Unit,
     onDelete: () -> Unit = {},
+    onPreview: () -> Unit = onOpen,
 ) {
     val context = LocalContext.current
     val state = StoreDownloader.states[entry.dest]
@@ -639,7 +865,7 @@ private fun StoreEntryRow(
     val running = state as? StoreDownloadState.Running
     Card(
         modifier = Modifier.fillMaxWidth()
-            .clickable(enabled = installed, role = Role.Button, onClick = onOpen),
+            .clickable(role = Role.Button, onClick = onPreview),
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = StoreCard),
     ) {
@@ -707,14 +933,13 @@ private fun StoreEntryRow(
                         )
                     }
                 }
-                // Download arrow: copied from the library shelf itself —
-                // a 22dp dark-navy translucent circle in the bottom-End
-                // corner with a small cyan arrow (pause while running).
+                // Download arrow: a small bare cyan arrow floating in the
+                // bottom-End corner — no circle, no background at all
+                // (pause while running).
                 if (running != null || !installed || update) {
                     Box(
                         modifier = Modifier.align(Alignment.BottomEnd)
-                            .padding(3.dp).size(22.dp)
-                            .clip(CircleShape).background(Color(0xCC0B1B2E))
+                            .padding(3.dp).size(24.dp)
                             .clickable(role = Role.Button) {
                                 if (running != null) {
                                     StoreDownloader.pause(entry.dest)
@@ -728,7 +953,7 @@ private fun StoreEntryRow(
                             if (running != null) Icons.Filled.Pause else Icons.Filled.Download,
                             contentDescription = if (running != null) "إيقاف مؤقت" else "تنزيل",
                             tint = StoreCyan,
-                            modifier = Modifier.size(14.dp),
+                            modifier = Modifier.size(17.dp),
                         )
                     }
                 }
@@ -798,6 +1023,7 @@ private fun StoreCover(entry: StoreEntry, modifier: Modifier = Modifier) {
     // too, exactly as in «الملخصات والاختبارات».
     val goldenCover = remember(entry.dest) {
         when (StudyMaterialCatalog.goldenUnitNumber(entry.dest.removePrefix("books/"))) {
+            1 -> R.drawable.golden_english_unit1
             2 -> R.drawable.golden_english_unit2
             3 -> R.drawable.golden_english_unit3
             else -> null

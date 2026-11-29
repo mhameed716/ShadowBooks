@@ -80,6 +80,70 @@ object StoreCovers {
             bitmap
         }
 
+    private const val PREVIEW_WIDTH = 540
+
+    /**
+     * «قراءة الملف»: up to [maxPages] real pages of a store file, rendered
+     * with the same PdfRenderer the reader uses. Pages exist only when the
+     * file's bytes are on the phone — downloaded into the content folder,
+     * or bundled in the APK (copied out once, then discarded). A file that
+     * has not been downloaded yet returns an empty list.
+     */
+    suspend fun loadPreviewPages(
+        context: Context,
+        entry: StoreEntry,
+        maxPages: Int = 6,
+    ): List<Bitmap> = withContext(Dispatchers.IO) {
+        val local = StoreContent.localFile(context, entry.dest)
+        if (local.isFile) return@withContext renderPages(local, maxPages)
+        if (StoreContent.isBundled(context, entry.dest)) {
+            val temp = File(context.cacheDir, "preview-${entry.dest.hashCode()}.pdf")
+            try {
+                context.assets.open(entry.dest).use { input ->
+                    FileOutputStream(temp).use { output -> input.copyTo(output) }
+                }
+                return@withContext renderPages(temp, maxPages)
+            } catch (e: Exception) {
+                return@withContext emptyList()
+            } finally {
+                temp.delete()
+            }
+        }
+        emptyList()
+    }
+
+    private fun renderPages(pdf: File, maxPages: Int): List<Bitmap> = try {
+        ParcelFileDescriptor.open(pdf, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
+            PdfRenderer(fd).use { renderer ->
+                val count = minOf(renderer.pageCount, maxPages)
+                val pages = ArrayList<Bitmap>(count)
+                for (index in 0 until count) {
+                    renderer.openPage(index).use { page ->
+                        val height = (
+                            PREVIEW_WIDTH * page.height / maxOf(page.width, 1)
+                            ).coerceIn(1, 1400)
+                        val bitmap = Bitmap.createBitmap(
+                            PREVIEW_WIDTH,
+                            height,
+                            Bitmap.Config.ARGB_8888,
+                        )
+                        Canvas(bitmap).drawColor(Color.WHITE)
+                        page.render(
+                            bitmap,
+                            null,
+                            null,
+                            PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY,
+                        )
+                        pages.add(bitmap)
+                    }
+                }
+                pages
+            }
+        }
+    } catch (e: Exception) {
+        emptyList()
+    }
+
     private fun renderLocal(context: Context, entry: StoreEntry): Bitmap? {
         val local = StoreContent.localFile(context, entry.dest)
         if (!local.isFile) return null
