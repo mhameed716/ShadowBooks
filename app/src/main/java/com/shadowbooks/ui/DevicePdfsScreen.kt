@@ -2,6 +2,8 @@ package com.shadowbooks.ui
 
 import android.Manifest
 import android.content.Intent
+import android.provider.Settings
+import androidx.compose.runtime.DisposableEffect
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -98,16 +100,21 @@ fun DevicePdfsScreen(
     var hiddenUris by remember(context) { mutableStateOf(DevicePdfLibrary.loadHidden(context)) }
     var showSettings by remember { mutableStateOf(false) }
     var removeTarget by remember { mutableStateOf<DevicePdfEntry?>(null) }
-    var storageGranted by remember(context) {
-        mutableStateOf(
-            Build.VERSION.SDK_INT >= 33 ||
-                ContextCompat.checkSelfPermission(
-                    context,
-                    Manifest.permission.READ_EXTERNAL_STORAGE,
-                ) == PackageManager.PERMISSION_GRANTED,
-        )
-    }
+    var storageGranted by remember(context) { mutableStateOf(hasPhoneFileAccess(context)) }
     var askedPermission by remember { mutableStateOf(false) }
+
+    // Returning from the all-files-access settings (Android 13+) re-checks
+    // the switch the student just flipped, then lists everything at once.
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+                storageGranted = hasPhoneFileAccess(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     suspend fun refreshDiscovered() {
         discovered = withContext(Dispatchers.IO) { DevicePdfLibrary.discover(context) }
@@ -116,16 +123,18 @@ fun DevicePdfsScreen(
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted ->
-        storageGranted = granted || Build.VERSION.SDK_INT >= 33
+        storageGranted = granted
     }
     LaunchedEffect(storageGranted) {
         Favorites.load(context)
         if (storageGranted) refreshDiscovered()
     }
+    // The moment this screen opens, ask explicitly for file access; once
+    // granted, every PDF on the phone is discovered and shown right here.
     LaunchedEffect(Unit) {
         if (!storageGranted && !askedPermission) {
             askedPermission = true
-            permissionLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
+            requestPhoneFileAccess(context) { permissionLauncher.launch(it) }
         }
     }
 
@@ -220,7 +229,9 @@ fun DevicePdfsScreen(
 
             if (!storageGranted) {
                 Button(
-                    onClick = { permissionLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE) },
+                    onClick = {
+                        requestPhoneFileAccess(context) { permissionLauncher.launch(it) }
+                    },
                     modifier = Modifier.fillMaxWidth().height(46.dp).padding(bottom = 8.dp),
                     shape = RoundedCornerShape(15.dp),
                     colors = ButtonDefaults.buttonColors(
@@ -405,5 +416,45 @@ private fun DevicePdfCard(entry: DevicePdfEntry, onOpen: () -> Unit, onRemove: (
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 5.dp),
             )
         }
+    }
+}
+
+/**
+ * Explicit phone-file access: a runtime permission up to Android 12; from
+ * Android 13 there is no such runtime grant, so the system's all-files
+ * access switch is opened instead and the result read on return.
+ */
+private fun hasPhoneFileAccess(context: android.content.Context): Boolean =
+    if (Build.VERSION.SDK_INT >= 33) {
+        android.os.Environment.isExternalStorageManager()
+    } else {
+        ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.READ_EXTERNAL_STORAGE,
+        ) == PackageManager.PERMISSION_GRANTED
+    }
+
+private fun requestPhoneFileAccess(
+    context: android.content.Context,
+    launchRuntimePermission: (String) -> Unit,
+) {
+    if (Build.VERSION.SDK_INT >= 33) {
+        val intents = listOf(
+            Intent(
+                Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                Uri.parse("package:" + context.packageName),
+            ),
+            Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION),
+        )
+        for (intent in intents) {
+            try {
+                context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                return
+            } catch (e: Exception) {
+                // Try the next door until the phone opens one.
+            }
+        }
+    } else {
+        launchRuntimePermission(Manifest.permission.READ_EXTERNAL_STORAGE)
     }
 }
