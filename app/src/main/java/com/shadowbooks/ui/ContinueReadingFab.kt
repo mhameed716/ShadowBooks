@@ -51,9 +51,9 @@ private val FabBlue = Color(0xFF123E59)
 private val FabCyan = Color(0xFF65D4FA)
 
 /**
- * «متابعة القراءة» as a floating pill the student can drag to any corner,
- * top or bottom. It hovers over every screen except ملفات الهاتف (device
- * PDFs), and tapping it reopens the last book at the exact saved page.
+ * «متابعة القراءة» as a floating circle the student can drag to any corner,
+ * top or bottom. It hovers over the inner bottom-bar screens (ملفات الهاتف
+ * included), and tapping it reopens the last book at the exact saved page.
  */
 @Composable
 fun ContinueReadingLayer(onContinue: () -> Unit) {
