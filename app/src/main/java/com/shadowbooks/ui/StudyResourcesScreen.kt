@@ -203,7 +203,6 @@ fun StudyResourcesScreen(
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 25.sp,
                 )
-                Text("مراجعة المواد", color = StudyCyan, fontFamily = StudyFont, fontSize = 14.sp)
             }
 
             Row(

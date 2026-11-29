@@ -24,16 +24,9 @@ object BookCatalog {
         Book(1, "القرآن الكريم وعلومه", "quran-and-its-sciences.pdf", R.drawable.library_cover_quran),
         Book(2, "الإيمان والتزكية", "faith-and-purification.pdf", R.drawable.library_cover_faith),
         Book(3, "الفقه", "fiqh.pdf", R.drawable.library_cover_fiqh),
-        Book(
-            number = 4,
-            title = "الحديث الشريف",
-            fileName = "hadith-part-1.pdf",
-            coverRes = R.drawable.library_cover_hadith,
-            volumes = listOf(
-                BookVolume("الحديث الشريف — الجزء الأول", "hadith-part-1.pdf", "الجزء الأول"),
-                BookVolume("الحديث الشريف — الجزء الثاني", "hadith-part-2.pdf", "الجزء الثاني"),
-            ),
-        ),
+        // One single book, like the rest: the first file already contains
+        // both parts, so there is no separate «الجزء الثاني» volume.
+        Book(4, "الحديث الشريف", "hadith-part-1.pdf", R.drawable.library_cover_hadith),
         Book(5, "السيرة النبوية", "seerah.pdf", R.drawable.library_cover_seerah),
         Book(6, "النحو والصرف", "grammar-and-morphology.pdf", R.drawable.library_cover_grammar),
         Book(7, "القراءة والتعبير", "reading-and-expression.pdf", R.drawable.library_cover_reading),

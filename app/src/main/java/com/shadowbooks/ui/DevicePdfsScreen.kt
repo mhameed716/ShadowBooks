@@ -160,12 +160,6 @@ fun DevicePdfsScreen(
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 25.sp,
                 )
-                Text(
-                    stringResource(R.string.device_pdf_subtitle),
-                    color = DevicePdfCyan,
-                    fontFamily = DevicePdfFont,
-                    fontSize = 14.sp,
-                )
             }
 
             if (!storageGranted) {

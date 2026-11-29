@@ -54,6 +54,21 @@ fun ShadowBooksApp(onExit: () -> Unit) {
     val context = LocalContext.current
     val libraryScroll = rememberLazyListState()
 
+    // «شرح التطبيق» guided tour: on a fresh install it walks through the
+    // whole app; after an update it only explains what that update added.
+    var tourSteps by remember { mutableStateOf<List<TourStep>>(emptyList()) }
+    var tourIndex by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        tourSteps = AppTour.pendingSteps(context, com.shadowbooks.BuildConfig.VERSION_CODE)
+    }
+    val tourStep = tourSteps.getOrNull(tourIndex)
+    val finishTour: () -> Unit = {
+        AppTour.markSeen(context, com.shadowbooks.BuildConfig.VERSION_CODE)
+        tourSteps = emptyList()
+        tourIndex = 0
+        destination = AppDestination.Library
+    }
+
     // Half-finished downloads pick themselves back up when the app opens.
     LaunchedEffect(Unit) {
         StoreDownloader.resumeUnfinished(context)
@@ -187,6 +202,23 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             destination = AppDestination.Reader
         }
         Unit
+    }
+    // The tour walks the student to each step's own screen as it speaks.
+    LaunchedEffect(tourStep?.id, screen) {
+        val step = tourStep ?: return@LaunchedEffect
+        if (screen == AppDestination.Welcome ||
+            screen == AppDestination.Reader ||
+            screen == AppDestination.VolumeChooser
+        ) {
+            return@LaunchedEffect
+        }
+        destination = when (step.screen) {
+            TourScreen.Library -> AppDestination.Library
+            TourScreen.Store -> AppDestination.Store
+            TourScreen.Study -> AppDestination.StudyResources
+            TourScreen.Device -> AppDestination.DevicePdfs
+            TourScreen.Timetable -> AppDestination.Timetable
+        }
     }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         BackHandler(onBack = back)
@@ -349,6 +381,22 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             screen == AppDestination.Store
         ) {
             ContinueReadingLayer(continueReading)
+        }
+        // The small translucent explanation card rides above everything
+        // except the welcome gate and the reader itself.
+        if (tourStep != null &&
+            screen != AppDestination.Welcome &&
+            screen != AppDestination.Reader
+        ) {
+            TourStepCard(
+                step = tourStep,
+                index = tourIndex,
+                total = tourSteps.size,
+                onNext = {
+                    if (tourIndex + 1 >= tourSteps.size) finishTour() else tourIndex++
+                },
+                onSkip = finishTour,
+            )
         }
         }
     }
