@@ -18,8 +18,9 @@ public final class BootReceiver extends BroadcastReceiver {
         if (intent == null || !Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
             return;
         }
-        // Re-arm the twice-a-day "new version published" watch after reboot.
-        UpdateCheckReceiver.schedule(context);
+        // Re-arm the twice-a-day "new version published" watch after reboot
+        // (alarms do not survive a restart, so this one is unconditional).
+        UpdateCheckReceiver.scheduleAfterBoot(context);
         try {
             SharedPreferences prefs =
                     context.getSharedPreferences(DownloadService.PREFS, Context.MODE_PRIVATE);

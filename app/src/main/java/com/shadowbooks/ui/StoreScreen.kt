@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteOutline
@@ -645,7 +646,7 @@ private fun StoreEntryRow(
             // Slim shelf cover, three to a row, exactly how «ملفات الهاتف»
             // shows the phone's own books — the whole page visible.
             Box(
-                Modifier.fillMaxWidth().aspectRatio(0.78f)
+                Modifier.fillMaxWidth().aspectRatio(0.72f)
                     .background(Color(0xFF1B2C47)),
                 contentAlignment = Alignment.Center,
             ) {
@@ -705,23 +706,28 @@ private fun StoreEntryRow(
                         )
                     }
                 }
-                // Download arrow: bottom-left corner (visual End in RTL),
-                // floating and transparent over the cover.
+                // Download arrow: copied from the library shelf itself —
+                // a 22dp dark-navy translucent circle in the bottom-End
+                // corner with a small cyan arrow (pause while running).
                 if (running != null || !installed || update) {
-                    IconButton(
-                        onClick = {
-                            if (running != null) StoreDownloader.pause(entry.dest) else onDownload()
-                        },
+                    Box(
                         modifier = Modifier.align(Alignment.BottomEnd)
-                            .padding(4.dp).size(27.dp)
-                            .clip(RoundedCornerShape(50))
-                            .background(Color.Black.copy(alpha = 0.35f)),
+                            .padding(3.dp).size(22.dp)
+                            .clip(CircleShape).background(Color(0xCC0B1B2E))
+                            .clickable(role = Role.Button) {
+                                if (running != null) {
+                                    StoreDownloader.pause(entry.dest)
+                                } else {
+                                    onDownload()
+                                }
+                            },
+                        contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             if (running != null) Icons.Filled.Pause else Icons.Filled.Download,
                             contentDescription = if (running != null) "إيقاف مؤقت" else "تنزيل",
                             tint = StoreCyan,
-                            modifier = Modifier.size(15.dp),
+                            modifier = Modifier.size(14.dp),
                         )
                     }
                 }
@@ -738,7 +744,8 @@ private fun StoreEntryRow(
                     color = Color.White,
                     fontFamily = StoreFont,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 11.sp,
+                    fontSize = 9.5.sp,
+                    lineHeight = 12.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -755,7 +762,7 @@ private fun StoreEntryRow(
                     detail,
                     color = if (state is StoreDownloadState.Failed) Color(0xFFFF9D9D) else StoreMuted,
                     fontFamily = StoreFont,
-                    fontSize = 9.sp,
+                    fontSize = 8.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

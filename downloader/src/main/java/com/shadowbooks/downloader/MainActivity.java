@@ -149,9 +149,12 @@ public final class MainActivity extends Activity {
                 && !heartbeatFresh) {
             DownloadService.start(this);
         }
-        // Arm the twice-a-day update watch and make sure the update
-        // notification is allowed to reach the student (Android 13+).
+        // Arm the twice-a-day update watch (idempotent: opening the
+        // downloader no longer postpones it) and check RIGHT NOW, so a
+        // published update is announced the moment it is discovered —
+        // and make sure the notification may reach the student (13+).
         UpdateCheckReceiver.schedule(this);
+        UpdateCheckReceiver.checkNowAsync(this);
         if (Build.VERSION.SDK_INT >= 33
                 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
                         != PackageManager.PERMISSION_GRANTED) {

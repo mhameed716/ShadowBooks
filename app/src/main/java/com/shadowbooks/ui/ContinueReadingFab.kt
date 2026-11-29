@@ -70,6 +70,9 @@ fun ContinueReadingLayer(onContinue: () -> Unit) {
     var dragX by remember { mutableFloatStateOf(0f) }
     var dragY by remember { mutableFloatStateOf(0f) }
     var dragMoved by remember { mutableStateOf(false) }
+    // When the last real drag ended; a click landing within a breath of it
+    // belongs to that drag's release, every later tap is a genuine tap.
+    var lastDragEndMs by remember { mutableStateOf(0L) }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         if (lastRead == null) return@BoxWithConstraints
@@ -100,8 +103,15 @@ fun ContinueReadingLayer(onContinue: () -> Unit) {
                             offsetYFraction = (offsetYFraction + dragY / maxY).coerceIn(0f, 1f)
                             dragX = 0f
                             dragY = 0f
+                            if (dragMoved) lastDragEndMs = System.currentTimeMillis()
+                            dragMoved = false
                         },
-                        onDragCancel = { dragX = 0f; dragY = 0f },
+                        onDragCancel = {
+                            dragX = 0f
+                            dragY = 0f
+                            if (dragMoved) lastDragEndMs = System.currentTimeMillis()
+                            dragMoved = false
+                        },
                     ) { change, dragAmount ->
                         change.consume()
                         dragX += dragAmount.x
@@ -114,10 +124,11 @@ fun ContinueReadingLayer(onContinue: () -> Unit) {
                 .background(FabBlue.copy(alpha = 0.30f))
                 .border(1.dp, FabCyan.copy(alpha = 0.45f), CircleShape)
                 .clickable(role = Role.Button, onClickLabel = "متابعة القراءة") {
-                    // A drag must not also resume reading on release.
-                    val wasDrag = dragMoved
-                    dragMoved = false
-                    if (!wasDrag) onContinue()
+                    // A drag must not also resume reading on release: ignore
+                    // only the click that rides the drag's own release. Any
+                    // later tap works at once (the flag no longer sticks).
+                    val sinceDrag = System.currentTimeMillis() - lastDragEndMs
+                    if (lastDragEndMs == 0L || sinceDrag > 300L) onContinue()
                 }
                 .size(56.dp),
         contentAlignment = androidx.compose.ui.Alignment.Center,

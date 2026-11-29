@@ -112,7 +112,13 @@ fun PdfReaderScreen(
                 val ready = document
                 if (ready != null) {
                     session.SaveableStateProvider(volume.fileName) {
-                        OpenBook(ready, volume, night, onNight = { night = !night }, onBack = onBack)
+                        OpenBook(
+                            ready, volume, night,
+                            onNight = { night = !night },
+                            onBack = onBack,
+                            initialPage = initialPage,
+                            onPageChanged = onPageChanged,
+                        )
                     }
                 } else {
                     Column(
@@ -148,16 +154,25 @@ private fun OpenBook(
     // A fresh renderer on foregrounding the same volume is not a new reading session.
     val view = rememberSaveable(volume.fileName, count, list, saver = saver) { ReaderViewport(list, count, aspect) }
     // «متابعة القراءة»: land on the remembered page once per opened document.
+    // Page reports stay silent until this restoration has run, so the
+    // initial page-0 composition can never erase the remembered page when
+    // the student opens the book and leaves again right away. The target is
+    // clamped, so stopping on the very LAST page resumes there too.
+    var restored by rememberSaveable(volume.fileName) { mutableStateOf(false) }
     LaunchedEffect(document) {
-        if (initialPage in 1 until count) {
+        val target = initialPage.coerceIn(0, (count - 1).coerceAtLeast(0))
+        if (target > 0) {
             try {
-                view.jump(initialPage)
+                view.jump(target)
             } catch (e: Exception) {
                 // A failed jump only means reading starts at the first page.
             }
         }
+        restored = true
     }
-    LaunchedEffect(view.currentIndex) { onPageChanged(view.currentIndex) }
+    LaunchedEffect(view.currentIndex) {
+        if (restored) onPageChanged(view.currentIndex)
+    }
     var arabicPages by rememberSaveable { mutableStateOf(intArrayOf()) }
     val pageIndex = view.currentIndex
     val hasArabic = document.arabicText(pageIndex) != null

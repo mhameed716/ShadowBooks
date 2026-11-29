@@ -175,7 +175,9 @@ fun ShadowBooksApp(onExit: () -> Unit) {
     val continueReading: () -> Unit = {
         LastReadStore.load(context)?.let { last ->
             readerFromResources = last.origin == "resources"
-            readerFromStore = false
+            // A book last opened from the store resumes AS a store book, so
+            // Back returns to the store — not to the library shelf.
+            readerFromStore = last.origin == "store"
             readerFromDevicePdfs = last.origin == "device"
             readerContentUri = last.contentUri
             volumeFile = last.fileName
