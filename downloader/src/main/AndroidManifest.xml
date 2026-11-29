@@ -49,6 +49,11 @@
             </intent-filter>
         </receiver>
 
+        <!-- Twice-a-day "a new version was published" watch; internal only. -->
+        <receiver
+            android:name=".UpdateCheckReceiver"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"
