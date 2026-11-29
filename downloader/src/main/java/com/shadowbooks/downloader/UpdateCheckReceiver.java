@@ -12,6 +12,10 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 
 /**
@@ -19,30 +23,66 @@ import android.os.Build;
  * the Downloader-channel release twice a day. Only when a DIFFERENT version
  * has actually been published there (ordinary builds never touch that
  * channel) does it say so — once per release, never nagging twice about
- * the same one: "يتوفر إصدار جديد من ShadowBooks".
+ * the same one: «لقد توفر إصدار جديد من ShadowBooks، قم بالتحديث».
+ *
+ * The first check happens 30 minutes after the watch is armed (not half a
+ * day later), and re-opening the downloader NEVER pushes the alarm back:
+ * arming is idempotent, and opening the downloader also runs a check on
+ * the spot, so a waiting update is announced immediately.
  */
 public final class UpdateCheckReceiver extends BroadcastReceiver {
     private static final String CHANNEL_ID = "sb_updates";
     private static final int NOTIFICATION_ID = 41;
     private static final int REQUEST_CODE = 4101;
+    private static final long FIRST_CHECK_DELAY_MS = 30L * 60L * 1000L;
     private static final long CHECK_INTERVAL_MS = 12L * 60L * 60L * 1000L;
     private static final String KEY_LAST_NOTIFIED = "lastNotifiedDigest";
+    private static final String KEY_ALARM_ARMED = "updateAlarmArmed";
 
-    /** Idempotent: safe to call on every app open and every boot. */
+    /**
+     * Idempotent: safe to call on every app open. Once armed, later opens
+     * leave the alarm exactly where it is instead of postponing the next
+     * check by another half day every single time.
+     */
     static void schedule(Context context) {
+        scheduleInternal(context, false);
+    }
+
+    /** After a reboot the system's alarms are gone, so arm unconditionally. */
+    static void scheduleAfterBoot(Context context) {
+        scheduleInternal(context, true);
+    }
+
+    private static void scheduleInternal(Context context, boolean force) {
         try {
+            SharedPreferences prefs = context.getSharedPreferences(
+                    DownloadService.PREFS, Context.MODE_PRIVATE);
+            if (!force && prefs.getBoolean(KEY_ALARM_ARMED, false)) return;
             AlarmManager alarms =
                     (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
             if (alarms == null) return;
             PendingIntent pending = pendingIntent(context);
             alarms.setInexactRepeating(
                     AlarmManager.RTC_WAKEUP,
-                    System.currentTimeMillis() + CHECK_INTERVAL_MS,
+                    System.currentTimeMillis() + FIRST_CHECK_DELAY_MS,
                     CHECK_INTERVAL_MS,
                     pending);
+            prefs.edit().putBoolean(KEY_ALARM_ARMED, true).apply();
         } catch (Exception ignored) {
             // No alarm access: opening the downloader still checks by hand.
         }
+    }
+
+    /** Immediate check on a background thread — used when the downloader opens. */
+    static void checkNowAsync(Context context) {
+        final Context app = context.getApplicationContext();
+        new Thread(() -> runCheck(app), "sb-update-check-open").start();
+    }
+
+    /** Synchronous full check (app update + downloader self-update). */
+    static void runCheck(Context context) {
+        checkSelfUpdate(context);
+        checkAndNotify(context);
     }
 
     private static PendingIntent pendingIntent(Context context) {
@@ -57,15 +97,14 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
         PendingResult pending = goAsync();
         new Thread(() -> {
             try {
-                checkAndNotify(context);
+                runCheck(context);
             } finally {
                 pending.finish();
             }
         }, "sb-update-check").start();
     }
 
-    private void checkAndNotify(Context context) {
-        checkSelfUpdate(context);
+    private static void checkAndNotify(Context context) {
         try {
             PackageInfo installed = VersionCheck.installedMainApp(context);
             if (installed == null) return; // Nothing installed: nothing to update.
@@ -100,7 +139,7 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
      * published on the same channel, the student hears about it once and
      * can update in one tap — so this manual install is the last one.
      */
-    private void checkSelfUpdate(Context context) {
+    private static void checkSelfUpdate(Context context) {
         try {
             int published = VersionCheck.fetchDownloaderVersion();
             int own = VersionCheck.ownVersionCode(context);
@@ -136,6 +175,8 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
                     .setContentText("نُشرت نسخة أحدث من منزّل ShadowBooks (بناء " + published + "). اضغط لتحديثه الآن.")
                     .setAutoCancel(true)
                     .setContentIntent(pending);
+            Bitmap icon = appIconBitmap(context, context.getPackageName());
+            if (icon != null) builder.setLargeIcon(icon);
             manager.notify(43, builder.build());
             prefs.edit().putInt("lastNotifiedDownloaderVersion", published).apply();
         } catch (Exception ignored) {
@@ -143,7 +184,7 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
         }
     }
 
-    private void notifyNewVersion(Context context, String releaseTitle) {
+    private static void notifyNewVersion(Context context, String releaseTitle) {
         NotificationManager manager = (NotificationManager)
                 context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager == null) return;
@@ -151,7 +192,7 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
             manager.createNotificationChannel(new NotificationChannel(
                     CHANNEL_ID,
                     "تحديثات ShadowBooks",
-                    NotificationManager.IMPORTANCE_DEFAULT));
+                    NotificationManager.IMPORTANCE_HIGH));
         }
         Intent open = new Intent(context, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -161,14 +202,38 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
         Notification.Builder builder = Build.VERSION.SDK_INT >= 26
                 ? new Notification.Builder(context, CHANNEL_ID)
                 : new Notification.Builder(context);
+        String message = "لقد توفر إصدار جديد من ShadowBooks، قم بالتحديث";
+        String bigMessage = releaseTitle != null && !releaseTitle.trim().isEmpty()
+                ? message + "\n" + releaseTitle.trim()
+                : message;
         builder.setSmallIcon(android.R.drawable.stat_sys_download_done)
-                .setContentTitle("يتوفر إصدار جديد من ShadowBooks 📚")
-                .setContentText(
-                        releaseTitle != null && !releaseTitle.trim().isEmpty()
-                                ? "نُشر " + releaseTitle.trim() + " في قناة المنزّل. اضغط لتنزيله وتثبيته."
-                                : "نُشرت نسخة جديدة في قناة المنزّل. اضغط لتنزيلها وتثبيتها.")
+                .setContentTitle("ShadowBooks")
+                .setContentText(message)
+                .setStyle(new Notification.BigTextStyle().bigText(bigMessage))
                 .setAutoCancel(true)
                 .setContentIntent(pending);
+        // The ShadowBooks app icon itself, large on the side of the notice.
+        Bitmap icon = appIconBitmap(context, VersionCheck.MAIN_PACKAGE);
+        if (icon != null) builder.setLargeIcon(icon);
         manager.notify(NOTIFICATION_ID, builder.build());
+    }
+
+    /** The full-colour launcher icon of the given app, as a bitmap. */
+    private static Bitmap appIconBitmap(Context context, String packageName) {
+        try {
+            Drawable icon = context.getPackageManager().getApplicationIcon(packageName);
+            if (icon instanceof BitmapDrawable) {
+                Bitmap bitmap = ((BitmapDrawable) icon).getBitmap();
+                if (bitmap != null) return bitmap;
+            }
+            int size = 192;
+            Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            icon.setBounds(0, 0, size, size);
+            icon.draw(canvas);
+            return bitmap;
+        } catch (Exception ignored) {
+            return null;
+        }
     }
 }

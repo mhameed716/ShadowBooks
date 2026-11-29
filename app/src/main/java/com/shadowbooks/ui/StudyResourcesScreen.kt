@@ -20,8 +20,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -261,30 +262,23 @@ fun StudyResourcesScreen(
                 }
             }
 
-            val subjectRows = remember(visibleSubjects) { visibleSubjects.chunked(2) }
-            LazyColumn(
+            // Same slim shelf as «ملفات الهاتف»: four narrow covers to a
+            // row, small shortened names underneath — no full titles.
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(4),
                 modifier = Modifier.weight(1f).fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(9.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(top = 3.dp, bottom = 16.dp),
             ) {
-                items(subjectRows, key = { row -> row.first().number }) { row ->
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(9.dp),
-                    ) {
-                        row.forEach { subject ->
-                            Box(Modifier.weight(1f)) {
-                                StudySubjectCard(subject.title, subject.number, kind, subject.files) {
-                                    val files = subject.files
-                                    when (files.size) {
-                                        0 -> Unit
-                                        1 -> openMaterial(files.single(), subject.title)
-                                        else -> onChooserCategoryChange(subject.number)
-                                    }
-                                }
-                            }
+                gridItems(visibleSubjects, key = { it.number }) { subject ->
+                    StudySubjectCard(subject.title, subject.number, kind, subject.files) {
+                        val files = subject.files
+                        when (files.size) {
+                            0 -> Unit
+                            1 -> openMaterial(files.single(), subject.title)
+                            else -> onChooserCategoryChange(subject.number)
                         }
-                        if (row.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
             }
@@ -355,7 +349,7 @@ private fun StudyFileGrid(
         modifier = Modifier.heightIn(max = 430.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        sorted.chunked(2).forEach { pair ->
+        sorted.chunked(4).forEach { pair ->
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -400,8 +394,9 @@ private fun GuideCover(title: String, number: Int, modifier: Modifier = Modifier
                 color = Color.White,
                 fontFamily = StudyFont,
                 fontWeight = FontWeight.ExtraBold,
-                fontSize = 14.sp,
-                maxLines = 3,
+                fontSize = 11.sp,
+                lineHeight = 14.sp,
+                maxLines = 4,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
@@ -433,7 +428,7 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
             .padding(7.dp),
     ) {
         Box(
-            Modifier.fillMaxWidth().height(88.dp)
+            Modifier.fillMaxWidth().aspectRatio(0.72f)
                 .clip(RoundedCornerShape(8.dp))
                 .background(Color(0xFF1B2C47)),
             contentAlignment = Alignment.Center,
@@ -446,8 +441,8 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
                     bitmap.asImageBitmap(),
                     contentDescription = null,
                     modifier = Modifier.fillMaxSize(),
-                    // The entire cover page, uncropped like the library's.
-                    contentScale = ContentScale.Fit,
+                    // Tall first page filling the slim tile, like ملفات الهاتف.
+                    contentScale = ContentScale.Crop,
                 )
                 else -> Icon(
                     Icons.Filled.Description,
@@ -481,7 +476,8 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
                 color = Color.White,
                 fontFamily = StudyFont,
                 fontWeight = FontWeight.Bold,
-                fontSize = 12.sp,
+                fontSize = 9.5.sp,
+                lineHeight = 12.sp,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -491,7 +487,9 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
                     sizeText,
                     color = Color(0xFF9DADC0),
                     fontFamily = StudyFont,
-                    fontSize = 10.sp,
+                    fontSize = 8.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -540,13 +538,14 @@ private fun StudySubjectCard(
     }
     Card(
         modifier = Modifier.fillMaxWidth().clickable(enabled = enabled, role = Role.Button, onClick = onClick),
-        shape = RoundedCornerShape(15.dp),
+        shape = RoundedCornerShape(10.dp),
         colors = CardDefaults.cardColors(containerColor = StudyCard),
     ) {
         Column(Modifier.fillMaxWidth()) {
-            // The subject wears the real first-page cover of its first file.
+            // Slim tall cover exactly like «ملفات الهاتف»: the subject wears
+            // the real first page of its first file, cropped to the tile.
             Box(
-                Modifier.fillMaxWidth().aspectRatio(1.55f).background(tileColor),
+                Modifier.fillMaxWidth().aspectRatio(0.72f).background(tileColor),
                 contentAlignment = Alignment.Center,
             ) {
                 val bitmap = cover
@@ -563,26 +562,27 @@ private fun StudySubjectCard(
                         Icons.Filled.Description,
                         contentDescription = null,
                         tint = Color.White,
-                        modifier = Modifier.size(34.dp),
+                        modifier = Modifier.size(24.dp),
                     )
                 }
             }
-            Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 9.dp)) {
+            // Small shortened name, like ملفات الهاتف — never the full title.
+            Column(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 5.dp)) {
                 Text(
                     title,
                     color = Color.White,
                     fontFamily = StudyFont,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
+                    fontSize = 9.5.sp,
+                    lineHeight = 12.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Spacer(Modifier.height(3.dp))
                 Text(
-                    if (enabled) "${kind.label} · ${files.size} ملف جاهز" else "${kind.label} · بانتظار الملف",
+                    if (enabled) "${files.size} ملف" else "بانتظار الملف",
                     color = if (enabled) Color(0xFF91E6C2) else Color(0xFF9DADC0),
                     fontFamily = StudyFont,
-                    fontSize = 11.sp,
+                    fontSize = 8.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
