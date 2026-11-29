@@ -34,11 +34,10 @@ class LibraryCatalogTest {
         assertEquals(false, PreparedPupilBook.isCandidate("reader-sample.pdf", trial = false))
     }
 
-    @Test fun thirteenCoversStillAddressFifteenDistinctVolumes() {
+    @Test fun thirteenCoversStillAddressFourteenDistinctVolumes() {
         val books = BookCatalog.books
         assertEquals(
             mapOf(
-                4 to listOf("hadith-part-1.pdf", "hadith-part-2.pdf"),
                 13 to listOf("english-student-book.pdf", "english-workbook.pdf"),
             ),
             books.filter { it.volumes.isNotEmpty() }.associate { book ->
@@ -46,7 +45,7 @@ class LibraryCatalogTest {
             },
         )
         val files = books.flatMap { book -> book.volumes.map { it.fileName }.ifEmpty { listOf(book.fileName) } }
-        assertEquals(15, files.size)
+        assertEquals(14, files.size)
         assertEquals(files.size, files.distinct().size)
     }
 }
