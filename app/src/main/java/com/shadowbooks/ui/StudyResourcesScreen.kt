@@ -416,9 +416,20 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
     val context = LocalContext.current
     val dest = "books/${file.assetPath}"
     val favorite = Favorites.isFavorite(dest)
+    // Golden-English units 2 and 3 wear their own supplied artwork
+    // (the antique blue book) instead of the PDF's first page.
+    val goldenCover = remember(file.assetPath) {
+        when (StudyMaterialCatalog.goldenUnitNumber(file.assetPath)) {
+            2 -> R.drawable.golden_english_unit2
+            3 -> R.drawable.golden_english_unit3
+            else -> null
+        }
+    }
     var cover by remember(dest) { mutableStateOf(StoreCovers.peek(dest)) }
     LaunchedEffect(dest) {
-        if (cover == null) cover = StoreCovers.loadForDest(context, dest)
+        if (cover == null && goldenCover == null) {
+            cover = StoreCovers.loadForDest(context, dest)
+        }
     }
     Column(
         Modifier.fillMaxWidth()
@@ -435,6 +446,12 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
         ) {
             val bitmap = cover
             when {
+                goldenCover != null -> Image(
+                    painter = painterResource(goldenCover),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
+                )
                 StudyMaterialCatalog.isGuideBook(file.bookNumber) ->
                     GuideCover(file.title, file.bookNumber, Modifier.fillMaxSize())
                 bitmap != null -> Image(

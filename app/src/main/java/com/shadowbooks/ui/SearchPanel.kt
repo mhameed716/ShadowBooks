@@ -188,6 +188,13 @@ internal fun SearchHitCard(
     val favorite = Favorites.isFavorite(hit.dest)
     // A catalog book keeps ITS library cover here too — the same drawn cover
     // the student knows from the shelves, never a swapped PDF page.
+    val goldenCover = remember(hit.dest) {
+        when (com.shadowbooks.data.StudyMaterialCatalog.goldenUnitNumber(hit.dest.removePrefix("books/"))) {
+            2 -> R.drawable.golden_english_unit2
+            3 -> R.drawable.golden_english_unit3
+            else -> null
+        }
+    }
     val catalogCover = remember(hit.dest) {
         BookCatalog.books.firstOrNull { book ->
             "books/${book.fileName}" == hit.dest ||
@@ -196,7 +203,7 @@ internal fun SearchHitCard(
     }
     var cover by remember(hit.dest) { mutableStateOf(StoreCovers.peek(hit.dest)) }
     LaunchedEffect(hit.dest) {
-        if (cover == null && catalogCover == null) {
+        if (cover == null && catalogCover == null && goldenCover == null) {
             cover = StoreCovers.loadForDest(context, hit.dest)
         }
     }
@@ -215,6 +222,14 @@ internal fun SearchHitCard(
                 .background(Color(0xFF1B2C47)),
             contentAlignment = Alignment.Center,
         ) {
+            if (goldenCover != null) {
+                Image(
+                    painter = androidx.compose.ui.res.painterResource(goldenCover),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxWidth().height(110.dp),
+                    contentScale = ContentScale.Crop,
+                )
+            }
             if (catalogCover != null) {
                 Image(
                     painter = androidx.compose.ui.res.painterResource(catalogCover),
@@ -224,7 +239,7 @@ internal fun SearchHitCard(
                 )
             }
             val bitmap = cover
-            if (catalogCover == null && bitmap != null) {
+            if (catalogCover == null && goldenCover == null && bitmap != null) {
                 Image(
                     bitmap.asImageBitmap(),
                     contentDescription = null,
@@ -232,7 +247,7 @@ internal fun SearchHitCard(
                     // Whole cover visible, uncropped, like the library shelf.
                     contentScale = ContentScale.Fit,
                 )
-            } else if (catalogCover == null) {
+            } else if (catalogCover == null && goldenCover == null) {
                 Icon(
                     Icons.Filled.MenuBook,
                     contentDescription = null,
