@@ -210,7 +210,8 @@ internal fun SearchHitCard(
                     bitmap.asImageBitmap(),
                     contentDescription = null,
                     modifier = Modifier.fillMaxWidth().height(110.dp),
-                    contentScale = ContentScale.Crop,
+                    // Whole cover visible, uncropped, like the library shelf.
+                    contentScale = ContentScale.Fit,
                 )
             } else {
                 Icon(
@@ -255,22 +256,45 @@ internal fun SearchHitCard(
             }
         }
         Spacer(Modifier.height(6.dp))
-        Text(
-            hit.title,
-            color = Color.White,
-            fontFamily = SearchFont,
-            fontWeight = FontWeight.Bold,
-            fontSize = 12.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Text(
-            "${hit.section} · ${hit.subject}",
-            color = SearchMuted,
-            fontFamily = SearchFont,
-            fontSize = 10.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        // Name + section in one small transparent strip under the cover.
+        Column(
+            Modifier.fillMaxWidth()
+                .clip(RoundedCornerShape(8.dp))
+                .background(Color.White.copy(alpha = 0.07f))
+                .padding(horizontal = 7.dp, vertical = 5.dp),
+        ) {
+            Text(
+                hit.title,
+                color = Color.White,
+                fontFamily = SearchFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                "${hit.section} · ${hit.subject}",
+                color = SearchMuted,
+                fontFamily = SearchFont,
+                fontSize = 10.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        // The download arrow: bottom-left corner (visual left in RTL), transparent.
+        if (!hit.available) {
+            IconButton(
+                onClick = onOpenStore,
+                modifier = Modifier.align(Alignment.End)
+                    .padding(top = 2.dp).size(26.dp),
+            ) {
+                Icon(
+                    Icons.Filled.Download,
+                    contentDescription = "تنزيل من المتجر",
+                    tint = SearchCyan,
+                    modifier = Modifier.size(16.dp),
+                )
+            }
+        }
     }
 }

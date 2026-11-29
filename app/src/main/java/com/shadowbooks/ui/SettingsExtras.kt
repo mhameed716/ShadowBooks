@@ -255,7 +255,7 @@ private fun DownloadedFileRow(entry: StoreEntry, onDelete: () -> Unit, onOpen: (
                     bitmap.asImageBitmap(),
                     contentDescription = null,
                     modifier = Modifier.fillMaxWidth().height(56.dp),
-                    contentScale = ContentScale.Crop,
+                    contentScale = ContentScale.Fit,
                 )
             } else {
                 Icon(Icons.Filled.MenuBook, contentDescription = null, tint = ExtraMuted, modifier = Modifier.size(20.dp))
