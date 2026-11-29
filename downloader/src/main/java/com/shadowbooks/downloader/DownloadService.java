@@ -386,50 +386,75 @@ public final class DownloadService extends Service {
         }
     }
 
+    /**
+     * Adaptive streaming engine. Every connection bites sub-ranges that grow
+     * or shrink with the speed it actually measures (32 KB on a trickling
+     * link, up to 2 MB on a fast one), and every byte is written to disk —
+     * and counted — the moment it arrives. A dead connection therefore loses
+     * nothing, and a slow one never looks frozen: the position of each
+     * segment advances with every few kilobytes, at under 30 KB/s exactly
+     * as smoothly (only more slowly) as at 1 MB/s or more. Only a total
+     * stall — several attempts without a single new byte — is an error.
+     */
     private void downloadSegment(SegmentState state, int segment, File part) throws IOException {
         long end = state.ends[segment];
         long position = state.done.get(segment);
         if (position > end + 1) position = state.starts[segment];
+        long subrange = 128L * 1024L;
+        int stalledAttempts = 0;
+        IOException lastError = null;
         try (RandomAccessFile output = new RandomAccessFile(part, "rw")) {
             while (position <= end) {
                 if (stopRequested || Thread.currentThread().isInterrupted()) {
                     throw new StopException();
                 }
-                long chunkEnd = Math.min(end, position + CHUNK_SIZE - 1L);
-                byte[] chunk = downloadRangeWithRetries(
-                        FALLBACK_DOWNLOAD_URL, position, chunkEnd);
-                output.seek(position);
-                output.write(chunk);
-                position += chunk.length;
-                state.done.set(segment, position);
+                long target = Math.min(end, position + subrange - 1L);
+                long startedAt = System.currentTimeMillis();
+                try {
+                    streamRange(FALLBACK_DOWNLOAD_URL, position, target, output, state, segment);
+                    position = state.done.get(segment);
+                    stalledAttempts = 0;
+                    long tookMs = System.currentTimeMillis() - startedAt;
+                    if (tookMs < 4000L) {
+                        subrange = Math.min(MAX_SUBRANGE, subrange * 2L);
+                    } else if (tookMs > 20_000L) {
+                        subrange = Math.max(MIN_SUBRANGE, subrange / 2L);
+                    }
+                } catch (ResetDownloadException | StopException error) {
+                    throw error;
+                } catch (IOException error) {
+                    lastError = error;
+                    long now = state.done.get(segment);
+                    if (now > position) {
+                        // Real bytes landed before the drop: keep going from
+                        // the new position, only smaller bites for a while.
+                        position = now;
+                        stalledAttempts = 0;
+                        subrange = Math.max(MIN_SUBRANGE, subrange / 2L);
+                    } else {
+                        stalledAttempts++;
+                        if (stalledAttempts >= MAX_STALLED_ATTEMPTS) {
+                            throw lastError;
+                        }
+                        sleepInterruptibly(Math.min(15_000L, stalledAttempts * 2_000L));
+                        subrange = Math.max(MIN_SUBRANGE, subrange / 2L);
+                    }
+                }
             }
         }
     }
 
-    private byte[] downloadRangeWithRetries(String url, long start, long end) throws IOException {
-        IOException lastError = null;
-        for (int attempt = 1; attempt <= MAX_CHUNK_ATTEMPTS; attempt++) {
-            if (stopRequested) throw new StopException();
-            try {
-                return downloadRangeOnce(url, start, end);
-            } catch (ResetDownloadException | StopException error) {
-                throw error;
-            } catch (IOException error) {
-                lastError = error;
-                if (attempt == MAX_CHUNK_ATTEMPTS) break;
-                sleepInterruptibly(Math.min(15_000L, attempt * 2_000L));
-            }
-        }
-        throw lastError == null ? new IOException("تعذر تنزيل أحد أجزاء الملف.") : lastError;
-    }
+    private static final long MIN_SUBRANGE = 32L * 1024L;
+    private static final long MAX_SUBRANGE = 2L * 1024L * 1024L;
+    private static final int MAX_STALLED_ATTEMPTS = 12;
 
-    private byte[] downloadRangeOnce(String initialUrl, long start, long end) throws IOException {
+    /** Streams one byte range straight to disk, counting as it goes. */
+    private void streamRange(String initialUrl, long start, long end,
+                             RandomAccessFile output, SegmentState state, int segment)
+            throws IOException {
         String currentUrl = initialUrl;
-        long expectedLengthLong = end - start + 1L;
-        if (expectedLengthLong <= 0 || expectedLengthLong > Integer.MAX_VALUE) {
-            throw new IOException("نطاق تنزيل غير صالح.");
-        }
-        int expectedLength = (int) expectedLengthLong;
+        long expected = end - start + 1L;
+        if (expected <= 0) return;
 
         for (int redirect = 0; redirect < 7; redirect++) {
             HttpURLConnection connection = null;
@@ -465,22 +490,23 @@ public final class DownloadService extends Service {
                 if (contentRange == null || !contentRange.startsWith(expectedPrefix)) {
                     throw new IOException("رجع جزء غير متوقع من خادم التنزيل.");
                 }
-                try (InputStream input = new BufferedInputStream(connection.getInputStream());
-                     ByteArrayOutputStream output = new ByteArrayOutputStream(expectedLength)) {
-                    byte[] buffer = new byte[64 * 1024];
-                    int total = 0;
-                    while (total < expectedLength) {
+                output.seek(start);
+                try (InputStream input = new BufferedInputStream(connection.getInputStream())) {
+                    byte[] buffer = new byte[32 * 1024];
+                    long total = 0;
+                    while (total < expected) {
                         if (stopRequested) throw new StopException();
                         int count = input.read(buffer, 0,
-                                Math.min(buffer.length, expectedLength - total));
+                                (int) Math.min(buffer.length, expected - total));
                         if (count < 0) break;
                         output.write(buffer, 0, count);
                         total += count;
+                        state.done.set(segment, start + total);
                     }
-                    if (total != expectedLength) {
+                    if (total != expected) {
                         throw new IOException("انقطع تنزيل أحد الأجزاء قبل اكتماله.");
                     }
-                    return output.toByteArray();
+                    return;
                 }
             } finally {
                 if (connection != null) {

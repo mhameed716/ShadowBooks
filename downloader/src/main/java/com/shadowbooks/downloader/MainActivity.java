@@ -41,9 +41,6 @@ import java.util.regex.Pattern;
 public final class MainActivity extends Activity {
     private static final int REQUEST_NOTIFICATIONS = 7;
     private static final int REQUEST_STORAGE = 8;
-    private static final String MAIN_PACKAGE = "com.shadowbooks";
-    private static final String RELEASE_API_URL =
-            "https://api.github.com/repos/mhameed716/ShadowBooks/releases/tags/v1.0";
     /** latest = installed bytes ARE the published release; update = a newer
      *  release exists; none = ShadowBooks is not installed; unknown = the
      *  check has not finished (or the network was down). */
@@ -142,6 +139,16 @@ public final class MainActivity extends Activity {
                 && !heartbeatFresh) {
             DownloadService.start(this);
         }
+        // Arm the twice-a-day update watch and make sure the update
+        // notification is allowed to reach the student (Android 13+).
+        UpdateCheckReceiver.schedule(this);
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(
+                    new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                    REQUEST_NOTIFICATIONS);
+        }
         checkVersionsAsync();
         render();
     }
@@ -159,15 +166,16 @@ public final class MainActivity extends Activity {
         new Thread(() -> {
             String verdict = "unknown";
             try {
-                android.content.pm.PackageInfo installed = installedMainApp();
+                android.content.pm.PackageInfo installed =
+                        VersionCheck.installedMainApp(this);
                 if (installed == null) {
                     verdict = "none";
                 } else {
-                    String digest = fetchReleaseDigest();
+                    String digest = VersionCheck.fetchReleaseDigest();
                     if (digest != null) {
-                        String installedDigest = sha256Of(
-                                new File(installed.applicationInfo.sourceDir));
-                        verdict = digest.equalsIgnoreCase(installedDigest)
+                        String installedDigest = VersionCheck.installedDigest(installed);
+                        verdict = installedDigest != null
+                                && digest.equalsIgnoreCase(installedDigest)
                                 ? "latest" : "update";
                     }
                 }
@@ -179,59 +187,8 @@ public final class MainActivity extends Activity {
         }, "sb-version-check").start();
     }
 
-    private android.content.pm.PackageInfo installedMainApp() {
-        try {
-            return getPackageManager().getPackageInfo(MAIN_PACKAGE, 0);
-        } catch (Exception error) {
-            return null;
-        }
-    }
-
-    private String fetchReleaseDigest() {
-        HttpURLConnection connection = null;
-        try {
-            connection = (HttpURLConnection) new URL(RELEASE_API_URL).openConnection();
-            connection.setConnectTimeout(20_000);
-            connection.setReadTimeout(20_000);
-            connection.setRequestProperty("User-Agent", "ShadowBooks-Downloader/2.0");
-            connection.setRequestProperty("Accept", "application/vnd.github+json");
-            if (connection.getResponseCode() / 100 != 2) return null;
-            String json;
-            try (InputStream input = connection.getInputStream()) {
-                java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
-                byte[] chunk = new byte[8192];
-                int read;
-                while ((read = input.read(chunk)) != -1) buffer.write(chunk, 0, read);
-                json = buffer.toString(StandardCharsets.UTF_8.name());
-            }
-            int asset = json.indexOf("\"ShadowBooks.apk\"");
-            String scope = asset >= 0
-                    ? json.substring(asset, Math.min(json.length(), asset + 4096)) : json;
-            Matcher matcher = Pattern
-                    .compile("\"digest\"\\s*:\\s*\"sha256:([0-9a-fA-F]{64})\"")
-                    .matcher(scope);
-            return matcher.find() ? matcher.group(1) : null;
-        } catch (Exception error) {
-            return null;
-        } finally {
-            if (connection != null) connection.disconnect();
-        }
-    }
-
-    private static String sha256Of(File file) throws Exception {
-        MessageDigest digest = MessageDigest.getInstance("SHA-256");
-        try (InputStream input = new FileInputStream(file)) {
-            byte[] chunk = new byte[64 * 1024];
-            int read;
-            while ((read = input.read(chunk)) != -1) digest.update(chunk, 0, read);
-        }
-        StringBuilder out = new StringBuilder();
-        for (byte b : digest.digest()) out.append(String.format("%02x", b));
-        return out.toString();
-    }
-
     private void openMainApp() {
-        Intent launch = getPackageManager().getLaunchIntentForPackage(MAIN_PACKAGE);
+        Intent launch = getPackageManager().getLaunchIntentForPackage(VersionCheck.MAIN_PACKAGE);
         if (launch != null) {
             startActivity(launch);
         } else {

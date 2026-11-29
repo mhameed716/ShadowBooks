@@ -13,6 +13,11 @@ on:
           - full
         default: trial
         required: true
+      publish_downloader:
+        description: 'Also publish this build to the Downloader channel (v1.0 release). Leave off for ordinary builds.'
+        type: boolean
+        default: false
+        required: false
 
 permissions:
   # Write access lets the full build refresh the fixed direct-download release below.
@@ -173,11 +178,15 @@ jobs:
           SHADOWBOOKS_KEY_PASSWORD: ${{ secrets.SHADOWBOOKS_SIGNING_PASSWORD }}
         run: bash ./gradlew --no-daemon :downloader:assembleRelease
 
-      # Refresh one fixed release so the channel always shares the same direct links.
+      # The fixed v1.0 release IS the Downloader's channel (its users get an
+      # update notification whenever its fingerprint changes), so it is
+      # refreshed ONLY when a build is explicitly published to the Downloader:
+      # the [to-downloader] commit marker or the manual input. Ordinary builds
+      # never touch it — publish deliberately, after review.
       # The tiny downloader fetches the large APK in resumable HTTP Range chunks; each
       # chunk starts from the permanent release URL and receives a fresh signed URL.
       - name: Publish direct-download release
-        if: env.FULL_BOOKS == 'true'
+        if: env.FULL_BOOKS == 'true' && (inputs.publish_downloader || contains(github.event.head_commit.message, '[to-downloader]'))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
