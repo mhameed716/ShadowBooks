@@ -7,6 +7,7 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.window.Dialog
@@ -103,6 +104,7 @@ fun SpinningGearButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
 fun SettingsSheet(onDismiss: () -> Unit) {
     val context = LocalContext.current
     var showTrash by remember { mutableStateOf(false) }
+    var showSupport by remember { mutableStateOf(false) }
     var showDownloaded by remember { mutableStateOf(false) }
     var showTransfer by remember { mutableStateOf(false) }
     var reminderOn by remember { mutableStateOf(StudyReminder.isEnabled(context)) }
@@ -141,13 +143,13 @@ fun SettingsSheet(onDismiss: () -> Unit) {
             }
             SettingsRow(
                 title = "الملفات المحمّلة",
-                detail = "كتبك وملفاتك المنزّلة على هذا الهاتف: افتحها أو احذفها من هنا",
+                detail = "افتح أو احذف ملفاتك المنزّلة",
             ) {
                 showDownloaded = true
             }
             SettingsRow(
                 title = "إرسال واستيراد الملفات",
-                detail = "أرسل ملفاتك المنزّلة إلى صديق، أو استورد ملفاته إلى مكتبتك",
+                detail = "أرسل ملفاتك لصديق أو استورد ملفاته",
             ) {
                 showTransfer = true
             }
@@ -209,7 +211,7 @@ fun SettingsSheet(onDismiss: () -> Unit) {
             }
             SettingsRow(
                 title = "التنزيل من غير قيود",
-                detail = "ينقلك مباشرة لتفعيله حتى تنزّل الملفات بدون أي مشاكل",
+                detail = "فعّله لتنزيل بلا مشاكل",
             ) {
                 openUnrestrictedDownload(context)
             }
@@ -219,6 +221,12 @@ fun SettingsSheet(onDismiss: () -> Unit) {
             ) {
                 lockChannelGate(context)
                 onDismiss()
+            }
+            SettingsRow(
+                title = "فريق الدعم",
+                detail = "إصدار التطبيق على هاتفك: بناء " + com.shadowbooks.BuildConfig.VERSION_CODE,
+            ) {
+                showSupport = true
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = onDismiss) {
@@ -230,6 +238,9 @@ fun SettingsSheet(onDismiss: () -> Unit) {
 
     if (showTrash) {
         TrashDialog(onDismiss = { showTrash = false })
+    }
+    if (showSupport) {
+        SupportDialog(onDismiss = { showSupport = false })
     }
     if (showDownloaded) {
         DownloadedFilesSheet(
@@ -400,5 +411,97 @@ private fun formatSettingsSize(bytes: Long): String {
         String.format(Locale.US, "%.1f ميجا", megabytes)
     } else {
         String.format(Locale.US, "%.2f جيجا", megabytes / 1024.0)
+    }
+}
+
+/**
+ * «فريق الدعم»: who the support team is and how to reach it. The team's
+ * number is never shown as text anywhere in the app — the WhatsApp button
+ * simply opens a chat with the team when tapped.
+ */
+@Composable
+private fun SupportDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            Modifier.fillMaxWidth(0.86f)
+                .clip(RoundedCornerShape(18.dp))
+                .background(SettingsCard)
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                "فريق الدعم",
+                color = Color.White,
+                fontFamily = SettingsFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 17.sp,
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "نحن فريق دعم ShadowBooks، وهدفنا أن تصلك كتبك وملخصاتك ونماذجك " +
+                    "بلا أي عائق. إذا واجهتك أي مشكلة في التطبيق — تنزيل لا يكتمل، " +
+                    "ملف لا يفتح، أو خلل لاحظته في أي واجهة — فلا تتردد في إبلاغنا؛ " +
+                    "بلاغك يساعدنا على إصلاح الخلل لك ولجميع زملائك الطلاب في أقرب " +
+                    "تحديث. اكتب لنا وصفًا قصيرًا للمشكلة ومتى حدثت، ويسعدنا أيضًا " +
+                    "سماع اقتراحاتك لتطوير التطبيق وجعله أفضل لك.",
+                color = Color(0xFFE0E9F4),
+                fontFamily = SettingsFont,
+                fontSize = 13.sp,
+                lineHeight = 20.sp,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                "إصدار التطبيق على هاتفك: بناء " + com.shadowbooks.BuildConfig.VERSION_CODE,
+                color = SettingsMuted,
+                fontFamily = SettingsFont,
+                fontSize = 11.sp,
+            )
+            Spacer(Modifier.height(12.dp))
+            // WhatsApp button: the icon itself, with the invitation under it.
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(Color(0xFF1FA855).copy(alpha = 0.16f))
+                    .clickable {
+                        val message = android.net.Uri.encode(
+                            "مرحبًا فريق دعم ShadowBooks، أواجه مشكلة في التطبيق " +
+                                "(بناء " + com.shadowbooks.BuildConfig.VERSION_CODE + "): ",
+                        )
+                        val intent = android.content.Intent(
+                            android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse("https://wa.me/962770767679?text=$message"),
+                        )
+                        try {
+                            context.startActivity(intent)
+                        } catch (e: Exception) {
+                            // No browser/WhatsApp: nothing more we can open.
+                        }
+                    }
+                    .padding(horizontal = 18.dp, vertical = 10.dp),
+            ) {
+                Icon(
+                    painter = androidx.compose.ui.res.painterResource(R.drawable.ic_whatsapp),
+                    contentDescription = "واتساب فريق الدعم",
+                    tint = Color.Unspecified,
+                    modifier = Modifier.size(40.dp),
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "اضغط لكي تبلّغ عن المشكلة",
+                    color = Color(0xFF7BE3A8),
+                    fontFamily = SettingsFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 13.sp,
+                )
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = onDismiss) {
+                    Text("إغلاق", color = SettingsCyan, fontFamily = SettingsFont, fontSize = 13.sp)
+                }
+            }
+        }
     }
 }

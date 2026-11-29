@@ -164,7 +164,7 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
             Spacer(Modifier.height(10.dp))
             if (entries.isEmpty()) {
                 Text(
-                    "نزّل أي كتاب أو ملف من المتجر وسيظهر هنا لفتحه أو حذفه في أي وقت.",
+                    "لا ملفات منزّلة بعد",
                     color = ExtraMuted,
                     fontFamily = ExtraFont,
                     fontSize = 13.sp,
@@ -391,7 +391,7 @@ fun FileTransferSheet(onDismiss: () -> Unit) {
                 fontSize = 17.sp,
             )
             Text(
-                "شارك ملفاتك المنزّلة مع زميل، أو أضف ملفاته إلى جهازك — بلا إنترنت.",
+                "أرسل ملفاتك أو استورد ملفات زميل — بلا إنترنت",
                 color = ExtraMuted,
                 fontFamily = ExtraFont,
                 fontSize = 12.sp,
