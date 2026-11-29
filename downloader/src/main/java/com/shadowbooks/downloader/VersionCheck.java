@@ -102,6 +102,48 @@ final class VersionCheck {
         }
     }
 
+    /**
+     * The Downloader's OWN latest published build number, read from the
+     * machine-readable first line the publish step stamps into the release
+     * notes ("SBVERSIONS app=N downloader=M"). -1 when unreachable.
+     */
+    static int fetchDownloaderVersion() {
+        HttpURLConnection connection = null;
+        try {
+            connection = (HttpURLConnection) new URL(RELEASE_API_URL).openConnection();
+            connection.setConnectTimeout(20_000);
+            connection.setReadTimeout(20_000);
+            connection.setRequestProperty("User-Agent", "ShadowBooks-Downloader/2.0");
+            connection.setRequestProperty("Accept", "application/vnd.github+json");
+            if (connection.getResponseCode() / 100 != 2) return -1;
+            String json;
+            try (InputStream input = connection.getInputStream()) {
+                ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+                byte[] chunk = new byte[8192];
+                int read;
+                while ((read = input.read(chunk)) != -1) buffer.write(chunk, 0, read);
+                json = buffer.toString(StandardCharsets.UTF_8.name());
+            }
+            Matcher matcher = Pattern.compile("downloader=(\\d+)").matcher(json);
+            return matcher.find() ? Integer.parseInt(matcher.group(1)) : -1;
+        } catch (Exception error) {
+            return -1;
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
+    }
+
+    /** This downloader's own versionCode as installed on the phone. */
+    static int ownVersionCode(Context context) {
+        try {
+            PackageInfo info = context.getPackageManager()
+                    .getPackageInfo(context.getPackageName(), 0);
+            return info.versionCode;
+        } catch (Exception error) {
+            return -1;
+        }
+    }
+
     /** SHA-256 of the installed ShadowBooks APK bytes on this phone, or null. */
     static String installedDigest(PackageInfo installed) {
         try {

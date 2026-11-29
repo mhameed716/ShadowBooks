@@ -45,6 +45,8 @@ public final class MainActivity extends Activity {
      *  release exists; none = ShadowBooks is not installed; unknown = the
      *  check has not finished (or the network was down). */
     private volatile String versionVerdict = "unknown";
+    public static final String EXTRA_SELF_UPDATE = "self_update";
+    private volatile boolean selfUpdateBusy = false;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable poll = new Runnable() {
@@ -158,7 +160,82 @@ public final class MainActivity extends Activity {
                     REQUEST_NOTIFICATIONS);
         }
         checkVersionsAsync();
+        maybeStartSelfUpdate(getIntent());
         render();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        maybeStartSelfUpdate(intent);
+    }
+
+    /**
+     * One-tap downloader self-update, entered from the update notification:
+     * fetch the channel's Downloader.apk, verify it really is newer than
+     * this build, then hand it to the system installer.
+     */
+    private void maybeStartSelfUpdate(Intent intent) {
+        if (intent == null || !intent.getBooleanExtra(EXTRA_SELF_UPDATE, false)) return;
+        if (selfUpdateBusy) return;
+        selfUpdateBusy = true;
+        statusView.setText("جارٍ التحقق من تحديث المنزّل وتنزيله…");
+        new Thread(() -> {
+            try {
+                int published = VersionCheck.fetchDownloaderVersion();
+                int own = VersionCheck.ownVersionCode(this);
+                if (published > 0 && own >= 0 && published <= own) {
+                    handler.post(() -> {
+                        selfUpdateBusy = false;
+                        statusView.setText("منزّلك محدّث بأحدث إصدار (بناء " + own + ").");
+                    });
+                    return;
+                }
+                File target = new File(getCacheDir(), "ShadowBooks-Downloader.apk");
+                downloadToFile(new URL(
+                        "https://github.com/mhameed716/ShadowBooks/releases/download/v1.0/ShadowBooks-Downloader.apk"),
+                        target);
+                handler.post(() -> installSelfUpdate(target));
+            } catch (Exception error) {
+                handler.post(() -> {
+                    selfUpdateBusy = false;
+                    statusView.setText("تعذّر تنزيل تحديث المنزّل الآن. تحقق من الاتصال وحاول لاحقًا.");
+                });
+            }
+        }, "sb-self-update").start();
+    }
+
+    private static void downloadToFile(URL url, File target) throws Exception {
+        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+        connection.setConnectTimeout(30_000);
+        connection.setReadTimeout(60_000);
+        connection.setRequestProperty("User-Agent", "ShadowBooks-Downloader/2.0");
+        try (InputStream input = connection.getInputStream();
+             FileOutputStream output = new FileOutputStream(target)) {
+            byte[] buffer = new byte[32 * 1024];
+            int read;
+            while ((read = input.read(buffer)) != -1) output.write(buffer, 0, read);
+        } finally {
+            connection.disconnect();
+        }
+    }
+
+    private void installSelfUpdate(File apk) {
+        selfUpdateBusy = false;
+        if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+            startActivity(new Intent(
+                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + getPackageName())));
+            statusView.setText("اسمح لهذا المنزّل بتثبيت التطبيقات، ثم اضغط إشعار التحديث من جديد.");
+            return;
+        }
+        Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".files", apk);
+        Intent install = new Intent(Intent.ACTION_VIEW);
+        install.setDataAndType(uri, "application/vnd.android.package-archive");
+        install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        install.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(install);
     }
 
     /**
