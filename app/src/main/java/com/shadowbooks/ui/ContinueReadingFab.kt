@@ -111,8 +111,8 @@ fun ContinueReadingLayer(onContinue: () -> Unit) {
                 }
                 .shadow(6.dp, CircleShape)
                 .clip(CircleShape)
-                .background(FabBlue.copy(alpha = 0.55f))
-                .border(1.dp, FabCyan.copy(alpha = 0.65f), CircleShape)
+                .background(FabBlue.copy(alpha = 0.30f))
+                .border(1.dp, FabCyan.copy(alpha = 0.45f), CircleShape)
                 .clickable(role = Role.Button, onClickLabel = "متابعة القراءة") {
                     // A drag must not also resume reading on release.
                     val wasDrag = dragMoved

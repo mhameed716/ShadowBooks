@@ -336,9 +336,14 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 onBack = back,
             )
         }
-        // The floating «متابعة القراءة» pill rides on every screen except
-        // ملفات الهاتف and the reader itself (where the page already moves it).
-        if (screen != AppDestination.DevicePdfs && screen != AppDestination.Reader) {
+        // The floating «متابعة القراءة» circle rides only on the inner
+        // bottom-bar screens — never over the welcome screen, never inside
+        // ملفات الهاتف, and not in the reader (where the page already moves).
+        if (screen == AppDestination.Library ||
+            screen == AppDestination.StudyResources ||
+            screen == AppDestination.Timetable ||
+            screen == AppDestination.Store
+        ) {
             ContinueReadingLayer(continueReading)
         }
         }
