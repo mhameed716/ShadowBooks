@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Network is used only by the built-in store to download books and study
          files; everything already downloaded reads fully offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -10,6 +11,11 @@
     <!-- Lets the study reminder ring over the lock screen like an alarm. -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- «ملفات الهاتف» on Android 11+: explicit all-files access, requested
+         only when the student opens that screen and accepts it there. -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
     <!-- Lets the student exempt store downloads from battery optimization so
          long downloads on weak networks are not killed in the background. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
