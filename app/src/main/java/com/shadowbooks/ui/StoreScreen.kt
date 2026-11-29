@@ -446,7 +446,7 @@ fun StoreScreen(
                             if (visible.isNotEmpty()) {
                                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     StoreHeader(book.title)
-                                    visible.chunked(2).forEach { pair ->
+                                    visible.chunked(3).forEach { pair ->
                                         Row(
                                             Modifier.fillMaxWidth(),
                                             horizontalArrangement = Arrangement.spacedBy(9.dp),
@@ -516,7 +516,7 @@ fun StoreScreen(
                             if (visible.isNotEmpty()) {
                                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     StoreHeader(studySection.title)
-                                    visible.chunked(2).forEach { pair ->
+                                    visible.chunked(3).forEach { pair ->
                                         Row(
                                             Modifier.fillMaxWidth(),
                                             horizontalArrangement = Arrangement.spacedBy(9.dp),
@@ -638,42 +638,47 @@ private fun StoreEntryRow(
     Card(
         modifier = Modifier.fillMaxWidth()
             .clickable(enabled = installed, role = Role.Button, onClick = onOpen),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = StoreCard),
     ) {
-      Box(Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth()) {
-            Box(Modifier.fillMaxWidth()) {
-                StoreCover(entry, Modifier.fillMaxWidth().height(118.dp))
+            // Slim shelf cover, three to a row, exactly how «ملفات الهاتف»
+            // shows the phone's own books — the whole page visible.
+            Box(
+                Modifier.fillMaxWidth().aspectRatio(0.78f)
+                    .background(Color(0xFF1B2C47)),
+                contentAlignment = Alignment.Center,
+            ) {
+                StoreCover(entry, Modifier.fillMaxSize())
                 if (entry.isNew()) {
                     Text(
                         "New",
                         color = Color.White,
                         fontFamily = StoreFont,
                         fontWeight = FontWeight.ExtraBold,
-                        fontSize = 10.sp,
+                        fontSize = 9.sp,
                         modifier = Modifier.align(Alignment.TopStart)
-                            .padding(start = 8.dp, top = 8.dp)
+                            .padding(start = 6.dp, top = 6.dp)
                             .background(Color(0xFFE53935), RoundedCornerShape(50))
-                            .padding(horizontal = 7.dp, vertical = 2.dp),
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
                     )
                 }
                 IconButton(
                     onClick = { Favorites.toggle(context, entry.dest) },
-                    modifier = Modifier.align(Alignment.TopEnd).size(36.dp),
+                    modifier = Modifier.align(Alignment.TopEnd).size(30.dp),
                 ) {
                     Icon(
                         if (favorite) Icons.Filled.Star else Icons.Filled.StarBorder,
                         contentDescription = if (favorite) "إزالة من المفضلة" else "إضافة إلى المفضلة",
                         tint = if (favorite) Color(0xFFFFC86B) else Color.White,
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(17.dp),
                     )
                 }
                 if (running != null) {
                     Column(
                         Modifier.align(Alignment.BottomCenter).fillMaxWidth()
                             .background(Color(0xB3071326))
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                            .padding(horizontal = 6.dp, vertical = 4.dp),
                     ) {
                         LinearProgressIndicator(
                             progress = {
@@ -695,30 +700,48 @@ private fun StoreEntryRow(
                             },
                             color = StoreCyan,
                             fontFamily = StoreFont,
-                            fontSize = 10.sp,
-                            modifier = Modifier.padding(top = 3.dp),
+                            fontSize = 8.sp,
+                            modifier = Modifier.padding(top = 2.dp),
+                        )
+                    }
+                }
+                // Download arrow: bottom-left corner (visual End in RTL),
+                // floating and transparent over the cover.
+                if (running != null || !installed || update) {
+                    IconButton(
+                        onClick = {
+                            if (running != null) StoreDownloader.pause(entry.dest) else onDownload()
+                        },
+                        modifier = Modifier.align(Alignment.BottomEnd)
+                            .padding(4.dp).size(27.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(Color.Black.copy(alpha = 0.35f)),
+                    ) {
+                        Icon(
+                            if (running != null) Icons.Filled.Pause else Icons.Filled.Download,
+                            contentDescription = if (running != null) "إيقاف مؤقت" else "تنزيل",
+                            tint = StoreCyan,
+                            modifier = Modifier.size(15.dp),
                         )
                     }
                 }
             }
-            // One small transparent strip directly under the cover: the
-            // file's name and its size share it, nothing heavy behind them.
+            // Name + size in one small transparent strip under the cover.
             Column(
-                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 7.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 5.dp)
+                    .clip(RoundedCornerShape(8.dp))
                     .background(Color.White.copy(alpha = 0.07f))
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                    .padding(horizontal = 6.dp, vertical = 4.dp),
             ) {
                 Text(
                     title,
                     color = Color.White,
                     fontFamily = StoreFont,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 12.sp,
+                    fontSize = 11.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Spacer(Modifier.height(2.dp))
                 val detail = when {
                     running != null ->
                         "${formatStoreSize(running.done)} من ${formatStoreSize(running.total)}"
@@ -732,48 +755,12 @@ private fun StoreEntryRow(
                     detail,
                     color = if (state is StoreDownloadState.Failed) Color(0xFFFF9D9D) else StoreMuted,
                     fontFamily = StoreFont,
-                    fontSize = 10.sp,
+                    fontSize = 9.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (installed && update || partial > 0L || state is StoreDownloadState.Failed) {
-                    Text(
-                        when {
-                            update -> "اضغط السهم لتحديثه"
-                            state is StoreDownloadState.Failed -> "اضغط السهم للمحاولة من جديد"
-                            else -> "اضغط السهم لإكمال التنزيل"
-                        },
-                        color = StoreCyan,
-                        fontFamily = StoreFont,
-                        fontSize = 10.sp,
-                    )
-                }
-            }
-            Spacer(Modifier.height(4.dp))
-        }
-        // The download arrow lives at the file's bottom-left corner (visual
-        // left = End in RTL), floating transparent over the card.
-        val showArrow = running != null || !installed || update
-        if (showArrow) {
-            IconButton(
-                onClick = {
-                    if (running != null) StoreDownloader.pause(entry.dest) else onDownload()
-                },
-                modifier = Modifier.align(
-                    androidx.compose.ui.Alignment.BottomEnd,
-                ).padding(5.dp).size(30.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(Color.Black.copy(alpha = 0.35f)),
-            ) {
-                Icon(
-                    if (running != null) Icons.Filled.Pause else Icons.Filled.Download,
-                    contentDescription = if (running != null) "إيقاف مؤقت" else "تنزيل",
-                    tint = StoreCyan,
-                    modifier = Modifier.size(17.dp),
-                )
             }
         }
-      }
     }
 }
 
