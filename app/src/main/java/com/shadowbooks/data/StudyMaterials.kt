@@ -33,6 +33,13 @@ object StudyMaterialCatalog {
 
     fun goldenEnglishGroup(units: List<StudyMaterialFile>): StudyMaterialFile? =
         if (units.isEmpty()) null else StudyMaterialFile(13, StudyMaterialKind.Summary, GOLDEN_ENGLISH_PATH, GOLDEN_ENGLISH_TITLE)
+
+    /** The unit number of a golden-English file, from its name prefix. */
+    fun goldenUnitNumber(assetPath: String): Int? {
+        if (!assetPath.startsWith("$GOLDEN_ENGLISH_PATH/")) return null
+        val name = assetPath.substringAfterLast('/')
+        return Regex("^(\\d{1,2})[-_]").find(name)?.groupValues?.get(1)?.toIntOrNull()
+    }
     private val islamicBookNumbers = setOf(2, 3, 4, 5)
     private val numberedPdf = Regex("^(\\d{1,2})[-_](.+)\\.pdf$", RegexOption.IGNORE_CASE)
 

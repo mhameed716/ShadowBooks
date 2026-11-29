@@ -62,6 +62,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -793,16 +794,32 @@ private fun formatEta(seconds: Long): String = when {
 @Composable
 private fun StoreCover(entry: StoreEntry, modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    // Golden-English units 2 and 3 keep their supplied antique covers here
+    // too, exactly as in «الملخصات والاختبارات».
+    val goldenCover = remember(entry.dest) {
+        when (StudyMaterialCatalog.goldenUnitNumber(entry.dest.removePrefix("books/"))) {
+            2 -> R.drawable.golden_english_unit2
+            3 -> R.drawable.golden_english_unit3
+            else -> null
+        }
+    }
     var bitmap by remember(entry.dest) { mutableStateOf(StoreCovers.peek(entry.dest)) }
     LaunchedEffect(entry.dest) {
-        if (bitmap == null) bitmap = StoreCovers.load(context, entry)
+        if (bitmap == null && goldenCover == null) bitmap = StoreCovers.load(context, entry)
     }
     Box(
         modifier.background(Color(0xFF1B2C47)),
         contentAlignment = Alignment.Center,
     ) {
         val cover = bitmap
-        if (cover != null) {
+        if (goldenCover != null) {
+            Image(
+                painter = painterResource(goldenCover),
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop,
+            )
+        } else if (cover != null) {
             // The WHOLE cover, never cropped — like the books on the library
             // shelves. Any spare width stays the calm dark backing.
             Image(
