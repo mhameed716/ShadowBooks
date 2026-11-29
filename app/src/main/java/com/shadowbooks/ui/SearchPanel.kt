@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shadowbooks.R
+import com.shadowbooks.data.BookCatalog
 import com.shadowbooks.data.BookVolume
 import com.shadowbooks.data.Favorites
 import com.shadowbooks.store.StoreCovers
@@ -185,9 +186,19 @@ internal fun SearchHitCard(
 ) {
     val context = LocalContext.current
     val favorite = Favorites.isFavorite(hit.dest)
+    // A catalog book keeps ITS library cover here too — the same drawn cover
+    // the student knows from the shelves, never a swapped PDF page.
+    val catalogCover = remember(hit.dest) {
+        BookCatalog.books.firstOrNull { book ->
+            "books/${book.fileName}" == hit.dest ||
+                book.volumes.any { "books/${it.fileName}" == hit.dest }
+        }?.coverRes
+    }
     var cover by remember(hit.dest) { mutableStateOf(StoreCovers.peek(hit.dest)) }
     LaunchedEffect(hit.dest) {
-        if (cover == null) cover = StoreCovers.loadForDest(context, hit.dest)
+        if (cover == null && catalogCover == null) {
+            cover = StoreCovers.loadForDest(context, hit.dest)
+        }
     }
     Column(
         Modifier.fillMaxWidth()
@@ -204,8 +215,16 @@ internal fun SearchHitCard(
                 .background(Color(0xFF1B2C47)),
             contentAlignment = Alignment.Center,
         ) {
+            if (catalogCover != null) {
+                Image(
+                    painter = androidx.compose.ui.res.painterResource(catalogCover),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxWidth().height(110.dp),
+                    contentScale = ContentScale.Fit,
+                )
+            }
             val bitmap = cover
-            if (bitmap != null) {
+            if (catalogCover == null && bitmap != null) {
                 Image(
                     bitmap.asImageBitmap(),
                     contentDescription = null,
@@ -213,7 +232,7 @@ internal fun SearchHitCard(
                     // Whole cover visible, uncropped, like the library shelf.
                     contentScale = ContentScale.Fit,
                 )
-            } else {
+            } else if (catalogCover == null) {
                 Icon(
                     Icons.Filled.MenuBook,
                     contentDescription = null,

@@ -36,7 +36,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -138,40 +137,6 @@ fun DevicePdfsScreen(
         }
     }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked ->
-        if (picked.isNotEmpty()) {
-            val accepted = mutableListOf<DevicePdfEntry>()
-            var invalidFiles = 0
-            var permissionFailures = 0
-            picked.forEach { uri ->
-                val name = DevicePdfLibrary.displayName(context, uri) ?: uri.lastPathSegment.orEmpty()
-                val mimeType = runCatching { context.contentResolver.getType(uri) }.getOrNull()
-                if (!DevicePdfLibrary.looksLikePdf(mimeType, name)) {
-                    invalidFiles++
-                } else {
-                    try {
-                        // ACTION_OPEN_DOCUMENT grants access only to the documents the user selected.
-                        context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        accepted += DevicePdfEntry(uri.toString(), name.ifBlank { context.getString(R.string.device_pdf_unnamed) })
-                    } catch (_: Exception) {
-                        permissionFailures++
-                    }
-                }
-            }
-            val updated = (entries + accepted).distinctBy(DevicePdfEntry::uri)
-            val added = updated.size - entries.size
-            if (added > 0) {
-                DevicePdfLibrary.save(context, updated)
-                entries = updated
-            }
-            when {
-                added > 0 -> Toast.makeText(context, context.getString(R.string.device_pdf_added, added), Toast.LENGTH_SHORT).show()
-                permissionFailures > 0 -> Toast.makeText(context, R.string.device_pdf_access_failed, Toast.LENGTH_LONG).show()
-                invalidFiles > 0 -> Toast.makeText(context, R.string.device_pdf_choose_pdf, Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-
     Column(Modifier.fillMaxSize().background(DevicePdfNight).safeDrawingPadding()) {
         Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp)) {
             Column(
@@ -202,30 +167,6 @@ fun DevicePdfsScreen(
                     fontSize = 14.sp,
                 )
             }
-
-            Button(
-                onClick = { picker.launch(arrayOf("application/pdf")) },
-                modifier = Modifier.fillMaxWidth().height(50.dp),
-                shape = RoundedCornerShape(15.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF123E59),
-                    contentColor = DevicePdfCyan,
-                ),
-                contentPadding = PaddingValues(horizontal = 14.dp),
-            ) {
-                Icon(Icons.Filled.FolderOpen, contentDescription = null, modifier = Modifier.size(21.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.device_pdf_pick), fontFamily = DevicePdfFont, fontWeight = FontWeight.Bold)
-            }
-
-            Text(
-                stringResource(R.string.device_pdf_permission_note),
-                modifier = Modifier.padding(top = 9.dp, bottom = 6.dp),
-                color = Color(0xFFB9C6D8),
-                fontFamily = DevicePdfFont,
-                fontSize = 12.sp,
-                lineHeight = 18.sp,
-            )
 
             if (!storageGranted) {
                 Button(
