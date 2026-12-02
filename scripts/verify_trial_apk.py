@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the lightweight trial APK contains only five-page sample PDFs."""
+"""Verify trial sample PDFs and the approved Quran exam-data asset are packaged correctly."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -12,6 +12,9 @@ from verify_prepared_book import reject_retired_assets
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE = ROOT / 'app/src/trial/assets/books/reader-sample.pdf'
 CATALOG = ROOT / 'app/src/trial/assets/store/catalog.json'
+EXAM_BANK_SOURCE = ROOT / 'docs/exams/نماذج اختبار 2026.json'
+EXAM_BANK_ASSET = ROOT / 'app/src/shared/assets/exams/quran_2026_models.json'
+EXAM_BANK_APK_PATH = 'assets/exams/quran_2026_models.json'
 
 
 def expected_book_destinations() -> set[str]:
@@ -65,6 +68,13 @@ def normalized_zip_name(name: str) -> str:
 def verify(apk: Path) -> None:
     sample = SAMPLE.read_bytes()
     catalog_bytes = CATALOG.read_bytes()
+    exam_bank_bytes = EXAM_BANK_ASSET.read_bytes()
+    if exam_bank_bytes != EXAM_BANK_SOURCE.read_bytes():
+        raise SystemExit('The packaged-source exam bank is out of sync with docs/exams')
+    exam_bank = json.loads(exam_bank_bytes)
+    first_model = next((item for item in exam_bank.get('models', []) if item.get('id') == 'model-01'), None)
+    if first_model is None or len(first_model.get('questions', [])) != 47:
+        raise SystemExit('The app exam bank must include all 47 questions in model-01')
     catalog = json.loads(catalog_bytes)
     entries = catalog.get('entries', [])
     expected = expected_book_destinations() | expected_study_destinations()
@@ -90,6 +100,10 @@ def verify(apk: Path) -> None:
             raise SystemExit('The trial store must use its bundled, offline sample catalog')
         if archive.read(info_by_name['assets/store/catalog.json']) != catalog_bytes:
             raise SystemExit('The packaged trial catalog differs from the checked-in catalog')
+        if EXAM_BANK_APK_PATH not in names:
+            raise SystemExit('The app exam bank is missing from the trial APK')
+        if archive.read(info_by_name[EXAM_BANK_APK_PATH]) != exam_bank_bytes:
+            raise SystemExit('The packaged exam bank differs from the checked-in app asset')
         pdfs = {name for name in names if name.lower().endswith('.pdf')}
         if pdfs != expected_assets:
             raise SystemExit(
@@ -119,7 +133,8 @@ def verify(apk: Path) -> None:
     digest = sha256(apk.read_bytes()).hexdigest()
     print(
         f'{apk.name}: {size:,} bytes ({size / 1_000_000:.2f} MB); '
-        f'{len(expected_assets)} five-page sample PDFs; no original textbooks/audio; offline trial store.'
+        f'{len(expected_assets)} five-page sample PDFs; 30-model question bank with '
+        f'{len(first_model["questions"])} questions in model-01; no original textbooks/audio.'
     )
     print(f'SHA-256: {digest}')
 
