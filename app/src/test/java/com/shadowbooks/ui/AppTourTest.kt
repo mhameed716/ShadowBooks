@@ -18,5 +18,11 @@ class AppTourTest {
         assertEquals(TourScreen.AutomaticQuiz, automaticQuiz.screen)
         assertTrue(automaticQuiz.body.contains("JSON"))
         assertTrue(automaticQuiz.body.contains("دون إنترنت"))
+
+        val newBadge = AppTour.steps.single { it.id == "new-store-badge" }
+        assertEquals(22, newBadge.sinceBuild)
+        assertEquals(TourScreen.Store, newBadge.screen)
+        assertTrue(newBadge.body.contains("14 يومًا"))
+        assertTrue(newBadge.body.contains("لا يظهر تاريخ الإضافة"))
     }
 }
