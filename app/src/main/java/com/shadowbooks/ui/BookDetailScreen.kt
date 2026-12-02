@@ -43,7 +43,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.shadowbooks.BuildConfig
 import com.shadowbooks.R
 import com.shadowbooks.data.Book
 
@@ -147,7 +146,7 @@ fun BookDetailScreen(
                 }
                 Spacer(Modifier.height(12.dp))
                 BookDetailAutomaticTestCard(
-                    enabled = BuildConfig.BUILD_TYPE == "trial" && book.number == 1,
+                    enabled = book.number == 1,
                     onClick = onAutomaticTest,
                 )
                 Spacer(Modifier.height(16.dp))
@@ -196,7 +195,7 @@ private fun BookDetailAutomaticTestCard(
             fontSize = 18.sp,
         )
         Text(
-            text = if (enabled) "معاينة" else "قريبًا",
+            text = if (enabled) "متاح" else "قريبًا",
             color = if (enabled) BookDetailCyan else BookDetailGold,
             fontFamily = BookDetailFont,
             fontWeight = FontWeight.Bold,

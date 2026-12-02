@@ -1,4 +1,4 @@
-name: Build ShadowBooks Android APK
+name: Build ShadowBooks Store Edition APK
 
 on:
   push:
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: 'Trial: one sample, no downloads. Full: textbooks, study PDFs, and Quran recitation.'
+        description: 'trial: sample-only app. store: normal lightweight app; books and study PDFs download from the built-in Store.'
         type: choice
         options:
           - trial
-          - full
+          - store
         default: trial
         required: true
       publish_downloader:
@@ -25,12 +25,12 @@ permissions:
 
 jobs:
   build:
-    # Trial-branch pushes stay quiet unless explicitly tagged for a trial or a full build.
+    # Trial-branch pushes stay quiet unless explicitly tagged for a trial or store-release build.
     if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || contains(github.event.head_commit.message, '[trial-apk]') || contains(github.event.head_commit.message, '[full-apk]')
     runs-on: ubuntu-latest
     env:
-      # Main builds full by default; this session branch opts into full only with [full-apk].
-      FULL_BOOKS: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'push' && github.ref == 'refs/heads/arena/4d1ad1ea-shadowbooks' && contains(github.event.head_commit.message, '[full-apk]')) || (github.event_name == 'workflow_dispatch' && inputs.edition == 'full') }}
+      # Main pushes build the store-based release; manual builds select trial or store explicitly.
+      FULL_BOOKS: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'push' && github.ref == 'refs/heads/arena/4d1ad1ea-shadowbooks' && contains(github.event.head_commit.message, '[full-apk]')) || (github.event_name == 'workflow_dispatch' && inputs.edition == 'store') }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -151,6 +151,10 @@ jobs:
       - name: Verify the light APK bundles no store content
         if: env.FULL_BOOKS == 'true'
         run: python3 scripts/verify_light_apk.py --apk app/build/outputs/apk/release/app-release.apk
+
+      - name: Verify the approved Quran quiz model is packaged
+        if: env.FULL_BOOKS == 'true'
+        run: python3 scripts/verify_exam_bank_apk.py --apk app/build/outputs/apk/release/app-release.apk
 
       - name: Verify packaged pupil translation and report actual sizes
         if: env.FULL_BOOKS == 'true'

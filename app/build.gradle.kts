@@ -16,7 +16,7 @@ android {
         applicationId = "com.shadowbooks"
         minSdk = 24
         targetSdk = 35
-        versionCode = 18
+        versionCode = 19
         versionName = "1.0"
         manifestPlaceholders["appLabel"] = "ShadowBooks"
     }
@@ -101,4 +101,5 @@ dependencies {
     implementation("org.apache.commons:commons-math3:3.6.1")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }
