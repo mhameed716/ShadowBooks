@@ -193,13 +193,37 @@ jobs:
           compression-level: 0
 
       - name: Build resumable downloader APK
+        id: build_downloader
         if: env.FULL_BOOKS == 'true'
         env:
           SHADOWBOOKS_KEYSTORE_FILE: ${{ runner.temp }}/shadowbooks-release.p12
           SHADOWBOOKS_KEYSTORE_PASSWORD: ${{ secrets.SHADOWBOOKS_SIGNING_PASSWORD }}
           SHADOWBOOKS_KEY_ALIAS: shadowbooks
           SHADOWBOOKS_KEY_PASSWORD: ${{ secrets.SHADOWBOOKS_SIGNING_PASSWORD }}
-        run: bash ./gradlew --no-daemon :downloader:testReleaseUnitTest :downloader:assembleRelease
+        run: |
+          set -o pipefail
+          bash ./gradlew --no-daemon :downloader:testReleaseUnitTest :downloader:assembleRelease --console=plain 2>&1 \
+            | tee "$RUNNER_TEMP/downloader-build.log" "$GITHUB_STEP_SUMMARY"
+
+      - name: Report downloader build failure on the commit
+        if: failure() && steps.build_downloader.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/downloader-build-failure.md"
+          {
+            echo "Downloader unit tests or release build failed on ${GITHUB_SHA}. Key lines:"
+            echo '```'
+            if [ -f "$RUNNER_TEMP/downloader-build.log" ]; then
+              grep -E "^e: |error:|FAILED|Exception|Caused by|What went wrong|Execution failed" -A3 \
+                "$RUNNER_TEMP/downloader-build.log" | tail -120 || tail -120 "$RUNNER_TEMP/downloader-build.log"
+            else
+              echo "The Gradle log was not created."
+            fi
+            echo '```'
+          } > "$report"
+          gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/comments" -F body=@"$report" || true
 
       - name: Verify downloader package, version, and shared signing key
         if: env.FULL_BOOKS == 'true'
