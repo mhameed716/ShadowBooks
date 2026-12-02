@@ -152,11 +152,11 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
             }
             String publishedIdentity = published + ":" + release.downloader.size + ":"
                     + release.downloader.sha256;
-            boolean pending = prefs.getBoolean("pendingSelfUpdate", false);
+            boolean selfUpdatePending = prefs.getBoolean("pendingSelfUpdate", false);
             boolean sameNotifiedBuild = publishedIdentity.equals(prefs.getString(
                     "lastNotifiedDownloaderIdentity", ""));
             long lastNotifiedAt = prefs.getLong("lastNotifiedDownloaderAt", 0);
-            if (sameNotifiedBuild && (!pending
+            if (sameNotifiedBuild && (!selfUpdatePending
                     || System.currentTimeMillis() - lastNotifiedAt < CHECK_INTERVAL_MS)) return;
             if (Build.VERSION.SDK_INT >= 33
                     && context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
