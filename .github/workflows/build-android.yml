@@ -230,51 +230,66 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          tools="$ANDROID_HOME/build-tools/35.0.0"
-          app_apk=app/build/outputs/apk/release/app-release.apk
-          downloader_apk=downloader/build/outputs/apk/release/downloader-release.apk
-          app_badging="$RUNNER_TEMP/app-badging.txt"
-          downloader_badging="$RUNNER_TEMP/downloader-badging.txt"
-          "$tools/apksigner" verify --verbose "$app_apk"
-          "$tools/apksigner" verify --verbose "$downloader_apk"
-          "$tools/aapt" dump badging "$app_apk" > "$app_badging"
-          "$tools/aapt" dump badging "$downloader_apk" > "$downloader_badging"
-          grep -q "^package: name='com.shadowbooks'" "$app_badging"
-          grep -q "^package: name='com.shadowbooks.downloader'" "$downloader_badging"
-          app_version=$(grep -m1 -oE 'versionCode = [0-9]+' app/build.gradle.kts | grep -oE '[0-9]+')
-          downloader_version=$(grep -m1 -oE 'versionCode = [0-9]+' downloader/build.gradle.kts | grep -oE '[0-9]+')
-          grep -q "^package: name='com.shadowbooks' versionCode='${app_version}'" "$app_badging"
-          grep -q "^package: name='com.shadowbooks.downloader' versionCode='${downloader_version}'" "$downloader_badging"
-          app_certificates=$("$tools/apksigner" verify --print-certs "$app_apk" | sed -n 's/^Signer #[0-9][0-9]* certificate SHA-256 digest: //p' | tr '[:upper:]' '[:lower:]' | sort)
-          downloader_certificates=$("$tools/apksigner" verify --print-certs "$downloader_apk" | sed -n 's/^Signer #[0-9][0-9]* certificate SHA-256 digest: //p' | tr '[:upper:]' '[:lower:]' | sort)
-          if [ -z "$app_certificates" ] || [ "$app_certificates" != "$downloader_certificates" ]; then
-            echo "::error::The main app and downloader must be signed with the same permanent release certificate(s)."
-            exit 1
-          fi
-          if grep -q "application-debuggable" "$downloader_badging"; then
-            echo "::error::Downloader release APK is debuggable; refusing to publish it."
-            exit 1
-          fi
-          if gh release view v1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            previous_release_json="$RUNNER_TEMP/previous-downloader-release.json"
-            gh api "repos/${GITHUB_REPOSITORY}/releases/tags/v1.0" > "$previous_release_json"
-            if [ "$(jq -r '.draft' "$previous_release_json")" != "true" ]; then
-              mkdir -p "$RUNNER_TEMP/previous-downloader-release"
-              gh release download v1.0 --repo "$GITHUB_REPOSITORY" \
-                --pattern ShadowBooks-Downloader.apk --dir "$RUNNER_TEMP/previous-downloader-release"
-              previous_certificates=$("$tools/apksigner" verify --print-certs \
-                "$RUNNER_TEMP/previous-downloader-release/ShadowBooks-Downloader.apk" \
-                | sed -n 's/^Signer #[0-9][0-9]* certificate SHA-256 digest: //p' \
-                | tr '[:upper:]' '[:lower:]' | sort)
-              if [ -z "$previous_certificates" ] || [ "$previous_certificates" != "$app_certificates" ]; then
-                echo "::error::The permanent signing certificate changed from the published downloader; refusing the update."
-                exit 1
+          set +e
+          set -o pipefail
+          {
+            set -euo pipefail
+            tools="$ANDROID_HOME/build-tools/35.0.0"
+            app_apk=app/build/outputs/apk/release/app-release.apk
+            downloader_apk=downloader/build/outputs/apk/release/downloader-release.apk
+            app_badging="$RUNNER_TEMP/app-badging.txt"
+            downloader_badging="$RUNNER_TEMP/downloader-badging.txt"
+            "$tools/apksigner" verify --verbose "$app_apk"
+            "$tools/apksigner" verify --verbose "$downloader_apk"
+            "$tools/aapt" dump badging "$app_apk" > "$app_badging"
+            "$tools/aapt" dump badging "$downloader_apk" > "$downloader_badging"
+            grep -q "^package: name='com.shadowbooks'" "$app_badging"
+            grep -q "^package: name='com.shadowbooks.downloader'" "$downloader_badging"
+            app_version=$(grep -m1 -oE 'versionCode = [0-9]+' app/build.gradle.kts | grep -oE '[0-9]+')
+            downloader_version=$(grep -m1 -oE 'versionCode = [0-9]+' downloader/build.gradle.kts | grep -oE '[0-9]+')
+            grep -q "^package: name='com.shadowbooks' versionCode='${app_version}'" "$app_badging"
+            grep -q "^package: name='com.shadowbooks.downloader' versionCode='${downloader_version}'" "$downloader_badging"
+            app_certificates=$("$tools/apksigner" verify --print-certs "$app_apk" | sed -n 's/^Signer #[0-9][0-9]* certificate SHA-256 digest: //p' | tr '[:upper:]' '[:lower:]' | sort)
+            downloader_certificates=$("$tools/apksigner" verify --print-certs "$downloader_apk" | sed -n 's/^Signer #[0-9][0-9]* certificate SHA-256 digest: //p' | tr '[:upper:]' '[:lower:]' | sort)
+            if [ -z "$app_certificates" ] || [ "$app_certificates" != "$downloader_certificates" ]; then
+              echo "::error::The main app and downloader must be signed with the same permanent release certificate(s)."
+              exit 1
+            fi
+            if grep -q "application-debuggable" "$downloader_badging"; then
+              echo "::error::Downloader release APK is debuggable; refusing to publish it."
+              exit 1
+            fi
+            if gh release view v1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              previous_release_json="$RUNNER_TEMP/previous-downloader-release.json"
+              gh api "repos/${GITHUB_REPOSITORY}/releases/tags/v1.0" > "$previous_release_json"
+              if [ "$(jq -r '.draft' "$previous_release_json")" != "true" ]; then
+                mkdir -p "$RUNNER_TEMP/previous-downloader-release"
+                gh release download v1.0 --repo "$GITHUB_REPOSITORY" \
+                  --pattern ShadowBooks-Downloader.apk --dir "$RUNNER_TEMP/previous-downloader-release"
+                previous_certificates=$("$tools/apksigner" verify --print-certs \
+                  "$RUNNER_TEMP/previous-downloader-release/ShadowBooks-Downloader.apk" \
+                  | sed -n 's/^Signer #[0-9][0-9]* certificate SHA-256 digest: //p' \
+                  | tr '[:upper:]' '[:lower:]' | sort)
+                if [ -z "$previous_certificates" ] || [ "$previous_certificates" != "$app_certificates" ]; then
+                  echo "::error::The permanent signing certificate changed from the published downloader; refusing the update."
+                  exit 1
+                fi
               fi
             fi
+            echo "Verified package IDs, build numbers, and permanent signing certificate(s): $app_certificates"
+          } 2>&1 | tee "$RUNNER_TEMP/downloader-verification.log" "$GITHUB_STEP_SUMMARY"
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            report="$RUNNER_TEMP/downloader-verification-failure.md"
+            {
+              echo "Downloader package/signing verification failed on ${GITHUB_SHA}. Output:"
+              echo '```'
+              tail -120 "$RUNNER_TEMP/downloader-verification.log"
+              echo '```'
+            } > "$report"
+            gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/comments" -F body=@"$report" || true
+            exit "$status"
           fi
-          echo "Verified package IDs, build numbers, and permanent signing certificate(s): $app_certificates" | tee -a "$GITHUB_STEP_SUMMARY"
-
       # The fixed v1.0 release IS the Downloader's channel (users get an
       # update notification whenever a higher versionCode is published), so it is
       # refreshed ONLY when a build is explicitly published to the Downloader:
