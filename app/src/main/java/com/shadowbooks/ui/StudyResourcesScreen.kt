@@ -214,7 +214,7 @@ fun StudyResourcesScreen(
                 }
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    "الملخصات والاختبارات",
+                    if (bookNumberFilter == null) "الملخصات والاختبارات" else kind.label,
                     color = Color.White,
                     fontFamily = StudyFont,
                     fontWeight = FontWeight.ExtraBold,
@@ -222,34 +222,36 @@ fun StudyResourcesScreen(
                 )
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                categories.forEach { option ->
-                    val selected = option == kind
-                    Row(
-                        modifier = Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(16.dp))
-                            .background(if (selected) Color(0xFF123E59) else Color(0xFF101E32))
-                            .border(1.dp, if (selected) StudyCyan.copy(alpha = .8f) else Color(0xFF30445D), RoundedCornerShape(16.dp))
-                            .clickable(role = Role.Button, onClick = { onKindChange(option) })
-                            .padding(horizontal = 8.dp),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            Icons.Filled.Description,
-                            contentDescription = null,
-                            tint = if (selected) StudyCyan else Color(0xFF8DA2BB),
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            option.label,
-                            color = if (selected) StudyCyan else Color(0xFFB9C6D8),
-                            fontFamily = StudyFont,
-                            fontSize = 14.sp,
-                        )
+            if (bookNumberFilter == null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    categories.forEach { option ->
+                        val selected = option == kind
+                        Row(
+                            modifier = Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(16.dp))
+                                .background(if (selected) Color(0xFF123E59) else Color(0xFF101E32))
+                                .border(1.dp, if (selected) StudyCyan.copy(alpha = .8f) else Color(0xFF30445D), RoundedCornerShape(16.dp))
+                                .clickable(role = Role.Button, onClick = { onKindChange(option) })
+                                .padding(horizontal = 8.dp),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                Icons.Filled.Description,
+                                contentDescription = null,
+                                tint = if (selected) StudyCyan else Color(0xFF8DA2BB),
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                option.label,
+                                color = if (selected) StudyCyan else Color(0xFFB9C6D8),
+                                fontFamily = StudyFont,
+                                fontSize = 14.sp,
+                            )
+                        }
                     }
                 }
             }
