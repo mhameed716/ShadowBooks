@@ -47,7 +47,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
     var readerFromBookDetails by rememberSaveable { mutableStateOf(false) }
     // A book-details entry filters the existing summaries/exams screen to that book only.
     var studyBookNumberFilter by rememberSaveable { mutableStateOf<Int?>(null) }
-    var storeReturnToBookDetails by rememberSaveable { mutableStateOf(false) }
+    var storeReturnDestination by rememberSaveable { mutableStateOf(AppDestination.Library) }
     // Kept at the root (never leaves composition) so returning from the reader restores the same tab.
     var studyKind by rememberSaveable { mutableStateOf(StudyMaterialKind.Exam) }
     // Same treatment for the file-chooser popup: still open when back from the reader.
@@ -154,7 +154,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             destination != AppDestination.Store
         ) {
             studyBookNumberFilter = null
-            storeReturnToBookDetails = false
+            storeReturnDestination = AppDestination.Library
             destination = AppDestination.Store
         }
     }
@@ -199,8 +199,8 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 if (readerFromBookDetails) AppDestination.BookDetails else AppDestination.Library
             AppDestination.Timetable -> destination = AppDestination.Library
             AppDestination.Store -> {
-                destination = if (storeReturnToBookDetails) AppDestination.BookDetails else AppDestination.Library
-                storeReturnToBookDetails = false
+                destination = storeReturnDestination
+                storeReturnDestination = AppDestination.Library
             }
             AppDestination.BookDetails -> destination = AppDestination.Library
             AppDestination.Library -> destination = AppDestination.Welcome
@@ -259,7 +259,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     readerFromStore = false
                     readerContentUri = ""
                     studyBookNumberFilter = null
-                    storeReturnToBookDetails = false
+                    storeReturnDestination = AppDestination.Library
                     destination = AppDestination.BookDetails
                 },
                 onOpenStudyResources = {
@@ -276,7 +276,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 },
                 onOpenStore = {
                     studyBookNumberFilter = null
-                    storeReturnToBookDetails = false
+                    storeReturnDestination = AppDestination.Library
                     storeSection = STORE_SECTION_LIBRARY
                     destination = AppDestination.Store
                 },
@@ -308,7 +308,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     readerFromDevicePdfs = false
                     readerFromStore = false
                     readerContentUri = ""
-                    storeReturnToBookDetails = false
+                    storeReturnDestination = AppDestination.Library
                     val volumes = selected.availableVolumes()
                     volumeFile = volumes.first().fileName
                     destination = when {
@@ -316,7 +316,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                         StoreContent.isBookDownloaded(context, selected) -> AppDestination.Reader
                         else -> {
                             storeSection = STORE_SECTION_LIBRARY
-                            storeReturnToBookDetails = true
+                            storeReturnDestination = AppDestination.BookDetails
                             AppDestination.Store
                         }
                     }
@@ -326,7 +326,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     studyBookNumberFilter = checkNotNull(book).number
                     studyChooserCategory = null
                     studyChoosingGoldenUnits = false
-                    storeReturnToBookDetails = false
+                    storeReturnDestination = AppDestination.Library
                     destination = AppDestination.StudyResources
                 },
                 onExams = {
@@ -334,12 +334,12 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     studyBookNumberFilter = checkNotNull(book).number
                     studyChooserCategory = null
                     studyChoosingGoldenUnits = false
-                    storeReturnToBookDetails = false
+                    storeReturnDestination = AppDestination.Library
                     destination = AppDestination.StudyResources
                 },
                 onLibrary = {
                     studyBookNumberFilter = null
-                    storeReturnToBookDetails = false
+                    storeReturnDestination = AppDestination.Library
                     destination = AppDestination.Library
                 },
                 onStudyResources = {
@@ -356,7 +356,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 },
                 onStore = {
                     studyBookNumberFilter = null
-                    storeReturnToBookDetails = false
+                    storeReturnDestination = AppDestination.BookDetails
                     storeSection = STORE_SECTION_LIBRARY
                     destination = AppDestination.Store
                 },
@@ -365,7 +365,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 onLibrary = { studyBookNumberFilter = null; destination = AppDestination.Library },
                 onStudyResources = { studyBookNumberFilter = null; destination = AppDestination.StudyResources },
                 onDevicePdfs = { studyBookNumberFilter = null; destination = AppDestination.DevicePdfs },
-                onStore = { studyBookNumberFilter = null; storeReturnToBookDetails = false; destination = AppDestination.Store },
+                onStore = { studyBookNumberFilter = null; storeReturnDestination = AppDestination.Library; destination = AppDestination.Store },
             )
             AppDestination.StudyResources -> StudyResourcesScreen(
                 kind = studyKind,
@@ -379,7 +379,11 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 onTimetable = { studyBookNumberFilter = null; destination = AppDestination.Timetable },
                 onDevicePdfs = { studyBookNumberFilter = null; destination = AppDestination.DevicePdfs },
                 onOpenStore = {
-                    storeReturnToBookDetails = false
+                    storeReturnDestination = if (studyBookNumberFilter != null) {
+                        AppDestination.StudyResources
+                    } else {
+                        AppDestination.Library
+                    }
                     storeSection = if (studyKind == StudyMaterialKind.Summary) {
                         STORE_SECTION_SUMMARY
                     } else {
@@ -403,7 +407,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 onLibrary = { studyBookNumberFilter = null; destination = AppDestination.Library },
                 onStudyResources = { studyBookNumberFilter = null; destination = AppDestination.StudyResources },
                 onTimetable = { studyBookNumberFilter = null; destination = AppDestination.Timetable },
-                onStore = { studyBookNumberFilter = null; storeReturnToBookDetails = false; destination = AppDestination.Store },
+                onStore = { studyBookNumberFilter = null; storeReturnDestination = AppDestination.Library; destination = AppDestination.Store },
                 onOpen = { selected ->
                     readerFromResources = false
                     readerFromBookDetails = false
@@ -428,7 +432,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 },
                 onOpenStore = {
                     studyBookNumberFilter = null
-                    storeReturnToBookDetails = readerFromBookDetails
+                    storeReturnDestination = if (readerFromBookDetails) AppDestination.BookDetails else AppDestination.Library
                     storeSection = STORE_SECTION_LIBRARY
                     destination = AppDestination.Store
                 },
@@ -438,22 +442,22 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 onSectionChange = { storeSection = it },
                 onLibrary = {
                     studyBookNumberFilter = null
-                    storeReturnToBookDetails = false
+                    storeReturnDestination = AppDestination.Library
                     destination = AppDestination.Library
                 },
                 onStudyResources = {
                     studyBookNumberFilter = null
-                    storeReturnToBookDetails = false
+                    storeReturnDestination = AppDestination.Library
                     destination = AppDestination.StudyResources
                 },
                 onTimetable = {
                     studyBookNumberFilter = null
-                    storeReturnToBookDetails = false
+                    storeReturnDestination = AppDestination.Library
                     destination = AppDestination.Timetable
                 },
                 onDevicePdfs = {
                     studyBookNumberFilter = null
-                    storeReturnToBookDetails = false
+                    storeReturnDestination = AppDestination.Library
                     destination = AppDestination.DevicePdfs
                 },
                 onOpenBook = { selected ->
