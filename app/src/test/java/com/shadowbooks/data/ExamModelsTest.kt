@@ -1,0 +1,133 @@
+package com.shadowbooks.data
+
+import java.io.File
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ExamModelsTest {
+    @Test
+    fun loadsTheApprovedQuranModelAndLeavesWrittenAnswerUnkeyed() {
+        val models = ExamModelRepository.parseApprovedModels(quranAssetText())
+
+        assertEquals(1, models.size)
+        val model = models.single()
+        assertEquals("model-01", model.id)
+        assertEquals("النموذج الأول", model.title)
+        assertEquals((1..47).toList(), model.questions.map(ExamQuestion::number))
+        assertEquals(46, model.questions.count { it.correctOptionIndex != null })
+
+        val question21 = model.questions[20]
+        assertEquals("افْتَرَاهُ", question21.options[3])
+        assertEquals(2, question21.correctOptionIndex)
+
+        val question45 = model.questions[44]
+        assertEquals("لَمْ", question45.options[2])
+
+        val writtenQuestion = model.questions[46]
+        assertEquals(ExamQuestionType.WrittenResponse, writtenQuestion.type)
+        assertNull(writtenQuestion.correctOptionIndex)
+        assertTrue(writtenQuestion.options.isEmpty())
+    }
+
+    @Test
+    fun parsesAnApprovedStorePackWithoutChangingTheBundledModel() {
+        val pack = makeStorePackFromApprovedQuranModel()
+
+        val parsed = ExamModelRepository.parseDownloadedModelPack(
+            pack,
+            expectedSubjectNumber = 1,
+        )
+
+        assertEquals(1, parsed.subjectNumber)
+        assertEquals("حزمة اختبار تجريبية", parsed.title)
+        assertEquals(1, parsed.models.size)
+        val model = parsed.models.single()
+        assertEquals("النموذج الأول", model.title)
+        assertEquals(47, model.questions.size)
+        assertEquals(46, model.questions.count { it.correctOptionIndex != null })
+        assertNull(model.questions[46].correctOptionIndex)
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun rejectsAStorePackWhoseSubjectDoesNotMatchItsDestination() {
+        ExamModelRepository.parseDownloadedModelPack(
+            makeStorePackFromApprovedQuranModel(),
+            expectedSubjectNumber = 9,
+        )
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun rejectsAnUnapprovedOrUnmarkedStoreModelPack() {
+        val root = JSONObject(makeStorePackFromApprovedQuranModel())
+        root.getJSONArray("models").getJSONObject(0)
+            .put("app_delivery_status", "bundled_asset")
+        ExamModelRepository.parseDownloadedModelPack(root.toString(), expectedSubjectNumber = 1)
+    }
+
+    @Test
+    fun rejectsNonIntegerSchemaVersionsAndDuplicateQuestionNumbers() {
+        val fractionalVersion = JSONObject(makeStorePackFromApprovedQuranModel())
+            .put("schema_version", 1.5)
+        assertTrue(
+            runCatching {
+                ExamModelRepository.parseDownloadedModelPack(
+                    fractionalVersion.toString(),
+                    expectedSubjectNumber = 1,
+                )
+            }.isFailure,
+        )
+
+        val duplicateNumber = JSONObject(makeStorePackFromApprovedQuranModel())
+        val questions = duplicateNumber.getJSONArray("models").getJSONObject(0)
+            .getJSONArray("questions")
+        questions.getJSONObject(1).put("number", questions.getJSONObject(0).getInt("number"))
+        assertTrue(
+            runCatching {
+                ExamModelRepository.parseDownloadedModelPack(
+                    duplicateNumber.toString(),
+                    expectedSubjectNumber = 1,
+                )
+            }.isFailure,
+        )
+
+        val writtenAnswerKey = JSONObject(makeStorePackFromApprovedQuranModel())
+        writtenAnswerKey.getJSONArray("models").getJSONObject(0)
+            .getJSONArray("questions").getJSONObject(46)
+            .put("correct_answer_text", "test-only forbidden answer")
+        assertTrue(
+            runCatching {
+                ExamModelRepository.parseDownloadedModelPack(
+                    writtenAnswerKey.toString(),
+                    expectedSubjectNumber = 1,
+                )
+            }.isFailure,
+        )
+    }
+
+    private fun quranAssetText(): String {
+        val asset = listOf(
+            File("src/shared/assets/exams/quran_2026_models.json"),
+            File("app/src/shared/assets/exams/quran_2026_models.json"),
+        ).firstOrNull { it.isFile }
+        assertTrue("The Quran model asset should be available to tests", asset != null)
+        return checkNotNull(asset).readText(Charsets.UTF_8)
+    }
+
+    /** A test-only transport wrapper around the real reviewed model; no new questions are authored. */
+    private fun makeStorePackFromApprovedQuranModel(): String {
+        val quran = JSONObject(quranAssetText())
+        val approvedModel = quran.getJSONArray("models").getJSONObject(0)
+            .put("app_delivery_status", "store_asset")
+        return JSONObject()
+            .put("kind", ExamModelRepository.DOWNLOAD_PACK_KIND)
+            .put("schema_version", ExamModelRepository.DOWNLOAD_PACK_SCHEMA_VERSION)
+            .put("subject_number", 1)
+            .put("title", "حزمة اختبار تجريبية")
+            .put("models", JSONArray().put(approvedModel))
+            .toString()
+    }
+}

@@ -24,6 +24,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material3.AlertDialog
@@ -64,6 +65,7 @@ import com.shadowbooks.store.LibraryPack
 import com.shadowbooks.store.StoreContent
 import com.shadowbooks.store.StoreCovers
 import com.shadowbooks.store.StoreEntry
+import com.shadowbooks.store.StoreDownloader
 import com.shadowbooks.store.TrashBin
 import java.io.File
 import java.util.Locale
@@ -84,6 +86,7 @@ private val ExtraFont = FontFamily(
  *  root watches this and routes it into the reader, from any screen. */
 object SettingsOpenRequest {
     var pending by mutableStateOf<PendingDownloadedOpen?>(null)
+    var pendingAutomaticQuizBookNumber by mutableStateOf<Int?>(null)
 
     data class PendingDownloadedOpen(val volume: BookVolume, val fromResources: Boolean)
 }
@@ -194,11 +197,12 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
 
     deleteTarget?.let { entry ->
         ConfirmTwiceDialog(
-            what = entry.fileName.removeSuffix(".pdf").replace('_', ' '),
+            what = entry.fileName.substringBeforeLast('.').replace('_', ' ').replace('-', ' '),
             note = "سينتقل إلى سلة المحذوفات في الإعدادات، ويمكنك استرجاعه منها خلال شهر.",
             onDismiss = { deleteTarget = null },
             onConfirmed = {
                 deleteTarget = null
+                StoreDownloader.cancel(entry.dest)
                 TrashBin.moveToTrash(context, entry)
                 entries = StoreContent.downloadedEntries(context)
             },
@@ -211,10 +215,14 @@ private fun DownloadedFileRow(entry: StoreEntry, onDelete: () -> Unit, onOpen: (
     val context = LocalContext.current
     var cover by remember(entry.dest) { mutableStateOf(StoreCovers.peek(entry.dest)) }
     LaunchedEffect(entry.dest) {
-        if (cover == null) cover = StoreCovers.loadForDest(context, entry.dest)
+        if (!entry.isExamModel && cover == null) {
+            cover = StoreCovers.loadForDest(context, entry.dest)
+        }
     }
-    val title = remember(entry.dest) { downloadedTitle(entry) }
+    val title = remember(entry.dest, entry.packTitle) { downloadedTitle(entry) }
     val sectionLabel = when {
+        entry.isExamModel -> "الاختبار الآلي · " +
+            BookCatalog.books.firstOrNull { it.number == entry.examSubjectNumber }?.title.orEmpty()
         entry.dest.startsWith("books/study/summaries/") -> "ملخصات"
         entry.dest.startsWith("books/study/exams/") -> "اختبارات"
         else -> "المكتبة"
@@ -224,21 +232,26 @@ private fun DownloadedFileRow(entry: StoreEntry, onDelete: () -> Unit, onOpen: (
             .clip(RoundedCornerShape(14.dp))
             .background(ExtraPanel)
             .clickable {
-                val isStudy = entry.dest.startsWith("books/study/")
-                val kind = if (entry.dest.contains("/summaries/")) {
-                    StudyMaterialKind.Summary
+                if (entry.isExamModel) {
+                    SettingsOpenRequest.pendingAutomaticQuizBookNumber = entry.examSubjectNumber
+                    onOpen()
                 } else {
-                    StudyMaterialKind.Exam
+                    val isStudy = entry.dest.startsWith("books/study/")
+                    val kind = if (entry.dest.contains("/summaries/")) {
+                        StudyMaterialKind.Summary
+                    } else {
+                        StudyMaterialKind.Exam
+                    }
+                    SettingsOpenRequest.pending = SettingsOpenRequest.PendingDownloadedOpen(
+                        volume = BookVolume(
+                            title = title,
+                            fileName = entry.dest.removePrefix("books/"),
+                            description = if (isStudy) kind.label else "",
+                        ),
+                        fromResources = isStudy,
+                    )
+                    onOpen()
                 }
-                SettingsOpenRequest.pending = SettingsOpenRequest.PendingDownloadedOpen(
-                    volume = BookVolume(
-                        title = title,
-                        fileName = entry.dest.removePrefix("books/"),
-                        description = if (isStudy) kind.label else "",
-                    ),
-                    fromResources = isStudy,
-                )
-                onOpen()
             }
             .padding(horizontal = 9.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -250,7 +263,9 @@ private fun DownloadedFileRow(entry: StoreEntry, onDelete: () -> Unit, onOpen: (
             contentAlignment = Alignment.Center,
         ) {
             val bitmap = cover
-            if (bitmap != null) {
+            if (entry.isExamModel) {
+                Icon(Icons.Filled.Bolt, contentDescription = null, tint = ExtraGold, modifier = Modifier.size(24.dp))
+            } else if (bitmap != null) {
                 Image(
                     bitmap.asImageBitmap(),
                     contentDescription = null,
@@ -293,12 +308,13 @@ private fun DownloadedFileRow(entry: StoreEntry, onDelete: () -> Unit, onOpen: (
 }
 
 private fun downloadedTitle(entry: StoreEntry): String {
+    if (entry.isExamModel && entry.packTitle.isNotBlank()) return entry.packTitle
     BookCatalog.books.forEach { book ->
         val volumes = book.volumes.ifEmpty { listOf(BookVolume(book.title, book.fileName)) }
         volumes.firstOrNull { "books/${it.fileName}" == entry.dest }?.let { return it.title }
         if ("books/${book.fileName}" == entry.dest) return book.title
     }
-    return entry.fileName.removeSuffix(".pdf").replace('_', ' ')
+    return entry.fileName.substringBeforeLast('.').replace('_', ' ').replace('-', ' ')
 }
 
 /**

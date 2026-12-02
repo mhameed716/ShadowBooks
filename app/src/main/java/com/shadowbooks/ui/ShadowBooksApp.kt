@@ -48,6 +48,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
     // A book-details entry filters the existing summaries/exams screen to that book only.
     var studyBookNumberFilter by rememberSaveable { mutableStateOf<Int?>(null) }
     var storeReturnDestination by rememberSaveable { mutableStateOf(AppDestination.Library) }
+    var automaticQuizReturnDestination by rememberSaveable { mutableStateOf(AppDestination.BookDetails) }
     // Kept at the root (never leaves composition) so returning from the reader restores the same tab.
     var studyKind by rememberSaveable { mutableStateOf(StudyMaterialKind.Exam) }
     // Same treatment for the file-chooser popup: still open when back from the reader.
@@ -145,6 +146,19 @@ fun ShadowBooksApp(onExit: () -> Unit) {
         destination = AppDestination.Reader
     }
 
+    val pendingAutomaticQuizBookNumber = SettingsOpenRequest.pendingAutomaticQuizBookNumber
+    LaunchedEffect(pendingAutomaticQuizBookNumber, destination) {
+        val targetNumber = pendingAutomaticQuizBookNumber ?: return@LaunchedEffect
+        if (destination == AppDestination.Welcome || destination == AppDestination.Reader) {
+            return@LaunchedEffect
+        }
+        SettingsOpenRequest.pendingAutomaticQuizBookNumber = null
+        if (BookCatalog.books.none { it.number == targetNumber }) return@LaunchedEffect
+        automaticQuizReturnDestination = destination
+        bookNumber = targetNumber
+        destination = AppDestination.AutomaticQuiz
+    }
+
     // A library pack opened from outside goes to the store for import — after
     // the welcome screen, never instead of it.
     val pendingPackUri = PackImportRequest.pendingUri
@@ -203,7 +217,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 destination = storeReturnDestination
                 storeReturnDestination = AppDestination.Library
             }
-            AppDestination.AutomaticQuiz -> destination = AppDestination.BookDetails
+            AppDestination.AutomaticQuiz -> destination = automaticQuizReturnDestination
             AppDestination.BookDetails -> destination = AppDestination.Library
             AppDestination.Library -> destination = AppDestination.Welcome
             AppDestination.Welcome -> onExit()
@@ -298,7 +312,12 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             )
             AppDestination.AutomaticQuiz -> AutomaticQuizScreen(
                 book = checkNotNull(book),
-                onBack = { destination = AppDestination.BookDetails },
+                onBack = { destination = automaticQuizReturnDestination },
+                onOpenStore = {
+                    storeReturnDestination = AppDestination.AutomaticQuiz
+                    storeSection = STORE_SECTION_EXAM
+                    destination = AppDestination.Store
+                },
             )
             AppDestination.BookDetails -> BookDetailScreen(
                 book = checkNotNull(book),
@@ -340,6 +359,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     destination = AppDestination.StudyResources
                 },
                 onAutomaticTest = {
+                    automaticQuizReturnDestination = AppDestination.BookDetails
                     destination = AppDestination.AutomaticQuiz
                 },
                 onLibrary = {
@@ -390,6 +410,11 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                         STORE_SECTION_EXAM
                     }
                     destination = AppDestination.Store
+                },
+                onOpenAutomaticQuiz = { targetNumber ->
+                    automaticQuizReturnDestination = AppDestination.StudyResources
+                    bookNumber = targetNumber
+                    destination = AppDestination.AutomaticQuiz
                 },
                 onOpen = { selected ->
                     readerFromResources = true
@@ -475,6 +500,11 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     readerTitle = selected.title
                     readerDescription = selected.description
                     destination = AppDestination.Reader
+                },
+                onOpenAutomaticQuiz = { targetNumber ->
+                    automaticQuizReturnDestination = AppDestination.Store
+                    bookNumber = targetNumber
+                    destination = AppDestination.AutomaticQuiz
                 },
             )
             AppDestination.Reader -> PdfReaderScreen(

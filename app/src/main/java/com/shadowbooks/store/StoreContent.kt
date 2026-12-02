@@ -10,6 +10,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import com.shadowbooks.data.Book
 import com.shadowbooks.data.BookVolume
+import com.shadowbooks.data.ExamModelRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -17,12 +18,11 @@ import org.json.JSONObject
 
 /**
  * One downloadable content file. [dest] is the destination decided on GitHub
- * (the store catalog): the same relative path the file used to occupy inside
- * the APK's assets, e.g. "books/mathematics.pdf" or
- * "books/study/summaries/13-…/01-….pdf". Downloaded bytes are filed under
- * exactly that destination in the app's private content directory, so library
- * shelves, study sections, bookmarks and reading positions keep working
- * unchanged.
+ * (the store catalog): the relative path the file belongs at, e.g.
+ * "books/mathematics.pdf", "books/study/exams/…pdf", or
+ * "exams/09/chemistry-models.json". Downloaded bytes are filed under exactly
+ * that destination in the app's private content directory; PDFs retain their
+ * existing library/study paths and automatic-exam packs stay available offline.
  */
 data class StoreEntry(
     val dest: String,
@@ -38,16 +38,43 @@ data class StoreEntry(
     val added: String = "",
     /** Release asset name of the cover thumbnail (first-page render), if any. */
     val cover: String = "",
+    /** Metadata used only by downloadable automatic-exam model packs. */
+    val examSubjectNumber: Int? = null,
+    val packTitle: String = "",
+    val modelTitles: List<String> = emptyList(),
 ) {
     val fileName: String get() = dest.substringAfterLast('/')
-    val isBook: Boolean get() = dest.startsWith("books/") && !dest.startsWith("books/study/")
-    val isStudy: Boolean get() = dest.startsWith("books/study/")
+    val isExamModel: Boolean get() = StoreContent.isExamModelDest(dest)
+    val isBook: Boolean get() = dest.startsWith("books/") &&
+        dest.endsWith(".pdf", ignoreCase = true) && !dest.startsWith("books/study/")
+    val isStudy: Boolean get() = dest.startsWith("books/study/") &&
+        dest.endsWith(".pdf", ignoreCase = true)
 }
 
 object StoreContent {
+    private val EXAM_MODEL_DEST = Regex("^exams/(\\d{2})/([A-Za-z0-9][A-Za-z0-9._-]*\\.json)$")
+
     const val CATALOG_URL =
         "https://github.com/mhameed716/ShadowBooks/releases/download/store/catalog.json"
     private const val TRIAL_CATALOG_ASSET = "store/catalog.json"
+
+    /** The one non-PDF content type accepted by the store: reviewed quiz-model packs. */
+    fun isExamModelDest(dest: String): Boolean = EXAM_MODEL_DEST.matches(dest)
+
+    fun examModelSubjectNumber(dest: String): Int? =
+        EXAM_MODEL_DEST.matchEntire(dest)?.groupValues?.getOrNull(1)?.toIntOrNull()
+
+    /** Strict allow-list shared by the catalog, downloaded shelf, trash, and library packs. */
+    fun isSupportedDest(dest: String): Boolean {
+        if (dest.isBlank() || dest.startsWith('/') || dest.contains('\\') || dest.contains("..")) {
+            return false
+        }
+        val segments = dest.split('/')
+        if (segments.any { it.isBlank() || it == "." || it == ".." }) return false
+        val subjectNumber = examModelSubjectNumber(dest)
+        return (isExamModelDest(dest) && subjectNumber != null && subjectNumber in 1..13) ||
+            (dest.startsWith("books/") && dest.endsWith(".pdf", ignoreCase = true))
+    }
 
     private fun bundledTrialCatalog(context: Context): List<StoreEntry> =
         context.assets.open(TRIAL_CATALOG_ASSET).bufferedReader(Charsets.UTF_8).use { reader ->
@@ -113,29 +140,47 @@ object StoreContent {
 
     fun downloadedBytes(context: Context): Long =
         contentRoot(context).walkTopDown()
-            .filter { it.isFile && !it.name.endsWith(".part") }
+            .filter {
+                it.isFile && !it.name.endsWith(".part") &&
+                    !it.name.endsWith(".parts") && !it.name.endsWith(".importing")
+            }
             .sumOf { it.length() }
 
     /**
-     * Every content file currently on disk, as catalog-shaped entries. Files
-     * that arrived via a library pack may have no catalog row yet (offline
-     * first launch), so their SHA is blank and the revision falls back to the
-     * install registry; the real catalog overrides them whenever it is known.
+     * Every supported content file currently on disk, as catalog-shaped
+     * entries. Files imported before a catalog is available have a blank SHA
+     * and fall back to the install registry for revision information.
      */
     fun downloadedEntries(context: Context): List<StoreEntry> {
         val root = contentRoot(context)
         if (!root.isDirectory) return emptyList()
+        val catalogByDest = cachedCatalog(context).associateBy(StoreEntry::dest)
         return root.walkTopDown()
-            .filter { it.isFile && !it.name.endsWith(".part") && !it.name.endsWith(".importing") }
+            .filter {
+                it.isFile && !it.name.endsWith(".part") &&
+                    !it.name.endsWith(".parts") && !it.name.endsWith(".importing")
+            }
             .map { it.relativeTo(root).invariantSeparatorsPath }
-            .filter { it.startsWith("books/") && it.endsWith(".pdf") }
+            .filter(::isSupportedDest)
             .sorted()
             .map { dest ->
+                val catalogEntry = catalogByDest[dest]
                 StoreEntry(
                     dest = dest,
                     size = localFile(context, dest).length(),
                     sha256 = "",
                     rev = installedRev(context, dest),
+                    asset = catalogEntry?.asset.orEmpty(),
+                    added = catalogEntry?.added.orEmpty(),
+                    cover = catalogEntry?.cover.orEmpty(),
+                    examSubjectNumber = examModelSubjectNumber(dest),
+                    packTitle = catalogEntry?.packTitle?.takeIf { it.isNotBlank() }
+                        ?: if (isExamModelDest(dest)) {
+                            dest.substringAfterLast('/').removeSuffix(".json").replace('-', ' ').replace('_', ' ')
+                        } else {
+                            ""
+                        },
+                    modelTitles = catalogEntry?.modelTitles.orEmpty(),
                 )
             }
             .toList()
@@ -222,7 +267,43 @@ object StoreContent {
                 val asset = item.optString("asset")
                 val added = item.optString("added")
                 val cover = item.optString("cover")
-                if (dest.startsWith("books/") && size > 0 && sha.length == 64) {
+                if (size <= 0 || sha.length != 64 || !isSupportedDest(dest)) continue
+
+                if (isExamModelDest(dest)) {
+                    if (size > ExamModelRepository.MAX_DOWNLOAD_PACK_BYTES.toLong()) continue
+                    val subjectNumber = when (val value = item.opt("subjectNumber")) {
+                        is Int -> value
+                        is Long -> value.takeIf { it in 1L..13L }?.toInt() ?: -1
+                        else -> -1
+                    }
+                    val packTitle = (item.opt("packTitle") as? String)?.trim() ?: continue
+                    val titlesArray = item.optJSONArray("modelTitles") ?: continue
+                    val modelTitles = (0 until titlesArray.length()).mapNotNull { index ->
+                        (titlesArray.opt(index) as? String)?.trim()?.takeIf { it.isNotEmpty() }
+                    }
+                    if (item.opt("contentType") != "exam_models" ||
+                        subjectNumber != examModelSubjectNumber(dest) ||
+                        packTitle.isEmpty() || modelTitles.isEmpty() ||
+                        modelTitles.size != titlesArray.length()
+                    ) {
+                        continue
+                    }
+                    add(
+                        StoreEntry(
+                            dest = dest,
+                            size = size,
+                            sha256 = sha,
+                            rev = rev,
+                            asset = asset,
+                            added = added,
+                            cover = cover,
+                            examSubjectNumber = subjectNumber,
+                            packTitle = packTitle,
+                            modelTitles = modelTitles,
+                        ),
+                    )
+                } else {
+                    // Keep the existing PDF catalog contract unchanged.
                     add(StoreEntry(dest, size, sha, rev, asset, added, cover))
                 }
             }

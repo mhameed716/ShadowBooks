@@ -144,7 +144,7 @@ object TrashBin {
                     val item = array.optJSONObject(i) ?: continue
                     val id = item.optString("id")
                     val dest = item.optString("dest")
-                    if (id.isNotBlank() && dest.startsWith("books/")) {
+                    if (id.isNotBlank() && StoreContent.isSupportedDest(dest)) {
                         add(
                             TrashItem(
                                 id = id,

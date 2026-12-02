@@ -1,9 +1,9 @@
 name: Publish Store Content
 
-# One-command publishing for the in-app store. Collects every textbook, summary
-# and exam PDF from its existing source, generates the store catalog (each
-# file's destination, size, SHA-256, revision), uploads only new or changed
-# files to the fixed "store" release, and publishes the catalog last.
+# One-command publishing for the in-app store. Collects textbooks, summary
+# and exam PDFs from their existing sources, validates optional automatic-exam
+# JSON packs, generates the store catalog, uploads new or changed files to the
+# fixed "store" release, and publishes the catalog last.
 on:
   workflow_dispatch:
   push:
@@ -35,7 +35,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: bash scripts/download_books.sh
 
-      - name: Stage store content (textbooks and study PDFs only)
+      - name: Stage bundled textbooks and study PDFs
         run: |
           set -euo pipefail
           staging=app/build/store-content

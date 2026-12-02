@@ -9,12 +9,13 @@ placement of every file is decided here on GitHub, never guessed by the app.
 
 Inputs (all paths relative to the repository root):
   * ``app/build/store-content/`` — staged PDFs mirroring asset paths
-    (``books/<textbook>.pdf``, ``books/study/summaries/...``, ``books/study/exams/...``).
+    (``books/<textbook>.pdf``, ``books/study/...``) and reviewed automatic-exam
+    JSON packs under ``exams/<two-digit-subject>/<slug>.json``.
   * ``store/sources.json`` — link-based intake: entries declare a URL and the
-    destination the file belongs to; this script downloads and verifies them.
+    destination the file belongs to; PDFs and approved model packs are verified.
   * ``store/manual-entries.json`` — files uploaded to the store release by hand
-    (e.g. attached in a chat session); only their placement is declared here.
-    They are verified against the release in publish_store.sh.
+    (e.g. attached in a work session); their placement and, for model packs,
+    display metadata are declared here and verified against the release.
 
 Output: ``app/build/store-content/catalog.json`` plus a human-readable report.
 Revisions are preserved across runs: an entry whose SHA-256 is unchanged keeps
@@ -25,6 +26,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import urllib.request
@@ -38,6 +40,11 @@ MANUAL_PATH = ROOT / "store" / "manual-entries.json"
 CATALOG_URL = (
     "https://github.com/mhameed716/ShadowBooks/releases/download/store/catalog.json"
 )
+EXAM_MODEL_PACK_KIND = "shadowbooks_exam_models"
+EXAM_MODEL_PACK_SCHEMA_VERSION = 1
+EXAM_MODEL_DELIVERY_STATUS = "store_asset"
+MAX_EXAM_MODEL_PACK_BYTES = 10 * 1024 * 1024
+EXAM_MODEL_DEST = re.compile(r"^exams/(\d{2})/([A-Za-z0-9][A-Za-z0-9._-]*\.json)$")
 
 
 def sha256_file(path: Path) -> str:
@@ -57,9 +64,13 @@ def asset_name(dest: str) -> str:
     a dotted one, and downloads died with HTTP 404). Asset names are therefore
     pure ASCII derived from the destination itself: stable across runs (so
     unchanged files are still skipped) and identical for publisher and app,
-    which reads the name from this catalog and never guesses.
+    which reads the name from this catalog and never guesses. The destination
+    extension is kept, so old PDF asset names remain byte-for-byte unchanged.
     """
-    return "f-" + hashlib.sha256(dest.encode("utf-8")).hexdigest() + ".pdf"
+    suffix = Path(dest).suffix.lower()
+    if suffix not in {".pdf", ".json"}:
+        raise ValueError(f"Unsupported store content extension: {dest}")
+    return "f-" + hashlib.sha256(dest.encode("utf-8")).hexdigest() + suffix
 
 
 def cover_name(dest: str) -> str:
@@ -117,6 +128,168 @@ def is_pdf(path: Path) -> bool:
         return stream.read(5) == b"%PDF-"
 
 
+def exam_model_destination_subject(dest: str) -> int | None:
+    if dest.startswith("/") or "\\" in dest or ".." in dest:
+        return None
+    match = EXAM_MODEL_DEST.fullmatch(dest)
+    if not match:
+        return None
+    number = int(match.group(1))
+    return number if 1 <= number <= 13 else None
+
+
+def is_pdf_destination(dest: str) -> bool:
+    if not dest.startswith("books/") or not dest.endswith(".pdf"):
+        return False
+    return not dest.startswith("/") and "\\" not in dest and ".." not in dest and all(
+        segment not in ("", ".", "..") for segment in dest.split("/")
+    )
+
+
+def _required_text(value: object, field: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} must be a non-empty string")
+    return value.strip()
+
+
+def _validate_exam_question(question: object, model_id: str) -> None:
+    if not isinstance(question, dict):
+        raise ValueError(f"Invalid question in {model_id}")
+    if question.get("review_status") != "approved_for_app":
+        raise ValueError(f"Question {question.get('number')} in {model_id} is not approved")
+    _required_text(question.get("id"), f"Question ID in {model_id}")
+    _required_text(question.get("text"), f"Question text in {model_id}")
+    number = question.get("number")
+    if type(number) is not int or number <= 0:
+        raise ValueError(f"Invalid question number in {model_id}")
+    for field in ("points", "book_page_for_explanation"):
+        value = question.get(field)
+        if value is not None and type(value) is not int:
+            raise ValueError(f"Invalid {field} in {model_id}, question {number}")
+    explanation = question.get("explanation")
+    if explanation is not None and not isinstance(explanation, str):
+        raise ValueError(f"Invalid explanation in {model_id}, question {number}")
+
+    question_type = question.get("type")
+    options = question.get("options", [])
+    if not isinstance(options, list):
+        raise ValueError(f"Invalid options in {model_id}, question {number}")
+    option_texts: list[str] = []
+    for option in options:
+        if not isinstance(option, dict):
+            raise ValueError(f"Invalid option in {model_id}, question {number}")
+        option_texts.append(_required_text(option.get("text"), f"Option text in {model_id}, question {number}"))
+    correct = question.get("correct_option_number")
+    if question_type == "true_false":
+        valid = len(option_texts) == 2 and type(correct) is int and 1 <= correct <= len(option_texts)
+    elif question_type == "multiple_choice":
+        valid = len(option_texts) >= 2 and type(correct) is int and 1 <= correct <= len(option_texts)
+    elif question_type == "written_response":
+        # Written questions deliberately have no answer key, including free text.
+        valid = not option_texts and correct is None and question.get("correct_answer_text") is None
+    else:
+        valid = False
+    if not valid:
+        raise ValueError(f"Invalid answer-key structure in {model_id}, question {number}")
+
+
+def parse_exam_model_pack(path: Path, dest: str) -> dict[str, object]:
+    """Validate a reviewed JSON pack and return its safe store-card metadata."""
+    subject_number = exam_model_destination_subject(dest)
+    if subject_number is None:
+        raise ValueError(f"Invalid automatic-exam destination: {dest}")
+    if path.stat().st_size > MAX_EXAM_MODEL_PACK_BYTES:
+        raise ValueError(f"Automatic-exam pack is larger than {MAX_EXAM_MODEL_PACK_BYTES} bytes")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("Automatic-exam pack root must be an object")
+    if data.get("kind") != EXAM_MODEL_PACK_KIND:
+        raise ValueError("Unsupported automatic-exam pack kind")
+    if type(data.get("schema_version")) is not int or data.get("schema_version") != EXAM_MODEL_PACK_SCHEMA_VERSION:
+        raise ValueError("Unsupported automatic-exam pack schema")
+    if type(data.get("subject_number")) is not int or data.get("subject_number") != subject_number:
+        raise ValueError("Pack subject_number does not match its exams/<subject>/ destination")
+    pack_title = _required_text(data.get("title"), "Pack title")
+    models = data.get("models")
+    if not isinstance(models, list):
+        raise ValueError("Automatic-exam pack models must be a list")
+
+    approved_titles: list[str] = []
+    approved_ids: set[str] = set()
+    for model in models:
+        if not isinstance(model, dict):
+            raise ValueError("Invalid model in automatic-exam pack")
+        if model.get("review_status") != "approved_for_app":
+            continue
+        if model.get("app_delivery_status") != EXAM_MODEL_DELIVERY_STATUS:
+            raise ValueError(f"Approved model {model.get('id')} is not marked for store delivery")
+        model_id = _required_text(model.get("id"), "Model ID")
+        model_title = _required_text(model.get("title"), f"Model title for {model_id}")
+        if model_id in approved_ids:
+            raise ValueError(f"Duplicate model ID: {model_id}")
+        approved_ids.add(model_id)
+        questions = model.get("questions")
+        if not isinstance(questions, list) or not questions:
+            raise ValueError(f"Approved model {model_id} must contain questions")
+        question_ids: set[str] = set()
+        question_numbers: set[int] = set()
+        for question in questions:
+            _validate_exam_question(question, model_id)
+            assert isinstance(question, dict)
+            question_id = str(question["id"]).strip()
+            question_number = int(question["number"])
+            if question_id in question_ids or question_number in question_numbers:
+                raise ValueError(f"Duplicate question ID or number in {model_id}")
+            question_ids.add(question_id)
+            question_numbers.add(question_number)
+        duration = model.get("duration_seconds")
+        if duration is not None and (type(duration) is not int or duration <= 0):
+            raise ValueError(f"Invalid duration_seconds for {model_id}")
+        approved_titles.append(model_title)
+
+    if not approved_titles:
+        raise ValueError("Automatic-exam pack contains no approved store models")
+    return {
+        "contentType": "exam_models",
+        "subjectNumber": subject_number,
+        "packTitle": pack_title,
+        "modelTitles": approved_titles,
+    }
+
+
+def manual_exam_pack_metadata(entry: dict[str, object], dest: str) -> dict[str, object]:
+    subject_number = exam_model_destination_subject(dest)
+    assert subject_number is not None
+    declared_subject = entry.get("subjectNumber")
+    if type(declared_subject) is not int or declared_subject != subject_number:
+        raise ValueError("Manual model-pack subjectNumber does not match its destination")
+    pack_title = _required_text(entry.get("packTitle"), "Manual packTitle")
+    titles = entry.get("modelTitles")
+    if not isinstance(titles, list) or not titles:
+        raise ValueError("Manual modelTitles must be a non-empty list")
+    model_titles = [_required_text(title, "Manual model title") for title in titles]
+    return {
+        "contentType": "exam_models",
+        "subjectNumber": subject_number,
+        "packTitle": pack_title,
+        "modelTitles": model_titles,
+    }
+
+
+def is_store_content(dest: str) -> bool:
+    return is_pdf_destination(dest) or exam_model_destination_subject(dest) is not None
+
+
+def is_valid_store_content(path: Path, dest: str) -> bool:
+    if is_pdf_destination(dest):
+        return is_pdf(path)
+    try:
+        parse_exam_model_pack(path, dest)
+        return True
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError, TypeError):
+        return False
+
+
 def load_json(path: Path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -150,14 +323,17 @@ def download_sources() -> list[str]:
     failures: list[str] = []
     sources = load_json(SOURCES_PATH, {"entries": []}).get("entries", [])
     for entry in sources:
+        if not isinstance(entry, dict):
+            failures.append(f"Invalid source entry skipped: {entry!r}")
+            continue
         dest = str(entry.get("dest", "")).strip()
         url = str(entry.get("url", "")).strip()
-        if not dest.startswith("books/") or not dest.endswith(".pdf") or not url:
+        if not is_store_content(dest) or not url:
             failures.append(f"Invalid source entry skipped: {entry!r}")
             continue
         target = STAGING / dest
         target.parent.mkdir(parents=True, exist_ok=True)
-        if is_pdf(target):
+        if is_valid_store_content(target, dest):
             print(f"Source already staged: {dest}")
             continue
         temporary = target.with_suffix(".part")
@@ -171,8 +347,8 @@ def download_sources() -> list[str]:
             ],
             check=False,
         )
-        if result.returncode != 0 or not is_pdf(temporary):
-            failures.append(f"Source download failed or not a PDF: {dest} ({url})")
+        if result.returncode != 0 or not is_valid_store_content(temporary, dest):
+            failures.append(f"Source download failed validation: {dest} ({url})")
             temporary.unlink(missing_ok=True)
             continue
         temporary.rename(target)
@@ -186,10 +362,6 @@ def main() -> int:
     pdfs = sorted(
         path for path in STAGING.rglob("*.pdf") if path.is_file()
     )
-    if not pdfs:
-        print("No staged PDFs found; refusing to publish an empty catalog.")
-        return 1
-
     previous = fetch_previous_revisions()
     entries: list[dict[str, object]] = []
     seen: set[str] = set()
@@ -229,23 +401,71 @@ def main() -> int:
         entries.append(entry)
         seen.add(dest)
 
+    # Reviewed JSON model packs are versioned like PDFs, but carry their
+    # subject and model titles so the app can list them before downloading.
+    exam_packs = sorted(
+        path for path in STAGING.glob("exams/**/*.json") if path.is_file()
+    )
+    for pack in exam_packs:
+        dest = pack.relative_to(STAGING).as_posix()
+        try:
+            metadata = parse_exam_model_pack(pack, dest)
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError, TypeError) as error:
+            failures.append(f"Invalid automatic-exam pack {dest}: {error}")
+            continue
+        size = pack.stat().st_size
+        digest = sha256_file(pack)
+        old = previous.get(dest)
+        rev = int(old["rev"]) if old and old["sha256"] == digest else (
+            int(old["rev"]) + 1 if old else 1
+        )
+        added = (
+            str(old.get("added", ""))
+            if old
+            else datetime.now(timezone.utc).date().isoformat()
+        )
+        entry = {
+            "dest": dest,
+            "size": size,
+            "sha256": digest,
+            "rev": rev,
+            "asset": asset_name(dest),
+            **metadata,
+        }
+        if added:
+            entry["added"] = added
+        entries.append(entry)
+        seen.add(dest)
+
     # Manually uploaded files are not staged locally; their declared placement
     # joins the catalog verbatim (publish_store.sh verifies them on the release).
     manual = load_json(MANUAL_PATH, {"entries": []}).get("entries", [])
     for entry in manual:
+        if not isinstance(entry, dict):
+            failures.append(f"Invalid manual entry skipped: {entry!r}")
+            continue
         dest = str(entry.get("dest", "")).strip()
         size = entry.get("size")
         digest = str(entry.get("sha256", "")).strip().lower()
         if (
-            not dest.startswith("books/")
-            or not dest.endswith(".pdf")
+            not is_store_content(dest)
             or dest in seen
-            or not isinstance(size, int)
+            or type(size) is not int
             or size <= 0
             or len(digest) != 64
+            or any(character not in "0123456789abcdef" for character in digest)
         ):
             failures.append(f"Invalid manual entry skipped: {entry!r}")
             continue
+        metadata: dict[str, object] = {}
+        if exam_model_destination_subject(dest) is not None:
+            try:
+                metadata = manual_exam_pack_metadata(entry, dest)
+                if size > MAX_EXAM_MODEL_PACK_BYTES:
+                    raise ValueError("Manual model pack exceeds the size limit")
+            except ValueError as error:
+                failures.append(f"Invalid manual model entry {dest}: {error}")
+                continue
         old = previous.get(dest)
         rev = int(entry.get("rev", 1))
         if old and old["sha256"] == digest:
@@ -263,11 +483,16 @@ def main() -> int:
             "sha256": digest,
             "rev": rev,
             "asset": asset_name(dest),
+            **metadata,
         }
         if added:
             manual_entry["added"] = added
         entries.append(manual_entry)
         seen.add(dest)
+
+    if not entries:
+        print("No valid PDFs or automatic-exam packs found; refusing to publish an empty catalog.")
+        return 1
 
     entries.sort(key=lambda item: str(item["dest"]))
     catalog = {"version": 1, "entries": entries}

@@ -4,9 +4,11 @@ The in-app store reads one fixed GitHub Release (tag `store`). Its
 `catalog.json` lists every content file with:
 
 - `dest` — where the file belongs inside the app, e.g.
-  `books/mathematics.pdf` (library), `books/study/summaries/…` (summaries),
-  `books/study/exams/…` (exams). The app files each download under exactly
-  this destination; placement is decided here, never guessed by the app.
+  `books/mathematics.pdf` (library), `books/study/summaries/…` or
+  `books/study/exams/…` (traditional PDF resources), or
+  `exams/09/chemistry-models.json` (automatic-exam model pack). The app stores
+  each file under exactly this destination; placement is decided here, never
+  guessed by the app.
 - `size`, `sha256` — verified by the app before a download is accepted.
 - `rev` — bumped automatically when a file's bytes change, so installed
   apps can offer an update.
@@ -14,20 +16,78 @@ The in-app store reads one fixed GitHub Release (tag `store`). Its
 ## Publishing (one command)
 
 Run the **Publish Store Content** workflow (Actions tab → Run workflow, or any
-push touching this folder). It collects all textbooks and study PDFs from
-their existing sources, rebuilds the catalog, uploads only new/changed files,
-and publishes `catalog.json` last. GitHub is the durable source of truth for
-content; external links are only a first-intake path.
+push touching this folder). It collects textbooks and study PDFs from their
+existing sources, validates linked automatic-exam packs, rebuilds the catalog,
+uploads new or changed files, and publishes `catalog.json` last. GitHub is
+the durable source of truth for content; external links are only a first-intake
+path.
 
-## Adding content
+## Adding traditional PDF content
 
 - **By link**: add an entry to `sources.json`:
   `{"dest": "books/study/summaries/13-…/04-….pdf", "url": "https://…"}`.
   The publisher downloads it, verifies it is a real PDF, and catalogues it.
 - **By hand** (e.g. a file attached in a work session): upload the PDF to the
   `store` release, then declare its placement in `manual-entries.json`:
-  `{"dest": "…", "size": 123, "sha256": "…"}`. The next publish verifies the
-  uploaded asset against the declaration and adds it to the catalog.
+  `{"dest": "books/study/exams/…pdf", "size": 123, "sha256": "…"}`. The next
+  publish verifies the uploaded asset against the declaration.
+
+## Adding automatic-exam model packs
+
+Automatic-exam packs are JSON, separate from traditional exam PDFs. They are
+stored at `exams/<two-digit-subject-number>/<ascii-slug>.json`; the supported
+subject numbers are the numbered books in `BookCatalog` (01–13). A pack enters
+the same size/SHA-256-verified catalog and is downloaded into the app's private
+content directory (maximum pack size: 10 MiB). The app validates each pack's
+schema and answer keys before installing it. Once downloaded, approved models
+remain available without an internet connection. The existing Quran model at
+`app/src/shared/assets/exams/quran_2026_models.json` stays bundled in the APK
+and is not replaced by a store pack.
+
+The pack schema is:
+
+- root `kind`: `shadowbooks_exam_models`, `schema_version`: `1`,
+  `subject_number`, `title`, and `models`;
+- each deliverable model has `review_status: "approved_for_app"`,
+  `app_delivery_status: "store_asset"`, an `id`, `title`, and `questions`;
+- each question must have `review_status: "approved_for_app"`, the supported
+  `type` (`true_false`, `multiple_choice`, or `written_response`), exact
+  question text/options, and the reviewed answer-key fields. A written
+  response must have an empty `options` list, a null or absent
+  `correct_option_number`, and no `correct_answer_text`; the app never
+  invents or auto-scores a text answer.
+- unapproved draft/future models are ignored; at least one approved model is
+  required in a published pack. The builder checks the pack schema and that
+  its subject number matches the `exams/<subject>/` destination before adding
+  it to the catalog. It also publishes `contentType`, `subjectNumber`,
+  `packTitle`, and approved `modelTitles` so the app can list a model by name
+  before download.
+
+- **By link**: add a `dest` ending in `.json` and a `url` to `sources.json`.
+  The publisher downloads and validates the JSON pack before publishing it.
+- **By hand**: upload the pack to the `store` release as the asset named
+  `f-<SHA-256 of the UTF-8 destination>.json`, then add its metadata and
+  checksum to `manual-entries.json`, for example:
+
+  ```json
+  {
+    "dest": "exams/09/chemistry-models.json",
+    "size": 12345,
+    "sha256": "<64-character SHA-256>",
+    "subjectNumber": 9,
+    "packTitle": "نماذج الاختبار الآلي للكيمياء",
+    "modelTitles": ["النموذج الأول"]
+  }
+  ```
+
+  For hand-uploaded packs the publisher verifies the declared size and hash
+  against the release. The app separately validates the JSON schema and
+  answer-key structure before showing questions.
+
+Adding a later model is additive: it appears in **الاختبارات → الاختبار الآلي**
+for its subject after download and remains available offline. Keep traditional
+PDF tests under `books/study/exams/`; the two content paths do not overwrite
+one another.
 
 Nothing here requires an app build: phones see new or revised files the next
 time they open the store.

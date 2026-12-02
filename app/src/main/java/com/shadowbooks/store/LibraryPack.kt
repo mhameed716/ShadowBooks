@@ -9,6 +9,7 @@ import android.provider.MediaStore
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.shadowbooks.data.ExamModelRepository
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.File
@@ -36,6 +37,7 @@ object PackImportRequest {
  * "Send my downloaded files": everything the store filed under the content
  * root is packed into ONE zip (dest paths preserved, PDFs stored uncompressed)
  * plus a manifest carrying each file's destination, size, SHA-256 and revision.
+ * This includes supported automatic-exam JSON packs as well as the usual PDFs.
  * A friend imports the pack in the store: every file is hash-verified and
  * filed at exactly its catalog destination, so it shows up in the library,
  * summaries and exams as if downloaded — and the rest can be topped up from
@@ -195,7 +197,10 @@ object LibraryPack {
                         val dest = item.optString("dest")
                         val size = item.optLong("size", -1L)
                         val sha = item.optString("sha256")
-                        if (isValidDest(dest) && size > 0 && sha.length == 64) {
+                        if (isValidDest(dest) && size > 0 && sha.length == 64 &&
+                            (!StoreContent.isExamModelDest(dest) ||
+                                size <= ExamModelRepository.MAX_DOWNLOAD_PACK_BYTES.toLong())
+                        ) {
                             add(PackFile(dest, size, sha, item.optInt("rev", 1)))
                         }
                     }
@@ -212,7 +217,8 @@ object LibraryPack {
                 for (packFile in packFiles) {
                     val target = StoreContent.localFile(context, packFile.dest)
                     val alreadyGood = target.isFile && target.length() == packFile.size &&
-                        sha256Hex(target) == packFile.sha256
+                        sha256Hex(target) == packFile.sha256 &&
+                        isValidExamModelPack(packFile.dest, target)
                     if (alreadyGood) {
                         StoreContent.markInstalled(
                             context,
@@ -238,13 +244,22 @@ object LibraryPack {
                             while (true) {
                                 val count = entryInput.read(buffer)
                                 if (count < 0) break
+                                val nextSize = bytes + count
+                                if (nextSize > packFile.size ||
+                                    (StoreContent.isExamModelDest(packFile.dest) &&
+                                        nextSize > ExamModelRepository.MAX_DOWNLOAD_PACK_BYTES)
+                                ) {
+                                    break
+                                }
                                 output.write(buffer, 0, count)
                                 digest.update(buffer, 0, count)
-                                bytes += count
+                                bytes = nextSize
                             }
                         }
                     }
-                    if (bytes != packFile.size || digest.digest().toHex() != packFile.sha256) {
+                    val digestMatches = bytes == packFile.size && digest.digest().toHex() == packFile.sha256
+                    val contentIsValid = digestMatches && isValidExamModelPack(packFile.dest, partial)
+                    if (!contentIsValid) {
                         partial.delete()
                         failed++
                     } else {
@@ -269,9 +284,18 @@ object LibraryPack {
         }
     }
 
-    private fun isValidDest(dest: String): Boolean =
-        dest.startsWith("books/") && dest.endsWith(".pdf") &&
-            !dest.contains("..") && !dest.contains('\\') && !dest.startsWith("/")
+    private fun isValidDest(dest: String): Boolean = StoreContent.isSupportedDest(dest)
+
+    private fun isValidExamModelPack(dest: String, file: File): Boolean {
+        if (!StoreContent.isExamModelDest(dest)) return true
+        return runCatching {
+            val subjectNumber = checkNotNull(StoreContent.examModelSubjectNumber(dest))
+            ExamModelRepository.parseDownloadedModelPack(
+                file.readText(Charsets.UTF_8),
+                expectedSubjectNumber = subjectNumber,
+            )
+        }.isSuccess
+    }
 
     private fun sha256Hex(file: File): String {
         val digest = MessageDigest.getInstance("SHA-256")

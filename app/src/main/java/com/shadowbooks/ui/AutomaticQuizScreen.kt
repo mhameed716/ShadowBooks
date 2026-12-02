@@ -30,9 +30,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -52,6 +54,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -61,7 +64,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shadowbooks.R
 import com.shadowbooks.data.Book
+import com.shadowbooks.data.ExamModel
+import com.shadowbooks.data.ExamModelRepository
+import com.shadowbooks.data.ExamQuestion
+import com.shadowbooks.store.StoreContent
+import com.shadowbooks.store.StoreEntry
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 private val QuizBackground = Color(0xFFF5F7FA)
 private val QuizInk = Color(0xFF1C2633)
@@ -74,54 +84,156 @@ private val QuizFont = FontFamily(
     Font(R.font.tajawal_extrabold, FontWeight.ExtraBold),
 )
 
-/** Temporary, visibly labeled data for previewing the quiz flow before the Quran PDF is reviewed. */
-private data class PreviewQuestion(
-    val text: String,
-    val options: List<String>,
-    val correctIndex: Int,
-    val lessonPlaceholder: String,
-)
-
-private val PreviewQuestions = listOf(
-    PreviewQuestion(
-        text = "سورة الفاتحة هي أطول سورة في القرآن الكريم.",
-        options = listOf("صح", "خطأ"),
-        correctIndex = 1,
-        lessonPlaceholder = "يُحدَّد اسم الدرس بعد مراجعة ملف القرآن",
-    ),
-    PreviewQuestion(
-        text = "كم عدد سور القرآن الكريم؟",
-        options = listOf("112", "113", "114", "115"),
-        correctIndex = 2,
-        lessonPlaceholder = "يُحدَّد اسم الدرس بعد مراجعة ملف القرآن",
-    ),
-)
-
-private data class PreviewModel(
-    val title: String,
-    val durationSeconds: Int,
-    val questions: List<PreviewQuestion>,
-)
-
-// Both entries are deliberately sample-only; the second demonstrates a different question count.
-private val PreviewModels = listOf(
-    PreviewModel("نموذج معاينة ١", 5 * 60, PreviewQuestions),
-    PreviewModel("نموذج معاينة ٢", 3 * 60, PreviewQuestions.take(1)),
-)
-
 private enum class QuizStage { Models, Questions, Results }
 
 @Composable
 fun AutomaticQuizScreen(
     book: Book,
     onBack: () -> Unit,
+    onOpenStore: () -> Unit,
+) {
+    val context = LocalContext.current.applicationContext
+    val installedVersion = StoreContent.installedVersion
+    var models by remember(book.number) { mutableStateOf<List<ExamModel>?>(null) }
+    var loadFailed by remember(book.number) { mutableStateOf(false) }
+    var catalog by remember(book.number) { mutableStateOf(StoreContent.cachedCatalog(context)) }
+    val downloadedEntries = remember(installedVersion) {
+        StoreContent.downloadedEntries(context)
+    }
+    val downloadablePacks = remember(catalog, downloadedEntries, installedVersion, book.number) {
+        (catalog + downloadedEntries)
+            .distinctBy(StoreEntry::dest)
+            .filter { entry ->
+                entry.isExamModel && entry.examSubjectNumber == book.number &&
+                    !StoreContent.isInstalled(context, entry)
+            }
+    }
+
+    LaunchedEffect(book.number) {
+        StoreContent.refreshCatalog(context).onSuccess { catalog = it }
+    }
+
+    LaunchedEffect(book.number, installedVersion, context) {
+        val loaded = withContext(Dispatchers.IO) {
+            val found = mutableListOf<ExamModel>()
+            var failed = false
+            if (book.number == 1) {
+                runCatching { ExamModelRepository.loadApprovedModels(context) }
+                    .onSuccess { found.addAll(it) }
+                    .onFailure { failed = true }
+            }
+            StoreContent.downloadedEntries(context)
+                .filter { it.isExamModel && it.examSubjectNumber == book.number }
+                .forEach { entry ->
+                    val file = StoreContent.localFile(context, entry.dest)
+                    runCatching {
+                        ExamModelRepository.parseDownloadedModelPack(
+                            file.readText(Charsets.UTF_8),
+                            expectedSubjectNumber = book.number,
+                        )
+                    }.onSuccess { pack ->
+                        found += pack.models.map { model ->
+                            model.copy(id = "${entry.dest}:${model.id}")
+                        }
+                    }.onFailure { failed = true }
+                }
+            found to failed
+        }
+        models = loaded.first
+        loadFailed = loaded.second
+    }
+
+    when {
+        models == null -> QuizStatusScreen(
+            title = "الاختبار الآلي",
+            message = "جارٍ تحميل النماذج المعتمدة…",
+            loading = true,
+            onBack = onBack,
+        )
+        models.isNullOrEmpty() -> QuizStatusScreen(
+            title = "الاختبار الآلي",
+            message = when {
+                loadFailed -> "تعذّر تحميل أحد ملفات النماذج. أعد تنزيله من المتجر أو حاول لاحقًا."
+                downloadablePacks.isNotEmpty() -> "توجد نماذج لهذه المادة في المتجر. نزّلها لتعمل هنا دون إنترنت."
+                else -> "لا توجد نماذج منزّلة لهذه المادة حتى الآن. يمكنك فتح متجر الاختبارات للبحث عن النماذج المعتمدة."
+            },
+            loading = false,
+            onBack = onBack,
+            onOpenStore = onOpenStore,
+        )
+        else -> ExamQuizContent(
+            book = book,
+            models = checkNotNull(models),
+            downloadablePacks = downloadablePacks,
+            onBack = onBack,
+            onOpenStore = onOpenStore,
+        )
+    }
+}
+
+@Composable
+private fun QuizStatusScreen(
+    title: String,
+    message: String,
+    loading: Boolean,
+    onBack: () -> Unit,
+    onOpenStore: (() -> Unit)? = null,
+) {
+    Column(Modifier.fillMaxSize().background(QuizBackground)) {
+        QuizTopBar(title = title, onBack = onBack)
+        Column(
+            modifier = Modifier.fillMaxSize().padding(28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            if (loading) {
+                CircularProgressIndicator(color = QuizTeal)
+                Spacer(Modifier.height(18.dp))
+            }
+            Text(
+                text = message,
+                color = QuizInk,
+                fontFamily = QuizFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 17.sp,
+                textAlign = TextAlign.Center,
+                lineHeight = 27.sp,
+            )
+            if (!loading && onOpenStore != null) {
+                Spacer(Modifier.height(14.dp))
+                TextButton(onClick = onOpenStore) {
+                    Text("فتح متجر الاختبارات", color = QuizTeal, fontFamily = QuizFont, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExamQuizContent(
+    book: Book,
+    models: List<ExamModel>,
+    downloadablePacks: List<StoreEntry>,
+    onBack: () -> Unit,
+    onOpenStore: () -> Unit,
 ) {
     var stage by remember { mutableStateOf(QuizStage.Models) }
     var selectedModelIndex by rememberSaveable { mutableIntStateOf(0) }
-    var questionIndex by remember { mutableIntStateOf(0) }
-    var secondsRemaining by remember { mutableIntStateOf(5 * 60) }
-    val answers = remember { mutableStateListOf<Int?>() }
-    val selectedModel = PreviewModels[selectedModelIndex]
+    val selectedModel = models.getOrElse(selectedModelIndex) { models.first() }
+    var questionIndex by rememberSaveable(selectedModel.id) { mutableIntStateOf(0) }
+    var secondsRemaining by remember(selectedModel.id) {
+        mutableIntStateOf(selectedModel.durationSeconds ?: 0)
+    }
+    val answers = remember(selectedModel.id) {
+        mutableStateListOf<Int?>().apply {
+            repeat(selectedModel.questions.size) { add(null) }
+        }
+    }
+    val writtenResponses = remember(selectedModel.id) {
+        mutableStateListOf<String>().apply {
+            repeat(selectedModel.questions.size) { add("") }
+        }
+    }
     val questions = selectedModel.questions
 
     fun goBack() {
@@ -133,8 +245,8 @@ fun AutomaticQuizScreen(
 
     BackHandler(onBack = ::goBack)
 
-    LaunchedEffect(stage, secondsRemaining) {
-        if (stage != QuizStage.Questions) return@LaunchedEffect
+    LaunchedEffect(stage, secondsRemaining, selectedModel.id) {
+        if (selectedModel.durationSeconds == null || stage != QuizStage.Questions) return@LaunchedEffect
         if (secondsRemaining <= 0) {
             stage = QuizStage.Results
         } else {
@@ -143,18 +255,19 @@ fun AutomaticQuizScreen(
         }
     }
 
+    val scoredQuestionCount = questions.count { it.correctOptionIndex != null }
     val correctCount = questions.indices.count { index ->
-        answers.getOrNull(index) == questions[index].correctIndex
+        val correctIndex = questions[index].correctOptionIndex
+        correctIndex != null && answers.getOrNull(index) == correctIndex
     }
     val wrongCount = questions.indices.count { index ->
+        val correctIndex = questions[index].correctOptionIndex
         val answer = answers.getOrNull(index)
-        answer != null && answer != questions[index].correctIndex
+        correctIndex != null && answer != null && answer != correctIndex
     }
-    val unansweredCount = questions.size - correctCount - wrongCount
+    val unansweredCount = scoredQuestionCount - correctCount - wrongCount
 
-    Column(
-        modifier = Modifier.fillMaxSize().background(QuizBackground),
-    ) {
+    Column(modifier = Modifier.fillMaxSize().background(QuizBackground)) {
         QuizTopBar(
             title = when (stage) {
                 QuizStage.Models -> "الاختبار الآلي"
@@ -167,25 +280,31 @@ fun AutomaticQuizScreen(
         when (stage) {
             QuizStage.Models -> ModelPicker(
                 bookTitle = book.title,
-                models = PreviewModels,
+                models = models,
+                downloadablePacks = downloadablePacks,
                 selectedModelIndex = selectedModelIndex,
                 onModelSelect = { selectedModelIndex = it },
+                onOpenStore = onOpenStore,
                 onStart = {
                     questionIndex = 0
-                    secondsRemaining = selectedModel.durationSeconds
-                    answers.clear()
-                    repeat(selectedModel.questions.size) { answers.add(null) }
+                    secondsRemaining = selectedModel.durationSeconds ?: 0
+                    answers.indices.forEach { answers[it] = null }
+                    writtenResponses.indices.forEach { writtenResponses[it] = "" }
                     stage = QuizStage.Questions
                 },
             )
             QuizStage.Questions -> QuestionPage(
                 question = questions[questionIndex],
-                questionNumber = questionIndex + 1,
+                questionNumber = questions[questionIndex].number,
                 questionCount = questions.size,
-                secondsRemaining = secondsRemaining,
+                secondsRemaining = selectedModel.durationSeconds?.let { secondsRemaining },
                 selectedAnswer = answers[questionIndex],
+                writtenResponse = writtenResponses[questionIndex],
                 onSelect = { selected ->
                     if (answers[questionIndex] == null) answers[questionIndex] = selected
+                },
+                onWrittenResponseChange = { response ->
+                    writtenResponses[questionIndex] = response
                 },
                 onFinish = { stage = QuizStage.Results },
                 onNext = {
@@ -197,15 +316,19 @@ fun AutomaticQuizScreen(
                 },
             )
             QuizStage.Results -> ResultsPage(
+                model = selectedModel,
+                referenceBookTitle = book.title,
                 questions = questions,
                 answers = answers,
+                writtenResponses = writtenResponses,
                 correctCount = correctCount,
                 wrongCount = wrongCount,
                 unansweredCount = unansweredCount,
                 onRetry = {
                     questionIndex = 0
-                    secondsRemaining = selectedModel.durationSeconds
+                    secondsRemaining = selectedModel.durationSeconds ?: 0
                     answers.indices.forEach { answers[it] = null }
+                    writtenResponses.indices.forEach { writtenResponses[it] = "" }
                     stage = QuizStage.Questions
                 },
                 onBackToBook = onBack,
@@ -248,9 +371,11 @@ private fun QuizTopBar(
 @Composable
 private fun ModelPicker(
     bookTitle: String,
-    models: List<PreviewModel>,
+    models: List<ExamModel>,
+    downloadablePacks: List<StoreEntry>,
     selectedModelIndex: Int,
     onModelSelect: (Int) -> Unit,
+    onOpenStore: () -> Unit,
     onStart: () -> Unit,
 ) {
     Column(
@@ -259,7 +384,6 @@ private fun ModelPicker(
             .padding(horizontal = 20.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        PreviewNotice()
         Text(
             text = "نماذج $bookTitle",
             color = QuizInk,
@@ -270,6 +394,8 @@ private fun ModelPicker(
         models.forEachIndexed { index, model ->
             val selected = index == selectedModelIndex
             val shape = RoundedCornerShape(22.dp)
+            val scoredCount = model.questions.count { it.correctOptionIndex != null }
+            val writtenCount = model.questions.size - scoredCount
             Card(
                 modifier = Modifier.fillMaxWidth()
                     .clickable(role = Role.Button, onClick = { onModelSelect(index) })
@@ -309,11 +435,15 @@ private fun ModelPicker(
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         QuizInfoChip("${model.questions.size} سؤال")
-                        QuizInfoChip("المدة ${formatQuizTime(model.durationSeconds)}")
+                        model.durationSeconds?.let { QuizInfoChip("المدة ${formatQuizTime(it)}") }
                     }
                     if (selected) {
                         Text(
-                            text = "يدعم صح/خطأ والاختيار من أربعة بدائل، مع إظهار التصحيح فورًا.",
+                            text = if (writtenCount > 0) {
+                                "$scoredCount سؤالًا يصححها التطبيق آليًا، وسؤال كتابي لا يتضمن مفتاحه إجابة نصية."
+                            } else {
+                                "تظهر الإجابة الصحيحة بعد اختيارك للإجابة."
+                            },
                             color = QuizMuted,
                             fontFamily = QuizFont,
                             fontSize = 14.sp,
@@ -323,13 +453,51 @@ private fun ModelPicker(
                 }
             }
         }
-        Text(
-            text = "النموذجان والأسئلة هنا للمعاينة فقط، وليسا من نماذجك الأصلية. سيُستبدل المحتوى بعد استلام ملف القرآن ومراجعته.",
-            color = QuizMuted,
-            fontFamily = QuizFont,
-            fontSize = 13.sp,
-            lineHeight = 20.sp,
-        )
+        if (downloadablePacks.isNotEmpty()) {
+            Text(
+                "نماذج أخرى متاحة في المتجر",
+                color = QuizInk,
+                fontFamily = QuizFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 17.sp,
+            )
+            downloadablePacks.forEach { pack ->
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                ) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(15.dp),
+                        verticalArrangement = Arrangement.spacedBy(7.dp),
+                    ) {
+                        Text(
+                            pack.packTitle.ifBlank { pack.fileName.removeSuffix(".json").replace('-', ' ') },
+                            color = QuizInk,
+                            fontFamily = QuizFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp,
+                        )
+                        if (pack.modelTitles.isNotEmpty()) {
+                            Text(
+                                pack.modelTitles.joinToString("، "),
+                                color = QuizMuted,
+                                fontFamily = QuizFont,
+                                fontSize = 13.sp,
+                                lineHeight = 20.sp,
+                            )
+                        }
+                        TextButton(onClick = onOpenStore) {
+                            Text("تنزيل من متجر الاختبارات", color = QuizTeal, fontFamily = QuizFont, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        } else {
+            TextButton(onClick = onOpenStore) {
+                Text("استعراض متجر الاختبارات", color = QuizTeal, fontFamily = QuizFont, fontWeight = FontWeight.Bold)
+            }
+        }
         Spacer(Modifier.weight(1f, fill = false))
         Button(
             onClick = onStart,
@@ -338,7 +506,7 @@ private fun ModelPicker(
             colors = ButtonDefaults.buttonColors(containerColor = QuizTeal),
             contentPadding = PaddingValues(horizontal = 18.dp),
         ) {
-            Text("ابدأ نموذج المعاينة المحدد", fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+            Text("ابدأ النموذج المحدد", fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 17.sp)
         }
     }
 }
@@ -358,45 +526,29 @@ private fun QuizInfoChip(text: String) {
 }
 
 @Composable
-private fun PreviewNotice() {
-    Row(
-        modifier = Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(Color(0xFFFFF4D8))
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = "معاينة مؤقتة — لا تمثل محتوى النماذج الأصلية",
-            color = Color(0xFF795315),
-            fontFamily = QuizFont,
-            fontWeight = FontWeight.Bold,
-            fontSize = 12.sp,
-            lineHeight = 18.sp,
-        )
-    }
-}
-
-@Composable
 private fun QuestionPage(
-    question: PreviewQuestion,
+    question: ExamQuestion,
     questionNumber: Int,
     questionCount: Int,
-    secondsRemaining: Int,
+    secondsRemaining: Int?,
     selectedAnswer: Int?,
+    writtenResponse: String,
     onSelect: (Int) -> Unit,
+    onWrittenResponseChange: (String) -> Unit,
     onFinish: () -> Unit,
     onNext: () -> Unit,
 ) {
+    val correctIndex = question.correctOptionIndex
+    val isWritten = correctIndex == null
     val answered = selectedAnswer != null
-    val selectedIsCorrect = selectedAnswer == question.correctIndex
+    val selectedIsCorrect = correctIndex != null && selectedAnswer == correctIndex
+
     Column(
         modifier = Modifier.fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(13.dp),
     ) {
-        PreviewNotice()
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -409,15 +561,17 @@ private fun QuestionPage(
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
             )
-            Row(
-                modifier = Modifier.clip(RoundedCornerShape(50))
-                    .background(Color.White)
-                    .padding(horizontal = 11.dp, vertical = 7.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(Icons.Filled.Timer, contentDescription = null, tint = QuizTeal, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(formatQuizTime(secondsRemaining), color = QuizInk, fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            if (secondsRemaining != null) {
+                Row(
+                    modifier = Modifier.clip(RoundedCornerShape(50))
+                        .background(Color.White)
+                        .padding(horizontal = 11.dp, vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Filled.Timer, contentDescription = null, tint = QuizTeal, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(formatQuizTime(secondsRemaining), color = QuizInk, fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                }
             }
         }
         LinearProgressIndicator(
@@ -436,34 +590,51 @@ private fun QuestionPage(
             lineHeight = 34.sp,
             textAlign = TextAlign.Center,
         )
-        question.options.forEachIndexed { index, option ->
-            QuizAnswerOption(
-                text = option,
-                isCorrectOption = answered && index == question.correctIndex,
-                isWrongSelection = answered && index == selectedAnswer && !selectedIsCorrect,
-                enabled = !answered,
-                onClick = { onSelect(index) },
-            )
-        }
-        if (answered) {
+        if (isWritten) {
             Text(
-                text = if (selectedIsCorrect) {
-                    "إجابتك صحيحة"
-                } else {
-                    "إجابتك غير صحيحة — الإجابة الصحيحة: ${question.options[question.correctIndex]}"
-                },
-                color = if (selectedIsCorrect) QuizGreen else QuizRed,
+                text = "إجابة كتابية — لا يتضمن مفتاح النموذج إجابة نصية لتصحيح هذا السؤال آليًا.",
+                color = QuizMuted,
                 fontFamily = QuizFont,
-                fontWeight = FontWeight.Bold,
-                fontSize = 15.sp,
-                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                textAlign = TextAlign.Center,
+                fontSize = 14.sp,
+                lineHeight = 22.sp,
             )
+            OutlinedTextField(
+                value = writtenResponse,
+                onValueChange = onWrittenResponseChange,
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 4,
+                label = { Text("اكتب إجابتك للمراجعة الذاتية", fontFamily = QuizFont) },
+            )
+        } else {
+            question.options.forEachIndexed { index, option ->
+                QuizAnswerOption(
+                    text = option,
+                    isCorrectOption = answered && index == correctIndex,
+                    isWrongSelection = answered && index == selectedAnswer && !selectedIsCorrect,
+                    enabled = !answered,
+                    onClick = { onSelect(index) },
+                )
+            }
+            if (answered) {
+                Text(
+                    text = if (selectedIsCorrect) {
+                        "إجابتك صحيحة"
+                    } else {
+                        "إجابتك غير صحيحة — الإجابة الصحيحة: ${question.options[checkNotNull(correctIndex)]}"
+                    },
+                    color = if (selectedIsCorrect) QuizGreen else QuizRed,
+                    fontFamily = QuizFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
         Spacer(Modifier.height(2.dp))
         Button(
             onClick = onNext,
-            enabled = answered,
+            enabled = isWritten || answered,
             modifier = Modifier.fillMaxWidth().height(52.dp),
             shape = RoundedCornerShape(17.dp),
             colors = ButtonDefaults.buttonColors(containerColor = QuizTeal, disabledContainerColor = Color(0xFFBBC4CA)),
@@ -512,7 +683,13 @@ private fun QuizAnswerOption(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(text, color = if (isCorrectOption || isWrongSelection) accent else QuizInk, fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            Text(
+                text,
+                color = if (isCorrectOption || isWrongSelection) accent else QuizInk,
+                fontFamily = QuizFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp,
+            )
             when {
                 isWrongSelection -> Icon(Icons.Filled.Close, contentDescription = "إجابة خاطئة", tint = QuizRed)
                 isCorrectOption -> Icon(Icons.Filled.CheckCircle, contentDescription = "الإجابة الصحيحة", tint = QuizGreen)
@@ -524,19 +701,26 @@ private fun QuizAnswerOption(
 
 @Composable
 private fun ResultsPage(
-    questions: List<PreviewQuestion>,
+    model: ExamModel,
+    referenceBookTitle: String,
+    questions: List<ExamQuestion>,
     answers: List<Int?>,
+    writtenResponses: List<String>,
     correctCount: Int,
     wrongCount: Int,
     unansweredCount: Int,
     onRetry: () -> Unit,
     onBackToBook: () -> Unit,
 ) {
-    val total = questions.size.coerceAtLeast(1)
+    val autoScoredQuestions = questions.filter { it.correctOptionIndex != null }
+    val total = autoScoredQuestions.size.coerceAtLeast(1)
     val scorePercent = (correctCount * 100) / total
     val reviewIndices = questions.indices.filter { index ->
-        answers[index] == null || answers[index] != questions[index].correctIndex
+        val correctIndex = questions[index].correctOptionIndex
+        correctIndex != null && answers.getOrNull(index) != correctIndex
     }
+    val writtenIndices = questions.indices.filter { questions[it].correctOptionIndex == null }
+
     Column(
         modifier = Modifier.fillMaxSize()
             .verticalScroll(rememberScrollState())
@@ -544,8 +728,8 @@ private fun ResultsPage(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(13.dp),
     ) {
-        PreviewNotice()
-        Text("نتيجة نموذج المعاينة", color = QuizInk, fontFamily = QuizFont, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+        Text(model.title, color = QuizInk, fontFamily = QuizFont, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+        Text("نتيجة التصحيح الآلي من ${autoScoredQuestions.size} سؤالًا", color = QuizMuted, fontFamily = QuizFont, fontSize = 13.sp)
         ResultDonut(
             correct = correctCount,
             wrong = wrongCount,
@@ -558,8 +742,45 @@ private fun ResultsPage(
             ResultCountCard("خطأ", wrongCount, QuizRed, Modifier.weight(1f))
             ResultCountCard("بلا إجابة", unansweredCount, QuizMuted, Modifier.weight(1f))
         }
+        writtenIndices.forEach { index ->
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(15.dp),
+                    verticalArrangement = Arrangement.spacedBy(7.dp),
+                ) {
+                    Text(
+                        "السؤال الكتابي ${questions[index].number}",
+                        color = QuizTeal,
+                        fontFamily = QuizFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                    )
+                    Text(
+                        if (writtenResponses.getOrNull(index).orEmpty().isBlank()) {
+                            "لم تُكتب إجابة في هذه المحاولة."
+                        } else {
+                            "كتبت إجابة للمراجعة الذاتية؛ لم تُصحح آليًا."
+                        },
+                        color = QuizMuted,
+                        fontFamily = QuizFont,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
+                    )
+                    Text(
+                        "لم يرد نص إجابة لهذا السؤال في مفتاح النموذج.",
+                        color = QuizMuted,
+                        fontFamily = QuizFont,
+                        fontSize = 12.sp,
+                    )
+                }
+            }
+        }
         Text(
-            text = "ما يحتاج إلى مذاكرة أكثر",
+            text = "ما يحتاج إلى مراجعة",
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             color = QuizInk,
             fontFamily = QuizFont,
@@ -574,18 +795,20 @@ private fun ResultsPage(
                 colors = CardDefaults.cardColors(containerColor = Color.White),
             ) {
                 Text(
-                    "لا توجد إجابات خاطئة في هذه المحاولة التجريبية.",
+                    "لا توجد إجابات خاطئة أو متروكة ضمن الأسئلة ذات المفتاح الآلي.",
                     modifier = Modifier.padding(15.dp),
                     color = QuizGreen,
                     fontFamily = QuizFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
+                    lineHeight = 21.sp,
                 )
             }
         } else {
             reviewIndices.forEach { index ->
                 val question = questions[index]
-                val answer = answers[index]
+                val answer = answers.getOrNull(index)
+                val correctIndex = checkNotNull(question.correctOptionIndex)
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(17.dp),
@@ -596,14 +819,7 @@ private fun ResultsPage(
                         verticalArrangement = Arrangement.spacedBy(7.dp),
                     ) {
                         Text(
-                            question.lessonPlaceholder,
-                            color = QuizTeal,
-                            fontFamily = QuizFont,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp,
-                        )
-                        Text(
-                            "السؤال ${index + 1}: ${question.text}",
+                            "السؤال ${question.number}: ${question.text}",
                             color = QuizInk,
                             fontFamily = QuizFont,
                             fontWeight = FontWeight.Bold,
@@ -617,19 +833,18 @@ private fun ResultsPage(
                             fontSize = 13.sp,
                         )
                         Text(
-                            "الإجابة الصحيحة: ${question.options[question.correctIndex]}",
+                            "الإجابة الصحيحة: ${question.options[correctIndex]}",
                             color = QuizGreen,
                             fontFamily = QuizFont,
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp,
                         )
-                        Text(
-                            "يُضاف شرح الدرس بعد مراجعة ملف القرآن والنموذج الأصلي.",
-                            color = QuizMuted,
-                            fontFamily = QuizFont,
-                            fontSize = 12.sp,
-                            lineHeight = 18.sp,
-                        )
+                        question.explanation?.let { explanation ->
+                            Text(explanation, color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp, lineHeight = 18.sp)
+                        }
+                        question.bookPageForExplanation?.let { page ->
+                            Text("المرجع: $referenceBookTitle، صفحة $page", color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp)
+                        }
                     }
                 }
             }
@@ -640,7 +855,7 @@ private fun ResultsPage(
                 modifier = Modifier.weight(1f).height(50.dp),
                 shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = QuizTeal),
-            ) { Text("إعادة المعاينة", fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 14.sp) }
+            ) { Text("إعادة النموذج", fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 14.sp) }
             TextButton(onClick = onBackToBook, modifier = Modifier.weight(1f).height(50.dp)) {
                 Text("العودة للكتاب", color = QuizInk, fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 14.sp)
             }

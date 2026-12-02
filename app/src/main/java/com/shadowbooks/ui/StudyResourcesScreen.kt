@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -96,10 +97,12 @@ fun StudyResourcesScreen(
     onTimetable: () -> Unit,
     onDevicePdfs: () -> Unit,
     onOpenStore: () -> Unit,
+    onOpenAutomaticQuiz: (Int) -> Unit,
     onOpen: (BookVolume) -> Unit,
 ) {
     val context = LocalContext.current
     var showSettings by remember { mutableStateOf(false) }
+    var showAutomaticQuizSubjectPicker by remember { mutableStateOf(false) }
     // Study files now arrive through the store; lists merge packaged assets
     // (trial sample only) with everything downloaded into the content folder.
     val installedVersion = StoreContent.installedVersion
@@ -261,7 +264,7 @@ fun StudyResourcesScreen(
             } else {
                 displayedSubjects.sumOf { it.files.size }
             }
-            if (count == 0) {
+            if (count == 0 && kind != StudyMaterialKind.Exam) {
                 Card(
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
                         .clickable(role = Role.Button, onClick = onOpenStore),
@@ -293,6 +296,27 @@ fun StudyResourcesScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(top = 3.dp, bottom = 16.dp),
             ) {
+                if (kind == StudyMaterialKind.Exam) {
+                    if (bookNumberFilter != null) {
+                        item(key = "automatic-quiz-$bookNumberFilter") {
+                            AutomaticQuizShortcutCard(
+                                detail = if (bookNumberFilter == 1) {
+                                    "النموذج الأول داخل التطبيق"
+                                } else {
+                                    "نماذج معتمدة تُنزّل من المتجر"
+                                },
+                                onClick = { onOpenAutomaticQuiz(bookNumberFilter) },
+                            )
+                        }
+                    } else {
+                        item(key = "automatic-quiz-subject-picker") {
+                            AutomaticQuizShortcutCard(
+                                detail = "اختر المادة لبدء الاختبار",
+                                onClick = { showAutomaticQuizSubjectPicker = true },
+                            )
+                        }
+                    }
+                }
                 if (bookNumberFilter != null) {
                     val categoryTitle = displayedSubjects.firstOrNull()?.title.orEmpty()
                     val files = displayedSubjects.flatMap(StudyResourceCategory::files)
@@ -340,6 +364,43 @@ fun StudyResourcesScreen(
         )
     }
 
+    if (showAutomaticQuizSubjectPicker) {
+        AlertDialog(
+            onDismissRequest = { showAutomaticQuizSubjectPicker = false },
+            containerColor = Color(0xFF13233A),
+            title = {
+                Text("اختر مادة الاختبار الآلي", color = Color.White, fontFamily = StudyFont, fontWeight = FontWeight.Bold)
+            },
+            text = {
+                Column(
+                    Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                ) {
+                    BookCatalog.books.forEach { book ->
+                        TextButton(onClick = {
+                            showAutomaticQuizSubjectPicker = false
+                            onOpenAutomaticQuiz(book.number)
+                        }) {
+                            Text(
+                                book.title,
+                                modifier = Modifier.fillMaxWidth(),
+                                color = Color.White,
+                                fontFamily = StudyFont,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 15.sp,
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showAutomaticQuizSubjectPicker = false }) {
+                    Text("إغلاق", color = StudyCyan, fontFamily = StudyFont)
+                }
+            },
+        )
+    }
+
     if (choosingGoldenUnits) {
         AlertDialog(
             onDismissRequest = { onChoosingGoldenUnitsChange(false) },
@@ -359,6 +420,52 @@ fun StudyResourcesScreen(
 
     if (showSettings) {
         SettingsSheet(onDismiss = { showSettings = false })
+    }
+}
+
+@Composable
+private fun AutomaticQuizShortcutCard(
+    detail: String,
+    onClick: () -> Unit,
+) {
+    val shape = RoundedCornerShape(12.dp)
+    Column(
+        Modifier.fillMaxWidth()
+            .clip(shape)
+            .background(StudyCard)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(5.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Box(
+            Modifier.fillMaxWidth().aspectRatio(0.72f)
+                .clip(RoundedCornerShape(8.dp))
+                .background(Color(0xFF123E59)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(Icons.Filled.Bolt, contentDescription = null, tint = StudyCyan, modifier = Modifier.size(25.dp))
+                Text(
+                    "الاختبار الآلي",
+                    color = Color.White,
+                    fontFamily = StudyFont,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 11.sp,
+                    lineHeight = 14.sp,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                )
+            }
+        }
+        Text(
+            detail,
+            color = StudyCyan,
+            fontFamily = StudyFont,
+            fontSize = 8.sp,
+            lineHeight = 11.sp,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
