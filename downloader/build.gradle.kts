@@ -10,8 +10,8 @@ android {
         applicationId = "com.shadowbooks.downloader"
         minSdk = 24
         targetSdk = 35
-        versionCode = 8
-        versionName = "1.0"
+        versionCode = 9
+        versionName = "1.1"
     }
 
     signingConfigs {
@@ -48,4 +48,6 @@ android {
 
 dependencies {
     implementation("androidx.core:core:1.15.0")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }

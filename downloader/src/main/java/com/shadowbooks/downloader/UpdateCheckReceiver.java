@@ -19,11 +19,11 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 
 /**
- * The downloader quietly compares the phone's installed ShadowBooks with
- * the Downloader-channel release twice a day. Only when a DIFFERENT version
- * has actually been published there (ordinary builds never touch that
- * channel) does it say so — once per release, never nagging twice about
- * the same one: «لقد توفر إصدار جديد من ShadowBooks، قم بالتحديث».
+ * The downloader quietly compares installed versionCodes with the stable
+ * release twice a day. Only when a strictly newer app or downloader build has
+ * been published there (ordinary builds never touch that channel) does it
+ * notify, without offering a downgrade; a self-update still pending after a tap
+ * is re-announced so a dismissed permission prompt cannot strand the user.
  *
  * The first check happens 30 minutes after the watch is armed (not half a
  * day later), and re-opening the downloader NEVER pushes the alarm back:
@@ -32,7 +32,7 @@ import android.os.Build;
  */
 public final class UpdateCheckReceiver extends BroadcastReceiver {
     private static final String CHANNEL_ID = "sb_updates";
-    private static final int NOTIFICATION_ID = 41;
+    private static final int NOTIFICATION_ID = 42;
     private static final int REQUEST_CODE = 4101;
     private static final long FIRST_CHECK_DELAY_MS = 30L * 60L * 1000L;
     private static final long CHECK_INTERVAL_MS = 12L * 60L * 60L * 1000L;
@@ -73,16 +73,19 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
         }
     }
 
-    /** Immediate check on a background thread — used when the downloader opens. */
-    static void checkNowAsync(Context context) {
-        final Context app = context.getApplicationContext();
-        new Thread(() -> runCheck(app), "sb-update-check-open").start();
+    /** Synchronous full check (app update + downloader self-update), using one release snapshot. */
+    static void runCheck(Context context) {
+        try {
+            checkRelease(context, VersionCheck.fetchReleaseManifest());
+        } catch (Exception ignored) {
+            // Invalid or unreachable channel metadata is never treated as an update.
+        }
     }
 
-    /** Synchronous full check (app update + downloader self-update). */
-    static void runCheck(Context context) {
-        checkSelfUpdate(context);
-        checkAndNotify(context);
+    /** Share the activity's already-fetched release snapshot instead of hitting GitHub twice. */
+    static void checkRelease(Context context, VersionCheck.ReleaseManifest release) {
+        checkSelfUpdate(context, release);
+        checkAndNotify(context, release);
     }
 
     private static PendingIntent pendingIntent(Context context) {
@@ -104,17 +107,14 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
         }, "sb-update-check").start();
     }
 
-    private static void checkAndNotify(Context context) {
+    private static void checkAndNotify(Context context, VersionCheck.ReleaseManifest release) {
         try {
             PackageInfo installed = VersionCheck.installedMainApp(context);
-            if (installed == null) return; // Nothing installed: nothing to update.
-            String releaseDigest = VersionCheck.fetchReleaseDigest();
-            if (releaseDigest == null) return;
-            String installedDigest = VersionCheck.installedDigest(installed);
-            if (installedDigest == null
-                    || releaseDigest.equalsIgnoreCase(installedDigest)) {
-                return; // Already on the published version.
+            if (installed == null
+                    || VersionCheck.versionCode(installed) >= release.app.versionCode) {
+                return; // Nothing installed, or no safe forward update exists.
             }
+            String releaseDigest = release.app.sha256;
             SharedPreferences prefs = context.getSharedPreferences(
                     DownloadService.PREFS, Context.MODE_PRIVATE);
             if (releaseDigest.equalsIgnoreCase(
@@ -126,8 +126,7 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
                             != PackageManager.PERMISSION_GRANTED) {
                 return;
             }
-            String title = VersionCheck.fetchReleaseTitle();
-            notifyNewVersion(context, title);
+            notifyNewVersion(context, release.title);
             prefs.edit().putString(KEY_LAST_NOTIFIED, releaseDigest).apply();
         } catch (Exception ignored) {
             // A missed check is retried at the next scheduled tick.
@@ -139,14 +138,26 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
      * published on the same channel, the student hears about it once and
      * can update in one tap — so this manual install is the last one.
      */
-    private static void checkSelfUpdate(Context context) {
+    private static void checkSelfUpdate(Context context, VersionCheck.ReleaseManifest release) {
         try {
-            int published = VersionCheck.fetchDownloaderVersion();
+            int published = release.downloader.versionCode;
             int own = VersionCheck.ownVersionCode(context);
-            if (published <= 0 || own < 0 || published <= own) return;
+            if (published <= 0 || own < 0) return;
             SharedPreferences prefs = context.getSharedPreferences(
                     DownloadService.PREFS, Context.MODE_PRIVATE);
-            if (prefs.getInt("lastNotifiedDownloaderVersion", -1) >= published) return;
+            if (published <= own) {
+                prefs.edit().putBoolean("pendingSelfUpdate", false)
+                        .putInt("pendingSelfUpdateTargetVersion", 0).apply();
+                return;
+            }
+            String publishedIdentity = published + ":" + release.downloader.size + ":"
+                    + release.downloader.sha256;
+            boolean pending = prefs.getBoolean("pendingSelfUpdate", false);
+            boolean sameNotifiedBuild = publishedIdentity.equals(prefs.getString(
+                    "lastNotifiedDownloaderIdentity", ""));
+            long lastNotifiedAt = prefs.getLong("lastNotifiedDownloaderAt", 0);
+            if (sameNotifiedBuild && (!pending
+                    || System.currentTimeMillis() - lastNotifiedAt < CHECK_INTERVAL_MS)) return;
             if (Build.VERSION.SDK_INT >= 33
                     && context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
                             != PackageManager.PERMISSION_GRANTED) {
@@ -178,7 +189,8 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
             Bitmap icon = appIconBitmap(context, context.getPackageName());
             if (icon != null) builder.setLargeIcon(icon);
             manager.notify(43, builder.build());
-            prefs.edit().putInt("lastNotifiedDownloaderVersion", published).apply();
+            prefs.edit().putString("lastNotifiedDownloaderIdentity", publishedIdentity)
+                    .putLong("lastNotifiedDownloaderAt", System.currentTimeMillis()).apply();
         } catch (Exception ignored) {
             // Retried at the next scheduled tick.
         }
