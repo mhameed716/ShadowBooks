@@ -293,13 +293,24 @@ fun StudyResourcesScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(top = 3.dp, bottom = 16.dp),
             ) {
-                gridItems(displayedSubjects, key = { it.number }) { subject ->
-                    StudySubjectCard(subject.title, subject.number, kind, subject.files) {
-                        val files = subject.files
-                        when (files.size) {
-                            0 -> Unit
-                            1 -> openMaterial(files.single(), subject.title)
-                            else -> onChooserCategoryChange(subject.number)
+                if (bookNumberFilter != null) {
+                    val categoryTitle = displayedSubjects.firstOrNull()?.title.orEmpty()
+                    val files = displayedSubjects.flatMap(StudyResourceCategory::files)
+                        .distinctBy(StudyMaterialFile::assetPath)
+                    gridItems(files, key = StudyMaterialFile::assetPath) { file ->
+                        val fileCategory = BookCatalog.books.firstOrNull { it.number == file.bookNumber }?.title
+                            ?: if (file.bookNumber == StudyMaterialCatalog.GENERAL_ISLAMIC_NUMBER) "الإسلامية" else categoryTitle
+                        StudyFileCard(file) { openMaterial(file, fileCategory) }
+                    }
+                } else {
+                    gridItems(displayedSubjects, key = { it.number }) { subject ->
+                        StudySubjectCard(subject.title, subject.number, kind, subject.files) {
+                            val files = subject.files
+                            when (files.size) {
+                                0 -> Unit
+                                1 -> openMaterial(files.single(), subject.title)
+                                else -> onChooserCategoryChange(subject.number)
+                            }
                         }
                     }
                 }
