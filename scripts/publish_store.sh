@@ -2,12 +2,12 @@
 # Publish staged store content to the fixed GitHub Release tagged "store".
 #
 # Reads app/build/store-content/catalog.json (from build_store_catalog.py) and
-# the staged PDFs beside it. Every catalog entry carries its own release asset
-# name ("asset": pure-ASCII, derived from the destination — GitHub rewrites
-# uploaded names containing Arabic/Spaces into dotted ones, which broke every
-# Arabic-named download with HTTP 404). Assets whose published SHA-256 already
-# matches are skipped; new or changed files are uploaded with --clobber under
-# exactly that name. catalog.json is uploaded LAST, so a phone can never read
+# the staged PDFs and automatic-exam JSON packs beside it. Every catalog entry
+# carries its own release asset name ("asset": pure ASCII, derived from the
+# destination; GitHub rewrites Arabic or spaced names into dotted ones, which
+# broke Arabic-named downloads with HTTP 404). Assets whose published SHA-256
+# already matches are skipped; new or changed files are uploaded with --clobber
+# under exactly that name. catalog.json is uploaded LAST, so a phone can never read
 # a catalog that points at a file which is not there yet, and only then are
 # orphaned assets (e.g. the old dotted names) deleted.
 set -euo pipefail

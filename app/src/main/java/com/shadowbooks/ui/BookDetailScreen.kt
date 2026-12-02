@@ -146,7 +146,7 @@ fun BookDetailScreen(
                 }
                 Spacer(Modifier.height(12.dp))
                 BookDetailAutomaticTestCard(
-                    enabled = book.number == 1,
+                    enabled = true,
                     onClick = onAutomaticTest,
                 )
                 Spacer(Modifier.height(16.dp))
@@ -195,7 +195,7 @@ private fun BookDetailAutomaticTestCard(
             fontSize = 18.sp,
         )
         Text(
-            text = if (enabled) "متاح" else "قريبًا",
+            text = if (enabled) "النماذج" else "قريبًا",
             color = if (enabled) BookDetailCyan else BookDetailGold,
             fontFamily = BookDetailFont,
             fontWeight = FontWeight.Bold,

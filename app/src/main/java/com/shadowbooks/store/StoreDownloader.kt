@@ -1,6 +1,7 @@
 package com.shadowbooks.store
 
 import android.content.Context
+import com.shadowbooks.data.ExamModelRepository
 import androidx.compose.runtime.mutableStateMapOf
 import java.io.BufferedInputStream
 import java.io.ByteArrayOutputStream
@@ -229,6 +230,22 @@ object StoreDownloader {
                     "لم يطابق الملف بصمة السلامة، حُذف الجزء التالف. أعد المحاولة.",
                 )
                 return
+            }
+            if (StoreContent.isExamModelDest(dest)) {
+                val subjectNumber = StoreContent.examModelSubjectNumber(dest)
+                val validPack = runCatching {
+                    ExamModelRepository.parseDownloadedModelPack(
+                        part.readText(Charsets.UTF_8),
+                        expectedSubjectNumber = subjectNumber,
+                    )
+                }.isSuccess
+                if (!validPack) {
+                    deletePartial(context, entry)
+                    states[dest] = StoreDownloadState.Failed(
+                        "ملف نماذج الاختبار غير صالح؛ حُذف التنزيل. أعد المحاولة لاحقًا.",
+                    )
+                    return
+                }
             }
             target.parentFile?.mkdirs()
             if (target.exists()) target.delete()

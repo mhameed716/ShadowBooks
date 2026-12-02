@@ -67,6 +67,8 @@ import com.shadowbooks.data.Book
 import com.shadowbooks.data.ExamModel
 import com.shadowbooks.data.ExamModelRepository
 import com.shadowbooks.data.ExamQuestion
+import com.shadowbooks.store.StoreContent
+import com.shadowbooks.store.StoreEntry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -88,21 +90,57 @@ private enum class QuizStage { Models, Questions, Results }
 fun AutomaticQuizScreen(
     book: Book,
     onBack: () -> Unit,
+    onOpenStore: () -> Unit,
 ) {
     val context = LocalContext.current.applicationContext
+    val installedVersion = StoreContent.installedVersion
     var models by remember(book.number) { mutableStateOf<List<ExamModel>?>(null) }
     var loadFailed by remember(book.number) { mutableStateOf(false) }
+    var catalog by remember(book.number) { mutableStateOf(StoreContent.cachedCatalog(context)) }
+    val downloadedEntries = remember(installedVersion) {
+        StoreContent.downloadedEntries(context)
+    }
+    val downloadablePacks = remember(catalog, downloadedEntries, installedVersion, book.number) {
+        (catalog + downloadedEntries)
+            .distinctBy(StoreEntry::dest)
+            .filter { entry ->
+                entry.isExamModel && entry.examSubjectNumber == book.number &&
+                    !StoreContent.isInstalled(context, entry)
+            }
+    }
 
-    LaunchedEffect(book.number, context) {
-        if (book.number != 1) {
-            models = emptyList()
-            return@LaunchedEffect
+    LaunchedEffect(book.number) {
+        StoreContent.refreshCatalog(context).onSuccess { catalog = it }
+    }
+
+    LaunchedEffect(book.number, installedVersion, context) {
+        val loaded = withContext(Dispatchers.IO) {
+            val found = mutableListOf<ExamModel>()
+            var failed = false
+            if (book.number == 1) {
+                runCatching { ExamModelRepository.loadApprovedModels(context) }
+                    .onSuccess { found.addAll(it) }
+                    .onFailure { failed = true }
+            }
+            StoreContent.downloadedEntries(context)
+                .filter { it.isExamModel && it.examSubjectNumber == book.number }
+                .forEach { entry ->
+                    val file = StoreContent.localFile(context, entry.dest)
+                    runCatching {
+                        ExamModelRepository.parseDownloadedModelPack(
+                            file.readText(Charsets.UTF_8),
+                            expectedSubjectNumber = book.number,
+                        )
+                    }.onSuccess { pack ->
+                        found += pack.models.map { model ->
+                            model.copy(id = "${entry.dest}:${model.id}")
+                        }
+                    }.onFailure { failed = true }
+                }
+            found to failed
         }
-        val result = withContext(Dispatchers.IO) {
-            runCatching { ExamModelRepository.loadApprovedModels(context) }
-        }
-        models = result.getOrDefault(emptyList())
-        loadFailed = result.isFailure
+        models = loaded.first
+        loadFailed = loaded.second
     }
 
     when {
@@ -114,18 +152,21 @@ fun AutomaticQuizScreen(
         )
         models.isNullOrEmpty() -> QuizStatusScreen(
             title = "الاختبار الآلي",
-            message = if (loadFailed) {
-                "تعذّر تحميل بيانات النموذج. أعد المحاولة لاحقًا."
-            } else {
-                "لا يوجد نموذج معتمد لهذا الكتاب حتى الآن."
+            message = when {
+                loadFailed -> "تعذّر تحميل أحد ملفات النماذج. أعد تنزيله من المتجر أو حاول لاحقًا."
+                downloadablePacks.isNotEmpty() -> "توجد نماذج لهذه المادة في المتجر. نزّلها لتعمل هنا دون إنترنت."
+                else -> "لا توجد نماذج منزّلة لهذه المادة حتى الآن. يمكنك فتح متجر الاختبارات للبحث عن النماذج المعتمدة."
             },
             loading = false,
             onBack = onBack,
+            onOpenStore = onOpenStore,
         )
-        else -> QuranQuizContent(
+        else -> ExamQuizContent(
             book = book,
             models = checkNotNull(models),
+            downloadablePacks = downloadablePacks,
             onBack = onBack,
+            onOpenStore = onOpenStore,
         )
     }
 }
@@ -136,6 +177,7 @@ private fun QuizStatusScreen(
     message: String,
     loading: Boolean,
     onBack: () -> Unit,
+    onOpenStore: (() -> Unit)? = null,
 ) {
     Column(Modifier.fillMaxSize().background(QuizBackground)) {
         QuizTopBar(title = title, onBack = onBack)
@@ -157,15 +199,23 @@ private fun QuizStatusScreen(
                 textAlign = TextAlign.Center,
                 lineHeight = 27.sp,
             )
+            if (!loading && onOpenStore != null) {
+                Spacer(Modifier.height(14.dp))
+                TextButton(onClick = onOpenStore) {
+                    Text("فتح متجر الاختبارات", color = QuizTeal, fontFamily = QuizFont, fontWeight = FontWeight.Bold)
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun QuranQuizContent(
+private fun ExamQuizContent(
     book: Book,
     models: List<ExamModel>,
+    downloadablePacks: List<StoreEntry>,
     onBack: () -> Unit,
+    onOpenStore: () -> Unit,
 ) {
     var stage by remember { mutableStateOf(QuizStage.Models) }
     var selectedModelIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -231,8 +281,10 @@ private fun QuranQuizContent(
             QuizStage.Models -> ModelPicker(
                 bookTitle = book.title,
                 models = models,
+                downloadablePacks = downloadablePacks,
                 selectedModelIndex = selectedModelIndex,
                 onModelSelect = { selectedModelIndex = it },
+                onOpenStore = onOpenStore,
                 onStart = {
                     questionIndex = 0
                     secondsRemaining = selectedModel.durationSeconds ?: 0
@@ -265,6 +317,7 @@ private fun QuranQuizContent(
             )
             QuizStage.Results -> ResultsPage(
                 model = selectedModel,
+                referenceBookTitle = book.title,
                 questions = questions,
                 answers = answers,
                 writtenResponses = writtenResponses,
@@ -319,8 +372,10 @@ private fun QuizTopBar(
 private fun ModelPicker(
     bookTitle: String,
     models: List<ExamModel>,
+    downloadablePacks: List<StoreEntry>,
     selectedModelIndex: Int,
     onModelSelect: (Int) -> Unit,
+    onOpenStore: () -> Unit,
     onStart: () -> Unit,
 ) {
     Column(
@@ -396,6 +451,51 @@ private fun ModelPicker(
                         )
                     }
                 }
+            }
+        }
+        if (downloadablePacks.isNotEmpty()) {
+            Text(
+                "نماذج أخرى متاحة في المتجر",
+                color = QuizInk,
+                fontFamily = QuizFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 17.sp,
+            )
+            downloadablePacks.forEach { pack ->
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                ) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(15.dp),
+                        verticalArrangement = Arrangement.spacedBy(7.dp),
+                    ) {
+                        Text(
+                            pack.packTitle.ifBlank { pack.fileName.removeSuffix(".json").replace('-', ' ') },
+                            color = QuizInk,
+                            fontFamily = QuizFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp,
+                        )
+                        if (pack.modelTitles.isNotEmpty()) {
+                            Text(
+                                pack.modelTitles.joinToString("، "),
+                                color = QuizMuted,
+                                fontFamily = QuizFont,
+                                fontSize = 13.sp,
+                                lineHeight = 20.sp,
+                            )
+                        }
+                        TextButton(onClick = onOpenStore) {
+                            Text("تنزيل من متجر الاختبارات", color = QuizTeal, fontFamily = QuizFont, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        } else {
+            TextButton(onClick = onOpenStore) {
+                Text("استعراض متجر الاختبارات", color = QuizTeal, fontFamily = QuizFont, fontWeight = FontWeight.Bold)
             }
         }
         Spacer(Modifier.weight(1f, fill = false))
@@ -602,6 +702,7 @@ private fun QuizAnswerOption(
 @Composable
 private fun ResultsPage(
     model: ExamModel,
+    referenceBookTitle: String,
     questions: List<ExamQuestion>,
     answers: List<Int?>,
     writtenResponses: List<String>,
@@ -742,7 +843,7 @@ private fun ResultsPage(
                             Text(explanation, color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp, lineHeight = 18.sp)
                         }
                         question.bookPageForExplanation?.let { page ->
-                            Text("المرجع: كتاب القرآن الكريم، صفحة $page", color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp)
+                            Text("المرجع: $referenceBookTitle، صفحة $page", color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp)
                         }
                     }
                 }
