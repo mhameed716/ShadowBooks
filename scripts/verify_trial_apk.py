@@ -53,6 +53,15 @@ def expected_study_destinations() -> set[str]:
     return summaries | exams
 
 
+def normalized_zip_name(name: str) -> str:
+    """Android APKs may store UTF-8 asset names without the ZIP UTF-8 flag."""
+    try:
+        decoded = name.encode('cp437').decode('utf-8')
+        return decoded if decoded != name else name
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return name
+
+
 def verify(apk: Path) -> None:
     sample = SAMPLE.read_bytes()
     catalog_bytes = CATALOG.read_bytes()
@@ -72,13 +81,14 @@ def verify(apk: Path) -> None:
         f'assets/{dest}' for dest in expected
     }
     with ZipFile(apk) as archive:
-        names = archive.namelist()
+        info_by_name = {normalized_zip_name(info.filename): info for info in archive.infolist()}
+        names = set(info_by_name)
         reject_retired_assets(names)
         if any(name.startswith('assets/reviewed/') for name in names):
             raise SystemExit('The full student translation must not enter the trial')
         if 'assets/store/catalog.json' not in names:
             raise SystemExit('The trial store must use its bundled, offline sample catalog')
-        if archive.read('assets/store/catalog.json') != catalog_bytes:
+        if archive.read(info_by_name['assets/store/catalog.json']) != catalog_bytes:
             raise SystemExit('The packaged trial catalog differs from the checked-in catalog')
         pdfs = {name for name in names if name.lower().endswith('.pdf')}
         if pdfs != expected_assets:
@@ -94,7 +104,7 @@ def verify(apk: Path) -> None:
             if entry.get('rev') != 0:
                 raise SystemExit(f'Trial sample {entry["dest"]} must not offer a real-store update')
             asset = f'assets/{entry["dest"]}'
-            data = archive.read(asset)
+            data = archive.read(info_by_name[asset])
             if data != sample:
                 raise SystemExit(f'{asset} is not the lightweight five-page sample')
             if entry.get('size') != len(data) or entry.get('sha256') != sha256(data).hexdigest():
