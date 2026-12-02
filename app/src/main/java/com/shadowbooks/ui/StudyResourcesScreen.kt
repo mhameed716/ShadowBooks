@@ -125,21 +125,20 @@ fun StudyResourcesScreen(
     // reader is open, so tab state kept here would reset to Exams on return.
     val bySubject = materials[kind].orEmpty()
     val visibleSubjects = remember(kind, bySubject) {
-        // Display order: for exams, the two advisory guides first; then Quran, (exams only)
-        // Islamic and Arabic, then Chemistry, Biology, Mathematics, Physics, English.
+        // Display order: for exams, the two advisory guides first; then Quran, the shared
+        // Islamic and Arabic groups, then Chemistry, Biology, Mathematics, Physics, English.
         val quranBook = BookCatalog.books.first { it.number == 1 }
         fun single(number: Int): StudyResourceCategory? =
             BookCatalog.books.firstOrNull { it.number == number }?.let { book ->
                 StudyResourceCategory(book.number, book.title, bySubject[book.number].orEmpty())
             }
-        // Exams show the Islamic and Arabic group cards; summaries do not show them at all.
+        // Both sections offer the same shared Islamic and Arabic groups, even when empty.
         val grouped = listOf(
             StudyResourceCategory(
                 number = quranBook.number,
                 title = quranBook.title,
                 files = bySubject[quranBook.number].orEmpty(),
             ),
-        ) + if (kind == StudyMaterialKind.Exam) listOf(
             StudyResourceCategory(
                 number = StudyMaterialCatalog.GENERAL_ISLAMIC_NUMBER,
                 title = "الإسلامية",
@@ -150,7 +149,7 @@ fun StudyResourcesScreen(
                 title = "اللغة العربية",
                 files = StudyMaterialCatalog.arabicGroupFiles(bySubject),
             ),
-        ) else emptyList()
+        )
         val orderedSingles = listOf(9, 11, 12, 10, 13).mapNotNull { number -> single(number) }
         if (kind == StudyMaterialKind.Exam) {
             // The two advisory guides open the exams list, ahead of every subject.
@@ -175,20 +174,13 @@ fun StudyResourcesScreen(
             visibleSubjects
         } else {
             val selectedBook = BookCatalog.books.firstOrNull { it.number == bookNumberFilter }
-            val bookFiles = bySubject[bookNumberFilter].orEmpty()
-            val sharedIslamicExamFiles = if (
-                kind == StudyMaterialKind.Exam && StudyMaterialCatalog.isIslamicBook(bookNumberFilter)
-            ) {
-                bySubject[StudyMaterialCatalog.GENERAL_ISLAMIC_NUMBER].orEmpty()
-            } else {
-                emptyList()
-            }
+            val bookFiles = StudyMaterialCatalog.filesForBookOrGroup(bookNumberFilter, bySubject)
             selectedBook?.let { book ->
                 listOf(
                     StudyResourceCategory(
                         number = book.number,
                         title = book.title,
-                        files = (bookFiles + sharedIslamicExamFiles).distinctBy(StudyMaterialFile::assetPath),
+                        files = bookFiles.distinctBy(StudyMaterialFile::assetPath),
                     ),
                 )
             }.orEmpty()
@@ -312,9 +304,8 @@ fun StudyResourcesScreen(
             }
         }
         HomeBottomNavigation(
-            selected = HomeTab.StudyResources,
+            selected = HomeTab.Library,
             onLibrary = onLibrary,
-            onStudyResources = {},
             onTimetable = onTimetable,
             onDevicePdfs = onDevicePdfs,
             onStore = onOpenStore,

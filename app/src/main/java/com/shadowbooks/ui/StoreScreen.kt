@@ -121,7 +121,6 @@ fun StoreScreen(
     section: Int,
     onSectionChange: (Int) -> Unit,
     onLibrary: () -> Unit,
-    onStudyResources: () -> Unit,
     onTimetable: () -> Unit,
     onDevicePdfs: () -> Unit,
     onOpenBook: (BookVolume) -> Unit,
@@ -276,22 +275,17 @@ fun StoreScreen(
         val quran = BookCatalog.books.first { it.number == 1 }
         val grouped = listOf(
             StoreCategory(quran.number, quran.title, bySubject[quran.number].orEmpty()),
-        ) + if (kind == StudyMaterialKind.Exam) listOf(
             StoreCategory(
                 StudyMaterialCatalog.GENERAL_ISLAMIC_NUMBER,
                 "الإسلامية",
                 StudyMaterialCatalog.islamicGroupFiles(bySubject),
             ),
             StoreCategory(6, "اللغة العربية", StudyMaterialCatalog.arabicGroupFiles(bySubject)),
-        ) else emptyList()
+        )
         val singles = listOf(9, 11, 12, 10, 13).mapNotNull { single(it) }
         // The two ministry guides are NOT sold here: they ship inside the
         // app itself and live in «الملخصات والاختبارات» from the first run.
-        return if (kind == StudyMaterialKind.Exam) {
-            grouped + singles
-        } else {
-            grouped + singles
-        }
+        return grouped + singles
     }
 
     fun materialEntry(material: StudyMaterialFile): StoreEntry? =
@@ -582,7 +576,6 @@ fun StoreScreen(
         HomeBottomNavigation(
             selected = HomeTab.Store,
             onLibrary = onLibrary,
-            onStudyResources = onStudyResources,
             onTimetable = onTimetable,
             onDevicePdfs = onDevicePdfs,
             onStore = {},

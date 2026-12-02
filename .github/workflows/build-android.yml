@@ -2,7 +2,7 @@ name: Build ShadowBooks Android APK
 
 on:
   push:
-    branches: [main, arena/4d1ad1ea-shadowbooks, arena/52696e44-shadowbooks]
+    branches: [main, arena/4d1ad1ea-shadowbooks, arena/52696e44-shadowbooks, arena/13dd8dc9-shadowbooks]
   workflow_dispatch:
     inputs:
       edition:

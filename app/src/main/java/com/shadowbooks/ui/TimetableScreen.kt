@@ -170,7 +170,6 @@ private object TimetablePreferences {
 @Composable
 fun TimetableScreen(
     onLibrary: () -> Unit,
-    onStudyResources: () -> Unit,
     onDevicePdfs: () -> Unit,
     onStore: () -> Unit,
 ) {
@@ -300,7 +299,6 @@ fun TimetableScreen(
         HomeBottomNavigation(
             selected = HomeTab.Timetable,
             onLibrary = onLibrary,
-            onStudyResources = onStudyResources,
             onTimetable = {},
             onDevicePdfs = onDevicePdfs,
             onStore = onStore,

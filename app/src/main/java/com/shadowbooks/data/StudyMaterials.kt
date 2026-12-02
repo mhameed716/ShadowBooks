@@ -14,7 +14,7 @@ data class StudyMaterialFile(
 )
 
 object StudyMaterialCatalog {
-    /** Prefix 00 is reserved for a general Islamic-education resource shared by religious books. */
+    /** Prefix 00 is a general Islamic resource shared by religious books in both sections. */
     const val GENERAL_ISLAMIC_NUMBER = 0
 
     private const val ROOT = "study"
@@ -58,11 +58,21 @@ object StudyMaterialCatalog {
 
     fun isArabicBook(number: Int): Boolean = number in arabicBookNumbers
 
-    /** Combine grammar (06), reading (07), and literature (08) into one Arabic-language group. */
+    /** Combine grammar, reading, literature, texts, and criticism (06–08) into one Arabic-language group. */
     fun arabicGroupFiles(filesByBook: Map<Int, List<StudyMaterialFile>>): List<StudyMaterialFile> =
         filesByBook.filterKeys(::isArabicBook)
             .values.flatten()
             .sortedWith(compareBy(StudyMaterialFile::bookNumber, StudyMaterialFile::title))
+
+    /** Return the shared materials for the selected group's book, or only that book's files otherwise. */
+    fun filesForBookOrGroup(
+        number: Int,
+        filesByBook: Map<Int, List<StudyMaterialFile>>,
+    ): List<StudyMaterialFile> = when {
+        isIslamicBook(number) -> islamicGroupFiles(filesByBook)
+        isArabicBook(number) -> arabicGroupFiles(filesByBook)
+        else -> filesByBook[number].orEmpty()
+    }
 
     /** Advisory guide cards shown beside the subject exam cards; each holds a single file matched by its exact name (no numeric prefix). */
     const val MINISTRY_MODELS_GUIDE_NUMBER = 14
@@ -91,7 +101,6 @@ object StudyMaterialCatalog {
             }
             val match = numberedPdf.matchEntire(name) ?: return@mapNotNull null
             val number = match.groupValues[1].toIntOrNull() ?: return@mapNotNull null
-            if (number == GENERAL_ISLAMIC_NUMBER && kind != StudyMaterialKind.Exam) return@mapNotNull null
             val book = BookCatalog.books.firstOrNull { it.number == number }
             if (number != GENERAL_ISLAMIC_NUMBER && book == null) return@mapNotNull null
             val title = match.groupValues[2].replace('_', ' ').trim().ifBlank { book?.title ?: "الإسلامية" }

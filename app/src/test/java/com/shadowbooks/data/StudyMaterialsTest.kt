@@ -54,7 +54,26 @@ class StudyMaterialsTest {
         assertFalse(StudyMaterialCatalog.belongsToIslamicGroup(1))
         assertFalse(StudyMaterialCatalog.isIslamicBook(1))
         assertFalse(StudyMaterialCatalog.belongsToIslamicGroup(6))
-        assertTrue(StudyMaterialCatalog.fromAssetNames(StudyMaterialKind.Summary, listOf("00-general-islamic-models.pdf")).isEmpty())
+
+        val summaryFiles = StudyMaterialCatalog.fromAssetNames(
+            StudyMaterialKind.Summary,
+            listOf(
+                "00-general-islamic-summary.pdf",
+                "01-quran-summary.pdf",
+                "02-faith-summary.pdf",
+                "03-fiqh-summary.pdf",
+                "04-hadith-summary.pdf",
+                "05-seerah-summary.pdf",
+            ),
+        ).groupBy(StudyMaterialFile::bookNumber)
+        val sharedIslamicSummaries = StudyMaterialCatalog.islamicGroupFiles(summaryFiles)
+        listOf(2, 3, 4, 5).forEach { bookNumber ->
+            assertEquals(
+                sharedIslamicSummaries,
+                StudyMaterialCatalog.filesForBookOrGroup(bookNumber, summaryFiles),
+            )
+        }
+        assertEquals(summaryFiles[1], StudyMaterialCatalog.filesForBookOrGroup(1, summaryFiles))
     }
 
     @Test fun guideFilesAreMatchedByExactNameWithoutNumericPrefix() {
@@ -84,7 +103,7 @@ class StudyMaterialsTest {
         )
     }
 
-    @Test fun arabicGroupIncludesGrammarReadingAndLiteratureOnly() {
+    @Test fun arabicGroupIncludesGrammarReadingLiteratureTextsAndCriticism() {
         val files = StudyMaterialCatalog.fromAssetNames(
             StudyMaterialKind.Exam,
             listOf(
@@ -102,5 +121,13 @@ class StudyMaterialsTest {
         assertTrue(StudyMaterialCatalog.isArabicBook(8))
         assertFalse(StudyMaterialCatalog.isArabicBook(1))
         assertFalse(StudyMaterialCatalog.isArabicBook(9))
+
+        val sharedArabicFiles = StudyMaterialCatalog.arabicGroupFiles(files)
+        listOf(6, 7, 8).forEach { bookNumber ->
+            assertEquals(
+                sharedArabicFiles,
+                StudyMaterialCatalog.filesForBookOrGroup(bookNumber, files),
+            )
+        }
     }
 }

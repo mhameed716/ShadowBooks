@@ -262,10 +262,6 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     storeReturnDestination = AppDestination.Library
                     destination = AppDestination.BookDetails
                 },
-                onOpenStudyResources = {
-                    studyBookNumberFilter = null
-                    destination = AppDestination.StudyResources
-                },
                 onOpenTimetable = {
                     studyBookNumberFilter = null
                     destination = AppDestination.Timetable
@@ -342,10 +338,6 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     storeReturnDestination = AppDestination.Library
                     destination = AppDestination.Library
                 },
-                onStudyResources = {
-                    studyBookNumberFilter = null
-                    destination = AppDestination.StudyResources
-                },
                 onTimetable = {
                     studyBookNumberFilter = null
                     destination = AppDestination.Timetable
@@ -363,7 +355,6 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             )
             AppDestination.Timetable -> TimetableScreen(
                 onLibrary = { studyBookNumberFilter = null; destination = AppDestination.Library },
-                onStudyResources = { studyBookNumberFilter = null; destination = AppDestination.StudyResources },
                 onDevicePdfs = { studyBookNumberFilter = null; destination = AppDestination.DevicePdfs },
                 onStore = { studyBookNumberFilter = null; storeReturnDestination = AppDestination.Library; destination = AppDestination.Store },
             )
@@ -405,7 +396,6 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             )
             AppDestination.DevicePdfs -> DevicePdfsScreen(
                 onLibrary = { studyBookNumberFilter = null; destination = AppDestination.Library },
-                onStudyResources = { studyBookNumberFilter = null; destination = AppDestination.StudyResources },
                 onTimetable = { studyBookNumberFilter = null; destination = AppDestination.Timetable },
                 onStore = { studyBookNumberFilter = null; storeReturnDestination = AppDestination.Library; destination = AppDestination.Store },
                 onOpen = { selected ->
@@ -444,11 +434,6 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     studyBookNumberFilter = null
                     storeReturnDestination = AppDestination.Library
                     destination = AppDestination.Library
-                },
-                onStudyResources = {
-                    studyBookNumberFilter = null
-                    storeReturnDestination = AppDestination.Library
-                    destination = AppDestination.StudyResources
                 },
                 onTimetable = {
                     studyBookNumberFilter = null

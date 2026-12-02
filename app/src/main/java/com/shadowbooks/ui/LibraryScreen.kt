@@ -97,7 +97,6 @@ private val Painter.artAspect: Float get() = intrinsicSize.width / intrinsicSize
 fun LibraryScreen(
     state: LazyListState = rememberLazyListState(),
     onSelectBook: (Book) -> Unit,
-    onOpenStudyResources: () -> Unit,
     onOpenTimetable: () -> Unit,
     onOpenDevicePdfs: () -> Unit,
     onOpenStore: () -> Unit,
@@ -199,7 +198,6 @@ fun LibraryScreen(
             HomeBottomNavigation(
                 selected = HomeTab.Library,
                 onLibrary = {},
-                onStudyResources = onOpenStudyResources,
                 onTimetable = onOpenTimetable,
                 onDevicePdfs = onOpenDevicePdfs,
                 onStore = onOpenStore,

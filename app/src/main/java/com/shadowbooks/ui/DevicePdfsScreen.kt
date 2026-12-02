@@ -88,7 +88,6 @@ private val DevicePdfFont = FontFamily(
 @Composable
 fun DevicePdfsScreen(
     onLibrary: () -> Unit,
-    onStudyResources: () -> Unit,
     onTimetable: () -> Unit,
     onStore: () -> Unit,
     onOpen: (BookVolume) -> Unit,
@@ -240,7 +239,6 @@ fun DevicePdfsScreen(
         HomeBottomNavigation(
             selected = HomeTab.DevicePdfs,
             onLibrary = onLibrary,
-            onStudyResources = onStudyResources,
             onTimetable = onTimetable,
             onDevicePdfs = {},
             onStore = onStore,
