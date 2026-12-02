@@ -29,7 +29,7 @@ import com.shadowbooks.store.StoreContent
 import com.shadowbooks.store.StoreDownloader
 import com.shadowbooks.store.TrashBin
 
-private enum class AppDestination { Welcome, Library, Timetable, StudyResources, DevicePdfs, VolumeChooser, Reader, Store }
+private enum class AppDestination { Welcome, Library, BookDetails, Timetable, StudyResources, DevicePdfs, VolumeChooser, Reader, Store }
 
 private fun Book.availableVolumes() = volumes.ifEmpty { listOf(BookVolume(title, fileName)) }
 
@@ -44,6 +44,10 @@ fun ShadowBooksApp(onExit: () -> Unit) {
     var readerDescription by rememberSaveable { mutableStateOf("") }
     var readerContentUri by rememberSaveable { mutableStateOf("") }
     var readerFromResources by rememberSaveable { mutableStateOf(false) }
+    var readerFromBookDetails by rememberSaveable { mutableStateOf(false) }
+    // A book-details entry filters the existing summaries/exams screen to that book only.
+    var studyBookNumberFilter by rememberSaveable { mutableStateOf<Int?>(null) }
+    var storeReturnToBookDetails by rememberSaveable { mutableStateOf(false) }
     // Kept at the root (never leaves composition) so returning from the reader restores the same tab.
     var studyKind by rememberSaveable { mutableStateOf(StudyMaterialKind.Exam) }
     // Same treatment for the file-chooser popup: still open when back from the reader.
@@ -125,6 +129,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
         }
         SettingsOpenRequest.pending = null
         readerFromResources = request.fromResources
+        readerFromBookDetails = false
         readerFromStore = false
         readerFromDevicePdfs = false
         readerContentUri = ""
@@ -148,6 +153,8 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             destination != AppDestination.Welcome &&
             destination != AppDestination.Store
         ) {
+            studyBookNumberFilter = null
+            storeReturnToBookDetails = false
             destination = AppDestination.Store
         }
     }
@@ -167,6 +174,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
     }
     val screen = when {
         destination == AppDestination.Reader && readerVolume == null -> AppDestination.Library
+        destination == AppDestination.BookDetails && book == null -> AppDestination.Library
         destination == AppDestination.VolumeChooser && book == null -> AppDestination.Library
         else -> destination
     }
@@ -176,14 +184,25 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 readerFromStore -> AppDestination.Store
                 readerFromDevicePdfs -> AppDestination.DevicePdfs
                 readerFromResources -> AppDestination.StudyResources
+                readerFromBookDetails -> if ((book?.volumes?.size ?: 0) > 1) {
+                    AppDestination.VolumeChooser
+                } else {
+                    AppDestination.BookDetails
+                }
                 book != null && book.volumes.size > 1 -> AppDestination.VolumeChooser
                 else -> AppDestination.Library
             }
-            AppDestination.StudyResources -> destination = AppDestination.Library
+            AppDestination.StudyResources -> destination =
+                if (studyBookNumberFilter != null) AppDestination.BookDetails else AppDestination.Library
             AppDestination.DevicePdfs -> destination = AppDestination.Library
-            AppDestination.VolumeChooser -> destination = AppDestination.Library
+            AppDestination.VolumeChooser -> destination =
+                if (readerFromBookDetails) AppDestination.BookDetails else AppDestination.Library
             AppDestination.Timetable -> destination = AppDestination.Library
-            AppDestination.Store -> destination = AppDestination.Library
+            AppDestination.Store -> {
+                destination = if (storeReturnToBookDetails) AppDestination.BookDetails else AppDestination.Library
+                storeReturnToBookDetails = false
+            }
+            AppDestination.BookDetails -> destination = AppDestination.Library
             AppDestination.Library -> destination = AppDestination.Welcome
             AppDestination.Welcome -> onExit()
         }
@@ -191,6 +210,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
     val continueReading: () -> Unit = {
         LastReadStore.load(context)?.let { last ->
             readerFromResources = last.origin == "resources"
+            readerFromBookDetails = false
             // A book last opened from the store resumes AS a store book, so
             // Back returns to the store — not to the library shelf.
             readerFromStore = last.origin == "store"
@@ -216,7 +236,10 @@ fun ShadowBooksApp(onExit: () -> Unit) {
         destination = when (step.screen) {
             TourScreen.Library -> AppDestination.Library
             TourScreen.Store -> AppDestination.Store
-            TourScreen.Study -> AppDestination.StudyResources
+            TourScreen.Study -> {
+                studyBookNumberFilter = null
+                AppDestination.StudyResources
+            }
             TourScreen.Device -> AppDestination.DevicePdfs
             TourScreen.Timetable -> AppDestination.Timetable
         }
@@ -231,29 +254,35 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 onSelectBook = { selected ->
                     bookNumber = selected.number
                     readerFromResources = false
+                    readerFromBookDetails = false
                     readerFromDevicePdfs = false
                     readerFromStore = false
                     readerContentUri = ""
-                    val volumes = selected.availableVolumes()
-                    volumeFile = volumes.first().fileName
-                    destination = when {
-                        volumes.size > 1 -> AppDestination.VolumeChooser
-                        StoreContent.isBookDownloaded(context, selected) -> AppDestination.Reader
-                        else -> {
-                            storeSection = STORE_SECTION_LIBRARY
-                            AppDestination.Store
-                        }
-                    }
+                    studyBookNumberFilter = null
+                    storeReturnToBookDetails = false
+                    destination = AppDestination.BookDetails
                 },
-                onOpenStudyResources = { destination = AppDestination.StudyResources },
-                onOpenTimetable = { destination = AppDestination.Timetable },
-                onOpenDevicePdfs = { destination = AppDestination.DevicePdfs },
+                onOpenStudyResources = {
+                    studyBookNumberFilter = null
+                    destination = AppDestination.StudyResources
+                },
+                onOpenTimetable = {
+                    studyBookNumberFilter = null
+                    destination = AppDestination.Timetable
+                },
+                onOpenDevicePdfs = {
+                    studyBookNumberFilter = null
+                    destination = AppDestination.DevicePdfs
+                },
                 onOpenStore = {
+                    studyBookNumberFilter = null
+                    storeReturnToBookDetails = false
                     storeSection = STORE_SECTION_LIBRARY
                     destination = AppDestination.Store
                 },
                 onSearchOpen = { volume, fromResources ->
                     readerFromResources = fromResources
+                    readerFromBookDetails = false
                     readerFromStore = false
                     readerFromDevicePdfs = false
                     readerContentUri = volume.contentUri.orEmpty()
@@ -269,23 +298,88 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     destination = AppDestination.Reader
                 },
             )
+            AppDestination.BookDetails -> BookDetailScreen(
+                book = checkNotNull(book),
+                onBack = back,
+                onOpenBook = {
+                    val selected = checkNotNull(book)
+                    readerFromResources = false
+                    readerFromBookDetails = true
+                    readerFromDevicePdfs = false
+                    readerFromStore = false
+                    readerContentUri = ""
+                    storeReturnToBookDetails = false
+                    val volumes = selected.availableVolumes()
+                    volumeFile = volumes.first().fileName
+                    destination = when {
+                        volumes.size > 1 -> AppDestination.VolumeChooser
+                        StoreContent.isBookDownloaded(context, selected) -> AppDestination.Reader
+                        else -> {
+                            storeSection = STORE_SECTION_LIBRARY
+                            storeReturnToBookDetails = true
+                            AppDestination.Store
+                        }
+                    }
+                },
+                onSummaries = {
+                    studyKind = StudyMaterialKind.Summary
+                    studyBookNumberFilter = checkNotNull(book).number
+                    studyChooserCategory = null
+                    studyChoosingGoldenUnits = false
+                    storeReturnToBookDetails = false
+                    destination = AppDestination.StudyResources
+                },
+                onExams = {
+                    studyKind = StudyMaterialKind.Exam
+                    studyBookNumberFilter = checkNotNull(book).number
+                    studyChooserCategory = null
+                    studyChoosingGoldenUnits = false
+                    storeReturnToBookDetails = false
+                    destination = AppDestination.StudyResources
+                },
+                onLibrary = {
+                    studyBookNumberFilter = null
+                    storeReturnToBookDetails = false
+                    destination = AppDestination.Library
+                },
+                onStudyResources = {
+                    studyBookNumberFilter = null
+                    destination = AppDestination.StudyResources
+                },
+                onTimetable = {
+                    studyBookNumberFilter = null
+                    destination = AppDestination.Timetable
+                },
+                onDevicePdfs = {
+                    studyBookNumberFilter = null
+                    destination = AppDestination.DevicePdfs
+                },
+                onStore = {
+                    studyBookNumberFilter = null
+                    storeReturnToBookDetails = false
+                    storeSection = STORE_SECTION_LIBRARY
+                    destination = AppDestination.Store
+                },
+            )
             AppDestination.Timetable -> TimetableScreen(
-                onLibrary = { destination = AppDestination.Library },
-                onStudyResources = { destination = AppDestination.StudyResources },
-                onDevicePdfs = { destination = AppDestination.DevicePdfs },
-                onStore = { destination = AppDestination.Store },
+                onLibrary = { studyBookNumberFilter = null; destination = AppDestination.Library },
+                onStudyResources = { studyBookNumberFilter = null; destination = AppDestination.StudyResources },
+                onDevicePdfs = { studyBookNumberFilter = null; destination = AppDestination.DevicePdfs },
+                onStore = { studyBookNumberFilter = null; storeReturnToBookDetails = false; destination = AppDestination.Store },
             )
             AppDestination.StudyResources -> StudyResourcesScreen(
                 kind = studyKind,
+                bookNumberFilter = studyBookNumberFilter,
                 onKindChange = { studyKind = it; studyChooserCategory = null; studyChoosingGoldenUnits = false },
                 chooserCategoryNumber = studyChooserCategory,
                 onChooserCategoryChange = { studyChooserCategory = it },
                 choosingGoldenUnits = studyChoosingGoldenUnits,
                 onChoosingGoldenUnitsChange = { studyChoosingGoldenUnits = it },
-                onLibrary = { destination = AppDestination.Library },
-                onTimetable = { destination = AppDestination.Timetable },
-                onDevicePdfs = { destination = AppDestination.DevicePdfs },
+                onLibrary = { studyBookNumberFilter = null; destination = AppDestination.Library },
+                onTimetable = { studyBookNumberFilter = null; destination = AppDestination.Timetable },
+                onDevicePdfs = { studyBookNumberFilter = null; destination = AppDestination.DevicePdfs },
                 onOpenStore = {
+                    storeReturnToBookDetails = false
                     storeSection = if (studyKind == StudyMaterialKind.Summary) {
                         STORE_SECTION_SUMMARY
                     } else {
@@ -295,6 +389,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 },
                 onOpen = { selected ->
                     readerFromResources = true
+                    readerFromBookDetails = false
                     readerFromDevicePdfs = false
                     readerFromStore = false
                     readerContentUri = ""
@@ -305,12 +400,13 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 },
             )
             AppDestination.DevicePdfs -> DevicePdfsScreen(
-                onLibrary = { destination = AppDestination.Library },
-                onStudyResources = { destination = AppDestination.StudyResources },
-                onTimetable = { destination = AppDestination.Timetable },
-                onStore = { destination = AppDestination.Store },
+                onLibrary = { studyBookNumberFilter = null; destination = AppDestination.Library },
+                onStudyResources = { studyBookNumberFilter = null; destination = AppDestination.StudyResources },
+                onTimetable = { studyBookNumberFilter = null; destination = AppDestination.Timetable },
+                onStore = { studyBookNumberFilter = null; storeReturnToBookDetails = false; destination = AppDestination.Store },
                 onOpen = { selected ->
                     readerFromResources = false
+                    readerFromBookDetails = false
                     readerFromDevicePdfs = true
                     readerFromStore = false
                     volumeFile = selected.fileName
@@ -331,6 +427,8 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     destination = AppDestination.Reader
                 },
                 onOpenStore = {
+                    studyBookNumberFilter = null
+                    storeReturnToBookDetails = readerFromBookDetails
                     storeSection = STORE_SECTION_LIBRARY
                     destination = AppDestination.Store
                 },
@@ -338,12 +436,29 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             AppDestination.Store -> StoreScreen(
                 section = storeSection,
                 onSectionChange = { storeSection = it },
-                onLibrary = { destination = AppDestination.Library },
-                onStudyResources = { destination = AppDestination.StudyResources },
-                onTimetable = { destination = AppDestination.Timetable },
-                onDevicePdfs = { destination = AppDestination.DevicePdfs },
+                onLibrary = {
+                    studyBookNumberFilter = null
+                    storeReturnToBookDetails = false
+                    destination = AppDestination.Library
+                },
+                onStudyResources = {
+                    studyBookNumberFilter = null
+                    storeReturnToBookDetails = false
+                    destination = AppDestination.StudyResources
+                },
+                onTimetable = {
+                    studyBookNumberFilter = null
+                    storeReturnToBookDetails = false
+                    destination = AppDestination.Timetable
+                },
+                onDevicePdfs = {
+                    studyBookNumberFilter = null
+                    storeReturnToBookDetails = false
+                    destination = AppDestination.DevicePdfs
+                },
                 onOpenBook = { selected ->
                     readerFromResources = false
+                    readerFromBookDetails = false
                     readerFromDevicePdfs = false
                     readerFromStore = true
                     readerContentUri = ""
@@ -354,6 +469,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 },
                 onOpenStudy = { selected ->
                     readerFromResources = true
+                    readerFromBookDetails = false
                     readerFromDevicePdfs = false
                     readerFromStore = true
                     readerContentUri = ""
@@ -376,6 +492,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
         // last book (device files too) at its saved page. Never over the
         // welcome screen, and not in the reader (the page already moves).
         if (screen == AppDestination.Library ||
+            screen == AppDestination.BookDetails ||
             screen == AppDestination.StudyResources ||
             screen == AppDestination.Timetable ||
             screen == AppDestination.DevicePdfs ||
