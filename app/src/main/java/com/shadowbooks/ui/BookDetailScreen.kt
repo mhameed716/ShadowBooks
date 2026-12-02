@@ -22,6 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AssignmentTurnedIn
+import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.shadowbooks.BuildConfig
 import com.shadowbooks.R
 import com.shadowbooks.data.Book
 
@@ -61,8 +63,8 @@ fun BookDetailScreen(
     onOpenBook: () -> Unit,
     onSummaries: () -> Unit,
     onExams: () -> Unit,
+    onAutomaticTest: () -> Unit,
     onLibrary: () -> Unit,
-    onStudyResources: () -> Unit,
     onTimetable: () -> Unit,
     onDevicePdfs: () -> Unit,
     onStore: () -> Unit,
@@ -143,18 +145,65 @@ fun BookDetailScreen(
                         onClick = onExams,
                     )
                 }
+                Spacer(Modifier.height(12.dp))
+                BookDetailAutomaticTestCard(
+                    enabled = BuildConfig.BUILD_TYPE == "trial" && book.number == 1,
+                    onClick = onAutomaticTest,
+                )
                 Spacer(Modifier.height(16.dp))
             }
         }
 
-        // Keep the existing app navigation exactly as-is; the library remains selected.
+        // The book page is a library subpage; keep the other navigation destinations unchanged.
         HomeBottomNavigation(
             selected = HomeTab.Library,
             onLibrary = onLibrary,
-            onStudyResources = onStudyResources,
             onTimetable = onTimetable,
             onDevicePdfs = onDevicePdfs,
             onStore = onStore,
+        )
+    }
+}
+
+@Composable
+private fun BookDetailAutomaticTestCard(
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    val shape = RoundedCornerShape(18.dp)
+    Row(
+        modifier = Modifier.fillMaxWidth().height(74.dp)
+            .clip(shape)
+            .background(BookDetailCard)
+            .border(1.dp, Color(0xFF344A62), shape)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            imageVector = Icons.Filled.Bolt,
+            contentDescription = null,
+            tint = Color(0xFF8FA6BC),
+            modifier = Modifier.height(30.dp).width(30.dp),
+        )
+        Spacer(Modifier.width(12.dp))
+        Text(
+            text = "الاختبار الآلي",
+            modifier = Modifier.weight(1f),
+            color = Color(0xFFD4DEEA),
+            fontFamily = BookDetailFont,
+            fontWeight = FontWeight.Bold,
+            fontSize = 18.sp,
+        )
+        Text(
+            text = if (enabled) "معاينة" else "قريبًا",
+            color = if (enabled) BookDetailCyan else BookDetailGold,
+            fontFamily = BookDetailFont,
+            fontWeight = FontWeight.Bold,
+            fontSize = 12.sp,
+            modifier = Modifier.clip(RoundedCornerShape(50))
+                .background((if (enabled) BookDetailCyan else BookDetailGold).copy(alpha = 0.12f))
+                .padding(horizontal = 11.dp, vertical = 5.dp),
         )
     }
 }

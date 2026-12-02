@@ -125,21 +125,20 @@ fun StudyResourcesScreen(
     // reader is open, so tab state kept here would reset to Exams on return.
     val bySubject = materials[kind].orEmpty()
     val visibleSubjects = remember(kind, bySubject) {
-        // Display order: for exams, the two advisory guides first; then Quran, (exams only)
-        // Islamic and Arabic, then Chemistry, Biology, Mathematics, Physics, English.
+        // Display order: for exams, the two advisory guides first; then Quran, the shared
+        // Islamic and Arabic groups, then Chemistry, Biology, Mathematics, Physics, English.
         val quranBook = BookCatalog.books.first { it.number == 1 }
         fun single(number: Int): StudyResourceCategory? =
             BookCatalog.books.firstOrNull { it.number == number }?.let { book ->
                 StudyResourceCategory(book.number, book.title, bySubject[book.number].orEmpty())
             }
-        // Exams show the Islamic and Arabic group cards; summaries do not show them at all.
+        // Both sections offer the same shared Islamic and Arabic groups, even when empty.
         val grouped = listOf(
             StudyResourceCategory(
                 number = quranBook.number,
                 title = quranBook.title,
                 files = bySubject[quranBook.number].orEmpty(),
             ),
-        ) + if (kind == StudyMaterialKind.Exam) listOf(
             StudyResourceCategory(
                 number = StudyMaterialCatalog.GENERAL_ISLAMIC_NUMBER,
                 title = "الإسلامية",
@@ -150,7 +149,7 @@ fun StudyResourcesScreen(
                 title = "اللغة العربية",
                 files = StudyMaterialCatalog.arabicGroupFiles(bySubject),
             ),
-        ) else emptyList()
+        )
         val orderedSingles = listOf(9, 11, 12, 10, 13).mapNotNull { number -> single(number) }
         if (kind == StudyMaterialKind.Exam) {
             // The two advisory guides open the exams list, ahead of every subject.
@@ -175,20 +174,13 @@ fun StudyResourcesScreen(
             visibleSubjects
         } else {
             val selectedBook = BookCatalog.books.firstOrNull { it.number == bookNumberFilter }
-            val bookFiles = bySubject[bookNumberFilter].orEmpty()
-            val sharedIslamicExamFiles = if (
-                kind == StudyMaterialKind.Exam && StudyMaterialCatalog.isIslamicBook(bookNumberFilter)
-            ) {
-                bySubject[StudyMaterialCatalog.GENERAL_ISLAMIC_NUMBER].orEmpty()
-            } else {
-                emptyList()
-            }
+            val bookFiles = StudyMaterialCatalog.filesForBookOrGroup(bookNumberFilter, bySubject)
             selectedBook?.let { book ->
                 listOf(
                     StudyResourceCategory(
                         number = book.number,
                         title = book.title,
-                        files = (bookFiles + sharedIslamicExamFiles).distinctBy(StudyMaterialFile::assetPath),
+                        files = bookFiles.distinctBy(StudyMaterialFile::assetPath),
                     ),
                 )
             }.orEmpty()
@@ -222,7 +214,7 @@ fun StudyResourcesScreen(
                 }
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    "الملخصات والاختبارات",
+                    if (bookNumberFilter == null) "الملخصات والاختبارات" else kind.label,
                     color = Color.White,
                     fontFamily = StudyFont,
                     fontWeight = FontWeight.ExtraBold,
@@ -230,34 +222,36 @@ fun StudyResourcesScreen(
                 )
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                categories.forEach { option ->
-                    val selected = option == kind
-                    Row(
-                        modifier = Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(16.dp))
-                            .background(if (selected) Color(0xFF123E59) else Color(0xFF101E32))
-                            .border(1.dp, if (selected) StudyCyan.copy(alpha = .8f) else Color(0xFF30445D), RoundedCornerShape(16.dp))
-                            .clickable(role = Role.Button, onClick = { onKindChange(option) })
-                            .padding(horizontal = 8.dp),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            Icons.Filled.Description,
-                            contentDescription = null,
-                            tint = if (selected) StudyCyan else Color(0xFF8DA2BB),
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            option.label,
-                            color = if (selected) StudyCyan else Color(0xFFB9C6D8),
-                            fontFamily = StudyFont,
-                            fontSize = 14.sp,
-                        )
+            if (bookNumberFilter == null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    categories.forEach { option ->
+                        val selected = option == kind
+                        Row(
+                            modifier = Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(16.dp))
+                                .background(if (selected) Color(0xFF123E59) else Color(0xFF101E32))
+                                .border(1.dp, if (selected) StudyCyan.copy(alpha = .8f) else Color(0xFF30445D), RoundedCornerShape(16.dp))
+                                .clickable(role = Role.Button, onClick = { onKindChange(option) })
+                                .padding(horizontal = 8.dp),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                Icons.Filled.Description,
+                                contentDescription = null,
+                                tint = if (selected) StudyCyan else Color(0xFF8DA2BB),
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                option.label,
+                                color = if (selected) StudyCyan else Color(0xFFB9C6D8),
+                                fontFamily = StudyFont,
+                                fontSize = 14.sp,
+                            )
+                        }
                     }
                 }
             }
@@ -299,22 +293,32 @@ fun StudyResourcesScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(top = 3.dp, bottom = 16.dp),
             ) {
-                gridItems(displayedSubjects, key = { it.number }) { subject ->
-                    StudySubjectCard(subject.title, subject.number, kind, subject.files) {
-                        val files = subject.files
-                        when (files.size) {
-                            0 -> Unit
-                            1 -> openMaterial(files.single(), subject.title)
-                            else -> onChooserCategoryChange(subject.number)
+                if (bookNumberFilter != null) {
+                    val categoryTitle = displayedSubjects.firstOrNull()?.title.orEmpty()
+                    val files = displayedSubjects.flatMap(StudyResourceCategory::files)
+                        .distinctBy(StudyMaterialFile::assetPath)
+                    gridItems(files, key = StudyMaterialFile::assetPath) { file ->
+                        val fileCategory = BookCatalog.books.firstOrNull { it.number == file.bookNumber }?.title
+                            ?: if (file.bookNumber == StudyMaterialCatalog.GENERAL_ISLAMIC_NUMBER) "الإسلامية" else categoryTitle
+                        StudyFileCard(file) { openMaterial(file, fileCategory) }
+                    }
+                } else {
+                    gridItems(displayedSubjects, key = { it.number }) { subject ->
+                        StudySubjectCard(subject.title, subject.number, kind, subject.files) {
+                            val files = subject.files
+                            when (files.size) {
+                                0 -> Unit
+                                1 -> openMaterial(files.single(), subject.title)
+                                else -> onChooserCategoryChange(subject.number)
+                            }
                         }
                     }
                 }
             }
         }
         HomeBottomNavigation(
-            selected = HomeTab.StudyResources,
+            selected = HomeTab.Library,
             onLibrary = onLibrary,
-            onStudyResources = {},
             onTimetable = onTimetable,
             onDevicePdfs = onDevicePdfs,
             onStore = onOpenStore,
