@@ -86,6 +86,7 @@ private data class StudyResourceCategory(
 @Composable
 fun StudyResourcesScreen(
     kind: StudyMaterialKind,
+    bookNumberFilter: Int?,
     onKindChange: (StudyMaterialKind) -> Unit,
     chooserCategoryNumber: Int?,
     onChooserCategoryChange: (Int?) -> Unit,
@@ -169,10 +170,34 @@ fun StudyResourcesScreen(
             grouped + orderedSingles
         }
     }
+    val displayedSubjects = remember(kind, bySubject, visibleSubjects, bookNumberFilter) {
+        if (bookNumberFilter == null) {
+            visibleSubjects
+        } else {
+            val selectedBook = BookCatalog.books.firstOrNull { it.number == bookNumberFilter }
+            val bookFiles = bySubject[bookNumberFilter].orEmpty()
+            val sharedIslamicExamFiles = if (
+                kind == StudyMaterialKind.Exam && StudyMaterialCatalog.isIslamicBook(bookNumberFilter)
+            ) {
+                bySubject[StudyMaterialCatalog.GENERAL_ISLAMIC_NUMBER].orEmpty()
+            } else {
+                emptyList()
+            }
+            selectedBook?.let { book ->
+                listOf(
+                    StudyResourceCategory(
+                        number = book.number,
+                        title = book.title,
+                        files = (bookFiles + sharedIslamicExamFiles).distinctBy(StudyMaterialFile::assetPath),
+                    ),
+                )
+            }.orEmpty()
+        }
+    }
     // Chooser state is hoisted to the app root (like the tab): this screen leaves the
     // composition while the reader is open, so a popup kept here would be gone on return.
     val chooseForCategory = chooserCategoryNumber?.let { number ->
-        visibleSubjects.firstOrNull { it.number == number }
+        displayedSubjects.firstOrNull { it.number == number }
     }
     val openMaterial: (StudyMaterialFile, String) -> Unit = { file, categoryTitle ->
         if (file.assetPath == StudyMaterialCatalog.GOLDEN_ENGLISH_PATH) onChoosingGoldenUnitsChange(true)
@@ -237,7 +262,11 @@ fun StudyResourcesScreen(
                 }
             }
 
-            val count = bySubject.values.sumOf { it.size }
+            val count = if (bookNumberFilter == null) {
+                bySubject.values.sumOf { it.size }
+            } else {
+                displayedSubjects.sumOf { it.files.size }
+            }
             if (count == 0) {
                 Card(
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
@@ -270,7 +299,7 @@ fun StudyResourcesScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(top = 3.dp, bottom = 16.dp),
             ) {
-                gridItems(visibleSubjects, key = { it.number }) { subject ->
+                gridItems(displayedSubjects, key = { it.number }) { subject ->
                     StudySubjectCard(subject.title, subject.number, kind, subject.files) {
                         val files = subject.files
                         when (files.size) {

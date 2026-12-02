@@ -164,7 +164,9 @@ internal class ReaderDocument private constructor(
         fun open(context: Context, volume: BookVolume): ReaderDocument {
             val trial = BuildConfig.BUILD_TYPE == "trial"
             val documentUri = volume.contentUri?.let { Uri.parse(it) }
-            val assetName = if (trial && documentUri == null) "reader-sample.pdf" else volume.fileName
+            // The trial variant packages one five-page PDF at every known destination,
+            // so each book/resource exercises its real routing without bundling originals.
+            val assetName = volume.fileName
             val candidate = documentUri == null && PreparedPupilBook.isCandidate(volume.fileName, trial)
             val root = File(context.cacheDir, "shadowbooks-pdf")
             val dir = if (candidate) pupilCache(context, root) else root.apply { mkdirs() }

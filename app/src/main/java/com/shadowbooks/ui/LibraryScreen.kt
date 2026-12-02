@@ -128,7 +128,7 @@ fun LibraryScreen(
     }
     val undownloaded = remember(context, installedVersion) {
         BookCatalog.books
-            .filterNot { StoreContent.isBookDownloaded(context, it) }
+            .filterNot { StoreContent.isBookAvailable(context, it) }
             .map { it.number }
             .toSet()
     }
@@ -347,7 +347,7 @@ private fun ShelfRow(
         ) {
             books.forEach { book ->
                 val cover = painterResource(book.coverRes)
-                val action = if (book.volumes.size > 1) R.string.library_choose_volume else R.string.library_open_book
+                val action = R.string.library_open_book
                 Box {
                     Image(
                         painter = cover, contentDescription = book.title, contentScale = ContentScale.FillBounds,

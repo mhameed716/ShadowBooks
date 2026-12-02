@@ -16,7 +16,7 @@ android {
         applicationId = "com.shadowbooks"
         minSdk = 24
         targetSdk = 35
-        versionCode = 17
+        versionCode = 18
         versionName = "1.0"
         manifestPlaceholders["appLabel"] = "ShadowBooks"
     }
@@ -69,7 +69,7 @@ android {
         getByName("main").assets.setSrcDirs(listOf("src/shared/assets"))
         getByName("debug").assets.srcDir(generatedBundledAssets)
         getByName("release").assets.srcDir(generatedBundledAssets)
-        // src/trial/assets provides the small sample; shared assets remain available to every variant.
+        // src/trial/assets provides five-page samples for every book and study file plus an offline sample catalog; shared assets remain available to every variant.
     }
 
     buildFeatures {
