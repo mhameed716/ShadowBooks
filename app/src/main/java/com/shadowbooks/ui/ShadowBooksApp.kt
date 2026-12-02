@@ -77,6 +77,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
 
     // Half-finished downloads pick themselves back up when the app opens.
     LaunchedEffect(Unit) {
+        LastReadStore.peek(context)
         StoreDownloader.resumeUnfinished(context)
         // The trash purges itself monthly: anything deleted over 30 days ago
         // is erased forever at app start, as the settings promise.
@@ -240,6 +241,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
         }
         Unit
     }
+    val hasLastRead = LastReadStore.lastRead != null
     // The tour walks the student to each step's own screen as it speaks.
     LaunchedEffect(tourStep?.id, screen) {
         val step = tourStep ?: return@LaunchedEffect
@@ -258,11 +260,23 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             }
             TourScreen.Device -> AppDestination.DevicePdfs
             TourScreen.Timetable -> AppDestination.Timetable
+            TourScreen.AutomaticQuiz -> {
+                bookNumber = 1
+                automaticQuizReturnDestination = AppDestination.StudyResources
+                AppDestination.AutomaticQuiz
+            }
         }
     }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         BackHandler(onBack = back)
-        Box(Modifier.fillMaxSize()) {
+        // Replace the obstructive floating shortcut with a global two-finger tap.
+        // Keep the PDF reader excluded so its existing pinch-to-zoom stays unchanged.
+        Box(
+            Modifier.fillMaxSize().resumeLastReadOnTwoFingerTap(
+                enabled = hasLastRead && screen != AppDestination.Welcome && screen != AppDestination.Reader,
+                onResume = continueReading,
+            ),
+        ) {
         when (screen) {
             AppDestination.Welcome -> WelcomeScreen { destination = AppDestination.Library }
             AppDestination.Library -> LibraryScreen(
@@ -514,19 +528,6 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 onPageChanged = { page -> LastReadStore.updatePage(context, page) },
                 onBack = back,
             )
-        }
-        // The floating «متابعة القراءة» circle rides on the inner
-        // bottom-bar screens — ملفات الهاتف included, where it resumes the
-        // last book (device files too) at its saved page. Never over the
-        // welcome screen, and not in the reader (the page already moves).
-        if (screen == AppDestination.Library ||
-            screen == AppDestination.BookDetails ||
-            screen == AppDestination.StudyResources ||
-            screen == AppDestination.Timetable ||
-            screen == AppDestination.DevicePdfs ||
-            screen == AppDestination.Store
-        ) {
-            ContinueReadingLayer(continueReading)
         }
         // The small translucent explanation card rides above everything
         // except the welcome gate and the reader itself.

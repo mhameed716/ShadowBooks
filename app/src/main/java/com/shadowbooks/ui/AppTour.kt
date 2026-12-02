@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.shadowbooks.R
 
 /** The screen a tour step belongs to; the tour walks the student there. */
-enum class TourScreen { Library, Store, Study, Device, Timetable }
+enum class TourScreen { Library, Store, Study, Device, Timetable, AutomaticQuiz }
 
 /**
  * One step of the «شرح التطبيق» guided tour: a small translucent card that
@@ -86,9 +86,14 @@ object AppTour {
             1,
         ),
         TourStep(
-            "fab", TourScreen.Device, "زر متابعة القراءة",
-            "الدائرة الشفافة العائمة تظهر الآن في كل الواجهات الداخلية ومنها ملفات الهاتف: اسحبها لأي زاوية، واضغطها لتكمل آخر كتاب من آخر صفحة قرأتها.",
-            17,
+            "two-finger-resume", TourScreen.Library, "متابعة القراءة بإصبعين",
+            "بعد أن تقرأ كتابًا، انقر بإصبعين معًا نقرة سريعة وثابتة في أي موضع لفتح آخر كتاب عند آخر صفحة قرأتها. تعمل في صفحات الشريط والملخصات والاختبارات والاختبار الآلي؛ أمّا داخل قارئ PDF فإيماءة الإصبعين تبقى للتكبير.",
+            21,
+        ),
+        TourStep(
+            "automatic-quiz-packs", TourScreen.AutomaticQuiz, "الاختبار الآلي والنماذج المعتمدة",
+            "اختر المادة من قسم الاختبارات لبدء نموذج. النموذج القرآني الأول مضمّن ويعمل دون إنترنت. وتدعم الشاشة حزم JSON المعتمدة للمواد الأخرى؛ عند إضافتها إلى المتجر يمكن تنزيلها واستخدامها دون إنترنت. يصحح التطبيق الأسئلة ذات مفتاح الإجابة، أما السؤال الكتابي فتراجع إجابته بنفسك.",
+            21,
         ),
         TourStep(
             "timetable", TourScreen.Timetable, "الجدول",

@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.json.JSONObject
 
-/** The last volume opened in the reader, for the "متابعة القراءة" shortcut. */
+/** The last volume opened in the reader, resumed by the two-finger gesture. */
 data class LastRead(
     val fileName: String,
     val title: String,
@@ -22,7 +22,7 @@ object LastReadStore {
     private const val PREFS = "reading_last"
     private const val KEY = "last"
 
-    /** Observable mirror so the floating «متابعة القراءة» pill redraws live. */
+    /** Observable mirror so the two-finger resume gesture is available as soon as a read is saved. */
     var lastRead by mutableStateOf<LastRead?>(null)
         private set
 
