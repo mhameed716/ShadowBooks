@@ -128,7 +128,7 @@ fun LibraryScreen(
     }
     val undownloaded = remember(context, installedVersion) {
         BookCatalog.books
-            .filterNot { StoreContent.isBookDownloaded(context, it) }
+            .filterNot { StoreContent.isBookAvailable(context, it) }
             .map { it.number }
             .toSet()
     }

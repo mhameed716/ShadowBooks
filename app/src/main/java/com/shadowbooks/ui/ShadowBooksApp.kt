@@ -313,7 +313,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     volumeFile = volumes.first().fileName
                     destination = when {
                         volumes.size > 1 -> AppDestination.VolumeChooser
-                        StoreContent.isBookDownloaded(context, selected) -> AppDestination.Reader
+                        StoreContent.isBookAvailable(context, selected) -> AppDestination.Reader
                         else -> {
                             storeSection = STORE_SECTION_LIBRARY
                             storeReturnDestination = AppDestination.BookDetails

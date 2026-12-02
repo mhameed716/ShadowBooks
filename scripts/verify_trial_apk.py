@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Fail if the trial APK contains textbooks/audio, a duplicate sample or the wrong five-page PDF."""
+"""Verify the lightweight trial APK contains only five-page sample PDFs."""
 from hashlib import sha256
+import json
 from pathlib import Path
 import re
 import sys
@@ -8,29 +9,109 @@ from zipfile import ZipFile
 
 from verify_prepared_book import reject_retired_assets
 
+ROOT = Path(__file__).resolve().parents[1]
+SAMPLE = ROOT / 'app/src/trial/assets/books/reader-sample.pdf'
+CATALOG = ROOT / 'app/src/trial/assets/store/catalog.json'
+
+
+def expected_book_destinations() -> set[str]:
+    files = {
+        'quran-and-its-sciences.pdf',
+        'faith-and-purification.pdf',
+        'fiqh.pdf',
+        'hadith-part-1.pdf',
+        'seerah.pdf',
+        'grammar-and-morphology.pdf',
+        'reading-and-expression.pdf',
+        'literature-and-criticism.pdf',
+        'chemistry.pdf',
+        'physics.pdf',
+        'biology.pdf',
+        'mathematics.pdf',
+        'english-student-book.pdf',
+        'english-workbook.pdf',
+    }
+    return {f'books/{name}' for name in files}
+
+
+def expected_study_destinations() -> set[str]:
+    summaries = {
+        f'books/study/summaries/{number:02d}-ملخص_تجريبي.pdf'
+        for number in range(1, 13)
+    }
+    summaries.add(
+        'books/study/summaries/13-المميز_الذهبي_في_اللغة_الإنجليزية/01-الوحدة_التجريبية.pdf'
+    )
+    exams = {
+        f'books/study/exams/{number:02d}-اختبار_تجريبي.pdf'
+        for number in range(1, 14)
+    }
+    exams.update({
+        'books/study/exams/كيف_تستفيد_من_النماذج_الوزارية.pdf',
+        'books/study/exams/الفرق_بين_النموذج_وبنك_الأسئلة.pdf',
+    })
+    return summaries | exams
+
 
 def verify(apk: Path) -> None:
-    reference = Path(__file__).resolve().parents[1] / 'app/src/trial/assets/books/reader-sample.pdf'
-    asset = 'assets/books/reader-sample.pdf'
+    sample = SAMPLE.read_bytes()
+    catalog_bytes = CATALOG.read_bytes()
+    catalog = json.loads(catalog_bytes)
+    entries = catalog.get('entries', [])
+    expected = expected_book_destinations() | expected_study_destinations()
+    catalog_dests = {entry['dest'] for entry in entries}
+    if catalog_dests != expected or len(entries) != len(expected):
+        raise SystemExit(
+            f'Trial catalog mismatch: expected {len(expected)} unique sample entries, got {len(entries)}.'
+        )
+
+    if len(re.findall(rb'/Type\s*/Page\b', sample)) != 5:
+        raise SystemExit('The checked-in trial sample must have exactly five pages')
+
+    expected_assets = {'assets/books/reader-sample.pdf'} | {
+        f'assets/{dest}' for dest in expected
+    }
     with ZipFile(apk) as archive:
-        reject_retired_assets(archive.namelist())
-        if any(n.startswith('assets/reviewed/') for n in archive.namelist()):
+        names = archive.namelist()
+        reject_retired_assets(names)
+        if any(name.startswith('assets/reviewed/') for name in names):
             raise SystemExit('The full student translation must not enter the trial')
-        pdfs = [name for name in archive.namelist() if name.lower().endswith('.pdf')]
-        books = [name for name in archive.namelist() if name.startswith('assets/books/') and not name.endswith('/')]
-        if pdfs != [asset] or books != [asset]:
-            raise SystemExit(f'Expected only {asset}; found PDFs {pdfs} and book assets {books}')
-        sample = archive.read(asset)
-        if sample != reference.read_bytes() or not sample.startswith(b'%PDF-'):
-            raise SystemExit('The packaged sample differs from the reviewed trial PDF')
-        # The checked-in sample uses regular page dictionaries, not compressed object streams.
-        if len(re.findall(rb'/Type\s*/Page\b', sample)) != 5:
-            raise SystemExit('The trial sample must have exactly five pages')
-        if 'assets/licenses/Tajawal-OFL.txt' not in archive.namelist():
+        if 'assets/store/catalog.json' not in names:
+            raise SystemExit('The trial store must use its bundled, offline sample catalog')
+        if archive.read('assets/store/catalog.json') != catalog_bytes:
+            raise SystemExit('The packaged trial catalog differs from the checked-in catalog')
+        pdfs = {name for name in names if name.lower().endswith('.pdf')}
+        if pdfs != expected_assets:
+            raise SystemExit(
+                f'Expected {len(expected_assets)} five-page sample PDFs; '
+                f'found {len(pdfs)} PDFs, extras={sorted(pdfs - expected_assets)}, '
+                f'missing={sorted(expected_assets - pdfs)}'
+            )
+        if not any(name.startswith('assets/books/') and not name.endswith('/') for name in names):
+            raise SystemExit('The trial must contain sample book assets')
+
+        for entry in entries:
+            if entry.get('rev') != 0:
+                raise SystemExit(f'Trial sample {entry["dest"]} must not offer a real-store update')
+            asset = f'assets/{entry["dest"]}'
+            data = archive.read(asset)
+            if data != sample:
+                raise SystemExit(f'{asset} is not the lightweight five-page sample')
+            if entry.get('size') != len(data) or entry.get('sha256') != sha256(data).hexdigest():
+                raise SystemExit(f'Trial catalog metadata does not match {asset}')
+            if len(re.findall(rb'/Type\s*/Page\b', data)) != 5:
+                raise SystemExit(f'{asset} must have exactly five pages')
+
+        if 'assets/licenses/Tajawal-OFL.txt' not in names:
             raise SystemExit('Missing shared font license')
+
     size = apk.stat().st_size
-    print(f'{apk.name}: {size:,} bytes ({size / 1_000_000:.2f} MB); 1 PDF, 5 pages, no textbooks or Quran audio.')
-    print(f'SHA-256: {sha256(apk.read_bytes()).hexdigest()}')
+    digest = sha256(apk.read_bytes()).hexdigest()
+    print(
+        f'{apk.name}: {size:,} bytes ({size / 1_000_000:.2f} MB); '
+        f'{len(expected_assets)} five-page sample PDFs; no original textbooks/audio; offline trial store.'
+    )
+    print(f'SHA-256: {digest}')
 
 
 if __name__ == '__main__':

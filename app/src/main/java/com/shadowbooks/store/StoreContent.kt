@@ -1,6 +1,7 @@
 package com.shadowbooks.store
 
 import android.content.Context
+import com.shadowbooks.BuildConfig
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
@@ -46,6 +47,12 @@ data class StoreEntry(
 object StoreContent {
     const val CATALOG_URL =
         "https://github.com/mhameed716/ShadowBooks/releases/download/store/catalog.json"
+    private const val TRIAL_CATALOG_ASSET = "store/catalog.json"
+
+    private fun bundledTrialCatalog(context: Context): List<StoreEntry> =
+        context.assets.open(TRIAL_CATALOG_ASSET).bufferedReader(Charsets.UTF_8).use { reader ->
+            parseCatalog(reader.readText())
+        }
 
     /** Bumped whenever a file is installed or deleted, so lists can refresh. */
     var installedVersion by mutableIntStateOf(0)
@@ -168,6 +175,9 @@ object StoreContent {
     // ------------------------------------------------------------ catalog
 
     fun cachedCatalog(context: Context): List<StoreEntry> {
+        if (BuildConfig.BUILD_TYPE == "trial") {
+            return runCatching { bundledTrialCatalog(context) }.getOrDefault(emptyList())
+        }
         val cache = catalogCacheFile(context)
         if (!cache.isFile) return emptyList()
         return try {
@@ -179,6 +189,9 @@ object StoreContent {
 
     suspend fun refreshCatalog(context: Context): Result<List<StoreEntry>> =
         withContext(Dispatchers.IO) {
+            if (BuildConfig.BUILD_TYPE == "trial") {
+                return@withContext runCatching { bundledTrialCatalog(context) }
+            }
             try {
                 val text = fetchText(CATALOG_URL)
                 val entries = parseCatalog(text)
