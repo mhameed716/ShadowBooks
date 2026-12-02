@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.shadowbooks.BuildConfig
 import com.shadowbooks.R
 import com.shadowbooks.data.Book
 
@@ -62,6 +63,7 @@ fun BookDetailScreen(
     onOpenBook: () -> Unit,
     onSummaries: () -> Unit,
     onExams: () -> Unit,
+    onAutomaticTest: () -> Unit,
     onLibrary: () -> Unit,
     onTimetable: () -> Unit,
     onDevicePdfs: () -> Unit,
@@ -144,7 +146,10 @@ fun BookDetailScreen(
                     )
                 }
                 Spacer(Modifier.height(12.dp))
-                BookDetailComingSoonCard()
+                BookDetailAutomaticTestCard(
+                    enabled = BuildConfig.BUILD_TYPE == "trial" && book.number == 1,
+                    onClick = onAutomaticTest,
+                )
                 Spacer(Modifier.height(16.dp))
             }
         }
@@ -161,13 +166,17 @@ fun BookDetailScreen(
 }
 
 @Composable
-private fun BookDetailComingSoonCard() {
+private fun BookDetailAutomaticTestCard(
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
     val shape = RoundedCornerShape(18.dp)
     Row(
         modifier = Modifier.fillMaxWidth().height(74.dp)
             .clip(shape)
             .background(BookDetailCard)
             .border(1.dp, Color(0xFF344A62), shape)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -187,13 +196,13 @@ private fun BookDetailComingSoonCard() {
             fontSize = 18.sp,
         )
         Text(
-            text = "قريبًا",
-            color = BookDetailGold,
+            text = if (enabled) "معاينة" else "قريبًا",
+            color = if (enabled) BookDetailCyan else BookDetailGold,
             fontFamily = BookDetailFont,
             fontWeight = FontWeight.Bold,
             fontSize = 12.sp,
             modifier = Modifier.clip(RoundedCornerShape(50))
-                .background(BookDetailGold.copy(alpha = 0.12f))
+                .background((if (enabled) BookDetailCyan else BookDetailGold).copy(alpha = 0.12f))
                 .padding(horizontal = 11.dp, vertical = 5.dp),
         )
     }

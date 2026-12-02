@@ -29,7 +29,7 @@ import com.shadowbooks.store.StoreContent
 import com.shadowbooks.store.StoreDownloader
 import com.shadowbooks.store.TrashBin
 
-private enum class AppDestination { Welcome, Library, BookDetails, Timetable, StudyResources, DevicePdfs, VolumeChooser, Reader, Store }
+private enum class AppDestination { Welcome, Library, BookDetails, AutomaticQuiz, Timetable, StudyResources, DevicePdfs, VolumeChooser, Reader, Store }
 
 private fun Book.availableVolumes() = volumes.ifEmpty { listOf(BookVolume(title, fileName)) }
 
@@ -175,6 +175,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
     val screen = when {
         destination == AppDestination.Reader && readerVolume == null -> AppDestination.Library
         destination == AppDestination.BookDetails && book == null -> AppDestination.Library
+        destination == AppDestination.AutomaticQuiz && book == null -> AppDestination.Library
         destination == AppDestination.VolumeChooser && book == null -> AppDestination.Library
         else -> destination
     }
@@ -202,6 +203,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 destination = storeReturnDestination
                 storeReturnDestination = AppDestination.Library
             }
+            AppDestination.AutomaticQuiz -> destination = AppDestination.BookDetails
             AppDestination.BookDetails -> destination = AppDestination.Library
             AppDestination.Library -> destination = AppDestination.Welcome
             AppDestination.Welcome -> onExit()
@@ -294,6 +296,10 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     destination = AppDestination.Reader
                 },
             )
+            AppDestination.AutomaticQuiz -> AutomaticQuizScreen(
+                book = checkNotNull(book),
+                onBack = { destination = AppDestination.BookDetails },
+            )
             AppDestination.BookDetails -> BookDetailScreen(
                 book = checkNotNull(book),
                 onBack = back,
@@ -332,6 +338,9 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     studyChoosingGoldenUnits = false
                     storeReturnDestination = AppDestination.Library
                     destination = AppDestination.StudyResources
+                },
+                onAutomaticTest = {
+                    destination = AppDestination.AutomaticQuiz
                 },
                 onLibrary = {
                     studyBookNumberFilter = null
