@@ -60,7 +60,6 @@ import com.shadowbooks.R
 import com.shadowbooks.data.Book
 import com.shadowbooks.data.BookCatalog
 import com.shadowbooks.data.BookVolume
-import com.shadowbooks.data.LastReadStore
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.IconButton
