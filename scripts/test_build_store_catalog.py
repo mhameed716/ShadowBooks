@@ -85,6 +85,7 @@ class StoreCatalogContentTest(unittest.TestCase):
             self.assertEqual(0, result)
             generated = json.loads((staging / "catalog.json").read_text(encoding="utf-8"))
             self.assertEqual(["exams/01/quran-models.json"], [item["dest"] for item in generated["entries"]])
+            self.assertRegex(generated["entries"][0]["added"], r"^\d{4}-\d{2}-\d{2}$")
 
     def test_wrong_subject_and_written_answer_key_are_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

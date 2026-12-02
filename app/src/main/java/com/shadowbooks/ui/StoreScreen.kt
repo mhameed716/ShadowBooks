@@ -92,9 +92,8 @@ import com.shadowbooks.store.StoreCovers
 import com.shadowbooks.store.StoreDownloadState
 import com.shadowbooks.store.StoreDownloader
 import com.shadowbooks.store.StoreEntry
+import com.shadowbooks.store.StoreFreshness
 import java.io.File
-import java.time.LocalDate
-import java.time.temporal.ChronoUnit
 import java.util.Locale
 import kotlinx.coroutines.launch
 
@@ -1018,7 +1017,7 @@ private fun StoreEntryRow(
                 contentAlignment = Alignment.Center,
             ) {
                 StoreCover(entry, Modifier.fillMaxSize())
-                if (entry.isNew()) {
+                if (StoreFreshness.hasNewBadge(entry.added)) {
                     Text(
                         "New",
                         color = Color.White,
@@ -1135,18 +1134,6 @@ private fun StoreEntryRow(
             }
         }
     }
-}
-
-/** Recently added to the store: red "New" badge for two weeks from [StoreEntry.added]. */
-private fun StoreEntry.isNew(): Boolean {
-    if (added.isBlank()) return false
-    val date = try {
-        LocalDate.parse(added)
-    } catch (e: Exception) {
-        return false
-    }
-    val days = ChronoUnit.DAYS.between(date, LocalDate.now())
-    return days in 0 until 14
 }
 
 private fun formatEta(seconds: Long): String = when {
