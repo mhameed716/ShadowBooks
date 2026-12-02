@@ -85,15 +85,34 @@ jobs:
 
       - name: Check trial contents, package ID and APK signature
         if: env.FULL_BOOKS != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
+          set +e
+          set -o pipefail
           apk=app/build/outputs/apk/trial/app-trial.apk
           tools="$ANDROID_HOME/build-tools/35.0.0"
-          "$tools/apksigner" verify --verbose "$apk"
-          "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/trial-badging.txt"
-          grep "^package: name='com.shadowbooks.trial'" "$RUNNER_TEMP/trial-badging.txt"
-          cp "$apk" "$RUNNER_TEMP/ShadowBooks-Trial.apk"
-          python3 scripts/verify_trial_apk.py "$RUNNER_TEMP/ShadowBooks-Trial.apk" | tee -a "$GITHUB_STEP_SUMMARY"
+          log="$RUNNER_TEMP/trial-check.log"
+          {
+            set -e
+            "$tools/apksigner" verify --verbose "$apk"
+            "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/trial-badging.txt"
+            grep "^package: name='com.shadowbooks.trial'" "$RUNNER_TEMP/trial-badging.txt"
+            cp "$apk" "$RUNNER_TEMP/ShadowBooks-Trial.apk"
+            python3 scripts/verify_trial_apk.py "$RUNNER_TEMP/ShadowBooks-Trial.apk"
+          } 2>&1 | tee -a "$log" "$GITHUB_STEP_SUMMARY"
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            {
+              echo "Trial APK verification failed on ${{ github.sha }}:"
+              echo '```'
+              cat "$log"
+              echo '```'
+            } > "$RUNNER_TEMP/trial-check-comment.md"
+            gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/comments" \
+              -F body=@"$RUNNER_TEMP/trial-check-comment.md" || true
+            exit "$status"
+          fi
 
       - name: Publish trial APK
         if: env.FULL_BOOKS != 'true'
