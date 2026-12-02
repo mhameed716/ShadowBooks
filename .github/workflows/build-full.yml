@@ -7,6 +7,12 @@ name: Build ShadowBooks Full Edition
 # over the light edition and vice versa.
 on:
   workflow_dispatch:
+    inputs:
+      publish_full_release:
+        description: 'Publish the completed APK to the fixed full release; leave off for build-only review.'
+        type: boolean
+        default: false
+        required: false
   push:
     branches: [main]
 
@@ -87,6 +93,9 @@ jobs:
               raise SystemExit(f"ERROR: suspiciously few study PDFs inside the full APK: {len(study)}")
           PY
 
+      - name: Verify approved Quran model is inside the full APK
+        run: python3 scripts/verify_exam_bank_apk.py --apk app/build/outputs/apk/release/app-release.apk
+
       - name: Verify release signature and non-debuggable packaging
         run: |
           set -euo pipefail
@@ -100,9 +109,20 @@ jobs:
             exit 1
           fi
 
-      # Own fixed release, separate from v1.0 forever: the light edition's
-      # publishing can never overwrite the complete app again.
+      - name: Save verified full APK build for review (does not publish a release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShadowBooks-Full-APK-Build
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+      # Publishing is explicitly opt-in. A normal build only stores the APK
+      # as the review artifact above; do not publish before user authorization.
+      # The dedicated full release is separate from v1.0 forever.
       - name: Publish the full edition to its own release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_full_release == true }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

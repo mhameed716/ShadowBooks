@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Verify the store-based (light) APK bundles only what must stay on-device.
 
-Required: the pupil translation pair, both Quran recitations, and the two
-ministry-model guides (students must read those before downloading anything).
+Required: the pupil translation pair, both Quran recitations, the two
+ministry-model guides, and the offline Quran exam-model data asset.
 Forbidden: every other textbook PDF and study PDF — those ship via the store.
 """
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 import sys
 from zipfile import ZipFile
 
@@ -15,12 +16,16 @@ GUIDES = {
     "assets/books/study/exams/كيف_تستفيد_من_النماذج_الوزارية.pdf",
     "assets/books/study/exams/الفرق_بين_النموذج_وبنك_الأسئلة.pdf",
 }
+EXAM_BANK_PATH = "assets/exams/quran_2026_models.json"
+EXAM_BANK_SOURCE = Path(__file__).resolve().parents[1] / "docs/exams/نماذج اختبار 2026.json"
+EXAM_BANK_ASSET = Path(__file__).resolve().parents[1] / "app/src/shared/assets/exams/quran_2026_models.json"
 
 REQUIRED = {
     "assets/reviewed/pupil6-ar.pdf",
     "assets/reviewed/pupil6-ar.json",
     "assets/books/quran-audio/an-nur-abdul-basit-r1.mp3",
     "assets/books/quran-audio/an-nur-islam-sobhi.mp3",
+    EXAM_BANK_PATH,
 } | GUIDES
 
 
@@ -37,11 +42,20 @@ def main() -> int:
         except (UnicodeEncodeError, UnicodeDecodeError):
             return name
 
+    exam_bank_bytes = EXAM_BANK_ASSET.read_bytes()
+    if exam_bank_bytes != EXAM_BANK_SOURCE.read_bytes():
+        print("ERROR: app exam bank is out of sync with docs/exams/نماذج اختبار 2026.json")
+        return 1
+
     with ZipFile(args.apk) as archive:
         names = {true_name(name) for name in archive.namelist()}
         sizes = {
             true_name(info.filename): info.file_size for info in archive.infolist()
         }
+        archived_by_name = {true_name(info.filename): info for info in archive.infolist()}
+        if EXAM_BANK_PATH in names and archive.read(archived_by_name[EXAM_BANK_PATH]) != exam_bank_bytes:
+            print("ERROR: packaged app exam bank differs from the checked-in asset")
+            return 1
 
     missing = sorted(REQUIRED - names)
     if missing:
@@ -65,7 +79,7 @@ def main() -> int:
 
     total = sum(sizes[name] for name in REQUIRED)
     print(
-        f"Light APK verified: translation, recitations and the two guides bundled "
+        f"Light APK verified: translation, recitations, two guides and Quran exam bank bundled "
         f"({total / 1_000_000:.1f} MB), no textbooks or other study PDFs packaged."
     )
     return 0
