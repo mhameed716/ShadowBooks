@@ -133,20 +133,13 @@ private val QuizFont = FontFamily(
     Font(R.font.tajawal_regular),
     Font(R.font.tajawal_extrabold, FontWeight.ExtraBold),
 )
-// The paper uses an embedded Times New Roman subset, not a complete Unicode font.
-// Noto Naskh is the closest redistributable fallback currently bundled here;
-// it is not an exact typeface match.
-private val ChemistryNaskhFallbackFont = FontFamily(
-    Font(R.font.noto_naskh_arabic, FontWeight.Normal),
-)
-
-private fun examQuestionFont(bookNumber: Int): FontFamily = when (bookNumber) {
-    1 -> FontFamily.Serif
-    9 -> ChemistryNaskhFallbackFont
+// Chemistry reuses the same serif face as the Quran automatic quiz, as requested.
+internal fun examQuestionFont(bookNumber: Int): FontFamily = when (bookNumber) {
+    1, 9 -> FontFamily.Serif
     else -> QuizFont
 }
 
-private fun examQuestionWeight(bookNumber: Int): FontWeight = when (bookNumber) {
+internal fun examQuestionWeight(bookNumber: Int): FontWeight = when (bookNumber) {
     1, 9 -> FontWeight.Normal
     else -> FontWeight.Bold
 }
