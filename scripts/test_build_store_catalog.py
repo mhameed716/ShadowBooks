@@ -94,7 +94,7 @@ class StoreCatalogContentTest(unittest.TestCase):
             if entry.get("dest") == "exams/01/quran-2026-model-02.json"
         )
         self.assertEqual(
-            "https://raw.githubusercontent.com/mhameed716/ShadowBooks/arena/963f7b13-shadowbooks/store/packs/quran-2026-model-02.json",
+            "https://raw.githubusercontent.com/mhameed716/ShadowBooks/main/store/packs/quran-2026-model-02.json",
             source["url"],
         )
         metadata = catalog_builder.parse_exam_model_pack(
