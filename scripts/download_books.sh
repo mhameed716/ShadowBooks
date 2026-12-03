@@ -25,7 +25,7 @@ BOOKS=(
   'literature-and-criticism.pdf|1CYl-oQl43rkEeXiBmFD-ZazXKcsMqL4q'
   'chemistry.pdf|1C7cpavDGscb8sTk1NDhQpBHYZBgkRITl'
   'physics.pdf|1ydW9Sf53oxj-0xoOSfEPVJJqVXFQ0Is7'
-  'biology.pdf|13g3h5s3EUHrwlV813lmvc78OR5QNAj_P'
+  'biology.pdf|1WZB1a2mGeEfoS9hs1t2MKJ9KNRJNFaXk'
   'mathematics.pdf|1l36EoDEwtCEZ9j51mJw6tLebBl_ti7lV'
   'english-student-book.pdf|1pB8yZPOqsOB1d1d7KiGtkCC_zaOHZ6KQ'
   'english-workbook.pdf|1gHUthUtRekuVn2DjHZq4OOUlQ7uK458k'
