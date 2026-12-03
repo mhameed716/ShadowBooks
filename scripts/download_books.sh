@@ -25,11 +25,55 @@ BOOKS=(
   'literature-and-criticism.pdf|1CYl-oQl43rkEeXiBmFD-ZazXKcsMqL4q'
   'chemistry.pdf|1C7cpavDGscb8sTk1NDhQpBHYZBgkRITl'
   'physics.pdf|1ydW9Sf53oxj-0xoOSfEPVJJqVXFQ0Is7'
-  'biology.pdf|13g3h5s3EUHrwlV813lmvc78OR5QNAj_P'
+  'biology.pdf|https://yemen-manhaj.com/pdf/biology_12.pdf'
   'mathematics.pdf|1l36EoDEwtCEZ9j51mJw6tLebBl_ti7lV'
   'english-student-book.pdf|1pB8yZPOqsOB1d1d7KiGtkCC_zaOHZ6KQ'
   'english-workbook.pdf|1gHUthUtRekuVn2DjHZq4OOUlQ7uK458k'
 )
+
+# Fetch a file from a book website the way a desktop Chrome browser does: visit
+# the site's home page first to receive its session cookies, then request the
+# file with the matching Referer and Sec-Fetch headers, as a link click would.
+# Some book hosts answer bare scripted requests with 404. Prints the HTTP status
+# on failure and returns non-zero.
+download_as_browser() {
+  local url="$1" output="$2"
+  local origin jar code
+  origin="$(printf '%s' "$url" | sed -E 's#^(https?://[^/]+).*#\1#')"
+  jar="$(mktemp)"
+  local common=(
+    --location --compressed --cookie "$jar" --cookie-jar "$jar"
+    --user-agent 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    --header 'Accept-Language: ar,en-US;q=0.9,en;q=0.8'
+    --header 'sec-ch-ua: "Chromium";v="131", "Not_A Brand";v="24", "Google Chrome";v="131"'
+    --header 'sec-ch-ua-mobile: ?0'
+    --header 'sec-ch-ua-platform: "Windows"'
+    --header 'Upgrade-Insecure-Requests: 1'
+    --retry 3 --retry-all-errors --retry-delay 2
+    --connect-timeout 30 --max-time 900
+  )
+
+  # Step 1: open the home page as a visitor and keep whatever cookies it sets.
+  curl --silent --output /dev/null "${common[@]}" \
+    --header 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' \
+    --header 'Sec-Fetch-Dest: document' --header 'Sec-Fetch-Mode: navigate' \
+    --header 'Sec-Fetch-Site: none' --header 'Sec-Fetch-User: ?1' \
+    "$origin/" || true
+
+  # Step 2: follow the link from that site, with the home page as Referer.
+  code="$(curl --silent "${common[@]}" \
+    --header "Referer: $origin/" \
+    --header 'Accept: application/pdf,*/*;q=0.8' \
+    --header 'Sec-Fetch-Dest: document' --header 'Sec-Fetch-Mode: navigate' \
+    --header 'Sec-Fetch-Site: same-origin' --header 'Sec-Fetch-User: ?1' \
+    --output "$output" --write-out '%{http_code}' "$url")" || true
+  rm -f "$jar"
+
+  if [[ "$code" != "200" ]]; then
+    echo "HTTP $code from $url (response kept at $output for inspection)" >&2
+    return 1
+  fi
+}
 
 for entry in "${BOOKS[@]}"; do
   filename="${entry%%|*}"
@@ -56,10 +100,17 @@ for entry in "${BOOKS[@]}"; do
   fi
 
   echo "Downloading $filename ..."
-  curl --fail --location --retry 3 --retry-all-errors --retry-delay 2 \
-    --connect-timeout 30 --max-time 900 \
-    "https://drive.usercontent.google.com/u/0/uc?id=${file_id}&export=download" \
-    --output "$temporary"
+  if [[ "$file_id" == https://* ]]; then
+    if ! download_as_browser "$file_id" "$temporary"; then
+      echo "ERROR: could not download $filename from $file_id" >&2
+      exit 1
+    fi
+  else
+    curl --fail --location --retry 3 --retry-all-errors --retry-delay 2 \
+      --connect-timeout 30 --max-time 900 \
+      "https://drive.usercontent.google.com/u/0/uc?id=${file_id}&export=download" \
+      --output "$temporary"
+  fi
 
   if [[ "$(head -c 5 "$temporary" || true)" != '%PDF-' ]]; then
     echo "ERROR: $filename did not download as a PDF (the link may require access). Kept $temporary for inspection." >&2
