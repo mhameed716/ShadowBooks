@@ -52,6 +52,30 @@ class ExamModelsTest {
         assertNull(model.questions[46].correctOptionIndex)
     }
 
+    @Test
+    fun parsesTheReviewedSecondQuranModelStorePackAndItsAnswerKey() {
+        val pack = ExamModelRepository.parseDownloadedModelPack(
+            quranModel02PackText(),
+            expectedSubjectNumber = 1,
+        )
+
+        assertEquals("النموذج الثاني", pack.title)
+        val model = pack.models.single()
+        assertEquals("model-02", model.id)
+        assertEquals("النموذج الثاني", model.title)
+        assertEquals((1..47).toList(), model.questions.map(ExamQuestion::number))
+        assertEquals(
+            listOf(1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 2, 2, 1, 1, 2,
+                1, 2, 3, 3, 2, 4, 3, 1, 2, 4, 4, 1, 3, 3, 1, 3,
+                4, 1, 1, 2, 3, 3, 4, 1, 3, 2, 2, 4, 1, 4),
+            model.questions.take(46).map { checkNotNull(it.correctOptionIndex) + 1 },
+        )
+        assertEquals(ExamQuestionType.WrittenResponse, model.questions[46].type)
+        assertEquals(4, model.questions[46].points)
+        assertNull(model.questions[46].correctOptionIndex)
+        assertTrue(model.questions[46].options.isEmpty())
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun rejectsAStorePackWhoseSubjectDoesNotMatchItsDestination() {
         ExamModelRepository.parseDownloadedModelPack(
@@ -106,6 +130,15 @@ class ExamModelsTest {
                 )
             }.isFailure,
         )
+    }
+
+    private fun quranModel02PackText(): String {
+        val pack = listOf(
+            File("store/packs/quran-2026-model-02.json"),
+            File("../store/packs/quran-2026-model-02.json"),
+        ).firstOrNull { it.isFile }
+        assertTrue("The Quran model-02 store pack should be available to tests", pack != null)
+        return checkNotNull(pack).readText(Charsets.UTF_8)
     }
 
     private fun quranAssetText(): String {

@@ -87,6 +87,48 @@ class StoreCatalogContentTest(unittest.TestCase):
             self.assertEqual(["exams/01/quran-models.json"], [item["dest"] for item in generated["entries"]])
             self.assertRegex(generated["entries"][0]["added"], r"^\d{4}-\d{2}-\d{2}$")
 
+    def test_quran_model02_is_registered_as_a_repository_store_source(self) -> None:
+        sources = json.loads((ROOT / "store/sources.json").read_text(encoding="utf-8"))
+        source = next(
+            entry for entry in sources["entries"]
+            if entry.get("dest") == "exams/01/quran-2026-model-02.json"
+        )
+        self.assertEqual(
+            "https://raw.githubusercontent.com/mhameed716/ShadowBooks/arena/963f7b13-shadowbooks/store/packs/quran-2026-model-02.json",
+            source["url"],
+        )
+        metadata = catalog_builder.parse_exam_model_pack(
+            ROOT / "store/packs/quran-2026-model-02.json",
+            source["dest"],
+        )
+        self.assertEqual("النموذج الثاني", metadata["packTitle"])
+        self.assertEqual(["النموذج الثاني"], metadata["modelTitles"])
+        manual = json.loads((ROOT / "store/manual-entries.json").read_text(encoding="utf-8"))
+        self.assertFalse(any(entry.get("dest") == source["dest"] for entry in manual["entries"]))
+
+    def test_quran_model02_pack_is_catalogued_by_its_store_name_and_full_key(self) -> None:
+        path = ROOT / "store/packs/quran-2026-model-02.json"
+        metadata = catalog_builder.parse_exam_model_pack(path, "exams/01/quran-2026-model-02.json")
+        self.assertEqual("النموذج الثاني", metadata["packTitle"])
+        self.assertEqual(["النموذج الثاني"], metadata["modelTitles"])
+
+        pack = json.loads(path.read_text(encoding="utf-8"))
+        model = pack["models"][0]
+        self.assertEqual("model-02", model["id"])
+        self.assertEqual("store_asset", model["app_delivery_status"])
+        self.assertEqual(list(range(1, 48)), [question["number"] for question in model["questions"]])
+        self.assertEqual(
+            [1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 2, 2, 1, 1, 2,
+             1, 2, 3, 3, 2, 4, 3, 1, 2, 4, 4, 1, 3, 3, 1, 3,
+             4, 1, 1, 2, 3, 3, 4, 1, 3, 2, 2, 4, 1, 4],
+            [question["correct_option_number"] for question in model["questions"][:46]],
+        )
+        written_question = model["questions"][46]
+        self.assertEqual("written_response", written_question["type"])
+        self.assertEqual([], written_question["options"])
+        self.assertIsNone(written_question["correct_option_number"])
+        self.assertEqual("0", written_question["answer_key_printed_value"])
+
     def test_wrong_subject_and_written_answer_key_are_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             staged_pack = Path(directory) / "pack.json"
