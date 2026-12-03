@@ -11,7 +11,7 @@ mkdir -p "$BOOKS_DIR"
 # assembled into app/build/generated/bundled-assets for the Gradle source sets.
 ASSET_MODE="${ASSET_MODE:-full}"
 
-# All fifteen textbook PDFs: filename|public Google Drive file id.
+# All fifteen textbook PDFs: filename|public Google Drive file id, or an https URL.
 # Existing valid PDFs are reused; the English pupil edition is checked against its prepared Arabic pages below.
 BOOKS=(
   'quran-and-its-sciences.pdf|1-rZkVdr_L1Hic3O2ReeWXePQxQ_yo0vl'
@@ -25,7 +25,7 @@ BOOKS=(
   'literature-and-criticism.pdf|1CYl-oQl43rkEeXiBmFD-ZazXKcsMqL4q'
   'chemistry.pdf|1C7cpavDGscb8sTk1NDhQpBHYZBgkRITl'
   'physics.pdf|1ydW9Sf53oxj-0xoOSfEPVJJqVXFQ0Is7'
-  'biology.pdf|13g3h5s3EUHrwlV813lmvc78OR5QNAj_P'
+  'biology.pdf|https://yemen-manhaj.com/pdf/biology_12.pdf'
   'mathematics.pdf|1l36EoDEwtCEZ9j51mJw6tLebBl_ti7lV'
   'english-student-book.pdf|1pB8yZPOqsOB1d1d7KiGtkCC_zaOHZ6KQ'
   'english-workbook.pdf|1gHUthUtRekuVn2DjHZq4OOUlQ7uK458k'
@@ -56,9 +56,14 @@ for entry in "${BOOKS[@]}"; do
   fi
 
   echo "Downloading $filename ..."
+  if [[ "$file_id" == https://* ]]; then
+    source_url="$file_id"
+  else
+    source_url="https://drive.usercontent.google.com/u/0/uc?id=${file_id}&export=download"
+  fi
   curl --fail --location --retry 3 --retry-all-errors --retry-delay 2 \
     --connect-timeout 30 --max-time 900 \
-    "https://drive.usercontent.google.com/u/0/uc?id=${file_id}&export=download" \
+    "$source_url" \
     --output "$temporary"
 
   if [[ "$(head -c 5 "$temporary" || true)" != '%PDF-' ]]; then
