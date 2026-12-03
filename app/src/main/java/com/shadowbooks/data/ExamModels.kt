@@ -30,6 +30,8 @@ data class ExamModel(
     val questions: List<ExamQuestion>,
     /** Null means the source did not specify a time limit. */
     val durationSeconds: Int?,
+    /** Optional academic year inherited from the approved model pack. */
+    val academicYear: String? = null,
 )
 
 data class ExamModelPack(
@@ -53,7 +55,11 @@ object ExamModelRepository {
     fun parseApprovedModels(json: String): List<ExamModel> {
         val root = JSONObject(json)
         val models = root.optJSONArray("models") ?: error("Exam model list is missing")
-        return parseModels(models, deliveryStatus = "bundled_asset")
+        return parseModels(
+            models,
+            deliveryStatus = "bundled_asset",
+            defaultAcademicYear = root.optString("year").takeIf(String::isNotBlank),
+        )
     }
 
     /**
@@ -88,6 +94,7 @@ object ExamModelRepository {
             models,
             deliveryStatus = "store_asset",
             rejectUnexpectedDelivery = true,
+            defaultAcademicYear = root.optString("year").takeIf(String::isNotBlank),
         )
         require(approved.isNotEmpty()) { "Automatic-exam pack contains no approved models" }
         require(approved.map(ExamModel::id).distinct().size == approved.size) {
@@ -101,6 +108,7 @@ object ExamModelRepository {
         models: JSONArray,
         deliveryStatus: String,
         rejectUnexpectedDelivery: Boolean = false,
+        defaultAcademicYear: String? = null,
     ): List<ExamModel> {
         val approved = mutableListOf<ExamModel>()
         for (modelIndex in 0 until models.length()) {
@@ -148,6 +156,8 @@ object ExamModelRepository {
                 title = title,
                 questions = questions,
                 durationSeconds = duration,
+                academicYear = modelObject.optString("academic_year")
+                    .takeIf(String::isNotBlank) ?: defaultAcademicYear,
             )
         }
         return approved

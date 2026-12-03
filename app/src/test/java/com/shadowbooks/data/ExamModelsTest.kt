@@ -17,6 +17,7 @@ class ExamModelsTest {
         val model = models.single()
         assertEquals("model-01", model.id)
         assertEquals("النموذج الأول", model.title)
+        assertEquals("2026", model.academicYear)
         assertEquals((1..47).toList(), model.questions.map(ExamQuestion::number))
         assertEquals(46, model.questions.count { it.correctOptionIndex != null })
 
@@ -29,8 +30,13 @@ class ExamModelsTest {
 
         val writtenQuestion = model.questions[46]
         assertEquals(ExamQuestionType.WrittenResponse, writtenQuestion.type)
+        assertEquals(4, writtenQuestion.points)
         assertNull(writtenQuestion.correctOptionIndex)
         assertTrue(writtenQuestion.options.isEmpty())
+        assertEquals(
+            76,
+            model.questions.filter { it.correctOptionIndex != null }.sumOf { it.points ?: 1 },
+        )
     }
 
     @Test
