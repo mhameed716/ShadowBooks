@@ -17,6 +17,7 @@ class ExamModelsTest {
         val model = models.single()
         assertEquals("model-01", model.id)
         assertEquals("النموذج الأول", model.title)
+        assertEquals("2026", model.academicYear)
         assertEquals((1..47).toList(), model.questions.map(ExamQuestion::number))
         assertEquals(46, model.questions.count { it.correctOptionIndex != null })
 
@@ -29,8 +30,13 @@ class ExamModelsTest {
 
         val writtenQuestion = model.questions[46]
         assertEquals(ExamQuestionType.WrittenResponse, writtenQuestion.type)
+        assertEquals(4, writtenQuestion.points)
         assertNull(writtenQuestion.correctOptionIndex)
         assertTrue(writtenQuestion.options.isEmpty())
+        assertEquals(
+            76,
+            model.questions.filter { it.correctOptionIndex != null }.sumOf { it.points ?: 1 },
+        )
     }
 
     @Test
@@ -50,6 +56,86 @@ class ExamModelsTest {
         assertEquals(47, model.questions.size)
         assertEquals(46, model.questions.count { it.correctOptionIndex != null })
         assertNull(model.questions[46].correctOptionIndex)
+    }
+
+    @Test
+    fun parsesTheReviewedSecondQuranModelStorePackAndItsAnswerKey() {
+        val pack = ExamModelRepository.parseDownloadedModelPack(
+            quranModel02PackText(),
+            expectedSubjectNumber = 1,
+        )
+
+        assertEquals("النموذج الثاني", pack.title)
+        val model = pack.models.single()
+        assertEquals("model-02", model.id)
+        assertEquals("النموذج الثاني", model.title)
+        assertEquals((1..47).toList(), model.questions.map(ExamQuestion::number))
+        assertEquals(
+            listOf(1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 2, 2, 1, 1, 2,
+                1, 2, 3, 3, 2, 4, 3, 1, 2, 4, 4, 1, 3, 3, 1, 3,
+                4, 1, 1, 2, 3, 3, 4, 1, 3, 2, 2, 4, 1, 4),
+            model.questions.take(46).map { checkNotNull(it.correctOptionIndex) + 1 },
+        )
+        assertEquals(ExamQuestionType.WrittenResponse, model.questions[46].type)
+        assertEquals(4, model.questions[46].points)
+        assertNull(model.questions[46].correctOptionIndex)
+        assertTrue(model.questions[46].options.isEmpty())
+    }
+
+    @Test
+    fun parsesChemistry2025Model01WithTheOfficialKeyAndInlineDiagram() {
+        val pack = ExamModelRepository.parseDownloadedModelPack(
+            chemistryModel01PackText(),
+            expectedSubjectNumber = 9,
+        )
+
+        assertEquals(9, pack.subjectNumber)
+        assertEquals("نماذج الاختبار الآلي للكيمياء 2025", pack.title)
+        val model = pack.models.single()
+        assertEquals("model-01", model.id)
+        assertEquals("النموذج الأول", model.title)
+        assertEquals("2025", model.academicYear)
+        assertEquals((1..50).toList(), model.questions.map(ExamQuestion::number))
+        assertEquals(20, model.questions.count { it.type == ExamQuestionType.TrueFalse })
+        assertEquals(30, model.questions.count { it.type == ExamQuestionType.MultipleChoice })
+        assertEquals(
+            listOf(1, 1, 2, 1, 1, 2, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 2,
+                1, 4, 2, 4, 3, 2, 2, 4, 2, 1, 2, 2, 3, 3, 2, 4, 2, 4, 4, 3,
+                3, 4, 1, 3, 2, 1, 3, 4, 3, 2),
+            model.questions.map { checkNotNull(it.correctOptionIndex) + 1 },
+        )
+        assertEquals(80, model.questions.sumOf { it.points ?: 0 })
+
+        val question44 = model.questions[43]
+        assertEquals("¹³₆C", question44.options[3])
+        assertEquals(3, checkNotNull(question44.correctOptionIndex) + 1)
+        assertTrue(checkNotNull(question44.explanation).contains("نواة مستقرة أيضًا"))
+        val question48 = model.questions[47]
+        assertEquals(question48.options[1], question48.options[2])
+
+        val question50 = model.questions[49]
+        assertEquals(2, checkNotNull(question50.correctOptionIndex) + 1)
+        assertEquals("image/png", question50.imageMimeType)
+        val png = java.util.Base64.getDecoder().decode(checkNotNull(question50.imageDataBase64))
+        assertTrue(png.take(8).toByteArray().contentEquals(byteArrayOf(
+            0x89.toByte(), 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+        )))
+    }
+
+    @Test
+    fun rejectsMalformedInlineQuestionImages() {
+        val root = JSONObject(chemistryModel01PackText())
+        root.getJSONArray("models").getJSONObject(0)
+            .getJSONArray("questions").getJSONObject(49)
+            .put("image_data_base64", "not-base64")
+        assertTrue(
+            runCatching {
+                ExamModelRepository.parseDownloadedModelPack(
+                    root.toString(),
+                    expectedSubjectNumber = 9,
+                )
+            }.isFailure,
+        )
     }
 
     @Test(expected = IllegalArgumentException::class)
@@ -106,6 +192,24 @@ class ExamModelsTest {
                 )
             }.isFailure,
         )
+    }
+
+    private fun chemistryModel01PackText(): String {
+        val pack = listOf(
+            File("store/packs/chemistry-2025-model-01.json"),
+            File("../store/packs/chemistry-2025-model-01.json"),
+        ).firstOrNull { it.isFile }
+        assertTrue("The chemistry 2025 model-01 store pack should be available to tests", pack != null)
+        return checkNotNull(pack).readText(Charsets.UTF_8)
+    }
+
+    private fun quranModel02PackText(): String {
+        val pack = listOf(
+            File("store/packs/quran-2026-model-02.json"),
+            File("../store/packs/quran-2026-model-02.json"),
+        ).firstOrNull { it.isFile }
+        assertTrue("The Quran model-02 store pack should be available to tests", pack != null)
+        return checkNotNull(pack).readText(Charsets.UTF_8)
     }
 
     private fun quranAssetText(): String {

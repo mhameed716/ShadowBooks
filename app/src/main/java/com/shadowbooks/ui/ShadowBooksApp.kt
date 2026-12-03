@@ -327,11 +327,6 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             AppDestination.AutomaticQuiz -> AutomaticQuizScreen(
                 book = checkNotNull(book),
                 onBack = { destination = automaticQuizReturnDestination },
-                onOpenStore = {
-                    storeReturnDestination = AppDestination.AutomaticQuiz
-                    storeSection = STORE_SECTION_EXAM
-                    destination = AppDestination.Store
-                },
             )
             AppDestination.BookDetails -> BookDetailScreen(
                 book = checkNotNull(book),
@@ -514,11 +509,6 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     readerTitle = selected.title
                     readerDescription = selected.description
                     destination = AppDestination.Reader
-                },
-                onOpenAutomaticQuiz = { targetNumber ->
-                    automaticQuizReturnDestination = AppDestination.Store
-                    bookNumber = targetNumber
-                    destination = AppDestination.AutomaticQuiz
                 },
             )
             AppDestination.Reader -> PdfReaderScreen(

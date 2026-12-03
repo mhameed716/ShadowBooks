@@ -31,7 +31,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.MenuBook
@@ -125,7 +124,6 @@ fun StoreScreen(
     onDevicePdfs: () -> Unit,
     onOpenBook: (BookVolume) -> Unit,
     onOpenStudy: (BookVolume) -> Unit,
-    onOpenAutomaticQuiz: (Int) -> Unit,
 ) {
     val context = LocalContext.current
     // Subscribing to this snapshot state refreshes the lists as downloads finish.
@@ -245,12 +243,6 @@ fun StoreScreen(
             catalog.forEach { put(it.dest, it) }
         }
     }
-    val automaticQuizPacks = remember(entriesByDest) {
-        entriesByDest.values.filter(StoreEntry::isExamModel)
-            .distinctBy(StoreEntry::dest)
-            .sortedWith(compareBy<StoreEntry>({ it.examSubjectNumber ?: Int.MAX_VALUE }, { it.packTitle }))
-    }
-
     fun studyMaterials(kind: StudyMaterialKind): Map<Int, List<StudyMaterialFile>> {
         val prefix = "books/study/${kind.folder}/"
         val names = entriesByDest.keys
@@ -416,7 +408,7 @@ fun StoreScreen(
                 )
             }
 
-            if (catalog.isEmpty() && diskEntries.isEmpty() && !refreshing) {
+            if (entriesByDest.values.none { it.isBook || it.isStudy } && !refreshing) {
                 Text(
                     if (refreshFailed) "تعذر تحديث القائمة. تحقق من الاتصال ثم أعد المحاولة."
                     else "لا توجد ملفات متاحة بعد.",
@@ -488,21 +480,6 @@ fun StoreScreen(
                             StudyMaterialKind.Summary
                         } else {
                             StudyMaterialKind.Exam
-                        }
-                        if (kind == StudyMaterialKind.Exam) {
-                            val visibleAutomaticPacks = automaticQuizPacks
-                            if (visibleAutomaticPacks.isNotEmpty()) {
-                                item(key = "automatic-quiz-packs-header") {
-                                    StoreHeader("نماذج الاختبار الآلي")
-                                }
-                                items(visibleAutomaticPacks, key = StoreEntry::dest) { entry ->
-                                    AutomaticQuizStoreRow(
-                                        entry = entry,
-                                        onDownload = { enqueue(entry) },
-                                        onOpen = onOpenAutomaticQuiz,
-                                    )
-                                }
-                            }
                         }
                         // Sections = subject categories, plus the golden-English
                         // units as their own section inside the summaries.
@@ -853,131 +830,6 @@ private fun StoreChip(label: String, selected: Boolean, modifier: Modifier, onCl
             fontFamily = StoreFont,
             fontSize = 14.sp,
         )
-    }
-}
-
-@Composable
-private fun AutomaticQuizStoreRow(
-    entry: StoreEntry,
-    onDownload: () -> Unit,
-    onOpen: (Int) -> Unit,
-) {
-    val context = LocalContext.current
-    val state = StoreDownloader.states[entry.dest]
-    val installed = StoreContent.isInstalled(context, entry)
-    val update = StoreContent.hasUpdate(context, entry)
-    val running = state as? StoreDownloadState.Running
-    val subjectTitle = BookCatalog.books.firstOrNull { it.number == entry.examSubjectNumber }?.title
-        ?: "مادة دراسية"
-    val title = entry.packTitle.ifBlank {
-        entry.fileName.removeSuffix(".json").replace('-', ' ').replace('_', ' ')
-    }
-    val openPack: () -> Unit = {
-        val subjectNumber = entry.examSubjectNumber
-        if (subjectNumber != null) onOpen(subjectNumber)
-    }
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = StoreCard),
-    ) {
-        Column(
-            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.Bolt, contentDescription = null, tint = StoreCyan, modifier = Modifier.size(26.dp))
-                Spacer(Modifier.width(9.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        title,
-                        color = Color.White,
-                        fontFamily = StoreFont,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 15.sp,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        "$subjectTitle · " + if (entry.modelTitles.isNotEmpty()) {
-                            "${entry.modelTitles.size} نموذج"
-                        } else {
-                            "حزمة نماذج"
-                        },
-                        color = StoreMuted,
-                        fontFamily = StoreFont,
-                        fontSize = 11.sp,
-                    )
-                }
-                TextButton(
-                    onClick = {
-                        when {
-                            running != null -> StoreDownloader.pause(entry.dest)
-                            installed && !update -> openPack()
-                            else -> onDownload()
-                        }
-                    },
-                ) {
-                    Icon(
-                        when {
-                            running != null -> Icons.Filled.Pause
-                            installed && !update -> Icons.Filled.MenuBook
-                            else -> Icons.Filled.Download
-                        },
-                        contentDescription = null,
-                        tint = StoreCyan,
-                        modifier = Modifier.size(17.dp),
-                    )
-                    Spacer(Modifier.width(4.dp))
-                    Text(
-                        when {
-                            running != null -> "إيقاف"
-                            installed && update -> "تحديث"
-                            installed -> "فتح"
-                            state is StoreDownloadState.Failed -> "إعادة"
-                            else -> "تنزيل"
-                        },
-                        color = StoreCyan,
-                        fontFamily = StoreFont,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 12.sp,
-                    )
-                }
-            }
-            if (installed && (update || running != null)) {
-                TextButton(onClick = openPack) {
-                    Text("فتح النماذج المثبّتة", color = StoreCyan, fontFamily = StoreFont, fontWeight = FontWeight.Bold)
-                }
-            }
-            if (entry.modelTitles.isNotEmpty()) {
-                Text(
-                    entry.modelTitles.joinToString("، "),
-                    color = Color(0xFFB9C6D8),
-                    fontFamily = StoreFont,
-                    fontSize = 12.sp,
-                    lineHeight = 18.sp,
-                )
-            }
-            if (running != null) {
-                LinearProgressIndicator(
-                    progress = {
-                        if (running.total > 0) (running.done.toFloat() / running.total).coerceIn(0f, 1f) else 0f
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    color = StoreCyan,
-                )
-                Text(
-                    "${formatStoreSize(running.done)} من ${formatStoreSize(running.total)}",
-                    color = StoreMuted,
-                    fontFamily = StoreFont,
-                    fontSize = 10.sp,
-                )
-            } else if (state is StoreDownloadState.Failed) {
-                Text(state.message, color = Color(0xFFFF9D9D), fontFamily = StoreFont, fontSize = 11.sp)
-            } else if (entry.size > 0L) {
-                Text(formatStoreSize(entry.size), color = StoreMuted, fontFamily = StoreFont, fontSize = 10.sp)
-            }
-        }
     }
 }
 

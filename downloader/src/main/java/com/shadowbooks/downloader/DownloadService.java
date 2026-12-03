@@ -10,6 +10,7 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.database.Cursor;
 import android.net.ConnectivityManager;
 import android.net.Network;
@@ -25,7 +26,6 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 
 import java.io.BufferedInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -35,7 +35,6 @@ import java.io.OutputStream;
 import java.io.RandomAccessFile;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Locale;
@@ -47,8 +46,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicLongArray;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * Foreground-service downloader for the ShadowBooks APK.
@@ -59,8 +56,9 @@ import java.util.regex.Pattern;
  * GitHub Release URL, so every chunk gets a fresh signed URL). Every connection owns
  * one segment of ShadowBooks.apk.part and its progress is persisted, so any stop —
  * pause, crash, reboot — resumes exactly where it left off instead of starting over.
- * When all segments finish, the file is verified (size + SHA-256 from the GitHub
- * release) and published into the phone's public Downloads folder as ShadowBooks.apk.
+ * When all segments finish, the file is verified against GitHub's size/SHA-256,
+ * APK package/version, and the installed downloader's signing certificate before
+ * it is published into public Downloads as ShadowBooks.apk.
  */
 public final class DownloadService extends Service {
     public static final String ACTION_START = "com.shadowbooks.downloader.action.START";
@@ -69,9 +67,7 @@ public final class DownloadService extends Service {
     static final String PREFS = "download_state";
     static final String APK_NAME = "ShadowBooks.apk";
 
-    private static final String RELEASE_API_URL =
-            "https://api.github.com/repos/mhameed716/ShadowBooks/releases/tags/v1.0";
-    private static final String FALLBACK_DOWNLOAD_URL =
+    private static final String APP_DOWNLOAD_URL =
             "https://github.com/mhameed716/ShadowBooks/releases/download/v1.0/ShadowBooks.apk";
     private static final String PARTIAL_NAME = "ShadowBooks.apk.part";
     private static final String STATE_NAME = "ShadowBooks.apk.parts";
@@ -234,53 +230,79 @@ public final class DownloadService extends Service {
         if (part.length() != info.size) {
             throw new ResetDownloadException("حجم الملف لا يطابق حجم GitHub.");
         }
-        if (info.sha256 != null) {
-            String actual = sha256(part);
-            if (!info.sha256.equalsIgnoreCase(actual)) {
-                throw new ResetDownloadException("بصمة الملف لا تطابق بصمة GitHub.");
+        String actual = sha256(part);
+        if (!info.sha256.equalsIgnoreCase(actual)) {
+            throw new ResetDownloadException("بصمة الملف لا تطابق بصمة GitHub.");
+        }
+        try {
+            PackageInfo downloaded = ApkVerifier.verify(this, part, VersionCheck.MAIN_PACKAGE,
+                    info.versionCode, getPackageName());
+            PackageInfo installed = VersionCheck.installedMainApp(this);
+            if (installed != null && VersionCheck.versionCode(downloaded)
+                    <= VersionCheck.versionCode(installed)) {
+                wipePartial();
+                currentState = null;
+                throw new FatalDownloadException("الملف المنشور ليس أحدث من ShadowBooks المثبّت؛ "
+                        + "أُوقف التثبيت لمنع الرجوع إلى إصدار أقدم.");
             }
+        } catch (FatalDownloadException fatal) {
+            throw fatal;
+        } catch (IOException invalidApk) {
+            wipePartial();
+            currentState = null;
+            throw new FatalDownloadException("تعذر التحقق من هوية APK أو توقيعه. "
+                    + "لم يُحفظ الملف: " + invalidApk.getMessage());
         }
 
         writeStatus("publishing", info.size, info.size, 0,
                 "جارٍ حفظ ShadowBooks في مجلد التنزيلات على الهاتف...");
         notifyProgress("جارٍ حفظ التطبيق في مجلد التنزيلات...", info.size, info.size);
         String completeUri = publishToDownloads(part, info);
-        wipePartial();
-        currentState = null;
-        prefs.edit()
+        boolean completionSaved = prefs.edit()
                 .putString("status", "complete")
                 .putLong("downloaded", info.size)
                 .putLong("total", info.size)
                 .putLong("speed", 0)
                 .putString("completeUri", completeUri)
+                .putString("completeSha256", info.sha256)
+                .putLong("completeSize", info.size)
+                .putInt("completeVersionCode", info.versionCode)
+                .putBoolean("completeApkVerified", true)
+                .putLong("completeVerifiedAt", System.currentTimeMillis())
                 .putString("message", "تم تنزيل ShadowBooks والتحقق منه، وهو محفوظ الآن "
                         + "في مجلد التنزيلات (Downloads) باسم ShadowBooks.apk. اضغط «تثبيت التطبيق».")
                 .putLong("heartbeat", System.currentTimeMillis())
-                .apply();
+                .commit();
+        if (!completionSaved) {
+            throw new FatalDownloadException("تعذر حفظ حالة اكتمال التنزيل. "
+                    + "أعد فتح المنزّل للتحقق من الملف مجددًا.");
+        }
+        wipePartial();
+        currentState = null;
         postFinalNotification("اكتمل تنزيل ShadowBooks",
                 "التطبيق محفوظ في مجلد التنزيلات. اضغط هنا لتثبيته.");
     }
 
     /**
-     * Release size/SHA come from the GitHub API. If the network is down but a previous
-     * session already recorded them, resume offline with the saved fingerprint; a changed
-     * release is then still detected on the next successful API contact in prepareState.
+     * The current release API is mandatory for a new download. During a network outage,
+     * only a partial that already saved a complete size and SHA-256 can be resumed offline.
      */
     private ReleaseInfo resolveReleaseInfo() throws IOException {
         try {
             return fetchReleaseInfo();
         } catch (IOException error) {
             SegmentState cached = readStateFile();
-            if (cached != null && cached.size > 0) {
-                return new ReleaseInfo(FALLBACK_DOWNLOAD_URL, cached.size, cached.sha256);
+            if (cached != null && cached.size > 0
+                    && VersionCheck.isValidSha256(cached.sha256)) {
+                return new ReleaseInfo(cached.size, cached.sha256, cached.versionCode);
             }
             throw error;
         }
     }
 
     private SegmentState prepareState(ReleaseInfo info) throws IOException {
-        if (info.size <= 0) {
-            throw new IOException("تعذر معرفة الحجم الصحيح لملف ShadowBooks من GitHub.");
+        if (info.size <= 0 || !VersionCheck.isValidSha256(info.sha256)) {
+            throw new IOException("تعذر التحقق من الحجم وبصمة ملف ShadowBooks المنشور في GitHub.");
         }
         File directory = downloadDir(this);
         if (!directory.exists() && !directory.mkdirs() && !directory.exists()) {
@@ -288,23 +310,27 @@ public final class DownloadService extends Service {
         }
         File part = partFile(this);
         SegmentState existing = readStateFile();
-        boolean reusable = existing != null
+        boolean sameFingerprint = existing != null
                 && existing.size == info.size
-                && (existing.sha256 == null || info.sha256 == null
-                        || existing.sha256.equalsIgnoreCase(info.sha256))
-                && part.isFile();
+                && existing.sha256 != null
+                && existing.sha256.equalsIgnoreCase(info.sha256)
+                && (existing.versionCode <= 0 || info.versionCode <= 0
+                        || existing.versionCode == info.versionCode);
+        boolean reusable = sameFingerprint && part.isFile();
         SegmentState state;
         if (reusable) {
             state = existing;
+            if (info.versionCode > 0) state.versionCode = info.versionCode;
             state.clamp(part);
             if (part.length() != info.size) {
                 try (RandomAccessFile raf = new RandomAccessFile(part, "rw")) {
                     raf.setLength(info.size);
                 }
             }
+            persistState(state);
         } else {
-            // Fresh download, or the release asset changed since the partial was saved:
-            // never mix bytes from two different builds of the APK.
+            // Fresh download, or the release fingerprint changed: never mix bytes
+            // from two builds of the APK, and never resume a partial without SHA-256.
             wipePartial();
             state = SegmentState.create(info);
             try (RandomAccessFile raf = new RandomAccessFile(part, "rw")) {
@@ -314,9 +340,10 @@ public final class DownloadService extends Service {
         }
         long freeSpace = directory.getUsableSpace();
         long remaining = info.size - state.totalDone();
-        if (freeSpace > 0 && freeSpace < remaining + 20L * 1024L * 1024L) {
-            throw new FatalDownloadException(
-                    "لا توجد مساحة كافية لإكمال التنزيل. فرّغ مساحة على الهاتف ثم أعد المحاولة.");
+        long requiredSpace = remaining + info.size + 20L * 1024L * 1024L;
+        if (freeSpace > 0 && freeSpace < requiredSpace) {
+            throw new FatalDownloadException("لا توجد مساحة كافية لإكمال التنزيل وحفظ نسخة APK "
+                    + "في مجلد Downloads. فرّغ مساحة إضافية على الهاتف ثم أعد المحاولة.");
         }
         return state;
     }
@@ -411,7 +438,7 @@ public final class DownloadService extends Service {
                 long target = Math.min(end, position + subrange - 1L);
                 long startedAt = System.currentTimeMillis();
                 try {
-                    streamRange(FALLBACK_DOWNLOAD_URL, position, target, output, state, segment);
+                    streamRange(APP_DOWNLOAD_URL, position, target, output, state, segment);
                     position = state.done.get(segment);
                     stalledAttempts = 0;
                     long tookMs = System.currentTimeMillis() - startedAt;
@@ -459,12 +486,16 @@ public final class DownloadService extends Service {
         for (int redirect = 0; redirect < 7; redirect++) {
             HttpURLConnection connection = null;
             try {
-                connection = (HttpURLConnection) new URL(currentUrl).openConnection();
+                URL requestUrl = new URL(currentUrl);
+                if (!VersionCheck.isTrustedDownloadRedirect(requestUrl)) {
+                    throw new IOException("حوّل GitHub جزء التنزيل إلى مضيف غير موثوق.");
+                }
+                connection = (HttpURLConnection) requestUrl.openConnection();
                 activeConnections.add(connection);
                 connection.setInstanceFollowRedirects(false);
                 connection.setConnectTimeout(30_000);
                 connection.setReadTimeout(60_000);
-                connection.setRequestProperty("User-Agent", "ShadowBooks-Downloader/2.0");
+                connection.setRequestProperty("User-Agent", "ShadowBooks-Downloader/3.0");
                 connection.setRequestProperty("Accept-Encoding", "identity");
                 connection.setRequestProperty("Range", "bytes=" + start + "-" + end);
 
@@ -474,7 +505,11 @@ public final class DownloadService extends Service {
                     if (location == null || location.trim().isEmpty()) {
                         throw new IOException("لم يرجع GitHub رابط تنزيل صالحًا.");
                     }
-                    currentUrl = new URL(new URL(currentUrl), location).toString();
+                    URL nextUrl = new URL(new URL(currentUrl), location);
+                    if (!VersionCheck.isTrustedDownloadRedirect(nextUrl)) {
+                        throw new IOException("رابط إعادة التوجيه ليس من مضيف GitHub موثوق.");
+                    }
+                    currentUrl = nextUrl.toString();
                     continue;
                 }
                 if (code == 416) {
@@ -486,8 +521,8 @@ public final class DownloadService extends Service {
                     throw new IOException("لم يقبل خادم التنزيل طلب الجزء (HTTP " + code + ").");
                 }
                 String contentRange = connection.getHeaderField("Content-Range");
-                String expectedPrefix = "bytes " + start + "-";
-                if (contentRange == null || !contentRange.startsWith(expectedPrefix)) {
+                String expectedPrefix = "bytes " + start + "-" + end + "/" + state.size;
+                if (contentRange == null || !contentRange.equalsIgnoreCase(expectedPrefix)) {
                     throw new IOException("رجع جزء غير متوقع من خادم التنزيل.");
                 }
                 output.seek(start);
@@ -523,11 +558,13 @@ public final class DownloadService extends Service {
         if (Build.VERSION.SDK_INT >= 29) {
             ContentResolver resolver = getContentResolver();
             Uri collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
-            // Remove earlier copies owned by this app so the name stays ShadowBooks.apk.
+            // Replace only copies owned by this downloader. A same-named file
+            // the student downloaded or copied manually must never be deleted.
             try (Cursor cursor = resolver.query(collection,
                     new String[]{MediaStore.Downloads._ID},
-                    MediaStore.Downloads.DISPLAY_NAME + "=?",
-                    new String[]{APK_NAME}, null)) {
+                    MediaStore.Downloads.DISPLAY_NAME + "=? AND "
+                            + MediaStore.MediaColumns.OWNER_PACKAGE_NAME + "=?",
+                    new String[]{APK_NAME, getPackageName()}, null)) {
                 if (cursor != null) {
                     while (cursor.moveToNext()) {
                         long id = cursor.getLong(0);
@@ -560,16 +597,23 @@ public final class DownloadService extends Service {
                     }
                     copiedHash = copyAndDigest(part, output);
                 }
-                if (info.sha256 != null && !info.sha256.equalsIgnoreCase(copiedHash)) {
+                if (!info.sha256.equalsIgnoreCase(copiedHash)) {
                     resolver.delete(uri, null, null);
                     throw new FatalDownloadException(
                             "حدث خطأ أثناء نسخ الملف إلى مجلد التنزيلات. أعد فتح المنزّل للمحاولة.");
                 }
                 ContentValues done = new ContentValues();
                 done.put(MediaStore.Downloads.IS_PENDING, 0);
-                resolver.update(uri, done, null, null);
+                if (resolver.update(uri, done, null, null) <= 0) {
+                    throw new FatalDownloadException(
+                            "تعذر إظهار APK في مجلد التنزيلات بعد حفظه.");
+                }
                 return uri.toString();
             } catch (FatalDownloadException fatal) {
+                try {
+                    resolver.delete(uri, null, null);
+                } catch (Exception ignored) {
+                }
                 throw fatal;
             } catch (IOException | RuntimeException error) {
                 try {
@@ -586,51 +630,57 @@ public final class DownloadService extends Service {
                 && !directory.mkdirs() && !directory.exists()) {
             throw new FatalDownloadException("تعذر الوصول إلى مجلد التنزيلات على الهاتف.");
         }
+        File temporary = new File(directory, "." + APK_NAME + ".tmp");
+        File backup = new File(directory, "." + APK_NAME + ".previous");
+        if (temporary.exists() && !temporary.delete()) {
+            throw new FatalDownloadException("تعذر تنظيف ملف حفظ مؤقت سابق في Downloads.");
+        }
         String copiedHash;
-        try (OutputStream output = new FileOutputStream(target)) {
+        try (OutputStream output = new FileOutputStream(temporary)) {
             copiedHash = copyAndDigest(part, output);
         } catch (IOException error) {
+            //noinspection ResultOfMethodCallIgnored
+            temporary.delete();
             throw new FatalDownloadException("تعذر حفظ الملف في مجلد التنزيلات. "
                     + "تأكد من منح إذن التخزين ثم أعد المحاولة.");
         }
-        if (info.sha256 != null && !info.sha256.equalsIgnoreCase(copiedHash)) {
+        if (!info.sha256.equalsIgnoreCase(copiedHash)) {
             //noinspection ResultOfMethodCallIgnored
-            target.delete();
+            temporary.delete();
             throw new FatalDownloadException(
                     "حدث خطأ أثناء نسخ الملف إلى مجلد التنزيلات. أعد فتح المنزّل للمحاولة.");
+        }
+
+        if (backup.exists() && !backup.delete()) {
+            //noinspection ResultOfMethodCallIgnored
+            temporary.delete();
+            throw new FatalDownloadException("تعذر تجهيز نسخة APK السابقة للاستبدال.");
+        }
+        boolean backedUp = false;
+        if (target.exists()) {
+            if (!target.renameTo(backup)) {
+                //noinspection ResultOfMethodCallIgnored
+                temporary.delete();
+                throw new FatalDownloadException("تعذر استبدال ملف ShadowBooks السابق في Downloads.");
+            }
+            backedUp = true;
+        }
+        if (!temporary.renameTo(target)) {
+            if (backedUp) backup.renameTo(target);
+            //noinspection ResultOfMethodCallIgnored
+            temporary.delete();
+            throw new FatalDownloadException("تعذر إكمال حفظ APK في مجلد التنزيلات.");
+        }
+        if (backedUp) {
+            //noinspection ResultOfMethodCallIgnored
+            backup.delete();
         }
         return "";
     }
 
     private ReleaseInfo fetchReleaseInfo() throws IOException {
-        HttpURLConnection connection = null;
-        try {
-            connection = (HttpURLConnection) new URL(RELEASE_API_URL).openConnection();
-            connection.setConnectTimeout(30_000);
-            connection.setReadTimeout(30_000);
-            connection.setRequestProperty("User-Agent", "ShadowBooks-Downloader/2.0");
-            connection.setRequestProperty("Accept", "application/vnd.github+json");
-            int code = connection.getResponseCode();
-            if (code < 200 || code >= 300) {
-                throw new IOException(
-                        "تعذر جلب معلومات إصدار ShadowBooks من GitHub (HTTP " + code + ").");
-            }
-            String json = new String(readAll(connection.getInputStream()), StandardCharsets.UTF_8);
-            int assetNameIndex = json.indexOf("\"" + APK_NAME + "\"");
-            String scope = assetNameIndex >= 0
-                    ? json.substring(assetNameIndex, Math.min(json.length(), assetNameIndex + 4096))
-                    : json;
-            String browserDownloadUrl = findString(scope,
-                    "\"browser_download_url\"\\s*:\\s*\"([^\"]+)\"");
-            Long size = findLong(scope, "\"size\"\\s*:\\s*(\\d+)");
-            String sha256 = findString(scope, "\"digest\"\\s*:\\s*\"sha256:([0-9a-fA-F]{64})\"");
-            return new ReleaseInfo(
-                    browserDownloadUrl == null ? FALLBACK_DOWNLOAD_URL : browserDownloadUrl,
-                    size == null ? -1L : size,
-                    sha256);
-        } finally {
-            if (connection != null) connection.disconnect();
-        }
+        VersionCheck.AssetInfo asset = VersionCheck.fetchReleaseManifest().app;
+        return new ReleaseInfo(asset.size, asset.sha256, asset.versionCode);
     }
 
     // ------------------------------------------------------------------ state file
@@ -642,10 +692,11 @@ public final class DownloadService extends Service {
             Properties properties = new Properties();
             properties.load(input);
             long size = Long.parseLong(properties.getProperty("size", "0"));
+            int versionCode = Integer.parseInt(properties.getProperty("versionCode", "0"));
             int count = Integer.parseInt(properties.getProperty("count", "0"));
-            if (size <= 0 || count <= 0 || count > 64) return null;
+            if (size <= 0 || versionCode < 0 || count <= 0 || count > 64) return null;
             SegmentState state = new SegmentState(size,
-                    emptyToNull(properties.getProperty("sha")), count);
+                    emptyToNull(properties.getProperty("sha")), versionCode, count);
             for (int i = 0; i < count; i++) {
                 state.starts[i] = Long.parseLong(properties.getProperty("start" + i, "0"));
                 state.ends[i] = Long.parseLong(properties.getProperty("end" + i, "-1"));
@@ -663,6 +714,7 @@ public final class DownloadService extends Service {
             Properties properties = new Properties();
             properties.setProperty("size", String.valueOf(state.size));
             properties.setProperty("sha", state.sha256 == null ? "" : state.sha256);
+            properties.setProperty("versionCode", String.valueOf(state.versionCode));
             properties.setProperty("count", String.valueOf(state.count()));
             for (int i = 0; i < state.count(); i++) {
                 properties.setProperty("start" + i, String.valueOf(state.starts[i]));
@@ -941,33 +993,6 @@ public final class DownloadService extends Service {
         return result.toString();
     }
 
-    private static byte[] readAll(InputStream input) throws IOException {
-        try (InputStream stream = new BufferedInputStream(input);
-             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[8192];
-            int count;
-            while ((count = stream.read(buffer)) >= 0) {
-                output.write(buffer, 0, count);
-            }
-            return output.toByteArray();
-        }
-    }
-
-    private static String findString(String text, String regex) {
-        Matcher matcher = Pattern.compile(regex).matcher(text);
-        return matcher.find() ? matcher.group(1) : null;
-    }
-
-    private static Long findLong(String text, String regex) {
-        String value = findString(text, regex);
-        if (value == null) return null;
-        try {
-            return Long.parseLong(value);
-        } catch (NumberFormatException ignored) {
-            return null;
-        }
-    }
-
     private static String emptyToNull(String value) {
         return value == null || value.trim().isEmpty() ? null : value.trim();
     }
@@ -1002,13 +1027,15 @@ public final class DownloadService extends Service {
     private static final class SegmentState {
         final long size;
         final String sha256;
+        int versionCode;
         final long[] starts;
         final long[] ends;
         final AtomicLongArray done;
 
-        SegmentState(long size, String sha256, int count) {
+        SegmentState(long size, String sha256, int versionCode, int count) {
             this.size = size;
             this.sha256 = sha256;
+            this.versionCode = versionCode;
             this.starts = new long[count];
             this.ends = new long[count];
             this.done = new AtomicLongArray(count);
@@ -1017,7 +1044,7 @@ public final class DownloadService extends Service {
         static SegmentState create(ReleaseInfo info) {
             int count = (int) Math.max(1,
                     Math.min(SEGMENT_COUNT, (info.size + CHUNK_SIZE - 1) / CHUNK_SIZE));
-            SegmentState state = new SegmentState(info.size, info.sha256, count);
+            SegmentState state = new SegmentState(info.size, info.sha256, info.versionCode, count);
             long segmentLength = (info.size + count - 1) / count;
             for (int i = 0; i < count; i++) {
                 state.starts[i] = i * segmentLength;
@@ -1050,14 +1077,14 @@ public final class DownloadService extends Service {
     }
 
     private static final class ReleaseInfo {
-        final String browserDownloadUrl;
         final long size;
         final String sha256;
+        final int versionCode;
 
-        ReleaseInfo(String browserDownloadUrl, long size, String sha256) {
-            this.browserDownloadUrl = browserDownloadUrl;
+        ReleaseInfo(long size, String sha256, int versionCode) {
             this.size = size;
             this.sha256 = sha256;
+            this.versionCode = versionCode;
         }
     }
 

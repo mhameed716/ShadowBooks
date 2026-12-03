@@ -52,7 +52,11 @@ The pack schema is:
   `app_delivery_status: "store_asset"`, an `id`, `title`, and `questions`;
 - each question must have `review_status: "approved_for_app"`, the supported
   `type` (`true_false`, `multiple_choice`, or `written_response`), exact
-  question text/options, and the reviewed answer-key fields. A written
+  question text/options, and the reviewed answer-key fields. A question may
+  include one inline illustration using paired `image_mime_type` (`image/png`
+  or `image/jpeg`) and `image_data_base64` fields (maximum decoded size 2 MiB);
+  the app displays it beneath the question text, and the publisher verifies its
+  signature and size. A written
   response must have an empty `options` list, a null or absent
   `correct_option_number`, and no `correct_answer_text`; the app never
   invents or auto-scores a text answer.

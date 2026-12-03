@@ -2,7 +2,7 @@ name: Build ShadowBooks Store Edition APK
 
 on:
   push:
-    branches: [main, arena/4d1ad1ea-shadowbooks, arena/52696e44-shadowbooks, arena/13dd8dc9-shadowbooks]
+    branches: [main, arena/4d1ad1ea-shadowbooks, arena/52696e44-shadowbooks, arena/13dd8dc9-shadowbooks, arena/963f7b13-shadowbooks]
   workflow_dispatch:
     inputs:
       edition:
@@ -26,11 +26,11 @@ permissions:
 jobs:
   build:
     # Trial-branch pushes stay quiet unless explicitly tagged for a trial or store-release build.
-    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || contains(github.event.head_commit.message, '[trial-apk]') || contains(github.event.head_commit.message, '[full-apk]')
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/arena/963f7b13-shadowbooks' || contains(github.event.head_commit.message, '[trial-apk]') || contains(github.event.head_commit.message, '[full-apk]')
     runs-on: ubuntu-latest
     env:
       # Main pushes build the store-based release; manual builds select trial or store explicitly.
-      FULL_BOOKS: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'push' && github.ref == 'refs/heads/arena/4d1ad1ea-shadowbooks' && contains(github.event.head_commit.message, '[full-apk]')) || (github.event_name == 'workflow_dispatch' && inputs.edition == 'store') }}
+      FULL_BOOKS: ${{ (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/arena/963f7b13-shadowbooks')) || (github.event_name == 'push' && github.ref == 'refs/heads/arena/4d1ad1ea-shadowbooks' && contains(github.event.head_commit.message, '[full-apk]')) || (github.event_name == 'workflow_dispatch' && inputs.edition == 'store') }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -193,16 +193,105 @@ jobs:
           compression-level: 0
 
       - name: Build resumable downloader APK
+        id: build_downloader
         if: env.FULL_BOOKS == 'true'
         env:
           SHADOWBOOKS_KEYSTORE_FILE: ${{ runner.temp }}/shadowbooks-release.p12
           SHADOWBOOKS_KEYSTORE_PASSWORD: ${{ secrets.SHADOWBOOKS_SIGNING_PASSWORD }}
           SHADOWBOOKS_KEY_ALIAS: shadowbooks
           SHADOWBOOKS_KEY_PASSWORD: ${{ secrets.SHADOWBOOKS_SIGNING_PASSWORD }}
-        run: bash ./gradlew --no-daemon :downloader:assembleRelease
+        run: |
+          set -o pipefail
+          bash ./gradlew --no-daemon :downloader:testReleaseUnitTest :downloader:assembleRelease --console=plain 2>&1 \
+            | tee "$RUNNER_TEMP/downloader-build.log" "$GITHUB_STEP_SUMMARY"
 
-      # The fixed v1.0 release IS the Downloader's channel (its users get an
-      # update notification whenever its fingerprint changes), so it is
+      - name: Report downloader build failure on the commit
+        if: failure() && steps.build_downloader.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/downloader-build-failure.md"
+          {
+            echo "Downloader unit tests or release build failed on ${GITHUB_SHA}. Key lines:"
+            echo '```'
+            if [ -f "$RUNNER_TEMP/downloader-build.log" ]; then
+              grep -E "^e: |error:|FAILED|Exception|Caused by|What went wrong|Execution failed" -A3 \
+                "$RUNNER_TEMP/downloader-build.log" | tail -120 || tail -120 "$RUNNER_TEMP/downloader-build.log"
+            else
+              echo "The Gradle log was not created."
+            fi
+            echo '```'
+          } > "$report"
+          gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/comments" -F body=@"$report" || true
+
+      - name: Verify downloader package, version, and shared signing key
+        if: env.FULL_BOOKS == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          set -o pipefail
+          {
+            set -euo pipefail
+            tools="$ANDROID_HOME/build-tools/35.0.0"
+            app_apk=app/build/outputs/apk/release/app-release.apk
+            downloader_apk=downloader/build/outputs/apk/release/downloader-release.apk
+            app_badging="$RUNNER_TEMP/app-badging.txt"
+            downloader_badging="$RUNNER_TEMP/downloader-badging.txt"
+            "$tools/apksigner" verify --verbose "$app_apk"
+            "$tools/apksigner" verify --verbose "$downloader_apk"
+            "$tools/aapt" dump badging "$app_apk" > "$app_badging"
+            "$tools/aapt" dump badging "$downloader_apk" > "$downloader_badging"
+            grep -q "^package: name='com.shadowbooks'" "$app_badging"
+            grep -q "^package: name='com.shadowbooks.downloader'" "$downloader_badging"
+            app_version=$(grep -m1 -oE 'versionCode = [0-9]+' app/build.gradle.kts | grep -oE '[0-9]+')
+            downloader_version=$(grep -m1 -oE 'versionCode = [0-9]+' downloader/build.gradle.kts | grep -oE '[0-9]+')
+            grep -q "^package: name='com.shadowbooks' versionCode='${app_version}'" "$app_badging"
+            grep -q "^package: name='com.shadowbooks.downloader' versionCode='${downloader_version}'" "$downloader_badging"
+            app_certificates=$("$tools/apksigner" verify --print-certs "$app_apk" | sed -n 's/^Signer #[0-9][0-9]* certificate SHA-256 digest: //p' | tr '[:upper:]' '[:lower:]' | sort)
+            downloader_certificates=$("$tools/apksigner" verify --print-certs "$downloader_apk" | sed -n 's/^Signer #[0-9][0-9]* certificate SHA-256 digest: //p' | tr '[:upper:]' '[:lower:]' | sort)
+            if [ -z "$app_certificates" ] || [ "$app_certificates" != "$downloader_certificates" ]; then
+              echo "::error::The main app and downloader must be signed with the same permanent release certificate(s)."
+              exit 1
+            fi
+            if grep -q "application-debuggable" "$downloader_badging"; then
+              echo "::error::Downloader release APK is debuggable; refusing to publish it."
+              exit 1
+            fi
+            if gh release view v1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              previous_release_json="$RUNNER_TEMP/previous-downloader-release.json"
+              gh api "repos/${GITHUB_REPOSITORY}/releases/tags/v1.0" > "$previous_release_json"
+              if [ "$(jq -r '.draft' "$previous_release_json")" != "true" ]; then
+                mkdir -p "$RUNNER_TEMP/previous-downloader-release"
+                gh release download v1.0 --repo "$GITHUB_REPOSITORY" \
+                  --pattern ShadowBooks-Downloader.apk --dir "$RUNNER_TEMP/previous-downloader-release"
+                previous_certificates=$("$tools/apksigner" verify --print-certs \
+                  "$RUNNER_TEMP/previous-downloader-release/ShadowBooks-Downloader.apk" \
+                  | sed -n 's/^Signer #[0-9][0-9]* certificate SHA-256 digest: //p' \
+                  | tr '[:upper:]' '[:lower:]' | sort)
+                if [ -z "$previous_certificates" ] || [ "$previous_certificates" != "$app_certificates" ]; then
+                  echo "::error::The permanent signing certificate changed from the published downloader; refusing the update."
+                  exit 1
+                fi
+              fi
+            fi
+            echo "Verified package IDs, build numbers, and permanent signing certificate(s): $app_certificates"
+          } 2>&1 | tee "$RUNNER_TEMP/downloader-verification.log" "$GITHUB_STEP_SUMMARY"
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            report="$RUNNER_TEMP/downloader-verification-failure.md"
+            {
+              echo "Downloader package/signing verification failed on ${GITHUB_SHA}. Output:"
+              echo '```'
+              tail -120 "$RUNNER_TEMP/downloader-verification.log"
+              echo '```'
+            } > "$report"
+            gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/comments" -F body=@"$report" || true
+            exit "$status"
+          fi
+      # The fixed v1.0 release IS the Downloader's channel (users get an
+      # update notification whenever a higher versionCode is published), so it is
       # refreshed ONLY when a build is explicitly published to the Downloader:
       # the [to-downloader] commit marker or the manual input. Ordinary builds
       # never touch it — publish deliberately, after review.
@@ -218,17 +307,149 @@ jobs:
           cp downloader/build/outputs/apk/release/downloader-release.apk "$RUNNER_TEMP/ShadowBooks-Downloader.apk"
           # Stamp the app version into the release title so the Downloader can
           # show students exactly which build it is about to download.
-          app_version=$(grep -oE 'versionCode = [0-9]+' app/build.gradle.kts | grep -oE '[0-9]+' | head -n1)
-          downloader_version=$(grep -oE 'versionCode = [0-9]+' downloader/build.gradle.kts | grep -oE '[0-9]+' | head -n1)
+          app_version=$(grep -m1 -oE 'versionCode = [0-9]+' app/build.gradle.kts | grep -oE '[0-9]+')
+          downloader_version=$(grep -m1 -oE 'versionCode = [0-9]+' downloader/build.gradle.kts | grep -oE '[0-9]+')
+          # Never replace a published build with a downgrade or reuse an app
+          # versionCode. If only the downloader advances, preserve the exact app APK
+          # already on the channel and upload just the newer downloader.
+          release_is_draft=false
+          publish_app_asset=true
+          publish_downloader_asset=true
+          previous_app_digest=""
+          previous_app_size=0
+          previous_downloader_digest=""
+          previous_downloader_size=0
+          if gh release view v1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            release_json="$RUNNER_TEMP/current-downloader-release.json"
+            gh api "repos/${GITHUB_REPOSITORY}/releases/tags/v1.0" > "$release_json"
+            release_is_draft=$(jq -r '.draft // false' "$release_json")
+            # An unpublished draft is a recoverable, incomplete first publish;
+            # only a published channel sets the monotonic-version floor.
+            if [ "$release_is_draft" != "true" ]; then
+              previous_body=$(jq -r '.body // ""' "$release_json")
+              if [[ "$previous_body" =~ ^SBVERSIONS[[:space:]]app=([0-9]+)[[:space:]]downloader=([0-9]+) ]]; then
+                previous_app_version=${BASH_REMATCH[1]}
+                previous_downloader_version=${BASH_REMATCH[2]}
+              else
+                previous_app_version=""
+                previous_downloader_version=""
+              fi
+              if [ -z "$previous_app_version" ] || [ -z "$previous_downloader_version" ]; then
+                echo "::error::The current v1.0 release has no valid SBVERSIONS line; refusing to overwrite it."
+                exit 1
+              fi
+              if (( downloader_version < previous_downloader_version )); then
+                echo "::error::Downloader versionCode cannot move backwards from the published build (${previous_downloader_version})."
+                exit 1
+              fi
+              if (( downloader_version == previous_downloader_version )); then
+                # Re-running a publish job for an already-published build is safe:
+                # retain its exact APK instead of replacing bytes with the same code.
+                publish_downloader_asset=false
+                previous_downloader_digest=$(jq -r '[.assets[]? | select(.name == "ShadowBooks-Downloader.apk") | (.digest // "")][0] // ""' "$release_json")
+                previous_downloader_size=$(jq -r '[.assets[]? | select(.name == "ShadowBooks-Downloader.apk") | (.size // 0)][0] // 0' "$release_json")
+                if [[ ! "$previous_downloader_digest" =~ ^sha256:[0-9a-fA-F]{64}$ ]] || (( previous_downloader_size <= 0 )); then
+                  echo "::error::The published downloader APK has no valid SHA-256 or size; refusing to update the channel."
+                  exit 1
+                fi
+                echo "Downloader versionCode ${downloader_version} is already published; preserving that exact APK."
+              fi
+              if (( app_version < previous_app_version )); then
+                echo "::error::The app versionCode cannot move backwards from ${previous_app_version}."
+                exit 1
+              fi
+              if (( app_version == previous_app_version )); then
+                # The Android app is still the same build number. Do not replace
+                # its public APK (even if a reproducible rebuild has different
+                # ZIP bytes); publish only the independently versioned downloader.
+                publish_app_asset=false
+                previous_app_digest=$(jq -r '[.assets[]? | select(.name == "ShadowBooks.apk") | (.digest // "")][0] // ""' "$release_json")
+                previous_app_size=$(jq -r '[.assets[]? | select(.name == "ShadowBooks.apk") | (.size // 0)][0] // 0' "$release_json")
+                if [[ ! "$previous_app_digest" =~ ^sha256:[0-9a-fA-F]{64}$ ]] || (( previous_app_size <= 0 )); then
+                  echo "::error::The published ShadowBooks.apk has no valid SHA-256 or size; refusing to update the channel."
+                  exit 1
+                fi
+                echo "Keeping the currently published ShadowBooks.apk unchanged at app versionCode ${app_version}; publishing downloader ${downloader_version}."
+              fi
+            fi
+          fi
           release_title="ShadowBooks — بناء ${app_version}"
           # Machine-readable versions on the first line, for the Downloader's
           # automatic update watch (app + its own self-update).
-          release_notes="SBVERSIONS app=${app_version} downloader=${downloader_version} Recommended: install ShadowBooks-Downloader.apk first (tiny), open it, and let it download ShadowBooks for you. The downloader runs as a foreground service with parallel connections (much faster), resumes automatically if the network drops or the phone restarts, verifies the file, and saves ShadowBooks.apk into your phone's Downloads folder, ready to install. New in this version: the app itself is now light (~100 MB). Textbooks, summaries, and exam files moved into the built-in Store tab: download each book or file on its own (resumable, integrity-verified) and it lands in its exact place in the library or study sections, ready to read offline. Quran recitation, the English translation companion, the scientific calculator, and the class timetable remain built in. Note: content that used to be bundled must be downloaded once from the Store after updating; pick only what you need. New: you can now send your downloaded library to a friend — in the Store's Downloaded tab, 'إرسال ملفاتي' packs your downloaded books and files into one file to share offline (Bluetooth, SHAREit, cable); your friend opens it with ShadowBooks (or 'استيراد ملفات' in the Store), every file is verified and filed in its exact place, and the rest can be topped up from the Store. Fixed in this update: summary/exam downloads that failed with HTTP 404 (Arabic file names) now download correctly, and store downloads are much faster — every file is fetched over several parallel connections and still resumes exactly where it stopped. New in this update: store downloads now adapt to any connection — tiny 32 KB bites that never give up on a 20 KB/s trickle, scaling past 2 MB per request on fast links, auto-resuming when the network returns, with a live remaining-time estimate; every store card shows the book's real PDF cover; newly added files wear a red New badge for two weeks; the two ministry-model guides are built into the app itself; and a 'تفعيل التنزيل دون قيود' button helps you exempt downloads from battery and data restrictions. New in this build: the automatic quiz accepts reviewed JSON model packs for supported subjects from the built-in Store, validates them before installation, and keeps downloaded packs available offline; the existing Quran model remains bundled in the app. The floating Continue Reading button has been removed; a quick, stationary two-finger tap anywhere outside the PDF reader resumes the last book at its saved page, including summaries, exams, and the automatic quiz. The in-app guide explains both the gesture and approved offline exam-model packs. The store's red New badge is now based on the catalog's UTC date, stays visible for the first 14 UTC calendar days, then disappears automatically; no date or countdown is displayed on the phone's store screen."
+          release_notes="SBVERSIONS app=${app_version} downloader=${downloader_version} Recommended: install ShadowBooks-Downloader.apk first (tiny), open it, and let it download ShadowBooks for you. The downloader runs as a foreground service with parallel connections (much faster), resumes automatically if the network drops or the phone restarts, verifies the GitHub size and SHA-256, APK package, versionCode, and release signing certificate, refuses stale or mismatched APKs, and saves ShadowBooks.apk into your phone's Downloads folder, ready to install. Downloader self-updates are likewise pinned and signature-checked; updates require a newer versionCode and the same permanent signing key. New in this version: the app itself is now light (~100 MB). Textbooks, summaries, and exam files moved into the built-in Store tab: download each book or file on its own (resumable, integrity-verified) and it lands in its exact place in the library or study sections, ready to read offline. Quran recitation, the English translation companion, the scientific calculator, and the class timetable remain built in. Note: content that used to be bundled must be downloaded once from the Store after updating; pick only what you need. New: you can now send your downloaded library to a friend — in the Store's Downloaded tab, 'إرسال ملفاتي' packs your downloaded books and files into one file to share offline (Bluetooth, SHAREit, cable); your friend opens it with ShadowBooks (or 'استيراد ملفات' in the Store), every file is verified and filed in its exact place, and the rest can be topped up from the Store. Fixed in this update: summary/exam downloads that failed with HTTP 404 (Arabic file names) now download correctly, and store downloads are much faster — every file is fetched over several parallel connections and still resumes exactly where it stopped. New in this update: store downloads now adapt to any connection — tiny 32 KB bites that never give up on a 20 KB/s trickle, scaling past 2 MB per request on fast links, auto-resuming when the network returns, with a live remaining-time estimate; every store card shows the book's real PDF cover; newly added files wear a red New badge for two weeks; the two ministry-model guides are built into the app itself; and a 'تفعيل التنزيل دون قيود' button helps you exempt downloads from battery and data restrictions. New in this build: the automatic quiz now offers a year/model picker, pre-test instructions, timer and question navigation, optional immediate feedback, explanations, inline question illustrations, scored results, answer review and retries. Reviewed JSON model packs for supported subjects appear on the model-selection page and can be downloaded there directly; they are validated before installation and remain available offline. Automatic quiz packs are no longer listed in the Store. The bundled Quran model remains available offline, and written-response questions are never scored without an answer key. The floating Continue Reading button has been removed; a quick, stationary two-finger tap anywhere outside the PDF reader resumes the last book at its saved page, including summaries, exams, and the automatic quiz. The in-app guide explains both the gesture and approved offline exam-model packs. The store's red New badge is now based on the catalog's UTC date, stays visible for the first 14 UTC calendar days, then disappears automatically; no date or countdown is displayed on the phone's store screen."
           if gh release view v1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release edit v1.0 --repo "$GITHUB_REPOSITORY" --title "$release_title" --notes "$release_notes"
-            gh release upload v1.0 "$RUNNER_TEMP/ShadowBooks.apk" "$RUNNER_TEMP/ShadowBooks-Downloader.apk" --clobber --repo "$GITHUB_REPOSITORY"
+            # Upload only assets whose versionCode advanced. Same-version assets
+            # stay byte-for-byte identical, which makes retries safe and keeps
+            # Android from rejecting a changed APK with a reused build number.
+            if [ "$publish_app_asset" = "true" ] && [ "$publish_downloader_asset" = "true" ]; then
+              gh release upload v1.0 "$RUNNER_TEMP/ShadowBooks.apk" \
+                "$RUNNER_TEMP/ShadowBooks-Downloader.apk" --clobber --repo "$GITHUB_REPOSITORY"
+            elif [ "$publish_app_asset" = "true" ]; then
+              gh release upload v1.0 "$RUNNER_TEMP/ShadowBooks.apk" \
+                --clobber --repo "$GITHUB_REPOSITORY"
+            elif [ "$publish_downloader_asset" = "true" ]; then
+              gh release upload v1.0 "$RUNNER_TEMP/ShadowBooks-Downloader.apk" \
+                --clobber --repo "$GITHUB_REPOSITORY"
+            else
+              echo "Both versionCodes are already published; retaining the verified channel assets."
+            fi
+            if [ "$publish_app_asset" = "true" ]; then
+              expected_app_digest="sha256:$(sha256sum "$RUNNER_TEMP/ShadowBooks.apk" | cut -d' ' -f1)"
+              expected_app_size=$(stat -c '%s' "$RUNNER_TEMP/ShadowBooks.apk")
+            else
+              expected_app_digest="$previous_app_digest"
+              expected_app_size="$previous_app_size"
+            fi
+            if [ "$publish_downloader_asset" = "true" ]; then
+              expected_downloader_digest="sha256:$(sha256sum "$RUNNER_TEMP/ShadowBooks-Downloader.apk" | cut -d' ' -f1)"
+              expected_downloader_size=$(stat -c '%s' "$RUNNER_TEMP/ShadowBooks-Downloader.apk")
+            else
+              expected_downloader_digest="$previous_downloader_digest"
+              expected_downloader_size="$previous_downloader_size"
+            fi
+            if [ "$release_is_draft" = "true" ]; then
+              gh release edit v1.0 --repo "$GITHUB_REPOSITORY" --draft=false \
+                --title "$release_title" --notes "$release_notes"
+            else
+              gh release edit v1.0 --repo "$GITHUB_REPOSITORY" --title "$release_title" --notes "$release_notes"
+            fi
           else
-            gh release create v1.0 "$RUNNER_TEMP/ShadowBooks.apk" "$RUNNER_TEMP/ShadowBooks-Downloader.apk" --repo "$GITHUB_REPOSITORY" \
-              --title "$release_title" \
-              --notes "$release_notes"
+            # A new channel stays unpublished until its notes and both APKs exist.
+            gh release create v1.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --draft --title "$release_title" --notes "$release_notes"
+            gh release upload v1.0 "$RUNNER_TEMP/ShadowBooks.apk" \
+              "$RUNNER_TEMP/ShadowBooks-Downloader.apk" --repo "$GITHUB_REPOSITORY"
+            expected_app_digest="sha256:$(sha256sum "$RUNNER_TEMP/ShadowBooks.apk" | cut -d' ' -f1)"
+            expected_app_size=$(stat -c '%s' "$RUNNER_TEMP/ShadowBooks.apk")
+            expected_downloader_digest="sha256:$(sha256sum "$RUNNER_TEMP/ShadowBooks-Downloader.apk" | cut -d' ' -f1)"
+            expected_downloader_size=$(stat -c '%s' "$RUNNER_TEMP/ShadowBooks-Downloader.apk")
+            gh release edit v1.0 --repo "$GITHUB_REPOSITORY" --draft=false \
+              --title "$release_title" --notes "$release_notes"
           fi
+
+          # Verify the public channel exactly as client devices will read it.
+          published_json="$RUNNER_TEMP/published-downloader-release.json"
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/v1.0" > "$published_json"
+          published_body=$(jq -r '.body // ""' "$published_json")
+          if [[ ! "$published_body" =~ ^SBVERSIONS[[:space:]]app=${app_version}[[:space:]]downloader=${downloader_version}([[:space:]]|$) ]]; then
+            echo "::error::Published release notes do not match the APK build numbers."
+            exit 1
+          fi
+          for spec in \
+            "ShadowBooks.apk|$expected_app_digest|$expected_app_size" \
+            "ShadowBooks-Downloader.apk|$expected_downloader_digest|$expected_downloader_size"; do
+            name=${spec%%|*}
+            values=${spec#*|}
+            digest=${values%%|*}
+            size=${values#*|}
+            expected_url="https://github.com/${GITHUB_REPOSITORY}/releases/download/v1.0/${name}"
+            if ! jq -e --arg name "$name" --arg digest "$digest" --argjson size "$size" \
+                --arg url "$expected_url" \
+                '[.assets[]? | select(.name == $name and .digest == $digest and .size == $size and .browser_download_url == $url)] | length == 1' \
+                "$published_json" >/dev/null; then
+              echo "::error::Published asset $name does not match its expected size, SHA-256, and channel URL."
+              exit 1
+            fi
+          done
+          jq -e '.tag_name == "v1.0" and .draft == false and .prerelease == false' \
+            "$published_json" >/dev/null
