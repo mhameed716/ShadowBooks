@@ -521,7 +521,7 @@ private fun ExamQuizContent(
                     elapsedSeconds = elapsedSeconds,
                     attemptCount = attemptCount,
                     showMistakeRetry = wrongIndices.isNotEmpty(),
-                    previousAttemptCount = attemptHistory.count { it.id != attemptId },
+                    savedAttemptCount = attemptHistory.size,
                     onOpenPreviousAttempts = { showAttemptHistory = true },
                     onRetry = { resetAttempt() },
                     onRetryWrong = { resetAttempt(wrongIndices) },
@@ -573,10 +573,10 @@ private fun ExamQuizContent(
         }
     }
 
-    val previousAttempts = attemptHistory.filterNot { it.id == attemptId }
+    val savedAttempts = attemptHistory
     if (showAttemptHistory) {
         QuizAttemptHistoryDialog(
-            attempts = previousAttempts,
+            attempts = savedAttempts,
             onDismiss = { showAttemptHistory = false },
             onSelect = { attempt ->
                 showAttemptHistory = false
@@ -614,7 +614,7 @@ private fun ExamQuizContent(
                     elapsedSeconds = attempt.elapsedSeconds,
                     attemptCount = attempt.attemptNumber,
                     showMistakeRetry = false,
-                    previousAttemptCount = 0,
+                    savedAttemptCount = 0,
                     onOpenPreviousAttempts = null,
                     onRetry = {},
                     onRetryWrong = {},
@@ -676,10 +676,10 @@ private fun QuizAttemptHistoryDialog(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("المحاولات السابقة (${attempts.size})", color = QuizInk, fontFamily = QuizFont, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp)
+            Text("سجل المحاولات (${attempts.size})", color = QuizInk, fontFamily = QuizFont, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp)
             Text("اختر محاولة لعرض نتيجتها ومراجعة إجاباتها.", color = QuizMuted, fontFamily = QuizFont, fontSize = 13.sp)
             if (attempts.isEmpty()) {
-                Text("لا توجد محاولات سابقة لهذا النموذج.", color = QuizMuted, fontFamily = QuizFont, fontSize = 14.sp)
+                Text("لا توجد نتائج محفوظة لهذا النموذج بعد.", color = QuizMuted, fontFamily = QuizFont, fontSize = 14.sp)
             } else {
                 Column(
                     Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
@@ -1638,7 +1638,7 @@ private fun ResultsPage(
     elapsedSeconds: Int,
     attemptCount: Int,
     showMistakeRetry: Boolean,
-    previousAttemptCount: Int = 0,
+    savedAttemptCount: Int = 0,
     onOpenPreviousAttempts: (() -> Unit)? = null,
     onRetry: () -> Unit,
     onRetryWrong: () -> Unit,
@@ -1752,12 +1752,12 @@ private fun ResultsPage(
         if (!readOnly && onOpenPreviousAttempts != null) {
             TextButton(
                 onClick = onOpenPreviousAttempts,
-                enabled = previousAttemptCount > 0,
+                enabled = savedAttemptCount > 0,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(
-                    "المحاولات السابقة ($previousAttemptCount) · عرض التفاصيل",
-                    color = if (previousAttemptCount > 0) QuizBlue else QuizMuted,
+                    "المحاولات المحفوظة ($savedAttemptCount) · عرض النتائج",
+                    color = if (savedAttemptCount > 0) QuizBlue else QuizMuted,
                     fontFamily = QuizFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,

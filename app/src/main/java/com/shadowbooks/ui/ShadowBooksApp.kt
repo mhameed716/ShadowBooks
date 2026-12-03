@@ -4,12 +4,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -27,7 +23,6 @@ import com.shadowbooks.data.BookVolume
 import com.shadowbooks.data.Favorites
 import com.shadowbooks.data.LastRead
 import com.shadowbooks.data.LastReadStore
-import com.shadowbooks.data.QuizProgressStore
 import com.shadowbooks.data.StudyMaterialKind
 import com.shadowbooks.store.PackImportRequest
 import com.shadowbooks.store.StoreContent
@@ -38,73 +33,31 @@ private enum class AppDestination { Welcome, Library, BookDetails, AutomaticQuiz
 
 private fun Book.availableVolumes() = volumes.ifEmpty { listOf(BookVolume(title, fileName)) }
 
-private fun restoredDestination(name: String?, fallback: AppDestination): AppDestination =
-    AppDestination.values().firstOrNull { it.name == name } ?: fallback
-
 @Composable
 fun ShadowBooksApp(onExit: () -> Unit) {
-    val context = LocalContext.current.applicationContext
-    val restoredSession = remember(context) { AppSessionStore.load(context) }
-    // rememberSaveable restores Android's saved task state; the preferences snapshot
-    // also covers process recreation when Android cannot retain the Compose bundle.
-    var destination by rememberSaveable(key = "app_destination_welcome_v2") {
-        mutableStateOf(restoredDestination(restoredSession?.destination, AppDestination.Welcome))
-    }
-    var bookNumber by rememberSaveable { mutableIntStateOf(restoredSession?.bookNumber ?: 0) }
-    var volumeFile by rememberSaveable { mutableStateOf(restoredSession?.volumeFile.orEmpty()) }
-    var readerTitle by rememberSaveable { mutableStateOf(restoredSession?.readerTitle.orEmpty()) }
-    var readerDescription by rememberSaveable { mutableStateOf(restoredSession?.readerDescription.orEmpty()) }
-    var readerContentUri by rememberSaveable { mutableStateOf(restoredSession?.readerContentUri.orEmpty()) }
-    var readerFromResources by rememberSaveable { mutableStateOf(restoredSession?.readerFromResources ?: false) }
-    var readerFromBookDetails by rememberSaveable { mutableStateOf(restoredSession?.readerFromBookDetails ?: false) }
+    val context = LocalContext.current
+    // Route state is saveable during this Activity instance; a recreated Activity starts at Welcome.
+    var destination by rememberSaveable(key = "app_destination_welcome_v1") { mutableStateOf(AppDestination.Welcome) }
+    var bookNumber by rememberSaveable { mutableIntStateOf(0) }
+    var volumeFile by rememberSaveable { mutableStateOf("") }
+    var readerTitle by rememberSaveable { mutableStateOf("") }
+    var readerDescription by rememberSaveable { mutableStateOf("") }
+    var readerContentUri by rememberSaveable { mutableStateOf("") }
+    var readerFromResources by rememberSaveable { mutableStateOf(false) }
+    var readerFromBookDetails by rememberSaveable { mutableStateOf(false) }
     // A book-details entry filters the existing summaries/exams screen to that book only.
-    var studyBookNumberFilter by rememberSaveable { mutableStateOf(restoredSession?.studyBookNumberFilter) }
-    var storeReturnDestination by rememberSaveable {
-        mutableStateOf(restoredDestination(restoredSession?.storeReturnDestination, AppDestination.Library))
-    }
-    var automaticQuizReturnDestination by rememberSaveable {
-        mutableStateOf(restoredDestination(restoredSession?.automaticQuizReturnDestination, AppDestination.BookDetails))
-    }
+    var studyBookNumberFilter by rememberSaveable { mutableStateOf<Int?>(null) }
+    var storeReturnDestination by rememberSaveable { mutableStateOf(AppDestination.Library) }
+    var automaticQuizReturnDestination by rememberSaveable { mutableStateOf(AppDestination.BookDetails) }
     // Kept at the root (never leaves composition) so returning from the reader restores the same tab.
-    var studyKind by rememberSaveable {
-        mutableStateOf(runCatching { StudyMaterialKind.valueOf(restoredSession?.studyKind.orEmpty()) }.getOrDefault(StudyMaterialKind.Exam))
-    }
+    var studyKind by rememberSaveable { mutableStateOf(StudyMaterialKind.Exam) }
     // Same treatment for the file-chooser popup: still open when back from the reader.
-    var studyChooserCategory by rememberSaveable { mutableStateOf(restoredSession?.studyChooserCategory) }
-    var studyChoosingGoldenUnits by rememberSaveable { mutableStateOf(restoredSession?.studyChoosingGoldenUnits ?: false) }
-    var readerFromDevicePdfs by rememberSaveable { mutableStateOf(restoredSession?.readerFromDevicePdfs ?: false) }
-    var readerFromStore by rememberSaveable { mutableStateOf(restoredSession?.readerFromStore ?: false) }
-    var storeSection by rememberSaveable { mutableIntStateOf(restoredSession?.storeSection ?: STORE_SECTION_LIBRARY) }
-    var showAppExitConfirmation by rememberSaveable { mutableStateOf(false) }
-    var appExitConfirmed by rememberSaveable { mutableStateOf(false) }
+    var studyChooserCategory by rememberSaveable { mutableStateOf<Int?>(null) }
+    var studyChoosingGoldenUnits by rememberSaveable { mutableStateOf(false) }
+    var readerFromDevicePdfs by rememberSaveable { mutableStateOf(false) }
+    var readerFromStore by rememberSaveable { mutableStateOf(false) }
+    var storeSection by rememberSaveable { mutableIntStateOf(STORE_SECTION_LIBRARY) }
     val libraryScroll = rememberLazyListState()
-
-    SideEffect {
-        if (!appExitConfirmed) {
-            AppSessionStore.save(
-                context,
-                AppSessionSnapshot(
-                    destination = destination.name,
-                    bookNumber = bookNumber,
-                    volumeFile = volumeFile,
-                    readerTitle = readerTitle,
-                    readerDescription = readerDescription,
-                    readerContentUri = readerContentUri,
-                    readerFromResources = readerFromResources,
-                    readerFromBookDetails = readerFromBookDetails,
-                    readerFromDevicePdfs = readerFromDevicePdfs,
-                    readerFromStore = readerFromStore,
-                    studyBookNumberFilter = studyBookNumberFilter,
-                    studyKind = studyKind.name,
-                    studyChooserCategory = studyChooserCategory,
-                    studyChoosingGoldenUnits = studyChoosingGoldenUnits,
-                    storeReturnDestination = storeReturnDestination.name,
-                    automaticQuizReturnDestination = automaticQuizReturnDestination.name,
-                    storeSection = storeSection,
-                ),
-            )
-        }
-    }
 
     // «شرح التطبيق» guided tour: on a fresh install it walks through the
     // whole app; after an update it only explains what that update added.
@@ -276,7 +229,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             AppDestination.AutomaticQuiz -> destination = automaticQuizReturnDestination
             AppDestination.BookDetails -> destination = AppDestination.Library
             AppDestination.Library -> destination = AppDestination.Welcome
-            AppDestination.Welcome -> showAppExitConfirmation = true
+            AppDestination.Welcome -> onExit()
         }
     }
     val continueReading: () -> Unit = {
@@ -593,29 +546,6 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 onSkip = finishTour,
             )
         }
-        }
-        if (showAppExitConfirmation) {
-            AlertDialog(
-                onDismissRequest = { showAppExitConfirmation = false },
-                title = { Text("الخروج من التطبيق؟") },
-                text = { Text("سيُغلق التطبيق وستُمسح حالة استئناف القراءة والاختبار. في المرة القادمة سيبدأ من صفحة الترحيب.") },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            showAppExitConfirmation = false
-                            appExitConfirmed = true
-                            AppSessionStore.clear(context)
-                            LastReadStore.clear(context)
-                            QuizProgressStore.clearAll(context)
-                            destination = AppDestination.Welcome
-                            onExit()
-                        },
-                    ) { Text("خروج") }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showAppExitConfirmation = false }) { Text("إلغاء") }
-                },
-            )
         }
     }
 }
