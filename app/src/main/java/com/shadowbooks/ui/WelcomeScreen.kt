@@ -286,6 +286,7 @@ private fun GoldRule(modifier: Modifier, diamond: Alignment?) {
 
 @Composable
 private fun EnterButton(scale: Float, onEnter: () -> Unit) {
+    val glowColor = appColor(Cyan)
     Button(
         onClick = onEnter,
         modifier = Modifier
@@ -296,7 +297,7 @@ private fun EnterButton(scale: Float, onEnter: () -> Unit) {
                 for (layer in 12 downTo 1) {
                     val spread = 14.dp.toPx() * layer / 12f
                     drawRoundRect(
-                        color = appColor(Cyan).copy(alpha = 0.012f + 0.002f * (12 - layer)),
+                        color = glowColor.copy(alpha = 0.012f + 0.002f * (12 - layer)),
                         topLeft = Offset(-spread, -spread),
                         size = Size(size.width + spread * 2, size.height + spread * 2),
                         cornerRadius = CornerRadius(size.height / 2 + spread),
