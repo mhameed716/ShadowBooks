@@ -25,7 +25,7 @@ BOOKS=(
   'literature-and-criticism.pdf|1CYl-oQl43rkEeXiBmFD-ZazXKcsMqL4q'
   'chemistry.pdf|1C7cpavDGscb8sTk1NDhQpBHYZBgkRITl'
   'physics.pdf|1ydW9Sf53oxj-0xoOSfEPVJJqVXFQ0Is7'
-  'biology.pdf|13g3h5s3EUHrwlV813lmvc78OR5QNAj_P'
+  'biology.pdf|https://yemen-manhaj.com/pdf/biology_12.pdf'
   'mathematics.pdf|1l36EoDEwtCEZ9j51mJw6tLebBl_ti7lV'
   'english-student-book.pdf|1pB8yZPOqsOB1d1d7KiGtkCC_zaOHZ6KQ'
   'english-workbook.pdf|1gHUthUtRekuVn2DjHZq4OOUlQ7uK458k'
@@ -56,12 +56,25 @@ for entry in "${BOOKS[@]}"; do
   fi
 
   echo "Downloading $filename ..."
+  extra_headers=()
+  if [[ "$file_id" == https://* ]]; then
+    source_url="$file_id"
+    # Plain curl identities are often refused by book sites; send a browser-like request.
+    extra_headers=(
+      --user-agent 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+      --header 'Accept: application/pdf,*/*;q=0.8'
+    )
+  else
+    source_url="https://drive.usercontent.google.com/u/0/uc?id=${file_id}&export=download"
+  fi
   curl --fail --location --retry 3 --retry-all-errors --retry-delay 2 \
     --connect-timeout 30 --max-time 900 \
-    "https://drive.usercontent.google.com/u/0/uc?id=${file_id}&export=download" \
+    "${extra_headers[@]}" \
+    "$source_url" \
     --output "$temporary"
 
   if [[ "$(head -c 5 "$temporary" || true)" != '%PDF-' ]]; then
+    echo "Response for $filename: $(wc -c < "$temporary" | tr -d ' ') bytes; starts with: $(head -c 160 "$temporary" | tr -cd '[:print:]')" >&2
     echo "ERROR: $filename did not download as a PDF (the link may require access). Kept $temporary for inspection." >&2
     exit 1
   fi
