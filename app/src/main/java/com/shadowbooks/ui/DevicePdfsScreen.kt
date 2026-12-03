@@ -84,7 +84,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 
-import com.shadowbooks.ui.theme.appColor
 private val DevicePdfNight = Color(0xFF071326)
 private val DevicePdfCardColor = Color(0xFF101E32)
 private val DevicePdfCyan = Color(0xFF65D4FA)
@@ -199,7 +198,7 @@ fun DevicePdfsScreen(
         }
     }
 
-    Column(Modifier.fillMaxSize().background(appColor(DevicePdfNight)).safeDrawingPadding()) {
+    Column(Modifier.fillMaxSize().background(DevicePdfNight).safeDrawingPadding()) {
         Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp)) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 13.dp),
@@ -217,7 +216,7 @@ fun DevicePdfsScreen(
                 Spacer(Modifier.height(16.dp))
                 Text(
                     stringResource(R.string.device_pdf_title),
-                    color = appColor(Color.White),
+                    color = Color.White,
                     fontFamily = DevicePdfFont,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 25.sp,
@@ -232,8 +231,8 @@ fun DevicePdfsScreen(
                     modifier = Modifier.fillMaxWidth().height(46.dp).padding(bottom = 8.dp),
                     shape = RoundedCornerShape(15.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = appColor(Color(0xFF123E59)),
-                        contentColor = appColor(DevicePdfCyan),
+                        containerColor = Color(0xFF123E59),
+                        contentColor = DevicePdfCyan,
                     ),
                     contentPadding = PaddingValues(horizontal = 14.dp),
                 ) {
@@ -253,17 +252,17 @@ fun DevicePdfsScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = appColor(Color(0xFF12253B))),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFF12253B)),
                 ) {
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 13.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(Icons.Filled.Description, contentDescription = null, tint = appColor(DevicePdfCyan), modifier = Modifier.size(22.dp))
+                        Icon(Icons.Filled.Description, contentDescription = null, tint = DevicePdfCyan, modifier = Modifier.size(22.dp))
                         Spacer(Modifier.width(9.dp))
                         Text(
                             stringResource(R.string.device_pdf_empty),
-                            color = appColor(Color(0xFFE0E9F4)),
+                            color = Color(0xFFE0E9F4),
                             fontFamily = DevicePdfFont,
                             fontSize = 13.sp,
                         )
@@ -273,7 +272,7 @@ fun DevicePdfsScreen(
                 Text(
                     stringResource(R.string.device_pdf_count, allEntries.size),
                     modifier = Modifier.padding(bottom = 8.dp),
-                    color = appColor(DevicePdfCyan),
+                    color = DevicePdfCyan,
                     fontFamily = DevicePdfFont,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
@@ -324,11 +323,11 @@ fun DevicePdfsScreen(
     storageWarning?.let { message ->
         AlertDialog(
             onDismissRequest = { storageWarning = null },
-            title = { Text("تعذّر نقل الملف إلى السلة", color = appColor(Color.White), fontFamily = DevicePdfFont, fontWeight = FontWeight.Bold) },
-            text = { Text(message, color = appColor(Color(0xFFE0E9F4)), fontFamily = DevicePdfFont) },
+            title = { Text("تعذّر نقل الملف إلى السلة", color = Color.White, fontFamily = DevicePdfFont, fontWeight = FontWeight.Bold) },
+            text = { Text(message, color = Color(0xFFE0E9F4), fontFamily = DevicePdfFont) },
             confirmButton = {
                 TextButton(onClick = { storageWarning = null }) {
-                    Text("حسنًا", color = appColor(DevicePdfCyan), fontFamily = DevicePdfFont)
+                    Text("حسنًا", color = DevicePdfCyan, fontFamily = DevicePdfFont)
                 }
             },
         )
@@ -351,12 +350,12 @@ private fun DevicePdfCard(entry: DevicePdfEntry, onOpen: () -> Unit, onRemove: (
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onOpen),
         shape = RoundedCornerShape(10.dp),
-        colors = CardDefaults.cardColors(containerColor = appColor(DevicePdfCardColor)),
+        colors = CardDefaults.cardColors(containerColor = DevicePdfCardColor),
     ) {
         Column(Modifier.fillMaxWidth()) {
             // The book's own first page as the cover, tall like a real book.
             Box(
-                Modifier.fillMaxWidth().aspectRatio(0.72f).background(appColor(Color(0xFF1B2C47))),
+                Modifier.fillMaxWidth().aspectRatio(0.72f).background(Color(0xFF1B2C47)),
                 contentAlignment = Alignment.Center,
             ) {
                 val bitmap = cover
@@ -371,7 +370,7 @@ private fun DevicePdfCard(entry: DevicePdfEntry, onOpen: () -> Unit, onRemove: (
                     Icon(
                         Icons.Filled.MenuBook,
                         contentDescription = null,
-                        tint = appColor(DevicePdfCyan),
+                        tint = DevicePdfCyan,
                         modifier = Modifier.size(24.dp),
                     )
                 }
@@ -382,7 +381,7 @@ private fun DevicePdfCard(entry: DevicePdfEntry, onOpen: () -> Unit, onRemove: (
                     Icon(
                         if (favorite) Icons.Filled.Star else Icons.Filled.StarBorder,
                         contentDescription = if (favorite) "إزالة من المفضلة" else "إضافة إلى المفضلة",
-                        tint = if (favorite) appColor(Color(0xFFFFC86B)) else appColor(Color.White),
+                        tint = if (favorite) Color(0xFFFFC86B) else Color.White,
                         modifier = Modifier.size(16.dp),
                     )
                 }
@@ -393,14 +392,14 @@ private fun DevicePdfCard(entry: DevicePdfEntry, onOpen: () -> Unit, onRemove: (
                     Icon(
                         Icons.Filled.DeleteOutline,
                         contentDescription = stringResource(R.string.device_pdf_remove, entry.displayName),
-                        tint = appColor(Color(0xFFE7A0A0)),
+                        tint = Color(0xFFE7A0A0),
                         modifier = Modifier.size(16.dp),
                     )
                 }
             }
             Text(
                 entry.displayName.removeSuffix(".pdf"),
-                color = appColor(Color.White),
+                color = Color.White,
                 fontFamily = DevicePdfFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 9.5.sp,

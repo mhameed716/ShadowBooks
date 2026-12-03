@@ -30,7 +30,6 @@ import com.shadowbooks.calculator.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-import com.shadowbooks.ui.theme.appColor
 /** Edits and results stay inside the reader split. Heavy sampling/solving never runs in composition or on Main. */
 @Composable
 internal fun CalculatorWorksheet(s: CalculatorState, w: Worksheet, change: (CalculatorState) -> Unit,
@@ -135,13 +134,13 @@ private val curveColors = listOf(Color(0xFF90E9D8), Color(0xFFFFC76B), Color(0xF
 private fun PlotCanvas(plot: FunctionPlot) {
     val legend = plot.curves.mapIndexed { i,c -> "${i+1}: ${c.label}" }
     val description = stringResource(R.string.calc_plot_description, legend.joinToString("؛ "))
-    val gridColor = appColor(Color(0xFF3B4B57))
-    val axisColor = appColor(Color(0xFF99A7AB))
+    val gridColor = Color(0xFF3B4B57)
+    val axisColor = Color(0xFF99A7AB)
     val plotColors = listOf(
-        appColor(curveColors[0]), appColor(curveColors[1]),
-        appColor(curveColors[2]), appColor(curveColors[3]),
+        curveColors[0], curveColors[1],
+        curveColors[2], curveColors[3],
     )
-    Column(Modifier.fillMaxWidth().background(appColor(Color(0xFF142029))).padding(4.dp)) {
+    Column(Modifier.fillMaxWidth().background(Color(0xFF142029)).padding(4.dp)) {
         Canvas(Modifier.fillMaxWidth().height(200.dp).semantics { contentDescription = description }) {
             // Equal units have equal screen lengths: a polar circle must not turn into an ellipse on a wide phone.
             val ratio = plot.x.span / plot.y.span

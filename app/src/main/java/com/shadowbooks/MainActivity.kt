@@ -9,14 +9,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.runtime.SideEffect
 import androidx.core.content.ContextCompat
 import com.shadowbooks.data.LastReadStore
 import com.shadowbooks.data.QuizProgressStore
 import com.shadowbooks.store.PackImportRequest
 import com.shadowbooks.ui.AppSessionStore
 import com.shadowbooks.ui.ShadowBooksApp
-import com.shadowbooks.ui.theme.AppAppearance
 import com.shadowbooks.ui.theme.ShadowBooksTheme
 
 class MainActivity : ComponentActivity() {
@@ -25,22 +23,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        AppAppearance.load(this)
+        window.statusBarColor = android.graphics.Color.rgb(10, 16, 32)
+        window.navigationBarColor = android.graphics.Color.rgb(10, 16, 32)
         askFirstRunPermissions()
         handlePackIntent(intent)
         setContent {
-            val darkMode = AppAppearance.darkMode
-            SideEffect {
-                val bar = if (darkMode) android.graphics.Color.rgb(10, 16, 32) else android.graphics.Color.rgb(245, 247, 250)
-                window.statusBarColor = bar
-                window.navigationBarColor = bar
-                @Suppress("DEPRECATION")
-                window.decorView.systemUiVisibility = if (darkMode) 0 else {
-                    android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or
-                        android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
-                }
-            }
-            ShadowBooksTheme(darkMode = darkMode) {
+            ShadowBooksTheme {
                 ShadowBooksApp(onExit = { finishAndRemoveTask() })
             }
         }

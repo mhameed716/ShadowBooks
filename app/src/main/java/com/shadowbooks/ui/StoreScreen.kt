@@ -96,7 +96,6 @@ import java.io.File
 import java.util.Locale
 import kotlinx.coroutines.launch
 
-import com.shadowbooks.ui.theme.appColor
 private val StoreNight = Color(0xFF071326)
 private val StoreCard = Color(0xFF101E32)
 private val StoreCyan = Color(0xFF65D4FA)
@@ -299,7 +298,7 @@ fun StoreScreen(
         )
     }
 
-    Column(Modifier.fillMaxSize().background(appColor(StoreNight)).safeDrawingPadding()) {
+    Column(Modifier.fillMaxSize().background(StoreNight).safeDrawingPadding()) {
         Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp)) {
             Row(
                 Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 10.dp),
@@ -307,7 +306,7 @@ fun StoreScreen(
             ) {
                 Text(
                     "المتجر",
-                    color = appColor(Color.White),
+                    color = Color.White,
                     fontFamily = StoreFont,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 25.sp,
@@ -315,10 +314,10 @@ fun StoreScreen(
                 )
                 SpinningGearButton(onClick = { showSettings = true })
                 if (refreshing) {
-                    CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = appColor(StoreCyan))
+                    CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = StoreCyan)
                 } else {
                     IconButton(onClick = { refreshTick++ }) {
-                        Icon(Icons.Filled.Refresh, contentDescription = "تحديث", tint = appColor(StoreCyan))
+                        Icon(Icons.Filled.Refresh, contentDescription = "تحديث", tint = StoreCyan)
                     }
                 }
             }
@@ -342,11 +341,11 @@ fun StoreScreen(
             if (packBusy) {
                 AlertDialog(
                     onDismissRequest = {},
-                    containerColor = appColor(StoreCard),
+                    containerColor = StoreCard,
                     title = {
                         Text(
                             "جارٍ العمل على الحزمة...",
-                            color = appColor(Color.White),
+                            color = Color.White,
                             fontFamily = StoreFont,
                             fontWeight = FontWeight.Bold,
                         )
@@ -355,12 +354,12 @@ fun StoreScreen(
                         Column {
                             LinearProgressIndicator(
                                 progress = { packProgress },
-                                color = appColor(StoreCyan),
+                                color = StoreCyan,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                             Text(
                                 "${(packProgress * 100).toInt()}٪",
-                                color = appColor(StoreMuted),
+                                color = StoreMuted,
                                 fontFamily = StoreFont,
                                 fontSize = 13.sp,
                                 modifier = Modifier.padding(top = 8.dp),
@@ -374,11 +373,11 @@ fun StoreScreen(
             packDialog?.let { message ->
                 AlertDialog(
                     onDismissRequest = { packDialog = null; exportedPack = null },
-                    containerColor = appColor(StoreCard),
+                    containerColor = StoreCard,
                     title = {
                         Text(
                             "مكتبة ShadowBooks",
-                            color = appColor(Color.White),
+                            color = Color.White,
                             fontFamily = StoreFont,
                             fontWeight = FontWeight.Bold,
                         )
@@ -386,7 +385,7 @@ fun StoreScreen(
                     text = {
                         Text(
                             message,
-                            color = appColor(StoreMuted),
+                            color = StoreMuted,
                             fontFamily = StoreFont,
                             fontSize = 14.sp,
                         )
@@ -399,11 +398,11 @@ fun StoreScreen(
                                 exportedPack = null
                                 if (file != null) sharePack(file)
                             }) {
-                                Text("إرسال الآن", color = appColor(StoreCyan), fontFamily = StoreFont)
+                                Text("إرسال الآن", color = StoreCyan, fontFamily = StoreFont)
                             }
                         }
                         TextButton(onClick = { packDialog = null; exportedPack = null }) {
-                            Text("حسنًا", color = appColor(StoreCyan), fontFamily = StoreFont)
+                            Text("حسنًا", color = StoreCyan, fontFamily = StoreFont)
                         }
                     },
                 )
@@ -413,7 +412,7 @@ fun StoreScreen(
                 Text(
                     if (refreshFailed) "تعذر تحديث القائمة. تحقق من الاتصال ثم أعد المحاولة."
                     else "لا توجد ملفات متاحة بعد.",
-                    color = appColor(StoreMuted),
+                    color = StoreMuted,
                     fontFamily = StoreFont,
                     fontSize = 14.sp,
                     modifier = Modifier.padding(top = 24.dp),
@@ -645,7 +644,7 @@ private fun FilePreviewDialog(
     Dialog(onDismissRequest = onDismiss) {
         Card(
             shape = RoundedCornerShape(18.dp),
-            colors = CardDefaults.cardColors(containerColor = appColor(StoreCard)),
+            colors = CardDefaults.cardColors(containerColor = StoreCard),
         ) {
             Column(
                 Modifier.fillMaxWidth().padding(14.dp),
@@ -653,14 +652,14 @@ private fun FilePreviewDialog(
             ) {
                 Text(
                     "قراءة الملف",
-                    color = appColor(Color.White),
+                    color = Color.White,
                     fontFamily = StoreFont,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 17.sp,
                 )
                 Text(
                     target.title,
-                    color = appColor(StoreMuted),
+                    color = StoreMuted,
                     fontFamily = StoreFont,
                     fontSize = 12.sp,
                     maxLines = 1,
@@ -673,7 +672,7 @@ private fun FilePreviewDialog(
                         Box(
                             Modifier.fillMaxWidth().aspectRatio(0.72f)
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(appColor(Color(0xFF1B2C47))),
+                                .background(Color(0xFF1B2C47)),
                             contentAlignment = Alignment.Center,
                         ) {
                             HorizontalPager(
@@ -700,10 +699,10 @@ private fun FilePreviewDialog(
                                         )
                                     }
                                 },
-                            ) { Text("السابق", color = appColor(StoreCyan), fontFamily = StoreFont, fontSize = 12.sp) }
+                            ) { Text("السابق", color = StoreCyan, fontFamily = StoreFont, fontSize = 12.sp) }
                             Text(
                                 "صفحة ${pagerState.currentPage + 1} من ${pages.size}",
-                                color = appColor(StoreMuted),
+                                color = StoreMuted,
                                 fontFamily = StoreFont,
                                 fontSize = 12.sp,
                                 modifier = Modifier.weight(1f),
@@ -717,7 +716,7 @@ private fun FilePreviewDialog(
                                         )
                                     }
                                 },
-                            ) { Text("التالي", color = appColor(StoreCyan), fontFamily = StoreFont, fontSize = 12.sp) }
+                            ) { Text("التالي", color = StoreCyan, fontFamily = StoreFont, fontSize = 12.sp) }
                         }
                     }
                     loading -> {
@@ -726,10 +725,10 @@ private fun FilePreviewDialog(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            CircularProgressIndicator(Modifier.size(26.dp), strokeWidth = 2.dp, color = appColor(StoreCyan))
+                            CircularProgressIndicator(Modifier.size(26.dp), strokeWidth = 2.dp, color = StoreCyan)
                             Text(
                                 "جارٍ تجهيز الصفحات...",
-                                color = appColor(StoreMuted),
+                                color = StoreMuted,
                                 fontFamily = StoreFont,
                                 fontSize = 12.sp,
                             )
@@ -747,18 +746,18 @@ private fun FilePreviewDialog(
                                     }
                                 },
                                 modifier = Modifier.fillMaxWidth(),
-                                color = appColor(StoreCyan),
+                                color = StoreCyan,
                             )
                             Text(
                                 "جارٍ التنزيل... ${formatStoreSize(running.done)} من ${formatStoreSize(running.total)}",
-                                color = appColor(StoreMuted),
+                                color = StoreMuted,
                                 fontFamily = StoreFont,
                                 fontSize = 11.sp,
                             )
                         } else {
                             Text(
                                 "نزّل الملف أولًا، وستظهر هنا أول ٦ صفحات منه للقراءة.",
-                                color = appColor(StoreMuted),
+                                color = StoreMuted,
                                 fontFamily = StoreFont,
                                 fontSize = 12.sp,
                             )
@@ -772,7 +771,7 @@ private fun FilePreviewDialog(
                 ) {
                     if (pages.isNotEmpty() || installed) {
                         TextButton(onClick = { onDismiss(); target.onOpenFull() }) {
-                            Text("فتح في القارئ", color = appColor(StoreCyan), fontFamily = StoreFont, fontWeight = FontWeight.Bold)
+                            Text("فتح في القارئ", color = StoreCyan, fontFamily = StoreFont, fontWeight = FontWeight.Bold)
                         }
                     }
                     if (!installed) {
@@ -783,14 +782,14 @@ private fun FilePreviewDialog(
                         ) {
                             Text(
                                 if (running != null) "إيقاف مؤقت" else "تنزيل",
-                                color = appColor(StoreCyan),
+                                color = StoreCyan,
                                 fontFamily = StoreFont,
                                 fontWeight = FontWeight.Bold,
                             )
                         }
                     }
                     TextButton(onClick = onDismiss) {
-                        Text("إغلاق", color = appColor(StoreMuted), fontFamily = StoreFont)
+                        Text("إغلاق", color = StoreMuted, fontFamily = StoreFont)
                     }
                 }
             }
@@ -802,7 +801,7 @@ private fun FilePreviewDialog(
 private fun StoreHeader(title: String) {
     Text(
         title,
-        color = appColor(StoreCyan),
+        color = StoreCyan,
         fontFamily = StoreFont,
         fontWeight = FontWeight.Bold,
         fontSize = 15.sp,
@@ -814,10 +813,10 @@ private fun StoreHeader(title: String) {
 private fun StoreChip(label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     Row(
         modifier = modifier.height(42.dp).clip(RoundedCornerShape(14.dp))
-            .background(if (selected) appColor(Color(0xFF123E59)) else appColor(StoreCard))
+            .background(if (selected) Color(0xFF123E59) else StoreCard)
             .border(
                 1.dp,
-                if (selected) appColor(StoreCyan).copy(alpha = .8f) else appColor(Color(0xFF30445D)),
+                if (selected) StoreCyan.copy(alpha = .8f) else Color(0xFF30445D),
                 RoundedCornerShape(14.dp),
             )
             .clickable(role = Role.Button, onClick = onClick)
@@ -827,7 +826,7 @@ private fun StoreChip(label: String, selected: Boolean, modifier: Modifier, onCl
     ) {
         Text(
             label,
-            color = if (selected) appColor(StoreCyan) else appColor(Color(0xFFB9C6D8)),
+            color = if (selected) StoreCyan else Color(0xFFB9C6D8),
             fontFamily = StoreFont,
             fontSize = 14.sp,
         )
@@ -859,27 +858,27 @@ private fun StoreEntryRow(
         modifier = Modifier.fillMaxWidth()
             .clickable(role = Role.Button, onClick = onPreview),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = appColor(StoreCard)),
+        colors = CardDefaults.cardColors(containerColor = StoreCard),
     ) {
         Column(Modifier.fillMaxWidth()) {
             // Slim shelf cover, three to a row, exactly how «ملفات الهاتف»
             // shows the phone's own books — the whole page visible.
             Box(
                 Modifier.fillMaxWidth().aspectRatio(0.72f)
-                    .background(appColor(Color(0xFF1B2C47))),
+                    .background(Color(0xFF1B2C47)),
                 contentAlignment = Alignment.Center,
             ) {
                 StoreCover(entry, Modifier.fillMaxSize())
                 if (StoreFreshness.hasNewBadge(entry.added)) {
                     Text(
                         "New",
-                        color = appColor(Color.White),
+                        color = Color.White,
                         fontFamily = StoreFont,
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 9.sp,
                         modifier = Modifier.align(Alignment.TopStart)
                             .padding(start = 6.dp, top = 6.dp)
-                            .background(appColor(Color(0xFFE53935)), RoundedCornerShape(50))
+                            .background(Color(0xFFE53935), RoundedCornerShape(50))
                             .padding(horizontal = 6.dp, vertical = 2.dp),
                     )
                 }
@@ -890,14 +889,14 @@ private fun StoreEntryRow(
                     Icon(
                         if (favorite) Icons.Filled.Star else Icons.Filled.StarBorder,
                         contentDescription = if (favorite) "إزالة من المفضلة" else "إضافة إلى المفضلة",
-                        tint = if (favorite) appColor(Color(0xFFFFC86B)) else appColor(Color.White),
+                        tint = if (favorite) Color(0xFFFFC86B) else Color.White,
                         modifier = Modifier.size(17.dp),
                     )
                 }
                 if (running != null) {
                     Column(
                         Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-                            .background(appColor(Color(0xB3071326)))
+                            .background(Color(0xB3071326))
                             .padding(horizontal = 6.dp, vertical = 4.dp),
                     ) {
                         LinearProgressIndicator(
@@ -909,7 +908,7 @@ private fun StoreEntryRow(
                                 }
                             },
                             modifier = Modifier.fillMaxWidth(),
-                            color = appColor(StoreCyan),
+                            color = StoreCyan,
                         )
                         val speed = StoreDownloader.speedBps(entry.dest)
                         Text(
@@ -918,7 +917,7 @@ private fun StoreEntryRow(
                             } else {
                                 "جارٍ التنزيل..."
                             },
-                            color = appColor(StoreCyan),
+                            color = StoreCyan,
                             fontFamily = StoreFont,
                             fontSize = 8.sp,
                             modifier = Modifier.padding(top = 2.dp),
@@ -944,7 +943,7 @@ private fun StoreEntryRow(
                         Icon(
                             if (running != null) Icons.Filled.Pause else Icons.Filled.Download,
                             contentDescription = if (running != null) "إيقاف مؤقت" else "تنزيل",
-                            tint = appColor(StoreCyan),
+                            tint = StoreCyan,
                             modifier = Modifier.size(17.dp),
                         )
                     }
@@ -954,12 +953,12 @@ private fun StoreEntryRow(
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 5.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(appColor(Color.White).copy(alpha = 0.07f))
+                    .background(Color.White.copy(alpha = 0.07f))
                     .padding(horizontal = 6.dp, vertical = 4.dp),
             ) {
                 Text(
                     title,
-                    color = appColor(Color.White),
+                    color = Color.White,
                     fontFamily = StoreFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 9.5.sp,
@@ -978,7 +977,7 @@ private fun StoreEntryRow(
                 }
                 Text(
                     detail,
-                    color = if (state is StoreDownloadState.Failed) appColor(Color(0xFFFF9D9D)) else appColor(StoreMuted),
+                    color = if (state is StoreDownloadState.Failed) Color(0xFFFF9D9D) else StoreMuted,
                     fontFamily = StoreFont,
                     fontSize = 8.sp,
                     maxLines = 1,
@@ -1014,7 +1013,7 @@ private fun StoreCover(entry: StoreEntry, modifier: Modifier = Modifier) {
         if (bitmap == null && goldenCover == null) bitmap = StoreCovers.load(context, entry)
     }
     Box(
-        modifier.background(appColor(Color(0xFF1B2C47))),
+        modifier.background(Color(0xFF1B2C47)),
         contentAlignment = Alignment.Center,
     ) {
         val cover = bitmap
@@ -1038,7 +1037,7 @@ private fun StoreCover(entry: StoreEntry, modifier: Modifier = Modifier) {
             Icon(
                 Icons.Filled.MenuBook,
                 contentDescription = null,
-                tint = appColor(StoreMuted),
+                tint = StoreMuted,
                 modifier = Modifier.size(34.dp),
             )
         }

@@ -82,7 +82,6 @@ import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.delay
 
-import com.shadowbooks.ui.theme.appColor
 private val ScheduleNight = Color(0xFF071326)
 private val ScheduleSurface = Color(0xFF101E32)
 private val ScheduleLine = Color(0xFF30445D)
@@ -228,7 +227,7 @@ fun TimetableScreen(
 
     Column(
         Modifier.fillMaxSize()
-            .background(Brush.verticalGradient(listOf(appColor(Color(0xFF0A1930)), appColor(ScheduleNight), appColor(Color(0xFF050D18)))))
+            .background(Brush.verticalGradient(listOf(Color(0xFF0A1930), ScheduleNight, Color(0xFF050D18))))
             .safeDrawingPadding(),
     ) {
         ScheduleHeader(
@@ -253,10 +252,10 @@ fun TimetableScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(5.dp),
         ) {
-            Icon(Icons.Filled.School, contentDescription = null, tint = appColor(ScheduleCyan), modifier = Modifier.size(15.dp))
+            Icon(Icons.Filled.School, contentDescription = null, tint = ScheduleCyan, modifier = Modifier.size(15.dp))
             Text(
                 "اضغط على أي مربع لكتابة اسم الحصة أو تعديله",
-                color = appColor(Color(0xFFAFBED0)), fontFamily = ScheduleFont, fontSize = 11.sp,
+                color = Color(0xFFAFBED0), fontFamily = ScheduleFont, fontSize = 11.sp,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
@@ -309,8 +308,8 @@ fun TimetableScreen(
     editCell?.let { (day, period) ->
         AlertDialog(
             onDismissRequest = { editCell = null },
-            containerColor = appColor(Color(0xFF13233A)),
-            title = { Text("${Weekdays[day]} · الحصة ${PeriodNames[period]}", color = appColor(Color.White), fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold) },
+            containerColor = Color(0xFF13233A),
+            title = { Text("${Weekdays[day]} · الحصة ${PeriodNames[period]}", color = Color.White, fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                     OutlinedTextField(
@@ -330,7 +329,7 @@ fun TimetableScreen(
                     )
                     Text(
                         "تُحفظ الملاحظة مع هذه الحصة وتظهر في «ملف الحصص والملاحظات».",
-                        color = appColor(Color(0xFF8D9DB1)), fontFamily = ScheduleFont, fontSize = 11.sp,
+                        color = Color(0xFF8D9DB1), fontFamily = ScheduleFont, fontSize = 11.sp,
                     )
                 }
             },
@@ -350,14 +349,14 @@ fun TimetableScreen(
                     if (currentDay == day) TimetablePreferences.clearCompletion(preferences, dateKey, day, period)
                     completionRevision++
                     editCell = null
-                }) { Text("حفظ", color = appColor(ScheduleCyan), fontFamily = ScheduleFont) }
+                }) { Text("حفظ", color = ScheduleCyan, fontFamily = ScheduleFont) }
             },
             dismissButton = {
                 Row {
                     if (editSubject.isNotBlank()) TextButton(onClick = {
                         editSubject = ""
-                    }) { Text("مسح", color = appColor(ScheduleRose), fontFamily = ScheduleFont) }
-                    TextButton(onClick = { editCell = null }) { Text("إلغاء", color = appColor(Color(0xFFB7C3D2)), fontFamily = ScheduleFont) }
+                    }) { Text("مسح", color = ScheduleRose, fontFamily = ScheduleFont) }
+                    TextButton(onClick = { editCell = null }) { Text("إلغاء", color = Color(0xFFB7C3D2), fontFamily = ScheduleFont) }
                 }
             },
         )
@@ -370,23 +369,23 @@ fun TimetableScreen(
         }
         AlertDialog(
             onDismissRequest = { completionCell = null },
-            containerColor = appColor(Color(0xFF13233A)),
-            icon = { Icon(Icons.Filled.Check, contentDescription = null, tint = appColor(ScheduleGold)) },
-            title = { Text("انتهت الحصة", color = appColor(Color.White), fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold) },
+            containerColor = Color(0xFF13233A),
+            icon = { Icon(Icons.Filled.Check, contentDescription = null, tint = ScheduleGold) },
+            title = { Text("انتهت الحصة", color = Color.White, fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Text(subject, color = appColor(ScheduleCyan), fontFamily = ScheduleFont, fontWeight = FontWeight.Bold)
+                    Text(subject, color = ScheduleCyan, fontFamily = ScheduleFont, fontWeight = FontWeight.Bold)
                     if (notes[day][period].isNotBlank()) {
-                        Text("ملاحظة: ${notes[day][period]}", color = appColor(ScheduleGold), fontFamily = ScheduleFont, fontSize = 12.sp)
+                        Text("ملاحظة: ${notes[day][period]}", color = ScheduleGold, fontFamily = ScheduleFont, fontSize = 12.sp)
                     }
-                    Text("هل درست هذه الحصة؟", color = appColor(Color(0xFFD5DFEA)), fontFamily = ScheduleFont)
-                    if (existing != null) Text("يمكنك تغيير اختيارك.", color = appColor(Color(0xFF8D9DB1)), fontFamily = ScheduleFont, fontSize = 12.sp)
+                    Text("هل درست هذه الحصة؟", color = Color(0xFFD5DFEA), fontFamily = ScheduleFont)
+                    if (existing != null) Text("يمكنك تغيير اختيارك.", color = Color(0xFF8D9DB1), fontFamily = ScheduleFont, fontSize = 12.sp)
                     TextButton(onClick = {
                         completionCell = null
                         editSubject = subject
                         editNote = notes[day][period]
                         editCell = day to period
-                    }) { Text("تعديل اسم الحصة أو ملاحظتها", color = appColor(ScheduleCyan), fontFamily = ScheduleFont, fontSize = 12.sp) }
+                    }) { Text("تعديل اسم الحصة أو ملاحظتها", color = ScheduleCyan, fontFamily = ScheduleFont, fontSize = 12.sp) }
                 }
             },
             confirmButton = {
@@ -396,7 +395,7 @@ fun TimetableScreen(
                         completionRevision++
                         completionCell = null
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = appColor(Color(0xFF17443E)), contentColor = appColor(ScheduleGreen)),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF17443E), contentColor = ScheduleGreen),
                 ) { Text("درستها", fontFamily = ScheduleFont, fontWeight = FontWeight.Bold) }
             },
             dismissButton = {
@@ -407,8 +406,8 @@ fun TimetableScreen(
                             completionRevision++
                             completionCell = null
                         },
-                    ) { Text("لم أدرسها", color = appColor(ScheduleRose), fontFamily = ScheduleFont) }
-                    TextButton(onClick = { completionCell = null }) { Text("إلغاء", color = appColor(Color(0xFFB7C3D2)), fontFamily = ScheduleFont) }
+                    ) { Text("لم أدرسها", color = ScheduleRose, fontFamily = ScheduleFont) }
+                    TextButton(onClick = { completionCell = null }) { Text("إلغاء", color = Color(0xFFB7C3D2), fontFamily = ScheduleFont) }
                 }
             },
         )
@@ -461,7 +460,7 @@ private fun ScheduleHeader(
             SpinningGearButton(onClick = onSettingsGear)
             Box {
             IconButton(onClick = onDetails, modifier = Modifier.padding(start = 3.dp, top = 1.dp)) {
-                Icon(Icons.Filled.AccessTime, contentDescription = "بيانات الحصص", tint = appColor(ScheduleCyan), modifier = Modifier.size(24.dp))
+                Icon(Icons.Filled.AccessTime, contentDescription = "بيانات الحصص", tint = ScheduleCyan, modifier = Modifier.size(24.dp))
             }
             DropdownMenu(
                 expanded = detailsOpen,
@@ -473,31 +472,31 @@ private fun ScheduleHeader(
                 Column(Modifier.padding(horizontal = 15.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         if (activePeriod == detailsPeriod) "الحصة الجارية الآن" else "بيانات الحصة ${PeriodNames[detailsPeriod]}",
-                        color = appColor(Color.White), fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp,
+                        color = Color.White, fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp,
                     )
-                    Text("تبدأ: ${formatClock12(window.startMinute)}", color = appColor(Color(0xFFD5DFEA)), fontFamily = ScheduleFont, fontSize = 13.sp)
-                    Text("مدة الحصة: ${schedule.lessonMinutes.arabicDigits()} دقيقة", color = appColor(Color(0xFFD5DFEA)), fontFamily = ScheduleFont, fontSize = 13.sp)
-                    Text("تنتهي: ${formatClock12(window.endMinute)}", color = appColor(ScheduleGold), fontFamily = ScheduleFont, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    Text("تبدأ: ${formatClock12(window.startMinute)}", color = Color(0xFFD5DFEA), fontFamily = ScheduleFont, fontSize = 13.sp)
+                    Text("مدة الحصة: ${schedule.lessonMinutes.arabicDigits()} دقيقة", color = Color(0xFFD5DFEA), fontFamily = ScheduleFont, fontSize = 13.sp)
+                    Text("تنتهي: ${formatClock12(window.endMinute)}", color = ScheduleGold, fontFamily = ScheduleFont, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                     Text(
                         window.nextStartMinute?.let { "الحصة التالية تبدأ: ${formatClock12(it)}" } ?: "هذه آخر حصة في اليوم",
-                        color = appColor(ScheduleCyan), fontFamily = ScheduleFont, fontSize = 12.sp,
+                        color = ScheduleCyan, fontFamily = ScheduleFont, fontSize = 12.sp,
                     )
                     TextButton(onClick = onSettings) {
-                        Icon(Icons.Filled.Schedule, contentDescription = null, tint = appColor(ScheduleCyan), modifier = Modifier.size(18.dp))
+                        Icon(Icons.Filled.Schedule, contentDescription = null, tint = ScheduleCyan, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(7.dp))
-                        Text("تعديل أوقات الدوام", color = appColor(ScheduleCyan), fontFamily = ScheduleFont)
+                        Text("تعديل أوقات الدوام", color = ScheduleCyan, fontFamily = ScheduleFont)
                     }
                     TextButton(onClick = onOpenRecords) {
-                        Icon(Icons.Filled.Description, contentDescription = null, tint = appColor(ScheduleCyan), modifier = Modifier.size(18.dp))
+                        Icon(Icons.Filled.Description, contentDescription = null, tint = ScheduleCyan, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(7.dp))
-                        Text("ملف الحصص والملاحظات", color = appColor(ScheduleCyan), fontFamily = ScheduleFont)
+                        Text("ملف الحصص والملاحظات", color = ScheduleCyan, fontFamily = ScheduleFont)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text("دوام يوم الخميس", color = appColor(Color.White), fontFamily = ScheduleFont, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            Text("دوام يوم الخميس", color = Color.White, fontFamily = ScheduleFont, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             Text(
                                 if (thursdayEnabled) "الخميس ظاهر في الجدول" else "الأربعاء هو آخر يوم دراسي",
-                                color = appColor(Color(0xFF8D9DB1)), fontFamily = ScheduleFont, fontSize = 11.sp,
+                                color = Color(0xFF8D9DB1), fontFamily = ScheduleFont, fontSize = 11.sp,
                             )
                         }
                         Switch(checked = thursdayEnabled, onCheckedChange = onThursdayChange)
@@ -510,10 +509,10 @@ private fun ScheduleHeader(
             Modifier.align(Alignment.Center).padding(top = 30.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("جدول الحصص", color = appColor(Color.White), fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp)
+            Text("جدول الحصص", color = Color.White, fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp)
             Spacer(Modifier.height(2.dp))
-            Text(clockText, color = appColor(ScheduleCyan), fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 32.sp, letterSpacing = 1.4.sp)
-            Text(dateText, color = appColor(Color(0xFFB8C8DA)), fontFamily = ScheduleFont, fontSize = 12.sp)
+            Text(clockText, color = ScheduleCyan, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 32.sp, letterSpacing = 1.4.sp)
+            Text(dateText, color = Color(0xFFB8C8DA), fontFamily = ScheduleFont, fontSize = 12.sp)
         }
     }
 }
@@ -536,18 +535,18 @@ private fun PeriodHeading() {
     ) {
         Box(
             Modifier.width(DayWidth.dp).height(35.dp).clip(RoundedCornerShape(9.dp))
-                .background(appColor(Color(0xFF11263C))).border(1.dp, appColor(ScheduleLine), RoundedCornerShape(9.dp)),
+                .background(Color(0xFF11263C)).border(1.dp, ScheduleLine, RoundedCornerShape(9.dp)),
             contentAlignment = Alignment.Center,
         ) {
-            Text("اليوم", color = appColor(Color(0xFF98ADC4)), fontFamily = ScheduleFont, fontSize = 10.sp)
+            Text("اليوم", color = Color(0xFF98ADC4), fontFamily = ScheduleFont, fontSize = 10.sp)
         }
         PeriodNames.forEachIndexed { index, name ->
             Box(
                 Modifier.weight(1f).height(35.dp).clip(RoundedCornerShape(8.dp))
-                    .background(appColor(Color(0xFF12253A))).border(1.dp, if (index == 0) appColor(ScheduleCyan).copy(alpha = .55f) else appColor(ScheduleLine), RoundedCornerShape(8.dp)),
+                    .background(Color(0xFF12253A)).border(1.dp, if (index == 0) ScheduleCyan.copy(alpha = .55f) else ScheduleLine, RoundedCornerShape(8.dp)),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(name, color = if (index == 0) appColor(ScheduleCyan) else appColor(Color(0xFFD0DCE8)), fontFamily = ScheduleFont, fontWeight = FontWeight.Bold, fontSize = 9.sp, textAlign = TextAlign.Center, maxLines = 2, lineHeight = 11.sp)
+                Text(name, color = if (index == 0) ScheduleCyan else Color(0xFFD0DCE8), fontFamily = ScheduleFont, fontWeight = FontWeight.Bold, fontSize = 9.sp, textAlign = TextAlign.Center, maxLines = 2, lineHeight = 11.sp)
             }
         }
     }
@@ -575,13 +574,13 @@ private fun ScheduleDayRow(
     ) {
         Column(
             Modifier.width(DayWidth.dp).height(RowHeight.dp).clip(RoundedCornerShape(9.dp))
-                .background(if (currentDay) appColor(Color(0xFF123C55)) else appColor(Color(0xFF122238)))
-                .border(1.dp, if (currentDay) appColor(ScheduleCyan).copy(alpha = .75f) else appColor(ScheduleLine), RoundedCornerShape(9.dp)),
+                .background(if (currentDay) Color(0xFF123C55) else Color(0xFF122238))
+                .border(1.dp, if (currentDay) ScheduleCyan.copy(alpha = .75f) else ScheduleLine, RoundedCornerShape(9.dp)),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Text(label, color = if (currentDay) appColor(ScheduleCyan) else appColor(Color(0xFFCFD9E5)), fontFamily = ScheduleFont, fontWeight = FontWeight.Bold, fontSize = 10.sp, textAlign = TextAlign.Center, maxLines = 2, lineHeight = 12.sp)
-            if (currentDay) Text("اليوم", color = appColor(ScheduleCyan), fontFamily = ScheduleFont, fontSize = 8.sp)
+            Text(label, color = if (currentDay) ScheduleCyan else Color(0xFFCFD9E5), fontFamily = ScheduleFont, fontWeight = FontWeight.Bold, fontSize = 10.sp, textAlign = TextAlign.Center, maxLines = 2, lineHeight = 12.sp)
+            if (currentDay) Text("اليوم", color = ScheduleCyan, fontFamily = ScheduleFont, fontSize = 8.sp)
         }
         subjects.forEachIndexed { period, subject ->
             val window = schedule.window(period)
@@ -591,14 +590,14 @@ private fun ScheduleDayRow(
                 if (ended) TimetablePreferences.completion(preferences, dateKey, day, period) else null
             }
             val background = when (completion) {
-                "studied" -> appColor(Color(0xFF123D39))
-                "missed" -> appColor(Color(0xFF432B38))
-                else -> if (ended) appColor(Color(0xFF493D28)) else if (isActive) appColor(Color(0xFF10445B)) else appColor(ScheduleSurface)
+                "studied" -> Color(0xFF123D39)
+                "missed" -> Color(0xFF432B38)
+                else -> if (ended) Color(0xFF493D28) else if (isActive) Color(0xFF10445B) else ScheduleSurface
             }
             val outline = when (completion) {
-                "studied" -> appColor(ScheduleGreen)
-                "missed" -> appColor(ScheduleRose)
-                else -> if (ended) appColor(ScheduleGold) else if (isActive) appColor(ScheduleCyan) else appColor(ScheduleLine)
+                "studied" -> ScheduleGreen
+                "missed" -> ScheduleRose
+                else -> if (ended) ScheduleGold else if (isActive) ScheduleCyan else ScheduleLine
             }
             val statusText = when (completion) {
                 "studied" -> "درستها"
@@ -619,16 +618,16 @@ private fun ScheduleDayRow(
                     verticalArrangement = Arrangement.Center,
                 ) {
                     if (subject.isBlank()) {
-                        Icon(Icons.Filled.Add, contentDescription = "إضافة حصة ${PeriodNames[period]} يوم $label", tint = appColor(Color(0xFF7890AA)), modifier = Modifier.size(17.dp))
+                        Icon(Icons.Filled.Add, contentDescription = "إضافة حصة ${PeriodNames[period]} يوم $label", tint = Color(0xFF7890AA), modifier = Modifier.size(17.dp))
                     } else {
-                        Text(subject, color = appColor(Color(0xFFF1F6FC)), fontFamily = ScheduleFont, fontWeight = if (isActive || completion != null) FontWeight.Bold else FontWeight.Medium, fontSize = 9.sp, lineHeight = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                        Text(subject, color = Color(0xFFF1F6FC), fontFamily = ScheduleFont, fontWeight = if (isActive || completion != null) FontWeight.Bold else FontWeight.Medium, fontSize = 9.sp, lineHeight = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                     }
                     if (statusText.isNotEmpty()) {
                         Text(statusText, color = outline, fontFamily = ScheduleFont, fontWeight = FontWeight.Bold, fontSize = 7.sp, maxLines = 1, textAlign = TextAlign.Center)
                     }
                     if (subject.isNotBlank() && notes[period].isNotBlank()) {
                         Spacer(Modifier.height(2.dp))
-                        Box(Modifier.size(5.dp).clip(CircleShape).background(appColor(ScheduleGold)))
+                        Box(Modifier.size(5.dp).clip(CircleShape).background(ScheduleGold))
                     }
                 }
             }
@@ -644,15 +643,15 @@ private fun BellScheduleDialog(initial: BellSchedule, onDismiss: () -> Unit, onS
     var invalid by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = appColor(Color(0xFF13233A)),
-        icon = { Icon(Icons.Filled.Schedule, contentDescription = null, tint = appColor(ScheduleCyan)) },
-        title = { Text("أوقات الحصص", color = appColor(Color.White), fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold) },
+        containerColor = Color(0xFF13233A),
+        icon = { Icon(Icons.Filled.Schedule, contentDescription = null, tint = ScheduleCyan) },
+        title = { Text("أوقات الحصص", color = Color.White, fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(startText, { startText = it.take(5); invalid = false }, label = { Text("بداية الحصة الأولى · ساعة:دقيقة (إدخال 24 ساعة)", fontFamily = ScheduleFont) }, singleLine = true, keyboardOptions = KeyboardOptions.Default)
                 OutlinedTextField(lessonText, { lessonText = it.filter(Char::isDigit).take(3); invalid = false }, label = { Text("مدة الحصة بالدقائق", fontFamily = ScheduleFont) }, singleLine = true, keyboardOptions = KeyboardOptions.Default)
                 OutlinedTextField(passingText, { passingText = it.filter(Char::isDigit).take(3); invalid = false }, label = { Text("الاستراحة بين الحصص بالدقائق", fontFamily = ScheduleFont) }, singleLine = true, keyboardOptions = KeyboardOptions.Default)
-                if (invalid) Text("تحقق من الساعة ومن مدة الحصة والاستراحة.", color = appColor(ScheduleRose), fontFamily = ScheduleFont, fontSize = 12.sp)
+                if (invalid) Text("تحقق من الساعة ومن مدة الحصة والاستراحة.", color = ScheduleRose, fontFamily = ScheduleFont, fontSize = 12.sp)
             }
         },
         confirmButton = {
@@ -667,9 +666,9 @@ private fun BellScheduleDialog(initial: BellSchedule, onDismiss: () -> Unit, onS
                 } else {
                     onSave(BellSchedule(start, lesson, passing))
                 }
-            }) { Text("حفظ", color = appColor(ScheduleCyan), fontFamily = ScheduleFont) }
+            }) { Text("حفظ", color = ScheduleCyan, fontFamily = ScheduleFont) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("إلغاء", color = appColor(Color(0xFFB7C3D2)), fontFamily = ScheduleFont) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("إلغاء", color = Color(0xFFB7C3D2), fontFamily = ScheduleFont) } },
     )
 }
 
@@ -691,9 +690,9 @@ private fun LessonFileDialog(
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = appColor(Color(0xFF13233A)),
-        icon = { Icon(Icons.Filled.Description, contentDescription = null, tint = appColor(ScheduleCyan)) },
-        title = { Text("ملف الحصص والملاحظات", color = appColor(Color.White), fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold) },
+        containerColor = Color(0xFF13233A),
+        icon = { Icon(Icons.Filled.Description, contentDescription = null, tint = ScheduleCyan) },
+        title = { Text("ملف الحصص والملاحظات", color = Color.White, fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold) },
         text = {
             Column(
                 modifier = Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState()),
@@ -702,31 +701,31 @@ private fun LessonFileDialog(
                 if (notedLessons.isEmpty() && history.isEmpty()) {
                     Text(
                         "لا توجد ملاحظات أو سجلات محفوظة بعد. اضغط على أي حصة في الجدول لكتابة اسمها وملاحظتها، وسيُحفظ سجل «درستها / لم أدرسها» هنا يومًا بعد يوم.",
-                        color = appColor(Color(0xFFD5DFEA)), fontFamily = ScheduleFont, fontSize = 13.sp, lineHeight = 19.sp,
+                        color = Color(0xFFD5DFEA), fontFamily = ScheduleFont, fontSize = 13.sp, lineHeight = 19.sp,
                     )
                 }
                 if (notedLessons.isNotEmpty()) {
-                    Text("ملاحظات الحصص", color = appColor(ScheduleCyan), fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+                    Text("ملاحظات الحصص", color = ScheduleCyan, fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
                     notedLessons.forEach { (day, period, note) ->
                         Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                             Text(
                                 "${Weekdays[day]} · الحصة ${PeriodNames[period]}${subjects[day][period].takeIf(String::isNotBlank)?.let { " — $it" } ?: ""}",
-                                color = appColor(Color.White), fontFamily = ScheduleFont, fontWeight = FontWeight.Bold, fontSize = 12.sp,
+                                color = Color.White, fontFamily = ScheduleFont, fontWeight = FontWeight.Bold, fontSize = 12.sp,
                             )
-                            Text(note, color = appColor(Color(0xFFAFBED0)), fontFamily = ScheduleFont, fontSize = 12.sp, lineHeight = 17.sp)
+                            Text(note, color = Color(0xFFAFBED0), fontFamily = ScheduleFont, fontSize = 12.sp, lineHeight = 17.sp)
                         }
                     }
                 }
                 if (history.isNotEmpty()) {
-                    Text("سجل الحصص اليومية", color = appColor(ScheduleCyan), fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+                    Text("سجل الحصص اليومية", color = ScheduleCyan, fontFamily = ScheduleFont, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
                     history.forEach { dayHistory ->
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(historyDateLabel(dayHistory.dateKey), color = appColor(ScheduleGold), fontFamily = ScheduleFont, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text(historyDateLabel(dayHistory.dateKey), color = ScheduleGold, fontFamily = ScheduleFont, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                             dayHistory.entries.forEach { entry ->
                                 val studied = entry.status == "studied"
                                 Text(
                                     "${Weekdays[entry.day]} · الحصة ${PeriodNames[entry.period]}${subjects[entry.day][entry.period].takeIf(String::isNotBlank)?.let { " — $it" } ?: ""}: ${if (studied) "درستها" else "لم أدرسها"}",
-                                    color = if (studied) appColor(ScheduleGreen) else appColor(ScheduleRose),
+                                    color = if (studied) ScheduleGreen else ScheduleRose,
                                     fontFamily = ScheduleFont, fontSize = 12.sp,
                                 )
                             }
@@ -735,7 +734,7 @@ private fun LessonFileDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("إغلاق", color = appColor(ScheduleCyan), fontFamily = ScheduleFont) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("إغلاق", color = ScheduleCyan, fontFamily = ScheduleFont) } },
     )
 }
 
@@ -789,22 +788,22 @@ private fun FocusTimerCard() {
     Row(
         Modifier.fillMaxWidth().padding(bottom = 4.dp).height(58.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(if (running) appColor(Color(0xFF123E59)) else appColor(ScheduleSurface))
-            .border(1.dp, if (running) appColor(ScheduleCyan).copy(alpha = .8f) else appColor(ScheduleLine), RoundedCornerShape(12.dp))
+            .background(if (running) Color(0xFF123E59) else ScheduleSurface)
+            .border(1.dp, if (running) ScheduleCyan.copy(alpha = .8f) else ScheduleLine, RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             Icons.Filled.AccessTime,
             contentDescription = null,
-            tint = if (finished) appColor(ScheduleGold) else appColor(ScheduleCyan),
+            tint = if (finished) ScheduleGold else ScheduleCyan,
             modifier = Modifier.size(22.dp),
         )
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 "مؤقّت التركيز",
-                color = appColor(Color.White),
+                color = Color.White,
                 fontFamily = ScheduleFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 13.sp,
@@ -815,14 +814,14 @@ private fun FocusTimerCard() {
                     finished -> "أحسنت! انتهت الجلسة"
                     else -> "جلسة مذاكرة مركزة لمدة 25 دقيقة"
                 },
-                color = appColor(Color(0xFF9DADC0)),
+                color = Color(0xFF9DADC0),
                 fontFamily = ScheduleFont,
                 fontSize = 11.sp,
             )
         }
         Text(
             "%02d:%02d".format(Locale.US, remainingSeconds / 60, remainingSeconds % 60),
-            color = if (running) appColor(ScheduleCyan) else appColor(Color.White),
+            color = if (running) ScheduleCyan else Color.White,
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Bold,
             fontSize = 20.sp,
@@ -830,7 +829,7 @@ private fun FocusTimerCard() {
         Spacer(Modifier.width(10.dp))
         if (running) {
             TextButton(onClick = { endAt = 0L; finished = false }) {
-                Text("إيقاف", color = appColor(ScheduleRose), fontFamily = ScheduleFont)
+                Text("إيقاف", color = ScheduleRose, fontFamily = ScheduleFont)
             }
         } else {
             Button(
@@ -839,8 +838,8 @@ private fun FocusTimerCard() {
                     endAt = System.currentTimeMillis() + 25L * 60 * 1000
                 },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = appColor(Color(0xFF17443E)),
-                    contentColor = appColor(ScheduleGreen),
+                    containerColor = Color(0xFF17443E),
+                    contentColor = ScheduleGreen,
                 ),
             ) { Text("ابدأ", fontFamily = ScheduleFont, fontWeight = FontWeight.Bold) }
         }

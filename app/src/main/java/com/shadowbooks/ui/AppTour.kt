@@ -30,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shadowbooks.R
 
-import com.shadowbooks.ui.theme.appColor
 /** The screen a tour step belongs to; the tour walks the student there. */
 enum class TourScreen { Library, Store, Study, Device, Timetable, AutomaticQuiz }
 
@@ -196,8 +195,8 @@ fun TourStepCard(
                 .padding(horizontal = 14.dp)
                 .padding(bottom = 86.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(appColor(Color(0xE6122338)))
-                .border(1.dp, appColor(TourCyan).copy(alpha = 0.55f), RoundedCornerShape(16.dp))
+                .background(Color(0xE6122338))
+                .border(1.dp, TourCyan.copy(alpha = 0.55f), RoundedCornerShape(16.dp))
                 .clickable(role = Role.Button, onClick = onNext)
                 .padding(horizontal = 14.dp, vertical = 11.dp),
         ) {
@@ -208,14 +207,14 @@ fun TourStepCard(
             ) {
                 Text(
                     step.title,
-                    color = appColor(Color.White),
+                    color = Color.White,
                     fontFamily = TourFont,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 15.sp,
                 )
                 Text(
                     "خطوة ${index + 1} من $total",
-                    color = appColor(TourCyan),
+                    color = TourCyan,
                     fontFamily = TourFont,
                     fontSize = 11.sp,
                 )
@@ -223,7 +222,7 @@ fun TourStepCard(
             Spacer(Modifier.height(4.dp))
             Text(
                 step.body,
-                color = appColor(Color(0xFFE0E9F4)),
+                color = Color(0xFFE0E9F4),
                 fontFamily = TourFont,
                 fontSize = 12.5.sp,
                 lineHeight = 18.sp,
@@ -234,12 +233,12 @@ fun TourStepCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TextButton(onClick = onSkip) {
-                    Text("تخطي", color = appColor(Color(0xFF9DADC0)), fontFamily = TourFont, fontSize = 12.sp)
+                    Text("تخطي", color = Color(0xFF9DADC0), fontFamily = TourFont, fontSize = 12.sp)
                 }
                 TextButton(onClick = onNext) {
                     Text(
                         if (index + 1 >= total) "إنهاء" else "التالي",
-                        color = appColor(TourCyan),
+                        color = TourCyan,
                         fontFamily = TourFont,
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,

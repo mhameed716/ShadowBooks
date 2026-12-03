@@ -68,8 +68,6 @@ import com.shadowbooks.R
 import com.shadowbooks.reminder.StudyReminder
 import com.shadowbooks.store.DeviceTrashItem
 import com.shadowbooks.store.TrashBin
-import com.shadowbooks.ui.theme.AppAppearance
-import com.shadowbooks.ui.theme.appColor
 import com.shadowbooks.store.TrashItem
 import java.util.Locale
 
@@ -106,7 +104,7 @@ fun SpinningGearButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
         Icon(
             Icons.Filled.Settings,
             contentDescription = "الإعدادات",
-            tint = appColor(SettingsCyan),
+            tint = SettingsCyan,
                 modifier = Modifier.size(22.dp).rotate(angle),
         )
     }
@@ -123,7 +121,6 @@ fun SettingsSheet(onDismiss: () -> Unit) {
     var reminderOn by remember { mutableStateOf(StudyReminder.isEnabled(context)) }
     var reminderHour by remember { mutableStateOf(StudyReminder.hour(context)) }
     var reminderMinute by remember { mutableStateOf(StudyReminder.minute(context)) }
-    val darkMode = AppAppearance.darkMode
     val trashVersion = TrashBin.version
     val trashCount = remember(trashVersion) { TrashBin.count(context) }
     val trashBytes = remember(trashVersion) { TrashBin.totalBytes(context) }
@@ -137,23 +134,23 @@ fun SettingsSheet(onDismiss: () -> Unit) {
     ) {
         Column(
             Modifier.fillMaxSize()
-                .background(appColor(Color(0xFF071326)))
+                .background(Color(0xFF071326))
                 .safeDrawingPadding(),
         ) {
             Row(
                 Modifier.fillMaxWidth()
-                    .background(appColor(SettingsCard))
+                    .background(SettingsCard)
                     .padding(horizontal = 18.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Icons.Filled.Settings, contentDescription = null, tint = appColor(SettingsCyan), modifier = Modifier.size(24.dp))
+                Icon(Icons.Filled.Settings, contentDescription = null, tint = SettingsCyan, modifier = Modifier.size(24.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("الإعدادات", color = appColor(Color.White), fontFamily = SettingsFont, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp)
-                    Text("خصّص ShadowBooks بالطريقة التي تناسبك", color = appColor(SettingsMuted), fontFamily = SettingsFont, fontSize = 12.sp)
+                    Text("الإعدادات", color = Color.White, fontFamily = SettingsFont, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp)
+                    Text("خصّص ShadowBooks بالطريقة التي تناسبك", color = SettingsMuted, fontFamily = SettingsFont, fontSize = 12.sp)
                 }
                 TextButton(onClick = onDismiss) {
-                    Text("إغلاق", color = appColor(SettingsCyan), fontFamily = SettingsFont, fontWeight = FontWeight.Bold)
+                    Text("إغلاق", color = SettingsCyan, fontFamily = SettingsFont, fontWeight = FontWeight.Bold)
                 }
             }
 
@@ -161,25 +158,6 @@ fun SettingsSheet(onDismiss: () -> Unit) {
                 Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                SettingsGroup("المظهر") {
-                    Row(
-                        Modifier.fillMaxWidth().padding(vertical = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text("المظهر الداكن", color = appColor(Color.White), fontFamily = SettingsFont, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                            Text(
-                                if (darkMode) "مفعّل في كامل التطبيق" else "مظهر فاتح في كامل التطبيق",
-                                color = appColor(SettingsMuted), fontFamily = SettingsFont, fontSize = 12.sp,
-                            )
-                        }
-                        Switch(
-                            checked = darkMode,
-                            onCheckedChange = { AppAppearance.setDarkMode(context, it) },
-                        )
-                    }
-                }
-
                 SettingsGroup("الملفات وسلة المحذوفات") {
                     SettingsRow(
                         title = "سلة المحذوفات",
@@ -204,10 +182,10 @@ fun SettingsSheet(onDismiss: () -> Unit) {
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(Modifier.weight(1f)) {
-                            Text("تذكير المذاكرة اليومي", color = appColor(Color.White), fontFamily = SettingsFont, fontSize = 14.sp)
+                            Text("تذكير المذاكرة اليومي", color = Color.White, fontFamily = SettingsFont, fontSize = 14.sp)
                             Text(
                                 if (reminderOn) "الساعة " + StudyReminder.formatTime(reminderHour, reminderMinute) else "متوقف",
-                                color = appColor(SettingsMuted), fontFamily = SettingsFont, fontSize = 11.sp,
+                                color = SettingsMuted, fontFamily = SettingsFont, fontSize = 11.sp,
                             )
                         }
                         if (reminderOn) {
@@ -224,7 +202,7 @@ fun SettingsSheet(onDismiss: () -> Unit) {
                                     false,
                                 ).show()
                             }) {
-                                Text("الوقت", color = appColor(SettingsCyan), fontFamily = SettingsFont, fontSize = 13.sp)
+                                Text("الوقت", color = SettingsCyan, fontFamily = SettingsFont, fontSize = 13.sp)
                             }
                         }
                         Switch(
@@ -278,11 +256,11 @@ private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> 
     Column(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
-            .background(appColor(SettingsCard))
+            .background(SettingsCard)
             .padding(horizontal = 13.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
         content = {
-            Text(title, color = appColor(SettingsCyan), fontFamily = SettingsFont, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+            Text(title, color = SettingsCyan, fontFamily = SettingsFont, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
             content()
         },
     )
@@ -294,14 +272,14 @@ private fun SettingsRow(title: String, detail: String, onClick: () -> Unit) {
         Column(Modifier.fillMaxWidth()) {
             Text(
                 title,
-                color = appColor(Color.White),
+                color = Color.White,
                 fontFamily = SettingsFont,
                 fontSize = 15.sp,
                 modifier = Modifier.fillMaxWidth(),
             )
             Text(
                 detail,
-                color = appColor(SettingsMuted),
+                color = SettingsMuted,
                 fontFamily = SettingsFont,
                 fontSize = 12.sp,
                 modifier = Modifier.fillMaxWidth(),
@@ -391,19 +369,19 @@ private fun TrashDialog(onDismiss: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = appColor(SettingsCard),
+        containerColor = SettingsCard,
         title = {
-            Text("سلة المحذوفات", color = appColor(Color.White), fontFamily = SettingsFont, fontWeight = FontWeight.Bold)
+            Text("سلة المحذوفات", color = Color.White, fontFamily = SettingsFont, fontWeight = FontWeight.Bold)
         },
         text = {
             Column {
                 Text(
                     "ملفات التطبيق تبقى هنا 30 يومًا. ملفات الهاتف تُنقل إلى سلة Android وتُستعاد إلى موقعها الأصلي، أو تُحذف نهائيًا، بعد موافقة النظام.",
-                    color = appColor(SettingsMuted), fontFamily = SettingsFont, fontSize = 12.sp,
+                    color = SettingsMuted, fontFamily = SettingsFont, fontSize = 12.sp,
                 )
                 Spacer(Modifier.height(10.dp))
                 if (items.isEmpty() && deviceItems.isEmpty()) {
-                    Text("السلة فارغة.", color = appColor(Color.White), fontFamily = SettingsFont, fontSize = 14.sp)
+                    Text("السلة فارغة.", color = Color.White, fontFamily = SettingsFont, fontSize = 14.sp)
                 } else {
                     Column(
                         Modifier.heightIn(max = 380.dp).verticalScroll(rememberScrollState()),
@@ -414,35 +392,35 @@ private fun TrashDialog(onDismiss: () -> Unit) {
                                 Column(Modifier.weight(1f)) {
                                     Text(
                                         item.fileName.removeSuffix(".pdf").replace('_', ' '),
-                                        color = appColor(Color.White), fontFamily = SettingsFont, fontSize = 13.sp, maxLines = 2,
+                                        color = Color.White, fontFamily = SettingsFont, fontSize = 13.sp, maxLines = 2,
                                     )
                                     Text(
                                         "ملف من المتجر · ${formatSettingsSize(item.size)} · ${trashAge(item.deletedAt)}",
-                                        color = appColor(SettingsMuted), fontFamily = SettingsFont, fontSize = 11.sp,
+                                        color = SettingsMuted, fontFamily = SettingsFont, fontSize = 11.sp,
                                     )
                                 }
                                 IconButton(onClick = { TrashBin.restore(context, item) }) {
-                                    Icon(Icons.Filled.Restore, contentDescription = "استرجاع", tint = appColor(SettingsCyan))
+                                    Icon(Icons.Filled.Restore, contentDescription = "استرجاع", tint = SettingsCyan)
                                 }
                                 IconButton(onClick = { foreverItem = item }) {
-                                    Icon(Icons.Filled.DeleteOutline, contentDescription = "حذف نهائي", tint = appColor(SettingsDanger))
+                                    Icon(Icons.Filled.DeleteOutline, contentDescription = "حذف نهائي", tint = SettingsDanger)
                                 }
                             }
                         }
                         deviceItems.forEach { item ->
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
-                                    Text(item.displayName, color = appColor(Color.White), fontFamily = SettingsFont, fontSize = 13.sp, maxLines = 2)
+                                    Text(item.displayName, color = Color.White, fontFamily = SettingsFont, fontSize = 13.sp, maxLines = 2)
                                     Text(
                                         "ملف هاتف في سلة Android · ${formatSettingsSize(item.size)} · ${trashAge(item.deletedAt)}",
-                                        color = appColor(SettingsMuted), fontFamily = SettingsFont, fontSize = 11.sp,
+                                        color = SettingsMuted, fontFamily = SettingsFont, fontSize = 11.sp,
                                     )
                                 }
                                 IconButton(onClick = { restorePhoneFile(item) }) {
-                                    Icon(Icons.Filled.Restore, contentDescription = "استعادة ملف الهاتف", tint = appColor(SettingsCyan))
+                                    Icon(Icons.Filled.Restore, contentDescription = "استعادة ملف الهاتف", tint = SettingsCyan)
                                 }
                                 IconButton(onClick = { deleteDeviceItem = item }) {
-                                    Icon(Icons.Filled.DeleteOutline, contentDescription = "حذف ملف الهاتف نهائيًا", tint = appColor(SettingsDanger))
+                                    Icon(Icons.Filled.DeleteOutline, contentDescription = "حذف ملف الهاتف نهائيًا", tint = SettingsDanger)
                                 }
                             }
                         }
@@ -454,11 +432,11 @@ private fun TrashDialog(onDismiss: () -> Unit) {
             Row {
                 if (items.isNotEmpty()) {
                     TextButton(onClick = { emptyConfirm = true }) {
-                        Text("إفراغ ملفات التطبيق", color = appColor(SettingsDanger), fontFamily = SettingsFont)
+                        Text("إفراغ ملفات التطبيق", color = SettingsDanger, fontFamily = SettingsFont)
                     }
                 }
                 TextButton(onClick = onDismiss) {
-                    Text("إغلاق", color = appColor(SettingsCyan), fontFamily = SettingsFont)
+                    Text("إغلاق", color = SettingsCyan, fontFamily = SettingsFont)
                 }
             }
         },
@@ -530,13 +508,13 @@ private fun SupportDialog(onDismiss: () -> Unit) {
         Column(
             Modifier.fillMaxWidth(0.86f)
                 .clip(RoundedCornerShape(18.dp))
-                .background(appColor(SettingsCard))
+                .background(SettingsCard)
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
                 "فريق الدعم",
-                color = appColor(Color.White),
+                color = Color.White,
                 fontFamily = SettingsFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 17.sp,
@@ -549,7 +527,7 @@ private fun SupportDialog(onDismiss: () -> Unit) {
                     "بلاغك يساعدنا على إصلاح الخلل لك ولجميع زملائك الطلاب في أقرب " +
                     "تحديث. اكتب لنا وصفًا قصيرًا للمشكلة ومتى حدثت، ويسعدنا أيضًا " +
                     "سماع اقتراحاتك لتطوير التطبيق وجعله أفضل لك.",
-                color = appColor(Color(0xFFE0E9F4)),
+                color = Color(0xFFE0E9F4),
                 fontFamily = SettingsFont,
                 fontSize = 13.sp,
                 lineHeight = 20.sp,
@@ -558,7 +536,7 @@ private fun SupportDialog(onDismiss: () -> Unit) {
             Spacer(Modifier.height(6.dp))
             Text(
                 "إصدار التطبيق على هاتفك: بناء " + com.shadowbooks.BuildConfig.VERSION_CODE,
-                color = appColor(SettingsMuted),
+                color = SettingsMuted,
                 fontFamily = SettingsFont,
                 fontSize = 11.sp,
             )
@@ -568,7 +546,7 @@ private fun SupportDialog(onDismiss: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .clip(RoundedCornerShape(14.dp))
-                    .background(appColor(Color(0xFF1FA855)).copy(alpha = 0.16f))
+                    .background(Color(0xFF1FA855).copy(alpha = 0.16f))
                     .clickable {
                         val message = android.net.Uri.encode(
                             "مرحبًا فريق دعم ShadowBooks، أواجه مشكلة في التطبيق " +
@@ -595,7 +573,7 @@ private fun SupportDialog(onDismiss: () -> Unit) {
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "اضغط لكي تبلّغ عن المشكلة",
-                    color = appColor(Color(0xFF7BE3A8)),
+                    color = Color(0xFF7BE3A8),
                     fontFamily = SettingsFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
@@ -603,7 +581,7 @@ private fun SupportDialog(onDismiss: () -> Unit) {
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = onDismiss) {
-                    Text("إغلاق", color = appColor(SettingsCyan), fontFamily = SettingsFont, fontSize = 13.sp)
+                    Text("إغلاق", color = SettingsCyan, fontFamily = SettingsFont, fontSize = 13.sp)
                 }
             }
         }

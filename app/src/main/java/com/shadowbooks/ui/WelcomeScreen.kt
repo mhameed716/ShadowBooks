@@ -39,7 +39,6 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -80,8 +79,6 @@ import com.shadowbooks.BuildConfig
 import com.shadowbooks.R
 import java.security.MessageDigest
 
-import com.shadowbooks.ui.theme.LocalAppDarkMode
-import com.shadowbooks.ui.theme.appColor
 private const val HeroAspect = 953f / 672f
 private val Navy = Color(0xFF02132D)
 private val Gold = Color(0xFFFFD263)
@@ -148,11 +145,8 @@ fun WelcomeScreen(onEnter: () -> Unit) {
     val enter: () -> Unit = {
         if (isChannelUnlocked(context)) onEnter() else showGate = true
     }
-    // The original welcome artwork is a fixed dark illustration, so keep its palette coherent
-    // when the rest of the application is switched to light mode.
-    CompositionLocalProvider(LocalAppDarkMode provides true) {
     BoxWithConstraints(
-        modifier = Modifier.fillMaxSize().background(appColor(Navy)).safeDrawingPadding(),
+        modifier = Modifier.fillMaxSize().background(Navy).safeDrawingPadding(),
         contentAlignment = Alignment.TopCenter,
     ) {
         // Avoid a screen-sized illustration in short landscape or split-screen windows.
@@ -184,7 +178,6 @@ fun WelcomeScreen(onEnter: () -> Unit) {
             },
         )
     }
-    }
 }
 
 @Composable
@@ -202,23 +195,23 @@ private fun WelcomeDetails(width: Dp, minHeight: Dp, phase: State<Float>, onEnte
         ) {
             Column(Modifier.padding(horizontal = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 WelcomeLabel(
-                    R.string.welcome_title, (29 * scale).sp, appColor(Color.White), FontWeight.ExtraBold,
+                    R.string.welcome_title, (29 * scale).sp, Color.White, FontWeight.ExtraBold,
                     modifier = Modifier.semantics { heading() },
                 )
                 Spacer(Modifier.height(3.dp * scale))
-                WelcomeLabel(R.string.welcome_subtitle, (25 * scale).sp, appColor(SeaGlass))
+                WelcomeLabel(R.string.welcome_subtitle, (25 * scale).sp, SeaGlass)
             }
             Column(Modifier.padding(top = 14.dp * scale), horizontalAlignment = Alignment.CenterHorizontally) {
                 RuledLine(Modifier.fillMaxWidth(), labelMaxWidth = width * 0.84f) {
-                    WelcomeLabel(R.string.welcome_project, (20 * scale).sp, appColor(Gold), FontWeight.ExtraBold)
+                    WelcomeLabel(R.string.welcome_project, (20 * scale).sp, Gold, FontWeight.ExtraBold)
                 }
                 Spacer(Modifier.height(8.dp * scale))
                 RuledLine(Modifier.fillMaxWidth(0.85f), labelMaxWidth = width * 0.60f, diamonds = true) {
-                    WelcomeLabel(R.string.welcome_year, (18 * scale).sp, appColor(Color(0xFFCDDFEE)), style = FontStyle.Italic)
+                    WelcomeLabel(R.string.welcome_year, (18 * scale).sp, Color(0xFFCDDFEE), style = FontStyle.Italic)
                 }
             }
             WelcomeLabel(
-                R.string.welcome_wish, (21 * scale).sp, appColor(Color.White), FontWeight.ExtraBold,
+                R.string.welcome_wish, (21 * scale).sp, Color.White, FontWeight.ExtraBold,
                 modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 18.dp * scale),
             )
             Column(
@@ -227,7 +220,7 @@ private fun WelcomeDetails(width: Dp, minHeight: Dp, phase: State<Float>, onEnte
             ) {
                 EnterButton(scale, onEnter)
                 Spacer(Modifier.height(16.dp * scale))
-                WelcomeLabel(R.string.welcome_credit, (17 * scale).sp, appColor(Color(0xFFB7CADB)))
+                WelcomeLabel(R.string.welcome_credit, (17 * scale).sp, Color(0xFFB7CADB))
             }
         }
     }
@@ -279,14 +272,14 @@ private fun GoldRule(modifier: Modifier, diamond: Alignment?) {
     Box(modifier.height(12.dp), contentAlignment = Alignment.Center) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(GoldRuleBrush))
         if (diamond != null) {
-            Box(Modifier.align(diamond).size(8.dp).rotate(45f).background(appColor(Gold)))
+            Box(Modifier.align(diamond).size(8.dp).rotate(45f).background(Gold))
         }
     }
 }
 
 @Composable
 private fun EnterButton(scale: Float, onEnter: () -> Unit) {
-    val glowColor = appColor(Cyan)
+    val glowColor = Cyan
     Button(
         onClick = onEnter,
         modifier = Modifier
@@ -306,11 +299,11 @@ private fun EnterButton(scale: Float, onEnter: () -> Unit) {
             }
             .background(EnterBrush, CircleShape),
         shape = CircleShape,
-        border = BorderStroke(1.dp, appColor(Color(0xFF48EAFF))),
-        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = appColor(Navy)),
+        border = BorderStroke(1.dp, Color(0xFF48EAFF)),
+        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = Navy),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
     ) {
-        WelcomeLabel(R.string.welcome_enter, (28 * scale).sp, appColor(Navy), FontWeight.ExtraBold)
+        WelcomeLabel(R.string.welcome_enter, (28 * scale).sp, Navy, FontWeight.ExtraBold)
     }
 }
 
@@ -333,20 +326,20 @@ private fun ChannelGateDialog(onDismiss: () -> Unit, onUnlocked: () -> Unit) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Brush.verticalGradient(listOf(appColor(Color(0xFF0C3A7A)), appColor(Color(0xFF041A40)))), RoundedCornerShape(26.dp))
-                    .border(1.5.dp, appColor(Color(0xFFFFD876)), RoundedCornerShape(26.dp))
+                    .background(Brush.verticalGradient(listOf(Color(0xFF0C3A7A), Color(0xFF041A40))), RoundedCornerShape(26.dp))
+                    .border(1.5.dp, Color(0xFFFFD876), RoundedCornerShape(26.dp))
                     .padding(start = 20.dp, end = 20.dp, top = 60.dp, bottom = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
                     text = stringResource(R.string.welcome_gate_title),
-                    color = appColor(Color.White), fontFamily = Tajawal, fontWeight = FontWeight.ExtraBold,
+                    color = Color.White, fontFamily = Tajawal, fontWeight = FontWeight.ExtraBold,
                     fontSize = 25.sp, textAlign = TextAlign.Center,
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = stringResource(R.string.welcome_gate_subtitle),
-                    color = appColor(SeaGlass), fontFamily = Tajawal, fontSize = 15.sp, textAlign = TextAlign.Center,
+                    color = SeaGlass, fontFamily = Tajawal, fontSize = 15.sp, textAlign = TextAlign.Center,
                 )
                 Spacer(Modifier.height(18.dp))
                 OutlinedTextField(
@@ -366,23 +359,23 @@ private fun ChannelGateDialog(onDismiss: () -> Unit, onUnlocked: () -> Unit) {
                         textDirection = TextDirection.Ltr,
                     ),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = appColor(Cyan),
-                        unfocusedBorderColor = appColor(Cyan),
-                        errorBorderColor = appColor(Color(0xFFFF8A80)),
-                        focusedLabelColor = appColor(Cyan),
-                        unfocusedLabelColor = appColor(SeaGlass),
-                        cursorColor = appColor(Cyan),
-                        focusedTextColor = appColor(Color.White),
-                        unfocusedTextColor = appColor(Color.White),
-                        focusedContainerColor = appColor(Color(0xFF07224A)),
-                        unfocusedContainerColor = appColor(Color(0xFF07224A)),
+                        focusedBorderColor = Cyan,
+                        unfocusedBorderColor = Cyan,
+                        errorBorderColor = Color(0xFFFF8A80),
+                        focusedLabelColor = Cyan,
+                        unfocusedLabelColor = SeaGlass,
+                        cursorColor = Cyan,
+                        focusedTextColor = Color.White,
+                        unfocusedTextColor = Color.White,
+                        focusedContainerColor = Color(0xFF07224A),
+                        unfocusedContainerColor = Color(0xFF07224A),
                     ),
                 )
                 if (error) {
                     Spacer(Modifier.height(8.dp))
                     Text(
                         text = stringResource(R.string.welcome_gate_error),
-                        color = appColor(Color(0xFFFFB4A8)), fontFamily = Tajawal, fontSize = 13.5.sp,
+                        color = Color(0xFFFFB4A8), fontFamily = Tajawal, fontSize = 13.5.sp,
                         textAlign = TextAlign.Center,
                     )
                 }
@@ -393,8 +386,8 @@ private fun ChannelGateDialog(onDismiss: () -> Unit, onUnlocked: () -> Unit) {
                         onClick = { if (channelCodeMatches(code)) onUnlocked() else error = true },
                         modifier = Modifier.weight(1f).heightIn(min = 50.dp).background(EnterBrush, CircleShape),
                         shape = CircleShape,
-                        border = BorderStroke(1.dp, appColor(Color(0xFF48EAFF))),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = appColor(Navy)),
+                        border = BorderStroke(1.dp, Color(0xFF48EAFF)),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = Navy),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                     ) {
                         Text(
@@ -406,7 +399,7 @@ private fun ChannelGateDialog(onDismiss: () -> Unit, onUnlocked: () -> Unit) {
                         onClick = openChannel,
                         modifier = Modifier.weight(1f).heightIn(min = 50.dp).background(FollowBrush, CircleShape),
                         shape = CircleShape,
-                        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = appColor(Color.White)),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = Color.White),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                     ) {
                         Image(
@@ -435,7 +428,7 @@ private fun ChannelLogoBadge(modifier: Modifier = Modifier) {
             Modifier
                 .size(112.dp)
                 .background(
-                    Brush.radialGradient(listOf(appColor(WhatsGreen).copy(alpha = 0.45f), Color.Transparent)),
+                    Brush.radialGradient(listOf(WhatsGreen.copy(alpha = 0.45f), Color.Transparent)),
                     CircleShape,
                 ),
         )
@@ -446,7 +439,7 @@ private fun ChannelLogoBadge(modifier: Modifier = Modifier) {
             modifier = Modifier
                 .size(96.dp)
                 .clip(CircleShape)
-                .border(1.dp, appColor(Color(0xFF8CF5B6)), CircleShape),
+                .border(1.dp, Color(0xFF8CF5B6), CircleShape),
         )
     }
 }

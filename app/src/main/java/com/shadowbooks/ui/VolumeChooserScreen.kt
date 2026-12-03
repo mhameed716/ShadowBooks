@@ -45,7 +45,6 @@ import com.shadowbooks.store.StoreDownloadState
 import com.shadowbooks.store.StoreDownloader
 import com.shadowbooks.store.StoreEntry
 
-import com.shadowbooks.ui.theme.appColor
 @Composable
 fun VolumeChooserScreen(
     book: Book,
@@ -61,7 +60,7 @@ fun VolumeChooserScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(appColor(Color(0xFF0A1020)))
+            .background(Color(0xFF0A1020))
             .systemBarsPadding()
             .padding(horizontal = 20.dp, vertical = 12.dp),
     ) {
@@ -71,11 +70,11 @@ fun VolumeChooserScreen(
                 Icon(
                     imageVector = Icons.Filled.ArrowBack,
                     contentDescription = "رجوع",
-                    tint = appColor(Color(0xFF83DFFF)),
+                    tint = Color(0xFF83DFFF),
                     modifier = Modifier.size(19.dp),
                 )
                 Spacer(Modifier.width(5.dp))
-                Text("الرفوف", color = appColor(Color(0xFF83DFFF)), fontSize = 12.sp)
+                Text("الرفوف", color = Color(0xFF83DFFF), fontSize = 12.sp)
             }
             Spacer(Modifier.weight(1f))
             SpinningGearButton(onClick = { showSettings = true })
@@ -87,14 +86,14 @@ fun VolumeChooserScreen(
         Spacer(Modifier.height(22.dp))
         Text(
             text = book.title,
-            color = appColor(Color(0xFFF4F7FC)),
+            color = Color(0xFFF4F7FC),
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
         )
         Spacer(Modifier.height(7.dp))
         Text(
             text = "اختر الجزء أو النسخة التي تريد فتحها",
-            color = appColor(Color(0xFF9BAEC4)),
+            color = Color(0xFF9BAEC4),
             fontSize = 14.sp,
         )
         Spacer(Modifier.height(24.dp))
@@ -127,7 +126,7 @@ fun VolumeChooserScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 12.dp),
-            color = appColor(Color(0xFF71849A)),
+            color = Color(0xFF71849A),
             fontSize = 11.sp,
             textAlign = TextAlign.Center,
         )
@@ -148,7 +147,7 @@ private fun VolumeOption(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Brush.horizontalGradient(listOf(appColor(Color(0xFF1B3450)), appColor(Color(0xFF152236)))))
+            .background(Brush.horizontalGradient(listOf(Color(0xFF1B3450), Color(0xFF152236))))
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -157,13 +156,13 @@ private fun VolumeOption(
             modifier = Modifier
                 .size(54.dp)
                 .clip(RoundedCornerShape(15.dp))
-                .background(appColor(Color(0xFF214766))),
+                .background(Color(0xFF214766)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = Icons.Filled.MenuBook,
                 contentDescription = null,
-                tint = appColor(Color(0xFF9DE6FF)),
+                tint = Color(0xFF9DE6FF),
                 modifier = Modifier.size(28.dp),
             )
         }
@@ -171,14 +170,14 @@ private fun VolumeOption(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = volume.title,
-                color = appColor(Color(0xFFF3F7FC)),
+                color = Color(0xFFF3F7FC),
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
             )
             Spacer(Modifier.height(5.dp))
             Text(
                 text = volume.description,
-                color = appColor(Color(0xFF9BAEC4)),
+                color = Color(0xFF9BAEC4),
                 fontSize = 11.sp,
             )
             if (!downloaded) {
@@ -191,20 +190,20 @@ private fun VolumeOption(
                         entry != null -> "غير منزّل · اضغط للتنزيل"
                         else -> "من المتجر"
                     },
-                    color = appColor(Color(0xFF65D4FA)),
+                    color = Color(0xFF65D4FA),
                     fontSize = 11.sp,
                 )
             }
         }
         if (!downloaded && state is StoreDownloadState.Running) {
             TextButton(onClick = onPause) {
-                Text("إيقاف", color = appColor(Color(0xFF65D4FA)), fontSize = 12.sp)
+                Text("إيقاف", color = Color(0xFF65D4FA), fontSize = 12.sp)
             }
         }
         Icon(
             imageVector = if (downloaded) Icons.Filled.ChevronLeft else Icons.Filled.Download,
             contentDescription = "فتح ${volume.title}",
-            tint = appColor(Color(0xFF83DFFF)),
+            tint = Color(0xFF83DFFF),
             modifier = Modifier.size(23.dp),
         )
     }
