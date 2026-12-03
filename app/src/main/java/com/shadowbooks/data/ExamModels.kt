@@ -22,6 +22,9 @@ data class ExamQuestion(
     val points: Int?,
     val explanation: String?,
     val bookPageForExplanation: Int?,
+    /** Optional inline image, embedded in a downloadable pack as Base64. */
+    val imageMimeType: String? = null,
+    val imageDataBase64: String? = null,
 )
 
 data class ExamModel(
@@ -45,6 +48,11 @@ object ExamModelRepository {
     const val DOWNLOAD_PACK_KIND = "shadowbooks_exam_models"
     const val DOWNLOAD_PACK_SCHEMA_VERSION = 1
     const val MAX_DOWNLOAD_PACK_BYTES = 10 * 1024 * 1024
+    private const val MAX_QUESTION_IMAGE_BYTES = 2 * 1024 * 1024
+    private const val MAX_QUESTION_IMAGE_BASE64_CHARS = 2_796_204
+    private val BASE64_PATTERN = Regex(
+        "(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?",
+    )
 
     fun loadApprovedModels(context: Context): List<ExamModel> {
         val json = context.assets.open(ASSET_PATH).bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -215,6 +223,35 @@ object ExamModelRepository {
             explanationValue is String -> explanationValue.takeIf { it.isNotBlank() }
             else -> error("Invalid explanation in question $number")
         }
+        val imageMimeType = question.optionalText("image_mime_type")
+        val imageDataBase64 = question.optionalText("image_data_base64")
+        require((imageMimeType == null) == (imageDataBase64 == null)) {
+            "Question $number must provide both image_mime_type and image_data_base64"
+        }
+        if (imageDataBase64 != null) {
+            require(imageMimeType == "image/png" || imageMimeType == "image/jpeg") {
+                "Unsupported image MIME type in question $number"
+            }
+            val signatureMatches = when (imageMimeType) {
+                "image/png" -> imageDataBase64.startsWith("iVBORw0KGgo")
+                "image/jpeg" -> imageDataBase64.startsWith("/9j/")
+                else -> false
+            }
+            val paddingBytes = when {
+                imageDataBase64.endsWith("==") -> 2
+                imageDataBase64.endsWith("=") -> 1
+                else -> 0
+            }
+            val decodedImageBytes = (imageDataBase64.length / 4) * 3 - paddingBytes
+            require(
+                imageDataBase64.length <= MAX_QUESTION_IMAGE_BASE64_CHARS &&
+                    decodedImageBytes <= MAX_QUESTION_IMAGE_BYTES &&
+                    imageDataBase64.length % 4 == 0 &&
+                    BASE64_PATTERN.matches(imageDataBase64) && signatureMatches,
+            ) {
+                "Invalid or oversized image data in question $number"
+            }
+        }
         return ExamQuestion(
             id = questionId,
             number = number,
@@ -225,7 +262,16 @@ object ExamModelRepository {
             points = question.optionalInt("points"),
             explanation = explanation,
             bookPageForExplanation = question.optionalInt("book_page_for_explanation"),
+            imageMimeType = imageMimeType,
+            imageDataBase64 = imageDataBase64,
         )
+    }
+
+    private fun JSONObject.optionalText(key: String): String? {
+        if (!has(key) || isNull(key)) return null
+        val value = opt(key)
+        require(value is String && value.isNotBlank()) { "$key must be non-empty text" }
+        return value.trim()
     }
 
     private fun JSONObject.requiredText(key: String, errorMessage: String): String {

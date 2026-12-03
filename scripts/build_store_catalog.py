@@ -24,6 +24,8 @@ bumps it, which is how installed apps learn an update exists.
 """
 from __future__ import annotations
 
+import base64
+import binascii
 import hashlib
 import json
 import re
@@ -44,6 +46,8 @@ EXAM_MODEL_PACK_KIND = "shadowbooks_exam_models"
 EXAM_MODEL_PACK_SCHEMA_VERSION = 1
 EXAM_MODEL_DELIVERY_STATUS = "store_asset"
 MAX_EXAM_MODEL_PACK_BYTES = 10 * 1024 * 1024
+MAX_QUESTION_IMAGE_BYTES = 2 * 1024 * 1024
+MAX_QUESTION_IMAGE_BASE64_CHARS = ((MAX_QUESTION_IMAGE_BYTES + 2) // 3) * 4
 EXAM_MODEL_DEST = re.compile(r"^exams/(\d{2})/([A-Za-z0-9][A-Za-z0-9._-]*\.json)$")
 
 
@@ -152,6 +156,35 @@ def _required_text(value: object, field: str) -> str:
     return value.strip()
 
 
+def _validate_question_image(question: dict[str, object], model_id: str, number: int) -> None:
+    mime_type = question.get("image_mime_type")
+    encoded = question.get("image_data_base64")
+    if mime_type is None and encoded is None:
+        return
+    if (
+        not isinstance(mime_type, str)
+        or mime_type not in {"image/png", "image/jpeg"}
+        or not isinstance(encoded, str)
+        or not encoded
+    ):
+        raise ValueError(f"Invalid inline image metadata in {model_id}, question {number}")
+    if len(encoded) > MAX_QUESTION_IMAGE_BASE64_CHARS:
+        raise ValueError(f"Inline image is too large in {model_id}, question {number}")
+    try:
+        image_bytes = base64.b64decode(encoded, validate=True)
+    except (binascii.Error, ValueError) as error:
+        raise ValueError(f"Invalid Base64 image in {model_id}, question {number}") from error
+    if not image_bytes or len(image_bytes) > MAX_QUESTION_IMAGE_BYTES:
+        raise ValueError(f"Inline image is too large or empty in {model_id}, question {number}")
+    signature_is_valid = (
+        mime_type == "image/png" and image_bytes.startswith(b"\x89PNG\r\n\x1a\n")
+    ) or (
+        mime_type == "image/jpeg" and image_bytes.startswith(b"\xff\xd8\xff")
+    )
+    if not signature_is_valid:
+        raise ValueError(f"Inline image MIME type does not match its data in {model_id}, question {number}")
+
+
 def _validate_exam_question(question: object, model_id: str) -> None:
     if not isinstance(question, dict):
         raise ValueError(f"Invalid question in {model_id}")
@@ -169,6 +202,7 @@ def _validate_exam_question(question: object, model_id: str) -> None:
     explanation = question.get("explanation")
     if explanation is not None and not isinstance(explanation, str):
         raise ValueError(f"Invalid explanation in {model_id}, question {number}")
+    _validate_question_image(question, model_id, number)
 
     question_type = question.get("type")
     options = question.get("options", [])

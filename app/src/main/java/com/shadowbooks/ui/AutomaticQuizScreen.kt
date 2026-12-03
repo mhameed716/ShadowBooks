@@ -1,11 +1,14 @@
 package com.shadowbooks.ui
 
 import android.Manifest
+import android.graphics.BitmapFactory
 import android.os.Build
+import android.util.Base64
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -74,7 +77,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
@@ -1154,6 +1159,9 @@ private fun QuestionPage(
                 lineHeight = 34.sp,
                 textAlign = TextAlign.Start,
             )
+            question.imageDataBase64?.let { imageData ->
+                QuestionIllustration(imageData)
+            }
             if (question.correctOptionIndex == null) {
                 Text(
                     "إجابة كتابية — لا يتضمن مفتاح النموذج إجابة نصية للتصحيح الآلي.",
@@ -1303,6 +1311,28 @@ private fun QuestionPage(
                     Text("العودة للأسئلة", color = QuizMuted, fontFamily = QuizFont)
                 }
             },
+        )
+    }
+}
+
+@Composable
+private fun QuestionIllustration(imageDataBase64: String) {
+    val image = remember(imageDataBase64) {
+        runCatching {
+            val bytes = Base64.decode(imageDataBase64, Base64.DEFAULT)
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
+        }.getOrNull()
+    }
+    image?.let { bitmap ->
+        Image(
+            bitmap = bitmap,
+            contentDescription = "رسم توضيحي للسؤال",
+            modifier = Modifier.fillMaxWidth()
+                .heightIn(max = 320.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(QuizSurface)
+                .border(1.dp, QuizLine, RoundedCornerShape(14.dp)),
+            contentScale = ContentScale.Fit,
         )
     }
 }
@@ -1563,6 +1593,9 @@ private fun ResultReviewCard(
                 fontSize = 14.sp,
                 lineHeight = 22.sp,
             )
+            question.imageDataBase64?.let { imageData ->
+                QuestionIllustration(imageData)
+            }
             if (question.correctOptionIndex == null) {
                 Text("سؤال كتابي — لا توجد إجابة نموذجية في مفتاح التصحيح.", color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp, lineHeight = 19.sp)
                 Text(

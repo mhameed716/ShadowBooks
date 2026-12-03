@@ -1,6 +1,7 @@
 """Focused tests for mixed PDF/automatic-exam store catalog inputs."""
 from __future__ import annotations
 
+import base64
 import copy
 import hashlib
 import io
@@ -17,6 +18,7 @@ import build_store_catalog as catalog_builder  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 QURAN_MODELS = ROOT / "app/src/shared/assets/exams/quran_2026_models.json"
+CHEMISTRY_MODEL_01 = ROOT / "store/packs/chemistry-2025-model-01.json"
 
 
 class StoreCatalogContentTest(unittest.TestCase):
@@ -128,6 +130,57 @@ class StoreCatalogContentTest(unittest.TestCase):
         self.assertEqual([], written_question["options"])
         self.assertIsNone(written_question["correct_option_number"])
         self.assertEqual("0", written_question["answer_key_printed_value"])
+
+    def test_chemistry_2025_model01_is_registered_with_its_reviewed_key_and_figure(self) -> None:
+        sources = json.loads((ROOT / "store/sources.json").read_text(encoding="utf-8"))
+        source = next(
+            entry for entry in sources["entries"]
+            if entry.get("dest") == "exams/09/chemistry-2025-model-01.json"
+        )
+        self.assertEqual(
+            "https://raw.githubusercontent.com/mhameed716/ShadowBooks/main/store/packs/chemistry-2025-model-01.json",
+            source["url"],
+        )
+        metadata = catalog_builder.parse_exam_model_pack(
+            CHEMISTRY_MODEL_01,
+            source["dest"],
+        )
+        self.assertEqual(9, metadata["subjectNumber"])
+        self.assertEqual("نماذج الاختبار الآلي للكيمياء 2025", metadata["packTitle"])
+        self.assertEqual(["النموذج الأول"], metadata["modelTitles"])
+
+        pack = json.loads(CHEMISTRY_MODEL_01.read_text(encoding="utf-8"))
+        model = pack["models"][0]
+        questions = model["questions"]
+        self.assertEqual("2025", model["academic_year"])
+        self.assertEqual(list(range(1, 51)), [question["number"] for question in questions])
+        self.assertEqual(
+            [1, 1, 2, 1, 1, 2, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 2,
+             1, 4, 2, 4, 3, 2, 2, 4, 2, 1, 2, 2, 3, 3, 2, 4, 2, 4, 4, 3,
+             3, 4, 1, 3, 2, 1, 3, 4, 3, 2],
+            [question["correct_option_number"] for question in questions],
+        )
+        self.assertEqual([1] * 20 + [2] * 30, [question["points"] for question in questions])
+        self.assertEqual("¹³₆C", questions[43]["options"][3]["text"])
+        self.assertEqual(3, questions[43]["correct_option_number"])
+        self.assertEqual(questions[47]["options"][1]["text"], questions[47]["options"][2]["text"])
+        figure = questions[49]
+        self.assertEqual("image/png", figure["image_mime_type"])
+        image_bytes = base64.b64decode(figure["image_data_base64"], validate=True)
+        self.assertTrue(image_bytes.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertEqual(2, figure["correct_option_number"])
+
+    def test_chemistry_inline_figure_rejects_wrong_mime_signature(self) -> None:
+        pack = json.loads(CHEMISTRY_MODEL_01.read_text(encoding="utf-8"))
+        pack["models"][0]["questions"][49]["image_mime_type"] = "image/jpeg"
+        with tempfile.TemporaryDirectory() as directory:
+            staged_pack = Path(directory) / "pack.json"
+            staged_pack.write_text(json.dumps(pack, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                catalog_builder.parse_exam_model_pack(
+                    staged_pack,
+                    "exams/09/chemistry-2025-model-01.json",
+                )
 
     def test_wrong_subject_and_written_answer_key_are_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
