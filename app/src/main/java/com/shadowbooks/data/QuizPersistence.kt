@@ -22,6 +22,9 @@ data class QuizProgressState(
     val attemptId: String,
 )
 
+internal fun QuizProgressState?.hasUnfinishedAttempt(): Boolean =
+    this?.stage == "Questions"
+
 /** A completed attempt stores its answers and a de-duplicated snapshot of the exact question model. */
 data class CompletedQuizAttempt(
     val id: String,
@@ -35,17 +38,9 @@ data class CompletedQuizAttempt(
     val completedAt: Long,
 )
 
-/** Persists the last selected model and a separate resumable draft for each model. */
+/** Persists a separate resumable draft for each model. */
 object QuizProgressStore {
     private const val PREFS = "automatic_quiz_progress_v1"
-
-    fun selectedModelId(context: Context, bookNumber: Int): String? =
-        prefs(context).getString("selected_$bookNumber", null)?.takeIf(String::isNotBlank)
-
-    fun rememberSelectedModel(context: Context, bookNumber: Int, modelId: String) {
-        if (modelId.isBlank()) return
-        prefs(context).edit().putString("selected_$bookNumber", modelId).apply()
-    }
 
     fun load(context: Context, bookNumber: Int, modelId: String): QuizProgressState? {
         if (modelId.isBlank()) return null
@@ -57,7 +52,6 @@ object QuizProgressStore {
     fun save(context: Context, progress: QuizProgressState) {
         if (progress.modelId.isBlank()) return
         prefs(context).edit()
-            .putString("selected_${progress.bookNumber}", progress.modelId)
             .putString(progressKey(progress.bookNumber, progress.modelId), QuizProgressCodec.encode(progress).toString())
             .apply()
     }

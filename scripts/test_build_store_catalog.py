@@ -19,6 +19,7 @@ import build_store_catalog as catalog_builder  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 QURAN_MODELS = ROOT / "app/src/shared/assets/exams/quran_2026_models.json"
 CHEMISTRY_MODEL_01 = ROOT / "store/packs/chemistry-2025-model-01.json"
+CHEMISTRY_MODEL_02 = ROOT / "store/packs/chemistry-2025-model-02.json"
 
 
 class StoreCatalogContentTest(unittest.TestCase):
@@ -168,6 +169,44 @@ class StoreCatalogContentTest(unittest.TestCase):
         self.assertEqual("image/png", figure["image_mime_type"])
         image_bytes = base64.b64decode(figure["image_data_base64"], validate=True)
         self.assertTrue(image_bytes.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertEqual(2, figure["correct_option_number"])
+
+    def test_chemistry_2025_model02_is_registered_with_its_key_and_complete_diagram(self) -> None:
+        sources = json.loads((ROOT / "store/sources.json").read_text(encoding="utf-8"))
+        source = next(
+            entry for entry in sources["entries"]
+            if entry.get("dest") == "exams/09/chemistry-2025-model-02.json"
+        )
+        self.assertEqual(
+            "https://raw.githubusercontent.com/mhameed716/ShadowBooks/main/store/packs/chemistry-2025-model-02.json",
+            source["url"],
+        )
+        metadata = catalog_builder.parse_exam_model_pack(CHEMISTRY_MODEL_02, source["dest"])
+        self.assertEqual(9, metadata["subjectNumber"])
+        self.assertEqual("نماذج الاختبار الآلي للكيمياء 2025", metadata["packTitle"])
+        self.assertEqual(["النموذج الثاني"], metadata["modelTitles"])
+
+        pack = json.loads(CHEMISTRY_MODEL_02.read_text(encoding="utf-8"))
+        model = pack["models"][0]
+        questions = model["questions"]
+        self.assertEqual("model-02", model["id"])
+        self.assertEqual(list(range(1, 51)), [question["number"] for question in questions])
+        self.assertEqual([1] * 20 + [2] * 30, [question["points"] for question in questions])
+        self.assertEqual(
+            [1, 2, 1, 1, 1, 1, 2, 1, 1, 2, 2, 1, 1, 2, 1, 1, 2, 1, 1, 2,
+             2, 1, 4, 3, 2, 2, 3, 2, 4, 3, 2, 3, 3, 3, 3, 3, 2, 2, 4, 3,
+             1, 4, 1, 2, 2, 3, 4, 2, 2, 2],
+            [question["correct_option_number"] for question in questions],
+        )
+        figure = questions[49]
+        self.assertEqual("image/jpeg", figure["image_mime_type"])
+        image_bytes = base64.b64decode(figure["image_data_base64"], validate=True)
+        self.assertTrue(image_bytes.startswith(b"\xff\xd8\xff"))
+        self.assertGreater(len(image_bytes), 5_000)
+        self.assertEqual(
+            "0bfd917e678dc6ae73d193fe53fe479c0d9ed76c427856b365fa5336494133c3",
+            hashlib.sha256(image_bytes).hexdigest(),
+        )
         self.assertEqual(2, figure["correct_option_number"])
 
     def test_chemistry_inline_figure_rejects_wrong_mime_signature(self) -> None:

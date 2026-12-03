@@ -2,7 +2,9 @@ package com.shadowbooks.data
 
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class QuizPersistenceTest {
@@ -46,4 +48,29 @@ class QuizPersistenceTest {
         assertEquals(true, decoded.instantFeedback)
         assertNull(decoded.answers.firstOrNull())
     }
+
+    @Test
+    fun unfinishedQuestionDraftIsOnlyResumedAfterAnExplicitModelSelection() {
+        assertTrue(progress("Questions").hasUnfinishedAttempt())
+        listOf("Models", "Intro", "Results", "unknown").forEach { stage ->
+            assertFalse(progress(stage).hasUnfinishedAttempt())
+        }
+        val noDraft: QuizProgressState? = null
+        assertFalse(noDraft.hasUnfinishedAttempt())
+    }
+
+    private fun progress(stage: String) = QuizProgressState(
+        bookNumber = 9,
+        modelId = "chemistry-model-01",
+        stage = stage,
+        questionIndex = 3,
+        secondsRemaining = 0,
+        elapsedSeconds = 30,
+        attemptCount = 1,
+        questionScopeIndices = emptyList(),
+        instantFeedback = true,
+        answers = emptyList(),
+        writtenResponses = emptyList(),
+        attemptId = "attempt-test",
+    )
 }

@@ -126,8 +126,12 @@ def verify(apk: Path) -> None:
             if len(re.findall(rb'/Type\s*/Page\b', data)) != 5:
                 raise SystemExit(f'{asset} must have exactly five pages')
 
-        if 'assets/licenses/Tajawal-OFL.txt' not in names:
-            raise SystemExit('Missing shared font license')
+        for license_asset in (
+            'assets/licenses/Tajawal-OFL.txt',
+            'assets/licenses/NotoNaskhArabic-OFL.txt',
+        ):
+            if license_asset not in names:
+                raise SystemExit(f'Missing shared font license: {license_asset}')
 
     size = apk.stat().st_size
     digest = sha256(apk.read_bytes()).hexdigest()

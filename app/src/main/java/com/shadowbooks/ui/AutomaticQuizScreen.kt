@@ -16,6 +16,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -104,6 +105,7 @@ import com.shadowbooks.data.ExamQuestion
 import com.shadowbooks.data.QuizAttemptHistoryStore
 import com.shadowbooks.data.QuizProgressState
 import com.shadowbooks.data.QuizProgressStore
+import com.shadowbooks.data.hasUnfinishedAttempt
 import com.shadowbooks.store.StoreContent
 import com.shadowbooks.store.StoreDownloadState
 import com.shadowbooks.store.StoreDownloader
@@ -131,6 +133,23 @@ private val QuizFont = FontFamily(
     Font(R.font.tajawal_regular),
     Font(R.font.tajawal_extrabold, FontWeight.ExtraBold),
 )
+// The paper uses an embedded Times New Roman subset, not a complete Unicode font.
+// Noto Naskh is the closest redistributable fallback currently bundled here;
+// it is not an exact typeface match.
+private val ChemistryNaskhFallbackFont = FontFamily(
+    Font(R.font.noto_naskh_arabic, FontWeight.Normal),
+)
+
+private fun examQuestionFont(bookNumber: Int): FontFamily = when (bookNumber) {
+    1 -> FontFamily.Serif
+    9 -> ChemistryNaskhFallbackFont
+    else -> QuizFont
+}
+
+private fun examQuestionWeight(bookNumber: Int): FontWeight = when (bookNumber) {
+    1, 9 -> FontWeight.Normal
+    else -> FontWeight.Bold
+}
 
 private enum class QuizStage { Models, Intro, Questions, Results }
 
@@ -267,13 +286,10 @@ private fun ExamQuizContent(
     downloadablePacks: List<StoreEntry>,
     onBack: () -> Unit,
 ) {
-    val savedSelection = remember(book.number, models) {
-        QuizProgressStore.selectedModelId(context, book.number)
-            ?.takeIf { id -> models.any { it.id == id } }
-            ?: models.firstOrNull()?.id.orEmpty()
-    }
-    var selectedModelId by rememberSaveable(book.number) { mutableStateOf(savedSelection) }
-    val selectedModelIndex = models.indexOfFirst { it.id == selectedModelId }.coerceAtLeast(0)
+    // Always enter through the model list. An unfinished draft is resumed only
+    // after the student explicitly selects that model and taps the resume button.
+    var selectedModelId by remember(book.number) { mutableStateOf("") }
+    val selectedModelIndex = models.indexOfFirst { it.id == selectedModelId }
 
     if (models.isEmpty()) {
         Column(Modifier.fillMaxSize().background(QuizBackground)) {
@@ -295,8 +311,9 @@ private fun ExamQuizContent(
     val savedProgress = remember(book.number, selectedModel.id) {
         QuizProgressStore.load(context, book.number, selectedModel.id)
     }
-    var stage by rememberSaveable(selectedModel.id) {
-        mutableStateOf(runCatching { QuizStage.valueOf(savedProgress?.stage.orEmpty()) }.getOrDefault(QuizStage.Models))
+    val canResumeSavedAttempt = savedProgress.hasUnfinishedAttempt()
+    var stage by remember(selectedModel.id) {
+        mutableStateOf(QuizStage.Models)
     }
     var questionIndex by rememberSaveable(selectedModel.id) { mutableIntStateOf(savedProgress?.questionIndex ?: 0) }
     var secondsRemaining by rememberSaveable(selectedModel.id) {
@@ -342,23 +359,27 @@ private fun ExamQuizContent(
     }
 
     SideEffect {
-        QuizProgressStore.save(
-            context,
-            QuizProgressState(
-                bookNumber = book.number,
-                modelId = selectedModel.id,
-                stage = stage.name,
-                questionIndex = questionIndex,
-                secondsRemaining = secondsRemaining,
-                elapsedSeconds = elapsedSeconds,
-                attemptCount = attemptCount,
-                questionScopeIndices = questionScopeCsv.split(',').mapNotNull(String::toIntOrNull),
-                instantFeedback = instantFeedback,
-                answers = answers.toList(),
-                writtenResponses = writtenResponses.toList(),
-                attemptId = attemptId,
-            ),
-        )
+        // Do not overwrite a saved in-progress draft merely because the model
+        // picker is visible or the user has not chosen a model yet.
+        if (selectedModelId.isNotBlank() && stage != QuizStage.Models) {
+            QuizProgressStore.save(
+                context,
+                QuizProgressState(
+                    bookNumber = book.number,
+                    modelId = selectedModel.id,
+                    stage = stage.name,
+                    questionIndex = questionIndex,
+                    secondsRemaining = secondsRemaining,
+                    elapsedSeconds = elapsedSeconds,
+                    attemptCount = attemptCount,
+                    questionScopeIndices = questionScopeCsv.split(',').mapNotNull(String::toIntOrNull),
+                    instantFeedback = instantFeedback,
+                    answers = answers.toList(),
+                    writtenResponses = writtenResponses.toList(),
+                    attemptId = attemptId,
+                ),
+            )
+        }
     }
 
     fun resetAttempt(onlyIndices: List<Int>? = null) {
@@ -451,7 +472,10 @@ private fun ExamQuizContent(
                     downloadablePacks = downloadablePacks,
                     selectedModelIndex = selectedModelIndex,
                     onModelSelect = { selectedModelId = models.getOrNull(it)?.id.orEmpty() },
-                    onStart = { stage = QuizStage.Intro },
+                    onStart = {
+                        stage = if (canResumeSavedAttempt) QuizStage.Questions else QuizStage.Intro
+                    },
+                    startLabel = if (canResumeSavedAttempt) "استئناف الاختبار" else "متابعة إلى التعليمات",
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -481,6 +505,8 @@ private fun ExamQuizContent(
                 QuestionPage(
                     model = selectedModel,
                     isQuran = book.number == 1,
+                    questionFont = examQuestionFont(book.number),
+                    questionWeight = examQuestionWeight(book.number),
                     question = currentQuestion,
                     questions = questions,
                     activeQuestionIndices = activeQuestionIndices,
@@ -512,6 +538,8 @@ private fun ExamQuizContent(
                     model = selectedModel,
                     bookTitle = book.title,
                     isQuran = book.number == 1,
+                    questionFont = examQuestionFont(book.number),
+                    questionWeight = examQuestionWeight(book.number),
                     questions = questions,
                     answers = answers,
                     writtenResponses = writtenResponses,
@@ -605,6 +633,8 @@ private fun ExamQuizContent(
                     model = attempt.model,
                     bookTitle = book.title,
                     isQuran = attempt.bookNumber == 1,
+                    questionFont = examQuestionFont(attempt.bookNumber),
+                    questionWeight = examQuestionWeight(attempt.bookNumber),
                     questions = historicQuestions,
                     answers = attempt.answers,
                     writtenResponses = attempt.writtenResponses,
@@ -729,6 +759,7 @@ private fun ModelPicker(
     selectedModelIndex: Int,
     onModelSelect: (Int) -> Unit,
     onStart: (() -> Unit)?,
+    startLabel: String = "متابعة إلى التعليمات",
     modifier: Modifier = Modifier,
 ) {
     var selectedYear by rememberSaveable(bookTitle) { mutableStateOf("") }
@@ -862,7 +893,7 @@ private fun ModelPicker(
                     colors = ButtonDefaults.buttonColors(containerColor = QuizBlue),
                     contentPadding = PaddingValues(horizontal = 18.dp),
                 ) {
-                    Text("متابعة إلى التعليمات", fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                    Text(startLabel, fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 17.sp)
                 }
             }
         }
@@ -1219,6 +1250,8 @@ private fun QuizNotice(text: String) {
 private fun QuestionPage(
     model: ExamModel,
     isQuran: Boolean,
+    questionFont: FontFamily,
+    questionWeight: FontWeight,
     question: ExamQuestion,
     questions: List<ExamQuestion>,
     activeQuestionIndices: List<Int>,
@@ -1350,8 +1383,8 @@ private fun QuestionPage(
                 text = question.text,
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 2.dp),
                 color = QuizInk,
-                fontFamily = if (isQuran) FontFamily.Serif else QuizFont,
-                fontWeight = if (isQuran) FontWeight.Normal else FontWeight.Bold,
+                fontFamily = questionFont,
+                fontWeight = questionWeight,
                 fontSize = if (isQuran) 23.sp else 21.sp,
                 lineHeight = if (isQuran) 39.sp else 34.sp,
                 textAlign = TextAlign.Start,
@@ -1386,7 +1419,7 @@ private fun QuestionPage(
                         isSelected = optionIndex == selectedAnswer,
                         showFeedback = showFeedback,
                         enabled = !showFeedback || !answered,
-                        questionFont = if (isQuran) FontFamily.Serif else QuizFont,
+                        questionFont = questionFont,
                         onClick = { onSelectAnswer(questionIndex, optionIndex) },
                     )
                 }
@@ -1526,7 +1559,7 @@ private fun QuestionIllustration(imageDataBase64: String) {
             bitmap = bitmap,
             contentDescription = "رسم توضيحي للسؤال",
             modifier = Modifier.fillMaxWidth()
-                .heightIn(max = 320.dp)
+                .aspectRatio(bitmap.width.toFloat() / bitmap.height.coerceAtLeast(1))
                 .clip(RoundedCornerShape(14.dp))
                 .background(QuizSurface)
                 .border(1.dp, QuizLine, RoundedCornerShape(14.dp)),
@@ -1629,6 +1662,8 @@ private fun ResultsPage(
     model: ExamModel,
     bookTitle: String,
     isQuran: Boolean,
+    questionFont: FontFamily,
+    questionWeight: FontWeight,
     questions: List<ExamQuestion>,
     answers: List<Int?>,
     writtenResponses: List<String>,
@@ -1742,6 +1777,8 @@ private fun ResultsPage(
                 ResultReviewCard(
                     question = question,
                     isQuran = isQuran,
+                    questionFont = questionFont,
+                    questionWeight = questionWeight,
                     selectedAnswer = answers.getOrNull(index),
                     writtenResponse = writtenResponses.getOrNull(index).orEmpty(),
                     referenceBookTitle = bookTitle,
@@ -1803,6 +1840,8 @@ private fun ResultsPage(
 private fun ResultReviewCard(
     question: ExamQuestion,
     isQuran: Boolean,
+    questionFont: FontFamily,
+    questionWeight: FontWeight,
     selectedAnswer: Int?,
     writtenResponse: String,
     referenceBookTitle: String,
@@ -1819,8 +1858,8 @@ private fun ResultReviewCard(
             Text(
                 "السؤال ${question.number}: ${question.text}",
                 color = QuizInk,
-                fontFamily = if (isQuran) FontFamily.Serif else QuizFont,
-                fontWeight = if (isQuran) FontWeight.Normal else FontWeight.Bold,
+                fontFamily = questionFont,
+                fontWeight = questionWeight,
                 fontSize = if (isQuran) 17.sp else 14.sp,
                 lineHeight = if (isQuran) 31.sp else 22.sp,
             )
@@ -1842,13 +1881,13 @@ private fun ResultReviewCard(
                 Text(
                     "إجابتك: ${selectedAnswer?.let { question.options.getOrNull(it) } ?: "لم تُجب"}",
                     color = if (selectedAnswer == correctIndex) QuizGreen else if (selectedAnswer == null) QuizMuted else QuizRed,
-                    fontFamily = QuizFont,
+                    fontFamily = questionFont,
                     fontSize = 13.sp,
                 )
                 Text(
                     "الإجابة الصحيحة: ${question.options[correctIndex]}",
                     color = QuizGreen,
-                    fontFamily = QuizFont,
+                    fontFamily = questionFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
                 )
