@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shadowbooks.R
 
+import com.shadowbooks.ui.theme.appColor
 internal enum class HomeTab { Library, Timetable, DevicePdfs, Store }
 
 private val NavBackground = Color(0xFF081322)
@@ -46,8 +47,8 @@ internal fun HomeBottomNavigation(
     onDevicePdfs: () -> Unit,
     onStore: () -> Unit,
 ) {
-    Column(Modifier.fillMaxWidth().background(NavBackground)) {
-        Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF26374A)))
+    Column(Modifier.fillMaxWidth().background(appColor(NavBackground))) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(appColor(Color(0xFF26374A))))
         Row(Modifier.fillMaxWidth().height(64.dp), verticalAlignment = Alignment.CenterVertically) {
             // RTL placement: timetable on the right; device PDFs are the last tab at the far left.
             NavItem("جدول الحصص", selected == HomeTab.Timetable, Icons.Filled.CalendarToday, onTimetable)
@@ -67,8 +68,8 @@ private fun RowScope.NavItem(label: String, selected: Boolean, icon: androidx.co
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = if (selected) NavActive else NavIdle, modifier = Modifier.size(21.dp))
-        Text(label, color = if (selected) NavActive else NavIdle, fontFamily = NavFont, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, fontSize = 9.sp, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
-        if (selected) Box(Modifier.padding(top = 3.dp).size(width = 20.dp, height = 2.dp).background(NavActive))
+        Icon(icon, contentDescription = null, tint = if (selected) appColor(NavActive) else appColor(NavIdle), modifier = Modifier.size(21.dp))
+        Text(label, color = if (selected) appColor(NavActive) else appColor(NavIdle), fontFamily = NavFont, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, fontSize = 9.sp, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+        if (selected) Box(Modifier.padding(top = 3.dp).size(width = 20.dp, height = 2.dp).background(appColor(NavActive)))
     }
 }

@@ -60,6 +60,7 @@ import com.shadowbooks.ui.reader.AN_NUR_AUDIO_ASSET
 import com.shadowbooks.ui.reader.QuranAudioPlayer
 import com.shadowbooks.ui.reader.ReaderTheme
 import com.shadowbooks.ui.reader.ReaderViewport
+import com.shadowbooks.ui.theme.LocalAppDarkMode
 import com.shadowbooks.ui.reader.arabicDigits
 import java.io.FileNotFoundException
 import kotlin.math.roundToInt
@@ -107,7 +108,7 @@ fun PdfReaderScreen(
                 }
             }
         }
-        ReaderTheme(night) {
+        ReaderTheme(nightMode = night || LocalAppDarkMode.current) {
             Box(Modifier.fillMaxSize().safeDrawingPadding()) {
                 val ready = document
                 if (ready != null) {

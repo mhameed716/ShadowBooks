@@ -30,6 +30,7 @@ import com.shadowbooks.calculator.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+import com.shadowbooks.ui.theme.appColor
 /** Edits and results stay inside the reader split. Heavy sampling/solving never runs in composition or on Main. */
 @Composable
 internal fun CalculatorWorksheet(s: CalculatorState, w: Worksheet, change: (CalculatorState) -> Unit,
@@ -134,7 +135,13 @@ private val curveColors = listOf(Color(0xFF90E9D8), Color(0xFFFFC76B), Color(0xF
 private fun PlotCanvas(plot: FunctionPlot) {
     val legend = plot.curves.mapIndexed { i,c -> "${i+1}: ${c.label}" }
     val description = stringResource(R.string.calc_plot_description, legend.joinToString("؛ "))
-    Column(Modifier.fillMaxWidth().background(Color(0xFF142029)).padding(4.dp)) {
+    val gridColor = appColor(Color(0xFF3B4B57))
+    val axisColor = appColor(Color(0xFF99A7AB))
+    val plotColors = listOf(
+        appColor(curveColors[0]), appColor(curveColors[1]),
+        appColor(curveColors[2]), appColor(curveColors[3]),
+    )
+    Column(Modifier.fillMaxWidth().background(appColor(Color(0xFF142029))).padding(4.dp)) {
         Canvas(Modifier.fillMaxWidth().height(200.dp).semantics { contentDescription = description }) {
             // Equal units have equal screen lengths: a polar circle must not turn into an ellipse on a wide phone.
             val ratio = plot.x.span / plot.y.span
@@ -142,14 +149,13 @@ private fun PlotCanvas(plot: FunctionPlot) {
             val height = minOf(size.height.toDouble(), size.width / ratio).toFloat()
             val l = (size.width-width)/2; val b = (size.height+height)/2
             fun point(x: Double, y: Double) = Offset(l+x.toFloat()*width,b-y.toFloat()*height)
-            val grid = Color(0xFF3B4B57); val axis = Color(0xFF99A7AB)
-            for (i in 0..4) { val k = i/4.0; drawLine(grid,point(k,0.0),point(k,1.0)); drawLine(grid,point(0.0,k),point(1.0,k)) }
+            for (i in 0..4) { val k = i/4.0; drawLine(gridColor,point(k,0.0),point(k,1.0)); drawLine(gridColor,point(0.0,k),point(1.0,k)) }
             val x0 = plot.x.fraction(0.0); val y0 = plot.y.fraction(0.0)
-            if (x0 in 0.0..1.0) drawLine(axis,point(x0,0.0),point(x0,1.0),1.dp.toPx())
-            if (y0 in 0.0..1.0) drawLine(axis,point(0.0,y0),point(1.0,y0),1.dp.toPx())
-            plot.curves.forEachIndexed { i,c -> for ((a,z) in c.segments) drawLine(curveColors[i],point(a.x,a.y),point(z.x,z.y),1.5.dp.toPx()) }
+            if (x0 in 0.0..1.0) drawLine(axisColor,point(x0,0.0),point(x0,1.0),1.dp.toPx())
+            if (y0 in 0.0..1.0) drawLine(axisColor,point(0.0,y0),point(1.0,y0),1.dp.toPx())
+            plot.curves.forEachIndexed { i,c -> for ((a,z) in c.segments) drawLine(plotColors[i],point(a.x,a.y),point(z.x,z.y),1.5.dp.toPx()) }
         }
-        plot.curves.forEachIndexed { i,c -> Text(legend[i] + if (c.segments.isEmpty()) "  (∅)" else "", color = curveColors[i],
+        plot.curves.forEachIndexed { i,c -> Text(legend[i] + if (c.segments.isEmpty()) "  (∅)" else "", color = plotColors[i],
             style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace, textDirection = TextDirection.Ltr)) }
     }
 }

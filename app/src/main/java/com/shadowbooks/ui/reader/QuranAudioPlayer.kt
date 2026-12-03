@@ -62,6 +62,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
+import com.shadowbooks.ui.theme.appColor
 internal const val AN_NUR_AUDIO_ASSET = "books/quran-audio/an-nur-abdul-basit-r1.mp3"
 private const val AN_NUR_AUDIO_FILE = "quran-audio/an-nur-abdul-basit-r1.mp3"
 
@@ -248,8 +249,8 @@ internal fun QuranAudioPlayer(modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(20.dp),
-        color = Color(0xFF071326).copy(alpha = 0.38f),
-        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.28f)),
+        color = appColor(Color(0xFF071326)).copy(alpha = 0.38f),
+        border = BorderStroke(1.dp, appColor(Color.White).copy(alpha = 0.28f)),
         tonalElevation = 0.dp,
         shadowElevation = 0.dp,
     ) {
@@ -266,13 +267,13 @@ internal fun QuranAudioPlayer(modifier: Modifier = Modifier) {
                     Surface(
                         onClick = { selectReciter(index) },
                         shape = RoundedCornerShape(50),
-                        color = Color.White.copy(alpha = if (selected) 0.28f else 0.08f),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = if (selected) 0.85f else 0.35f)),
+                        color = appColor(Color.White).copy(alpha = if (selected) 0.28f else 0.08f),
+                        border = BorderStroke(1.dp, appColor(Color.White).copy(alpha = if (selected) 0.85f else 0.35f)),
                         modifier = Modifier.weight(1f),
                     ) {
                         Text(
                             item.label,
-                            color = Color.White,
+                            color = appColor(Color.White),
                             fontSize = 12.sp,
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                             textAlign = TextAlign.Center,
@@ -285,7 +286,7 @@ internal fun QuranAudioPlayer(modifier: Modifier = Modifier) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         formatAudioTime(positionMs),
-                        color = Color.White,
+                        color = appColor(Color.White),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
                     )
@@ -307,17 +308,17 @@ internal fun QuranAudioPlayer(modifier: Modifier = Modifier) {
                         enabled = prepared && durationMs > 0,
                         modifier = Modifier.weight(1f).height(38.dp).padding(horizontal = 4.dp),
                         colors = SliderDefaults.colors(
-                            thumbColor = Color.White,
-                            activeTrackColor = Color(0xFF22C55E),
-                            inactiveTrackColor = Color.White.copy(alpha = 0.42f),
-                            disabledThumbColor = Color.White.copy(alpha = 0.55f),
-                            disabledActiveTrackColor = Color(0xFF22C55E).copy(alpha = 0.52f),
-                            disabledInactiveTrackColor = Color.White.copy(alpha = 0.24f),
+                            thumbColor = appColor(Color.White),
+                            activeTrackColor = appColor(Color(0xFF22C55E)),
+                            inactiveTrackColor = appColor(Color.White).copy(alpha = 0.42f),
+                            disabledThumbColor = appColor(Color.White).copy(alpha = 0.55f),
+                            disabledActiveTrackColor = appColor(Color(0xFF22C55E)).copy(alpha = 0.52f),
+                            disabledInactiveTrackColor = appColor(Color.White).copy(alpha = 0.24f),
                         ),
                     )
                     Text(
                         if (durationMs > 0) formatAudioTime(durationMs) else "--:--",
-                        color = Color.White,
+                        color = appColor(Color.White),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
                     )
@@ -344,20 +345,20 @@ internal fun QuranAudioPlayer(modifier: Modifier = Modifier) {
                         Icon(
                             Icons.Filled.Replay10,
                             contentDescription = "إرجاع عشر ثوانٍ",
-                            tint = Color.White.copy(alpha = if (prepared) 1f else 0.52f),
+                            tint = appColor(Color.White).copy(alpha = if (prepared) 1f else 0.52f),
                             modifier = Modifier.size(31.dp),
                         )
                     }
                     Surface(
                         shape = CircleShape,
-                        color = Color.White.copy(alpha = 0.08f),
-                        border = BorderStroke(1.5.dp, Color.White.copy(alpha = 0.78f)),
+                        color = appColor(Color.White).copy(alpha = 0.08f),
+                        border = BorderStroke(1.5.dp, appColor(Color.White).copy(alpha = 0.78f)),
                         modifier = Modifier.size(58.dp),
                     ) {
                         Box(modifier = Modifier.size(58.dp), contentAlignment = Alignment.Center) {
                             if (loading) {
                                 CircularProgressIndicator(
-                                    color = Color.White,
+                                    color = appColor(Color.White),
                                     strokeWidth = 2.dp,
                                     modifier = Modifier.size(28.dp),
                                 )
@@ -366,7 +367,7 @@ internal fun QuranAudioPlayer(modifier: Modifier = Modifier) {
                                     Icon(
                                         if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                                         contentDescription = if (playing) "إيقاف مؤقت" else "تشغيل سورة النور ${reciter.label}",
-                                        tint = Color.White,
+                                        tint = appColor(Color.White),
                                         modifier = Modifier.size(33.dp),
                                     )
                                 }
@@ -388,7 +389,7 @@ internal fun QuranAudioPlayer(modifier: Modifier = Modifier) {
                         Icon(
                             Icons.Filled.Forward10,
                             contentDescription = "تقديم عشر ثوانٍ",
-                            tint = Color.White.copy(alpha = if (prepared) 1f else 0.52f),
+                            tint = appColor(Color.White).copy(alpha = if (prepared) 1f else 0.52f),
                             modifier = Modifier.size(31.dp),
                         )
                     }
@@ -401,7 +402,7 @@ internal fun QuranAudioPlayer(modifier: Modifier = Modifier) {
                     } else {
                         "جارٍ تجهيز التلاوة من ملف التطبيق…"
                     },
-                    color = Color.White.copy(alpha = 0.94f),
+                    color = appColor(Color.White).copy(alpha = 0.94f),
                     fontSize = 11.sp,
                     modifier = Modifier.fillMaxWidth().padding(bottom = 2.dp),
                 )

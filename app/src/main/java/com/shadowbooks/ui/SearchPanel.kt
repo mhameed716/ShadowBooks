@@ -55,6 +55,7 @@ import com.shadowbooks.data.BookVolume
 import com.shadowbooks.data.Favorites
 import com.shadowbooks.store.StoreCovers
 
+import com.shadowbooks.ui.theme.appColor
 private val SearchCard = Color(0xFF13233A)
 private val SearchCyan = Color(0xFF65D4FA)
 private val SearchMuted = Color(0xFF9DADC0)
@@ -91,11 +92,11 @@ fun GlobalSearchDialog(
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = SearchCard,
+        containerColor = appColor(SearchCard),
         title = {
             Text(
                 "بحث شامل",
-                color = Color.White,
+                color = appColor(Color.White),
                 fontFamily = SearchFont,
                 fontWeight = FontWeight.Bold,
             )
@@ -110,18 +111,18 @@ fun GlobalSearchDialog(
                         Text(
                             "ابحث في الكتب والملخصات والاختبارات...",
                             fontFamily = SearchFont,
-                            color = SearchMuted,
+                            color = appColor(SearchMuted),
                         )
                     },
                     leadingIcon = {
-                        Icon(Icons.Filled.Search, contentDescription = null, tint = SearchCyan)
+                        Icon(Icons.Filled.Search, contentDescription = null, tint = appColor(SearchCyan))
                     },
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = SearchCyan,
-                        unfocusedBorderColor = Color(0xFF30445D),
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
-                        cursorColor = SearchCyan,
+                        focusedBorderColor = appColor(SearchCyan),
+                        unfocusedBorderColor = appColor(Color(0xFF30445D)),
+                        focusedTextColor = appColor(Color.White),
+                        unfocusedTextColor = appColor(Color.White),
+                        cursorColor = appColor(SearchCyan),
                     ),
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -129,19 +130,19 @@ fun GlobalSearchDialog(
                 when {
                     index == null -> Text(
                         "جارٍ تجهيز الفهرس...",
-                        color = SearchMuted,
+                        color = appColor(SearchMuted),
                         fontFamily = SearchFont,
                         fontSize = 13.sp,
                     )
                     query.trim().length < 2 -> Text(
                         "اكتب حرفين على الأقل. المفضّلة (★) تظهر أولًا دائمًا.",
-                        color = SearchMuted,
+                        color = appColor(SearchMuted),
                         fontFamily = SearchFont,
                         fontSize = 12.sp,
                     )
                     results.isEmpty() -> Text(
                         "لا نتائج مطابقة.",
-                        color = SearchMuted,
+                        color = appColor(SearchMuted),
                         fontFamily = SearchFont,
                         fontSize = 13.sp,
                     )
@@ -172,7 +173,7 @@ fun GlobalSearchDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("إغلاق", color = SearchCyan, fontFamily = SearchFont)
+                Text("إغلاق", color = appColor(SearchCyan), fontFamily = SearchFont)
             }
         },
     )
@@ -211,7 +212,7 @@ internal fun SearchHitCard(
     Column(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFF101E32))
+            .background(appColor(Color(0xFF101E32)))
             .clickable {
                 if (hit.available) onOpen(hit.volume, hit.fromResources) else onOpenStore()
             }
@@ -220,7 +221,7 @@ internal fun SearchHitCard(
         Box(
             Modifier.fillMaxWidth().height(110.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFF1B2C47)),
+                .background(appColor(Color(0xFF1B2C47))),
             contentAlignment = Alignment.Center,
         ) {
             if (goldenCover != null) {
@@ -252,7 +253,7 @@ internal fun SearchHitCard(
                 Icon(
                     Icons.Filled.MenuBook,
                     contentDescription = null,
-                    tint = SearchMuted,
+                    tint = appColor(SearchMuted),
                     modifier = Modifier.size(30.dp),
                 )
             }
@@ -263,27 +264,27 @@ internal fun SearchHitCard(
                 Icon(
                     if (favorite) Icons.Filled.Star else Icons.Filled.StarBorder,
                     contentDescription = if (favorite) "إزالة من المفضلة" else "إضافة إلى المفضلة",
-                    tint = if (favorite) SearchGold else Color.White,
+                    tint = if (favorite) appColor(SearchGold) else appColor(Color.White),
                     modifier = Modifier.size(20.dp),
                 )
             }
             if (!hit.available) {
                 Row(
                     Modifier.align(Alignment.BottomStart)
-                        .background(Color(0xCC0B1B2E), RoundedCornerShape(50))
+                        .background(appColor(Color(0xCC0B1B2E)), RoundedCornerShape(50))
                         .padding(horizontal = 7.dp, vertical = 3.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
                         Icons.Filled.Download,
                         contentDescription = null,
-                        tint = SearchCyan,
+                        tint = appColor(SearchCyan),
                         modifier = Modifier.size(12.dp),
                     )
                     Spacer(Modifier.width(4.dp))
                     Text(
                         "من المتجر",
-                        color = SearchCyan,
+                        color = appColor(SearchCyan),
                         fontFamily = SearchFont,
                         fontSize = 10.sp,
                     )
@@ -295,12 +296,12 @@ internal fun SearchHitCard(
         Column(
             Modifier.fillMaxWidth()
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color.White.copy(alpha = 0.07f))
+                .background(appColor(Color.White).copy(alpha = 0.07f))
                 .padding(horizontal = 7.dp, vertical = 5.dp),
         ) {
             Text(
                 hit.title,
-                color = Color.White,
+                color = appColor(Color.White),
                 fontFamily = SearchFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 12.sp,
@@ -309,7 +310,7 @@ internal fun SearchHitCard(
             )
             Text(
                 "${hit.section} · ${hit.subject}",
-                color = SearchMuted,
+                color = appColor(SearchMuted),
                 fontFamily = SearchFont,
                 fontSize = 10.sp,
                 maxLines = 1,
@@ -326,7 +327,7 @@ internal fun SearchHitCard(
                 Icon(
                     Icons.Filled.Download,
                     contentDescription = "تنزيل من المتجر",
-                    tint = SearchCyan,
+                    tint = appColor(SearchCyan),
                     modifier = Modifier.size(16.dp),
                 )
             }

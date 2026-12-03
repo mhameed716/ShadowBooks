@@ -76,6 +76,7 @@ import androidx.compose.runtime.setValue
 import java.text.NumberFormat
 import java.util.Locale
 
+import com.shadowbooks.ui.theme.appColor
 private val LibraryNight = Color(0xFF02142B)
 private val LibraryFont = FontFamily(Font(R.font.tajawal_regular), Font(R.font.tajawal_extrabold, FontWeight.ExtraBold))
 private val ShelfTextures = intArrayOf(
@@ -135,7 +136,7 @@ fun LibraryScreen(
         NumberFormat.getIntegerInstance(Locale.forLanguageTag("ar-YE-u-nu-arab")).format(BookCatalog.books.size.toLong())
     }
     BoxWithConstraints(
-        modifier = Modifier.fillMaxSize().background(LibraryNight).safeDrawingPadding(),
+        modifier = Modifier.fillMaxSize().background(appColor(LibraryNight)).safeDrawingPadding(),
         contentAlignment = Alignment.TopCenter,
     ) {
         // Base shelf sizing on the original full safe area, not the height left after adding
@@ -216,15 +217,15 @@ private fun LibrarySearchBar(query: String, onQueryChange: (String) -> Unit) {
         Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)
             .height(46.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(Color(0xFF101E32))
-            .border(1.dp, Color(0xFF30445D), RoundedCornerShape(14.dp))
+            .background(appColor(Color(0xFF101E32)))
+            .border(1.dp, appColor(Color(0xFF30445D)), RoundedCornerShape(14.dp))
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             Icons.Filled.Search,
             contentDescription = null,
-            tint = Color(0xFF65D4FA),
+            tint = appColor(Color(0xFF65D4FA)),
             modifier = Modifier.size(20.dp),
         )
         Spacer(Modifier.width(8.dp))
@@ -232,7 +233,7 @@ private fun LibrarySearchBar(query: String, onQueryChange: (String) -> Unit) {
             if (query.isEmpty()) {
                 Text(
                     "ابحث في الكتب والملخصات والاختبارات...",
-                    color = Color(0xFF9DADC0),
+                    color = appColor(Color(0xFF9DADC0)),
                     fontFamily = LibraryFont,
                     fontSize = 13.sp,
                 )
@@ -241,9 +242,9 @@ private fun LibrarySearchBar(query: String, onQueryChange: (String) -> Unit) {
                 value = query,
                 onValueChange = onQueryChange,
                 singleLine = true,
-                cursorBrush = SolidColor(Color(0xFF65D4FA)),
+                cursorBrush = SolidColor(appColor(Color(0xFF65D4FA))),
                 textStyle = TextStyle(
-                    color = Color.White,
+                    color = appColor(Color.White),
                     fontFamily = LibraryFont,
                     fontSize = 14.sp,
                 ),
@@ -255,7 +256,7 @@ private fun LibrarySearchBar(query: String, onQueryChange: (String) -> Unit) {
                 Icon(
                     Icons.Filled.Close,
                     contentDescription = "مسح البحث",
-                    tint = Color(0xFF9DADC0),
+                    tint = appColor(Color(0xFF9DADC0)),
                     modifier = Modifier.size(18.dp),
                 )
             }
@@ -267,7 +268,7 @@ private fun LibrarySearchBar(query: String, onQueryChange: (String) -> Unit) {
 private fun SearchHint(text: String) {
     Text(
         text,
-        color = Color(0xFF9DADC0),
+        color = appColor(Color(0xFF9DADC0)),
         fontFamily = LibraryFont,
         fontSize = 13.sp,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 18.dp),
@@ -277,7 +278,7 @@ private fun SearchHint(text: String) {
 
 @Composable
 private fun LibraryHeader(unit: Dp, count: String, onSettings: () -> Unit = {}) {
-    Box(Modifier.fillMaxWidth().heightIn(min = unit * 223).background(LibraryNight)) {
+    Box(Modifier.fillMaxWidth().heightIn(min = unit * 223).background(appColor(LibraryNight))) {
         Image(
             painterResource(R.drawable.library_header_sky), contentDescription = null,
             modifier = Modifier.matchParentSize(), contentScale = ContentScale.FillBounds,
@@ -297,12 +298,12 @@ private fun LibraryHeader(unit: Dp, count: String, onSettings: () -> Unit = {}) 
                 Spacer(Modifier.height(unit * 26))
                 Text(
                     stringResource(R.string.library_title),
-                    modifier = Modifier.semantics { heading() }, color = Color(0xFFF5F6F7),
+                    modifier = Modifier.semantics { heading() }, color = appColor(Color(0xFFF5F6F7)),
                     fontFamily = LibraryFont, fontWeight = FontWeight.ExtraBold,
                     fontSize = (unit.value * 77).sp, lineHeight = (unit.value * 86).sp, letterSpacing = 0.sp,
                 )
                 Text(
-                    stringResource(R.string.library_subtitle), color = Color(0xFF78E6F4), fontFamily = LibraryFont,
+                    stringResource(R.string.library_subtitle), color = appColor(Color(0xFF78E6F4)), fontFamily = LibraryFont,
                     fontSize = (unit.value * 31).coerceAtLeast(12f).sp,
                     lineHeight = (unit.value * 39).coerceAtLeast(16f).sp, letterSpacing = 0.sp,
                 )
@@ -311,12 +312,12 @@ private fun LibraryHeader(unit: Dp, count: String, onSettings: () -> Unit = {}) 
             Box(
                 modifier = Modifier.padding(top = unit * 47).widthIn(min = unit * 182, max = unit * 285)
                     .heightIn(min = unit * 64)
-                    .border((unit * 1.8f).coerceAtLeast(0.7.dp), Color(0xFF06B8F4), CircleShape)
+                    .border((unit * 1.8f).coerceAtLeast(0.7.dp), appColor(Color(0xFF06B8F4)), CircleShape)
                     .padding(horizontal = unit * 10, vertical = unit * 3),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    stringResource(R.string.library_subject_count, count), color = Color.White,
+                    stringResource(R.string.library_subject_count, count), color = appColor(Color.White),
                     fontFamily = LibraryFont, fontSize = (unit.value * 36).coerceAtLeast(12f).sp,
                     lineHeight = (unit.value * 43).coerceAtLeast(15f).sp, letterSpacing = 0.sp, textAlign = TextAlign.Center,
                 )
@@ -354,13 +355,13 @@ private fun ShelfRow(
                     if (book.number in undownloaded) {
                         Box(
                             modifier = Modifier.align(Alignment.BottomEnd).padding(3.dp).size(22.dp)
-                                .clip(CircleShape).background(Color(0xCC0B1B2E)),
+                                .clip(CircleShape).background(appColor(Color(0xCC0B1B2E))),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 Icons.Filled.Download,
                                 contentDescription = "غير منزّل",
-                                tint = Color(0xFF65D4FA),
+                                tint = appColor(Color(0xFF65D4FA)),
                                 modifier = Modifier.size(14.dp),
                             )
                         }

@@ -69,6 +69,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 
+import com.shadowbooks.ui.theme.appColor
 private val StudyNight = Color(0xFF071326)
 private val StudyCard = Color(0xFF101E32)
 private val StudyCyan = Color(0xFF65D4FA)
@@ -200,7 +201,7 @@ fun StudyResourcesScreen(
     }
     val categories = listOf(StudyMaterialKind.Exam, StudyMaterialKind.Summary)
 
-    Column(Modifier.fillMaxSize().background(StudyNight).safeDrawingPadding()) {
+    Column(Modifier.fillMaxSize().background(appColor(StudyNight)).safeDrawingPadding()) {
         Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp)) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 13.dp),
@@ -218,7 +219,7 @@ fun StudyResourcesScreen(
                 Spacer(Modifier.height(16.dp))
                 Text(
                     if (bookNumberFilter == null) "الملخصات والاختبارات" else kind.label,
-                    color = Color.White,
+                    color = appColor(Color.White),
                     fontFamily = StudyFont,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 25.sp,
@@ -234,8 +235,8 @@ fun StudyResourcesScreen(
                         val selected = option == kind
                         Row(
                             modifier = Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(16.dp))
-                                .background(if (selected) Color(0xFF123E59) else Color(0xFF101E32))
-                                .border(1.dp, if (selected) StudyCyan.copy(alpha = .8f) else Color(0xFF30445D), RoundedCornerShape(16.dp))
+                                .background(if (selected) appColor(Color(0xFF123E59)) else appColor(Color(0xFF101E32)))
+                                .border(1.dp, if (selected) appColor(StudyCyan).copy(alpha = .8f) else appColor(Color(0xFF30445D)), RoundedCornerShape(16.dp))
                                 .clickable(role = Role.Button, onClick = { onKindChange(option) })
                                 .padding(horizontal = 8.dp),
                             horizontalArrangement = Arrangement.Center,
@@ -244,13 +245,13 @@ fun StudyResourcesScreen(
                             Icon(
                                 Icons.Filled.Description,
                                 contentDescription = null,
-                                tint = if (selected) StudyCyan else Color(0xFF8DA2BB),
+                                tint = if (selected) appColor(StudyCyan) else appColor(Color(0xFF8DA2BB)),
                                 modifier = Modifier.size(18.dp),
                             )
                             Spacer(Modifier.width(6.dp))
                             Text(
                                 option.label,
-                                color = if (selected) StudyCyan else Color(0xFFB9C6D8),
+                                color = if (selected) appColor(StudyCyan) else appColor(Color(0xFFB9C6D8)),
                                 fontFamily = StudyFont,
                                 fontSize = 14.sp,
                             )
@@ -269,17 +270,17 @@ fun StudyResourcesScreen(
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
                         .clickable(role = Role.Button, onClick = onOpenStore),
                     shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF12253B)),
+                    colors = CardDefaults.cardColors(containerColor = appColor(Color(0xFF12253B))),
                 ) {
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 13.dp, vertical = 11.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(Icons.Filled.Description, contentDescription = null, tint = StudyGold, modifier = Modifier.size(21.dp))
+                        Icon(Icons.Filled.Description, contentDescription = null, tint = appColor(StudyGold), modifier = Modifier.size(21.dp))
                         Spacer(Modifier.width(9.dp))
                         Text(
                             "ستظهر الملفات هنا بعد إضافتها.",
-                            color = Color(0xFFE0E9F4),
+                            color = appColor(Color(0xFFE0E9F4)),
                             fontFamily = StudyFont,
                             fontSize = 13.sp,
                         )
@@ -352,8 +353,8 @@ fun StudyResourcesScreen(
     chooseForCategory?.let { category ->
         AlertDialog(
             onDismissRequest = { onChooserCategoryChange(null) },
-            containerColor = Color(0xFF13233A),
-            title = { Text(category.title, color = Color.White, fontFamily = StudyFont, fontWeight = FontWeight.Bold) },
+            containerColor = appColor(Color(0xFF13233A)),
+            title = { Text(category.title, color = appColor(Color.White), fontFamily = StudyFont, fontWeight = FontWeight.Bold) },
             text = {
                 StudyFileGrid(
                     files = category.files,
@@ -367,9 +368,9 @@ fun StudyResourcesScreen(
     if (showAutomaticQuizSubjectPicker) {
         AlertDialog(
             onDismissRequest = { showAutomaticQuizSubjectPicker = false },
-            containerColor = Color(0xFF13233A),
+            containerColor = appColor(Color(0xFF13233A)),
             title = {
-                Text("اختر مادة الاختبار الآلي", color = Color.White, fontFamily = StudyFont, fontWeight = FontWeight.Bold)
+                Text("اختر مادة الاختبار الآلي", color = appColor(Color.White), fontFamily = StudyFont, fontWeight = FontWeight.Bold)
             },
             text = {
                 Column(
@@ -384,7 +385,7 @@ fun StudyResourcesScreen(
                             Text(
                                 book.title,
                                 modifier = Modifier.fillMaxWidth(),
-                                color = Color.White,
+                                color = appColor(Color.White),
                                 fontFamily = StudyFont,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 15.sp,
@@ -395,7 +396,7 @@ fun StudyResourcesScreen(
             },
             confirmButton = {
                 TextButton(onClick = { showAutomaticQuizSubjectPicker = false }) {
-                    Text("إغلاق", color = StudyCyan, fontFamily = StudyFont)
+                    Text("إغلاق", color = appColor(StudyCyan), fontFamily = StudyFont)
                 }
             },
         )
@@ -404,8 +405,8 @@ fun StudyResourcesScreen(
     if (choosingGoldenUnits) {
         AlertDialog(
             onDismissRequest = { onChoosingGoldenUnitsChange(false) },
-            containerColor = Color(0xFF13233A),
-            title = { Text(StudyMaterialCatalog.GOLDEN_ENGLISH_TITLE, color = Color.White, fontFamily = StudyFont, fontWeight = FontWeight.Bold) },
+            containerColor = appColor(Color(0xFF13233A)),
+            title = { Text(StudyMaterialCatalog.GOLDEN_ENGLISH_TITLE, color = appColor(Color.White), fontFamily = StudyFont, fontWeight = FontWeight.Bold) },
             text = {
                 StudyFileGrid(
                     files = goldenUnits,
@@ -432,7 +433,7 @@ private fun AutomaticQuizShortcutCard(
     Column(
         Modifier.fillMaxWidth()
             .clip(shape)
-            .background(StudyCard)
+            .background(appColor(StudyCard))
             .clickable(role = Role.Button, onClick = onClick)
             .padding(5.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -441,14 +442,14 @@ private fun AutomaticQuizShortcutCard(
         Box(
             Modifier.fillMaxWidth().aspectRatio(0.72f)
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFF123E59)),
+                .background(appColor(Color(0xFF123E59))),
             contentAlignment = Alignment.Center,
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(Icons.Filled.Bolt, contentDescription = null, tint = StudyCyan, modifier = Modifier.size(25.dp))
+                Icon(Icons.Filled.Bolt, contentDescription = null, tint = appColor(StudyCyan), modifier = Modifier.size(25.dp))
                 Text(
                     "الاختبار الآلي",
-                    color = Color.White,
+                    color = appColor(Color.White),
                     fontFamily = StudyFont,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 11.sp,
@@ -459,7 +460,7 @@ private fun AutomaticQuizShortcutCard(
         }
         Text(
             detail,
-            color = StudyCyan,
+            color = appColor(StudyCyan),
             fontFamily = StudyFont,
             fontSize = 8.sp,
             lineHeight = 11.sp,
@@ -511,9 +512,9 @@ private fun StudyFileGrid(
 @Composable
 private fun GuideCover(title: String, number: Int, modifier: Modifier = Modifier) {
     val colors = if (number == StudyMaterialCatalog.MINISTRY_MODELS_GUIDE_NUMBER) {
-        listOf(Color(0xFF0E5E78), Color(0xFF123E59), Color(0xFF147B69))
+        listOf(appColor(Color(0xFF0E5E78)), appColor(Color(0xFF123E59)), appColor(Color(0xFF147B69)))
     } else {
-        listOf(Color(0xFF765521), Color(0xFF8C6430), Color(0xFF5E4A12))
+        listOf(appColor(Color(0xFF765521)), appColor(Color(0xFF8C6430)), appColor(Color(0xFF5E4A12)))
     }
     Box(
         modifier.background(androidx.compose.ui.graphics.Brush.linearGradient(colors))
@@ -524,13 +525,13 @@ private fun GuideCover(title: String, number: Int, modifier: Modifier = Modifier
             Icon(
                 Icons.Filled.Description,
                 contentDescription = null,
-                tint = Color(0xFFFFE9B0),
+                tint = appColor(Color(0xFFFFE9B0)),
                 modifier = Modifier.size(22.dp),
             )
             Spacer(Modifier.height(5.dp))
             Text(
                 title,
-                color = Color.White,
+                color = appColor(Color.White),
                 fontFamily = StudyFont,
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 11.sp,
@@ -541,7 +542,7 @@ private fun GuideCover(title: String, number: Int, modifier: Modifier = Modifier
             )
             Text(
                 "دليل داخل التطبيق",
-                color = Color(0xFFFFC86B),
+                color = appColor(Color(0xFFFFC86B)),
                 fontFamily = StudyFont,
                 fontSize = 10.sp,
                 modifier = Modifier.padding(top = 3.dp),
@@ -574,14 +575,14 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
     Column(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFF101E32))
+            .background(appColor(Color(0xFF101E32)))
             .clickable(role = Role.Button, onClick = onOpen)
             .padding(7.dp),
     ) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(0.72f)
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFF1B2C47)),
+                .background(appColor(Color(0xFF1B2C47))),
             contentAlignment = Alignment.Center,
         ) {
             val bitmap = cover
@@ -604,7 +605,7 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
                 else -> Icon(
                     Icons.Filled.Description,
                     contentDescription = null,
-                    tint = StudyCyan,
+                    tint = appColor(StudyCyan),
                     modifier = Modifier.size(28.dp),
                 )
             }
@@ -615,7 +616,7 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
                 Icon(
                     if (favorite) Icons.Filled.Star else Icons.Filled.StarBorder,
                     contentDescription = if (favorite) "إزالة من المفضلة" else "إضافة إلى المفضلة",
-                    tint = if (favorite) Color(0xFFFFC86B) else Color.White,
+                    tint = if (favorite) appColor(Color(0xFFFFC86B)) else appColor(Color.White),
                     modifier = Modifier.size(19.dp),
                 )
             }
@@ -625,12 +626,12 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
         Column(
             Modifier.fillMaxWidth()
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color.White.copy(alpha = 0.07f))
+                .background(appColor(Color.White).copy(alpha = 0.07f))
                 .padding(horizontal = 7.dp, vertical = 5.dp),
         ) {
             Text(
                 file.title,
-                color = Color.White,
+                color = appColor(Color.White),
                 fontFamily = StudyFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 9.5.sp,
@@ -642,7 +643,7 @@ private fun StudyFileCard(file: StudyMaterialFile, onOpen: () -> Unit) {
             if (sizeText != null) {
                 Text(
                     sizeText,
-                    color = Color(0xFF9DADC0),
+                    color = appColor(Color(0xFF9DADC0)),
                     fontFamily = StudyFont,
                     fontSize = 8.sp,
                     maxLines = 1,
@@ -696,7 +697,7 @@ private fun StudySubjectCard(
     Card(
         modifier = Modifier.fillMaxWidth().clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         shape = RoundedCornerShape(10.dp),
-        colors = CardDefaults.cardColors(containerColor = StudyCard),
+        colors = CardDefaults.cardColors(containerColor = appColor(StudyCard)),
     ) {
         Column(Modifier.fillMaxWidth()) {
             // Slim tall cover exactly like «ملفات الهاتف»: the subject wears
@@ -718,7 +719,7 @@ private fun StudySubjectCard(
                     else -> Icon(
                         Icons.Filled.Description,
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = appColor(Color.White),
                         modifier = Modifier.size(24.dp),
                     )
                 }
@@ -727,7 +728,7 @@ private fun StudySubjectCard(
             Column(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 5.dp)) {
                 Text(
                     title,
-                    color = Color.White,
+                    color = appColor(Color.White),
                     fontFamily = StudyFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 9.5.sp,
@@ -737,7 +738,7 @@ private fun StudySubjectCard(
                 )
                 Text(
                     if (enabled) "${files.size} ملف" else "بانتظار الملف",
-                    color = if (enabled) Color(0xFF91E6C2) else Color(0xFF9DADC0),
+                    color = if (enabled) appColor(Color(0xFF91E6C2)) else appColor(Color(0xFF9DADC0)),
                     fontFamily = StudyFont,
                     fontSize = 8.sp,
                     maxLines = 1,

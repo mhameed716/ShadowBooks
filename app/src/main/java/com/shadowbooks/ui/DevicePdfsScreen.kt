@@ -1,14 +1,17 @@
 package com.shadowbooks.ui
 
 import android.Manifest
+import android.app.Activity
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.runtime.DisposableEffect
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.provider.MediaStore
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -37,12 +40,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material3.Button
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,6 +71,7 @@ import com.shadowbooks.data.DevicePdfEntry
 import com.shadowbooks.data.DevicePdfLibrary
 import com.shadowbooks.data.Favorites
 import com.shadowbooks.store.StoreCovers
+import com.shadowbooks.store.TrashBin
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
@@ -73,10 +79,12 @@ import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 
+import com.shadowbooks.ui.theme.appColor
 private val DevicePdfNight = Color(0xFF071326)
 private val DevicePdfCardColor = Color(0xFF101E32)
 private val DevicePdfCyan = Color(0xFF65D4FA)
@@ -100,6 +108,37 @@ fun DevicePdfsScreen(
     var removeTarget by remember { mutableStateOf<DevicePdfEntry?>(null) }
     var storageGranted by remember(context) { mutableStateOf(hasPhoneFileAccess(context)) }
     var askedPermission by remember { mutableStateOf(false) }
+    // Keep the pending item across rotation while Android displays its approval prompt.
+    var phoneTrashTargetUri by rememberSaveable { mutableStateOf("") }
+    var phoneTrashTargetName by rememberSaveable { mutableStateOf("") }
+    var phoneTrashTargetSize by rememberSaveable { mutableStateOf(0L) }
+    var storageWarning by remember { mutableStateOf<String?>(null) }
+    val trashVersion = TrashBin.version
+    val phoneTrashLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult(),
+    ) { result ->
+        val target = phoneTrashTargetUri.takeIf(String::isNotBlank)?.let {
+            DevicePdfEntry(it, phoneTrashTargetName, phoneTrashTargetSize)
+        }
+        phoneTrashTargetUri = ""
+        phoneTrashTargetName = ""
+        phoneTrashTargetSize = 0L
+        if (target != null && result.resultCode == Activity.RESULT_OK) {
+            entries = entries.filterNot { it.uri == target.uri }
+            DevicePdfLibrary.save(context, entries)
+            runCatching {
+                context.contentResolver.releasePersistableUriPermission(
+                    Uri.parse(target.uri),
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                )
+            }
+            TrashBin.addDeviceFile(context, target.uri, target.displayName, target.size)
+            discovered = discovered.filterNot { it.uri == target.uri }
+            Toast.makeText(context, "نُقل الملف إلى سلة Android ويمكن استعادته من الإعدادات.", Toast.LENGTH_SHORT).show()
+        } else if (target != null) {
+            storageWarning = "لم ينقل Android الملف إلى السلة. لم يُحذف الملف؛ تحقّق من الصلاحيات أو وافق على طلب النظام."
+        }
+    }
 
     // Returning from the all-files-access settings (Android 13+) re-checks
     // the switch the student just flipped, then lists everything at once.
@@ -118,12 +157,36 @@ fun DevicePdfsScreen(
         discovered = withContext(Dispatchers.IO) { DevicePdfLibrary.discover(context) }
     }
 
+    fun movePhonePdfToTrash(entry: DevicePdfEntry) {
+        val uri = Uri.parse(entry.uri)
+        if (Build.VERSION.SDK_INT < 30) {
+            storageWarning = "نقل ملفات الهاتف إلى سلة Android يتطلب Android 11 أو أحدث. لم يُحذف الملف."
+            return
+        }
+        if (uri.authority != "media") {
+            storageWarning = "مزوّد هذا الملف لا يدعم النقل إلى سلة Android. لم يُحذف الملف، ويمكنك إبقاؤه أو فتحه من موقعه."
+            return
+        }
+        runCatching {
+            val request = MediaStore.createTrashRequest(context.contentResolver, listOf(uri), true)
+            phoneTrashTargetUri = entry.uri
+            phoneTrashTargetName = entry.displayName
+            phoneTrashTargetSize = entry.size
+            phoneTrashLauncher.launch(IntentSenderRequest.Builder(request.intentSender).build())
+        }.onFailure {
+            phoneTrashTargetUri = ""
+            phoneTrashTargetName = ""
+            phoneTrashTargetSize = 0L
+            storageWarning = "منع Android أو مزوّد الملفات نقل هذا الملف إلى السلة. لم يُحذف الملف؛ تحقّق من الإذن أو اختر ملفًا يدعم السلة."
+        }
+    }
+
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted ->
         storageGranted = granted
     }
-    LaunchedEffect(storageGranted) {
+    LaunchedEffect(storageGranted, trashVersion) {
         Favorites.load(context)
         if (storageGranted) refreshDiscovered()
     }
@@ -136,7 +199,7 @@ fun DevicePdfsScreen(
         }
     }
 
-    Column(Modifier.fillMaxSize().background(DevicePdfNight).safeDrawingPadding()) {
+    Column(Modifier.fillMaxSize().background(appColor(DevicePdfNight)).safeDrawingPadding()) {
         Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp)) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 13.dp),
@@ -154,7 +217,7 @@ fun DevicePdfsScreen(
                 Spacer(Modifier.height(16.dp))
                 Text(
                     stringResource(R.string.device_pdf_title),
-                    color = Color.White,
+                    color = appColor(Color.White),
                     fontFamily = DevicePdfFont,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 25.sp,
@@ -169,8 +232,8 @@ fun DevicePdfsScreen(
                     modifier = Modifier.fillMaxWidth().height(46.dp).padding(bottom = 8.dp),
                     shape = RoundedCornerShape(15.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF123E59),
-                        contentColor = DevicePdfCyan,
+                        containerColor = appColor(Color(0xFF123E59)),
+                        contentColor = appColor(DevicePdfCyan),
                     ),
                     contentPadding = PaddingValues(horizontal = 14.dp),
                 ) {
@@ -190,17 +253,17 @@ fun DevicePdfsScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF12253B)),
+                    colors = CardDefaults.cardColors(containerColor = appColor(Color(0xFF12253B))),
                 ) {
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 13.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(Icons.Filled.Description, contentDescription = null, tint = DevicePdfCyan, modifier = Modifier.size(22.dp))
+                        Icon(Icons.Filled.Description, contentDescription = null, tint = appColor(DevicePdfCyan), modifier = Modifier.size(22.dp))
                         Spacer(Modifier.width(9.dp))
                         Text(
                             stringResource(R.string.device_pdf_empty),
-                            color = Color(0xFFE0E9F4),
+                            color = appColor(Color(0xFFE0E9F4)),
                             fontFamily = DevicePdfFont,
                             fontSize = 13.sp,
                         )
@@ -210,7 +273,7 @@ fun DevicePdfsScreen(
                 Text(
                     stringResource(R.string.device_pdf_count, allEntries.size),
                     modifier = Modifier.padding(bottom = 8.dp),
-                    color = DevicePdfCyan,
+                    color = appColor(DevicePdfCyan),
                     fontFamily = DevicePdfFont,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
@@ -248,26 +311,24 @@ fun DevicePdfsScreen(
     removeTarget?.let { entry ->
         ConfirmTwiceDialog(
             what = entry.displayName,
-            note = "سيُزال من قائمة ملفات الهاتف فقط؛ الملف نفسه يبقى في هاتفك.",
-            confirmLabel = "نعم، أزِل",
+            note = "سيطلب Android تأكيد النقل إلى سلة الهاتف. ستبقى نسخة الملف في موقعها الأصلي داخل سلة النظام حتى تستعيدها.",
+            confirmLabel = "نقل إلى السلة",
             onDismiss = { removeTarget = null },
             onConfirmed = {
                 removeTarget = null
-                if (entries.any { it.uri == entry.uri }) {
-                    val updated = entries.filterNot { it.uri == entry.uri }
-                    DevicePdfLibrary.save(context, updated)
-                    entries = updated
-                    runCatching {
-                        context.contentResolver.releasePersistableUriPermission(
-                            Uri.parse(entry.uri),
-                            Intent.FLAG_GRANT_READ_URI_PERMISSION,
-                        )
-                    }
-                } else {
-                    // A discovered file is only hidden here; it stays on the phone.
-                    val updatedHidden = hiddenUris + entry.uri
-                    DevicePdfLibrary.saveHidden(context, updatedHidden)
-                    hiddenUris = updatedHidden
+                movePhonePdfToTrash(entry)
+            },
+        )
+    }
+
+    storageWarning?.let { message ->
+        AlertDialog(
+            onDismissRequest = { storageWarning = null },
+            title = { Text("تعذّر نقل الملف إلى السلة", color = appColor(Color.White), fontFamily = DevicePdfFont, fontWeight = FontWeight.Bold) },
+            text = { Text(message, color = appColor(Color(0xFFE0E9F4)), fontFamily = DevicePdfFont) },
+            confirmButton = {
+                TextButton(onClick = { storageWarning = null }) {
+                    Text("حسنًا", color = appColor(DevicePdfCyan), fontFamily = DevicePdfFont)
                 }
             },
         )
@@ -290,12 +351,12 @@ private fun DevicePdfCard(entry: DevicePdfEntry, onOpen: () -> Unit, onRemove: (
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onOpen),
         shape = RoundedCornerShape(10.dp),
-        colors = CardDefaults.cardColors(containerColor = DevicePdfCardColor),
+        colors = CardDefaults.cardColors(containerColor = appColor(DevicePdfCardColor)),
     ) {
         Column(Modifier.fillMaxWidth()) {
             // The book's own first page as the cover, tall like a real book.
             Box(
-                Modifier.fillMaxWidth().aspectRatio(0.72f).background(Color(0xFF1B2C47)),
+                Modifier.fillMaxWidth().aspectRatio(0.72f).background(appColor(Color(0xFF1B2C47))),
                 contentAlignment = Alignment.Center,
             ) {
                 val bitmap = cover
@@ -310,7 +371,7 @@ private fun DevicePdfCard(entry: DevicePdfEntry, onOpen: () -> Unit, onRemove: (
                     Icon(
                         Icons.Filled.MenuBook,
                         contentDescription = null,
-                        tint = DevicePdfCyan,
+                        tint = appColor(DevicePdfCyan),
                         modifier = Modifier.size(24.dp),
                     )
                 }
@@ -321,7 +382,7 @@ private fun DevicePdfCard(entry: DevicePdfEntry, onOpen: () -> Unit, onRemove: (
                     Icon(
                         if (favorite) Icons.Filled.Star else Icons.Filled.StarBorder,
                         contentDescription = if (favorite) "إزالة من المفضلة" else "إضافة إلى المفضلة",
-                        tint = if (favorite) Color(0xFFFFC86B) else Color.White,
+                        tint = if (favorite) appColor(Color(0xFFFFC86B)) else appColor(Color.White),
                         modifier = Modifier.size(16.dp),
                     )
                 }
@@ -332,14 +393,14 @@ private fun DevicePdfCard(entry: DevicePdfEntry, onOpen: () -> Unit, onRemove: (
                     Icon(
                         Icons.Filled.DeleteOutline,
                         contentDescription = stringResource(R.string.device_pdf_remove, entry.displayName),
-                        tint = Color(0xFFE7A0A0),
+                        tint = appColor(Color(0xFFE7A0A0)),
                         modifier = Modifier.size(16.dp),
                     )
                 }
             }
             Text(
                 entry.displayName.removeSuffix(".pdf"),
-                color = Color.White,
+                color = appColor(Color.White),
                 fontFamily = DevicePdfFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 9.5.sp,

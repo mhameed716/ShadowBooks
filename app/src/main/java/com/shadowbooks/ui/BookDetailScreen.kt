@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import com.shadowbooks.R
 import com.shadowbooks.data.Book
 
+import com.shadowbooks.ui.theme.appColor
 private val BookDetailNight = Color(0xFF071326)
 private val BookDetailCard = Color(0xFF10283B)
 private val BookDetailCyan = Color(0xFF65D4FA)
@@ -69,7 +70,7 @@ fun BookDetailScreen(
     onStore: () -> Unit,
 ) {
     Column(
-        Modifier.fillMaxSize().background(BookDetailNight).safeDrawingPadding(),
+        Modifier.fillMaxSize().background(appColor(BookDetailNight)).safeDrawingPadding(),
     ) {
         BoxWithConstraints(
             Modifier.weight(1f).fillMaxWidth(),
@@ -92,13 +93,13 @@ fun BookDetailScreen(
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "رجوع",
-                            tint = Color.White,
+                            tint = appColor(Color.White),
                         )
                     }
                     Text(
                         text = book.title,
                         modifier = Modifier.weight(1f),
-                        color = Color.White,
+                        color = appColor(Color.White),
                         fontFamily = BookDetailFont,
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 19.sp,
@@ -132,14 +133,14 @@ fun BookDetailScreen(
                     BookDetailActionCard(
                         title = "الملخصات",
                         icon = Icons.Filled.Description,
-                        accent = BookDetailGold,
+                        accent = appColor(BookDetailGold),
                         modifier = Modifier.weight(1f),
                         onClick = onSummaries,
                     )
                     BookDetailActionCard(
                         title = "الاختبارات",
                         icon = Icons.Filled.AssignmentTurnedIn,
-                        accent = BookDetailCyan,
+                        accent = appColor(BookDetailCyan),
                         modifier = Modifier.weight(1f),
                         onClick = onExams,
                     )
@@ -173,8 +174,8 @@ private fun BookDetailAutomaticTestCard(
     Row(
         modifier = Modifier.fillMaxWidth().height(74.dp)
             .clip(shape)
-            .background(BookDetailCard)
-            .border(1.dp, Color(0xFF344A62), shape)
+            .background(appColor(BookDetailCard))
+            .border(1.dp, appColor(Color(0xFF344A62)), shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -182,26 +183,26 @@ private fun BookDetailAutomaticTestCard(
         Icon(
             imageVector = Icons.Filled.Bolt,
             contentDescription = null,
-            tint = Color(0xFF8FA6BC),
+            tint = appColor(Color(0xFF8FA6BC)),
             modifier = Modifier.height(30.dp).width(30.dp),
         )
         Spacer(Modifier.width(12.dp))
         Text(
             text = "الاختبار الآلي",
             modifier = Modifier.weight(1f),
-            color = Color(0xFFD4DEEA),
+            color = appColor(Color(0xFFD4DEEA)),
             fontFamily = BookDetailFont,
             fontWeight = FontWeight.Bold,
             fontSize = 18.sp,
         )
         Text(
             text = if (enabled) "النماذج" else "قريبًا",
-            color = if (enabled) BookDetailCyan else BookDetailGold,
+            color = if (enabled) appColor(BookDetailCyan) else appColor(BookDetailGold),
             fontFamily = BookDetailFont,
             fontWeight = FontWeight.Bold,
             fontSize = 12.sp,
             modifier = Modifier.clip(RoundedCornerShape(50))
-                .background((if (enabled) BookDetailCyan else BookDetailGold).copy(alpha = 0.12f))
+                .background((if (enabled) appColor(BookDetailCyan) else appColor(BookDetailGold)).copy(alpha = 0.12f))
                 .padding(horizontal = 11.dp, vertical = 5.dp),
         )
     }
@@ -219,7 +220,7 @@ private fun BookDetailActionCard(
     Column(
         modifier = modifier.height(154.dp)
             .clip(shape)
-            .background(BookDetailCard)
+            .background(appColor(BookDetailCard))
             .border(1.2.dp, accent.copy(alpha = 0.78f), shape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 16.dp),
@@ -235,7 +236,7 @@ private fun BookDetailActionCard(
         Spacer(Modifier.height(10.dp))
         Text(
             text = title,
-            color = Color.White,
+            color = appColor(Color.White),
             fontFamily = BookDetailFont,
             fontWeight = FontWeight.ExtraBold,
             fontSize = 20.sp,

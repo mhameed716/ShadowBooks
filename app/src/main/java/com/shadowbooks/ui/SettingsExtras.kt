@@ -71,6 +71,7 @@ import java.io.File
 import java.util.Locale
 import kotlinx.coroutines.launch
 
+import com.shadowbooks.ui.theme.appColor
 private val ExtraCard = Color(0xFF13233A)
 private val ExtraPanel = Color(0xFF101E32)
 private val ExtraCyan = Color(0xFF65D4FA)
@@ -135,7 +136,7 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
         Column(
             Modifier.fillMaxWidth(0.92f)
                 .clip(RoundedCornerShape(20.dp))
-                .background(ExtraCard)
+                .background(appColor(ExtraCard))
                 .padding(horizontal = 14.dp, vertical = 12.dp),
         ) {
             Box(
@@ -143,7 +144,7 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
                     .clip(RoundedCornerShape(14.dp))
                     .background(
                         Brush.horizontalGradient(
-                            listOf(Color(0xFF0E5E78), Color(0xFF147B69), Color(0xFF765521)),
+                            listOf(appColor(Color(0xFF0E5E78)), appColor(Color(0xFF147B69)), appColor(Color(0xFF765521))),
                         ),
                     )
                     .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -151,14 +152,14 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
                 Column {
                     Text(
                         "الملفات المحمّلة",
-                        color = Color.White,
+                        color = appColor(Color.White),
                         fontFamily = ExtraFont,
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 17.sp,
                     )
                     Text(
                         if (entries.isEmpty()) "لا ملفات منزّلة بعد" else "${entries.size} ملف على هذا الهاتف",
-                        color = Color(0xFFE8F6FF),
+                        color = appColor(Color(0xFFE8F6FF)),
                         fontFamily = ExtraFont,
                         fontSize = 12.sp,
                     )
@@ -168,7 +169,7 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
             if (entries.isEmpty()) {
                 Text(
                     "لا ملفات منزّلة بعد",
-                    color = ExtraMuted,
+                    color = appColor(ExtraMuted),
                     fontFamily = ExtraFont,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(vertical = 8.dp),
@@ -189,7 +190,7 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = onDismiss) {
-                    Text("إغلاق", color = ExtraCyan, fontFamily = ExtraFont, fontSize = 13.sp)
+                    Text("إغلاق", color = appColor(ExtraCyan), fontFamily = ExtraFont, fontSize = 13.sp)
                 }
             }
         }
@@ -230,7 +231,7 @@ private fun DownloadedFileRow(entry: StoreEntry, onDelete: () -> Unit, onOpen: (
     Row(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(ExtraPanel)
+            .background(appColor(ExtraPanel))
             .clickable {
                 if (entry.isExamModel) {
                     SettingsOpenRequest.pendingAutomaticQuizBookNumber = entry.examSubjectNumber
@@ -259,12 +260,12 @@ private fun DownloadedFileRow(entry: StoreEntry, onDelete: () -> Unit, onOpen: (
         Box(
             Modifier.size(width = 44.dp, height = 56.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFF1B2C47)),
+                .background(appColor(Color(0xFF1B2C47))),
             contentAlignment = Alignment.Center,
         ) {
             val bitmap = cover
             if (entry.isExamModel) {
-                Icon(Icons.Filled.Bolt, contentDescription = null, tint = ExtraGold, modifier = Modifier.size(24.dp))
+                Icon(Icons.Filled.Bolt, contentDescription = null, tint = appColor(ExtraGold), modifier = Modifier.size(24.dp))
             } else if (bitmap != null) {
                 Image(
                     bitmap.asImageBitmap(),
@@ -273,14 +274,14 @@ private fun DownloadedFileRow(entry: StoreEntry, onDelete: () -> Unit, onOpen: (
                     contentScale = ContentScale.Fit,
                 )
             } else {
-                Icon(Icons.Filled.MenuBook, contentDescription = null, tint = ExtraMuted, modifier = Modifier.size(20.dp))
+                Icon(Icons.Filled.MenuBook, contentDescription = null, tint = appColor(ExtraMuted), modifier = Modifier.size(20.dp))
             }
         }
         Spacer(Modifier.width(9.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 title,
-                color = Color.White,
+                color = appColor(Color.White),
                 fontFamily = ExtraFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 13.sp,
@@ -289,20 +290,20 @@ private fun DownloadedFileRow(entry: StoreEntry, onDelete: () -> Unit, onOpen: (
             )
             Text(
                 "$sectionLabel · ${formatExtraSize(entry.size)}",
-                color = if (sectionLabel == "المكتبة") ExtraCyan else ExtraMint,
+                color = if (sectionLabel == "المكتبة") appColor(ExtraCyan) else appColor(ExtraMint),
                 fontFamily = ExtraFont,
                 fontSize = 11.sp,
             )
         }
         Text(
             "فتح",
-            color = ExtraGold,
+            color = appColor(ExtraGold),
             fontFamily = ExtraFont,
             fontWeight = FontWeight.Bold,
             fontSize = 13.sp,
         )
         IconButton(onClick = onDelete) {
-            Icon(Icons.Filled.DeleteOutline, contentDescription = "حذف", tint = Color(0xFFFF9D9D), modifier = Modifier.size(19.dp))
+            Icon(Icons.Filled.DeleteOutline, contentDescription = "حذف", tint = appColor(Color(0xFFFF9D9D)), modifier = Modifier.size(19.dp))
         }
     }
 }
@@ -396,19 +397,19 @@ fun FileTransferSheet(onDismiss: () -> Unit) {
         Column(
             Modifier.fillMaxWidth(0.92f)
                 .clip(RoundedCornerShape(20.dp))
-                .background(ExtraCard)
+                .background(appColor(ExtraCard))
                 .padding(horizontal = 14.dp, vertical = 12.dp),
         ) {
             Text(
                 "إرسال واستيراد الملفات",
-                color = Color.White,
+                color = appColor(Color.White),
                 fontFamily = ExtraFont,
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 17.sp,
             )
             Text(
                 "أرسل ملفاتك أو استورد ملفات زميل — بلا إنترنت",
-                color = ExtraMuted,
+                color = appColor(ExtraMuted),
                 fontFamily = ExtraFont,
                 fontSize = 12.sp,
             )
@@ -416,17 +417,17 @@ fun FileTransferSheet(onDismiss: () -> Unit) {
             TransferAction(
                 title = "إرسال",
                 detail = "تجهيز ملفاتي المنزّلة في حزمة واحدة وإرسالها",
-                color = ExtraCyan,
+                color = appColor(ExtraCyan),
             ) { startExport() }
             Spacer(Modifier.height(8.dp))
             TransferAction(
                 title = "استيراد",
                 detail = "اختيار حزمة ملفات وصلتك وإضافتها إلى مكتبتي",
-                color = ExtraMint,
+                color = appColor(ExtraMint),
             ) { importPicker.launch(arrayOf("*/*")) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = onDismiss) {
-                    Text("إغلاق", color = ExtraCyan, fontFamily = ExtraFont, fontSize = 13.sp)
+                    Text("إغلاق", color = appColor(ExtraCyan), fontFamily = ExtraFont, fontSize = 13.sp)
                 }
             }
         }
@@ -435,20 +436,20 @@ fun FileTransferSheet(onDismiss: () -> Unit) {
     if (busy) {
         AlertDialog(
             onDismissRequest = {},
-            containerColor = ExtraCard,
+            containerColor = appColor(ExtraCard),
             title = {
-                Text("جارٍ العمل على الحزمة...", color = Color.White, fontFamily = ExtraFont, fontWeight = FontWeight.Bold)
+                Text("جارٍ العمل على الحزمة...", color = appColor(Color.White), fontFamily = ExtraFont, fontWeight = FontWeight.Bold)
             },
             text = {
                 Column {
                     LinearProgressIndicator(
                         progress = { progress },
-                        color = ExtraCyan,
+                        color = appColor(ExtraCyan),
                         modifier = Modifier.fillMaxWidth(),
                     )
                     Text(
                         "${(progress * 100).toInt()}٪",
-                        color = ExtraMuted,
+                        color = appColor(ExtraMuted),
                         fontFamily = ExtraFont,
                         fontSize = 13.sp,
                         modifier = Modifier.padding(top = 8.dp),
@@ -462,11 +463,11 @@ fun FileTransferSheet(onDismiss: () -> Unit) {
     result?.let { message ->
         AlertDialog(
             onDismissRequest = { result = null; exportedPack = null },
-            containerColor = ExtraCard,
+            containerColor = appColor(ExtraCard),
             title = {
-                Text("مكتبة ShadowBooks", color = Color.White, fontFamily = ExtraFont, fontWeight = FontWeight.Bold)
+                Text("مكتبة ShadowBooks", color = appColor(Color.White), fontFamily = ExtraFont, fontWeight = FontWeight.Bold)
             },
-            text = { Text(message, color = ExtraMuted, fontFamily = ExtraFont, fontSize = 14.sp) },
+            text = { Text(message, color = appColor(ExtraMuted), fontFamily = ExtraFont, fontSize = 14.sp) },
             confirmButton = {
                 if (exportedPack != null) {
                     TextButton(onClick = {
@@ -475,11 +476,11 @@ fun FileTransferSheet(onDismiss: () -> Unit) {
                         exportedPack = null
                         if (file != null) sharePack(file)
                     }) {
-                        Text("إرسال الآن", color = ExtraCyan, fontFamily = ExtraFont)
+                        Text("إرسال الآن", color = appColor(ExtraCyan), fontFamily = ExtraFont)
                     }
                 }
                 TextButton(onClick = { result = null; exportedPack = null }) {
-                    Text("حسنًا", color = ExtraCyan, fontFamily = ExtraFont)
+                    Text("حسنًا", color = appColor(ExtraCyan), fontFamily = ExtraFont)
                 }
             },
         )
@@ -491,12 +492,12 @@ private fun TransferAction(title: String, detail: String, color: Color, onClick:
     Column(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(ExtraPanel)
+            .background(appColor(ExtraPanel))
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 14.dp),
     ) {
         Text(title, color = color, fontFamily = ExtraFont, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
-        Text(detail, color = ExtraMuted, fontFamily = ExtraFont, fontSize = 12.sp)
+        Text(detail, color = appColor(ExtraMuted), fontFamily = ExtraFont, fontSize = 12.sp)
     }
 }
 

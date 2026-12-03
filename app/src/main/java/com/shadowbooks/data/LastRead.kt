@@ -83,4 +83,22 @@ object LastReadStore {
         val current = lastRead ?: load(context) ?: return
         if (current.page != page) save(context, current.copy(page = page))
     }
+
+    /** Clears the resume shortcut only after the user confirms a full app exit. */
+    fun clear(context: Context) {
+        loaded = true
+        lastRead = null
+        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .remove(KEY)
+            .commit()
+    }
+
+    /** Wait for asynchronous page/metadata writes when Android backgrounds the task. */
+    fun flush(context: Context) {
+        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .putLong("flush_marker", System.currentTimeMillis())
+            .commit()
+    }
 }
