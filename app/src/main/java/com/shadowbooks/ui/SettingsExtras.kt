@@ -64,6 +64,7 @@ import com.shadowbooks.data.StudyMaterialKind
 import com.shadowbooks.store.LibraryPack
 import com.shadowbooks.store.StoreContent
 import com.shadowbooks.store.StoreCovers
+import com.shadowbooks.store.StoreDownloadState
 import com.shadowbooks.store.StoreEntry
 import com.shadowbooks.store.StoreDownloader
 import com.shadowbooks.store.TrashBin
@@ -126,8 +127,21 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
     val context = LocalContext.current
     val installedVersion = StoreContent.installedVersion
     val trashVersion = TrashBin.version
-    var entries by remember(installedVersion, trashVersion) {
-        mutableStateOf(StoreContent.downloadedEntries(context))
+    val entries = remember(installedVersion, trashVersion) {
+        StoreContent.downloadedEntries(context)
+    }
+    var catalogEntries by remember { mutableStateOf(StoreContent.cachedCatalog(context)) }
+    LaunchedEffect(Unit) {
+        StoreContent.refreshCatalog(context).onSuccess { fresh ->
+            if (fresh.isNotEmpty()) catalogEntries = fresh
+        }
+    }
+    val catalogByDest = remember(catalogEntries) { catalogEntries.associateBy(StoreEntry::dest) }
+    val updateCount = remember(entries, catalogByDest, installedVersion) {
+        entries.count { entry ->
+            val cat = catalogByDest[entry.dest]
+            cat != null && StoreContent.hasUpdate(context, cat)
+        }
     }
     var deleteTarget by remember { mutableStateOf<StoreEntry?>(null) }
 
@@ -157,7 +171,11 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
                         fontSize = 17.sp,
                     )
                     Text(
-                        if (entries.isEmpty()) "لا ملفات منزّلة بعد" else "${entries.size} ملف على هذا الهاتف",
+                        when {
+                            entries.isEmpty() -> "لا ملفات منزّلة بعد"
+                            updateCount > 0 -> "${entries.size} ملف على هذا الهاتف · تحديث متاح لـ $updateCount"
+                            else -> "${entries.size} ملف على هذا الهاتف"
+                        },
                         color = Color(0xFFE8F6FF),
                         fontFamily = ExtraFont,
                         fontSize = 12.sp,
@@ -179,8 +197,16 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     entries.forEach { entry ->
+                        val catalogEntry = catalogByDest[entry.dest]
                         DownloadedFileRow(
                             entry = entry,
+                            catalogEntry = catalogEntry,
+                            hasUpdate = catalogEntry != null && StoreContent.hasUpdate(context, catalogEntry),
+                            onUpdate = {
+                                if (catalogEntry != null) {
+                                    StoreDownloader.enqueue(context, catalogEntry)
+                                }
+                            },
                             onDelete = { deleteTarget = entry },
                             onOpen = onOpenFile,
                         )
@@ -204,15 +230,25 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
                 deleteTarget = null
                 StoreDownloader.cancel(entry.dest)
                 TrashBin.moveToTrash(context, entry)
-                entries = StoreContent.downloadedEntries(context)
             },
         )
     }
 }
 
 @Composable
-private fun DownloadedFileRow(entry: StoreEntry, onDelete: () -> Unit, onOpen: () -> Unit) {
+private fun DownloadedFileRow(
+    entry: StoreEntry,
+    catalogEntry: StoreEntry?,
+    hasUpdate: Boolean,
+    onUpdate: () -> Unit,
+    onDelete: () -> Unit,
+    onOpen: () -> Unit,
+) {
     val context = LocalContext.current
+    val downloadState = StoreDownloader.states[entry.dest]
+    val running = downloadState as? StoreDownloadState.Running
+    val paused = downloadState as? StoreDownloadState.Paused
+    val failed = downloadState as? StoreDownloadState.Failed
     var cover by remember(entry.dest) { mutableStateOf(StoreCovers.peek(entry.dest)) }
     LaunchedEffect(entry.dest) {
         if (!entry.isExamModel && cover == null) {
@@ -227,7 +263,7 @@ private fun DownloadedFileRow(entry: StoreEntry, onDelete: () -> Unit, onOpen: (
         entry.dest.startsWith("books/study/exams/") -> "اختبارات"
         else -> "المكتبة"
     }
-    Row(
+    Column(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
             .background(ExtraPanel)
@@ -254,55 +290,117 @@ private fun DownloadedFileRow(entry: StoreEntry, onDelete: () -> Unit, onOpen: (
                 }
             }
             .padding(horizontal = 9.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Box(
-            Modifier.size(width = 44.dp, height = 56.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFF1B2C47)),
-            contentAlignment = Alignment.Center,
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            val bitmap = cover
-            if (entry.isExamModel) {
-                Icon(Icons.Filled.Bolt, contentDescription = null, tint = ExtraGold, modifier = Modifier.size(24.dp))
-            } else if (bitmap != null) {
-                Image(
-                    bitmap.asImageBitmap(),
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxWidth().height(56.dp),
-                    contentScale = ContentScale.Fit,
+            Box(
+                Modifier.size(width = 44.dp, height = 56.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(Color(0xFF1B2C47)),
+                contentAlignment = Alignment.Center,
+            ) {
+                val bitmap = cover
+                if (entry.isExamModel) {
+                    Icon(Icons.Filled.Bolt, contentDescription = null, tint = ExtraGold, modifier = Modifier.size(24.dp))
+                } else if (bitmap != null) {
+                    Image(
+                        bitmap.asImageBitmap(),
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxWidth().height(56.dp),
+                        contentScale = ContentScale.Fit,
+                    )
+                } else {
+                    Icon(Icons.Filled.MenuBook, contentDescription = null, tint = ExtraMuted, modifier = Modifier.size(20.dp))
+                }
+            }
+            Spacer(Modifier.width(9.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    title,
+                    color = Color.White,
+                    fontFamily = ExtraFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 13.sp,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
+                Text(
+                    "$sectionLabel · ${formatExtraSize(entry.size)}",
+                    color = if (sectionLabel == "المكتبة") ExtraCyan else ExtraMint,
+                    fontFamily = ExtraFont,
+                    fontSize = 11.sp,
+                )
+                if (hasUpdate && catalogEntry != null && running == null && failed == null) {
+                    Text(
+                        "يتوفر تحديث (${formatExtraSize(catalogEntry.size)}) · تُحفظ النسخة القديمة بالسلة",
+                        color = ExtraGold,
+                        fontFamily = ExtraFont,
+                        fontSize = 10.sp,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            if (hasUpdate || running != null || paused != null) {
+                TextButton(
+                    onClick = {
+                        if (running != null) StoreDownloader.pause(entry.dest) else onUpdate()
+                    },
+                ) {
+                    Text(
+                        when {
+                            running != null -> "إيقاف"
+                            paused != null -> "استئناف"
+                            failed != null -> "إعادة"
+                            else -> "تحديث"
+                        },
+                        color = if (running != null) ExtraCyan else Color(0xFFFFB74D),
+                        fontFamily = ExtraFont,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 12.sp,
+                    )
+                }
             } else {
-                Icon(Icons.Filled.MenuBook, contentDescription = null, tint = ExtraMuted, modifier = Modifier.size(20.dp))
+                Text(
+                    "فتح",
+                    color = ExtraGold,
+                    fontFamily = ExtraFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 13.sp,
+                )
+            }
+            IconButton(onClick = onDelete) {
+                Icon(Icons.Filled.DeleteOutline, contentDescription = "حذف", tint = Color(0xFFFF9D9D), modifier = Modifier.size(19.dp))
             }
         }
-        Spacer(Modifier.width(9.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                title,
-                color = Color.White,
-                fontFamily = ExtraFont,
-                fontWeight = FontWeight.Bold,
-                fontSize = 13.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+        if (running != null || paused != null) {
+            val done = running?.done ?: paused?.done ?: 0L
+            val total = running?.total ?: paused?.total ?: catalogEntry?.size ?: 0L
+            LinearProgressIndicator(
+                progress = { if (total > 0L) (done.toFloat() / total).coerceIn(0f, 1f) else 0f },
+                modifier = Modifier.fillMaxWidth(),
+                color = ExtraCyan,
             )
             Text(
-                "$sectionLabel · ${formatExtraSize(entry.size)}",
-                color = if (sectionLabel == "المكتبة") ExtraCyan else ExtraMint,
+                if (running != null) {
+                    "جارٍ التحديث... ${formatExtraSize(done)} من ${formatExtraSize(total)}"
+                } else {
+                    "متوقف مؤقتًا · ${formatExtraSize(done)} من ${formatExtraSize(total)}"
+                },
+                color = ExtraMuted,
                 fontFamily = ExtraFont,
-                fontSize = 11.sp,
+                fontSize = 10.sp,
             )
-        }
-        Text(
-            "فتح",
-            color = ExtraGold,
-            fontFamily = ExtraFont,
-            fontWeight = FontWeight.Bold,
-            fontSize = 13.sp,
-        )
-        IconButton(onClick = onDelete) {
-            Icon(Icons.Filled.DeleteOutline, contentDescription = "حذف", tint = Color(0xFFFF9D9D), modifier = Modifier.size(19.dp))
+        } else if (failed != null) {
+            Text(
+                failed.message,
+                color = Color(0xFFFF9D9D),
+                fontFamily = ExtraFont,
+                fontSize = 10.sp,
+            )
         }
     }
 }

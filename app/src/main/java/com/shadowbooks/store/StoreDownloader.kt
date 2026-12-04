@@ -104,7 +104,7 @@ object StoreDownloader {
         executor.execute {
             try {
                 for (entry in StoreContent.cachedCatalog(appContext)) {
-                    if (StoreContent.isInstalled(appContext, entry)) continue
+                    if (StoreContent.isInstalled(appContext, entry) && !StoreContent.hasUpdate(appContext, entry)) continue
                     if (partialBytes(appContext, entry) > 0L) enqueue(appContext, entry)
                 }
             } catch (e: Exception) {
@@ -248,8 +248,36 @@ object StoreDownloader {
                 }
             }
             target.parentFile?.mkdirs()
-            if (target.exists()) target.delete()
-            if (!part.renameTo(target)) {
+            val archivedOld = if (target.isFile) {
+                val oldRev = StoreContent.installedRev(context, dest)
+                val oldSha = StoreContent.installedSha256(context, dest)
+                    .ifBlank { runCatching { StoreContent.sha256Hex(target) }.getOrDefault("") }
+                val archived = TrashBin.archiveReplaced(
+                    context = context,
+                    liveFile = target,
+                    dest = dest,
+                    previousRev = oldRev,
+                    previousSha256 = oldSha,
+                    reason = TrashReason.REPLACED_BY_UPDATE,
+                )
+                if (archived == null && target.exists()) target.delete()
+                archived
+            } else {
+                null
+            }
+            val installedNew = part.renameTo(target) || run {
+                try {
+                    part.copyTo(target, overwrite = true)
+                    part.delete()
+                    true
+                } catch (_: Exception) {
+                    false
+                }
+            }
+            if (!installedNew) {
+                if (archivedOld != null) {
+                    TrashBin.rollbackArchive(context, archivedOld, target)
+                }
                 throw IOException("تعذر حفظ الملف في مكانه.")
             }
             progressFile(context, entry).delete()

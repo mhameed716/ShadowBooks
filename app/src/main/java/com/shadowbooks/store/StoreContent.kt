@@ -8,6 +8,8 @@ import androidx.compose.runtime.setValue
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.MessageDigest
+import java.util.Locale
 import com.shadowbooks.data.Book
 import com.shadowbooks.data.BookVolume
 import com.shadowbooks.data.ExamModelRepository
@@ -85,12 +87,19 @@ object StoreContent {
     var installedVersion by mutableIntStateOf(0)
         private set
 
+    private data class InstalledRecord(val rev: Int, val sha256: String = "")
+
     private const val REGISTRY_NAME = "installed.json"
-    private var registryCache: MutableMap<String, Int>? = null
+    private var registryCache: MutableMap<String, InstalledRecord>? = null
 
     fun contentRoot(context: Context): File = File(context.filesDir, "content")
 
     fun localFile(context: Context, dest: String): File = File(contentRoot(context), dest)
+
+    fun hasLocalFile(context: Context, dest: String): Boolean = localFile(context, dest).isFile
+
+    fun hasLocalOrBundled(context: Context, entry: StoreEntry): Boolean =
+        localFile(context, entry.dest).isFile || isBundled(context, entry.dest)
 
     fun isInstalled(context: Context, entry: StoreEntry): Boolean {
         val file = localFile(context, entry.dest)
@@ -120,11 +129,68 @@ object StoreContent {
         return dest.substringAfterLast('/') in names
     }
 
+    @Synchronized
     fun installedRev(context: Context, dest: String): Int =
-        registry(context)[dest] ?: 0
+        registry(context)[dest]?.rev ?: 0
 
-    fun hasUpdate(context: Context, entry: StoreEntry): Boolean =
-        isInstalled(context, entry) && installedRev(context, entry.dest) < entry.rev
+    @Synchronized
+    fun installedSha256(context: Context, dest: String): String =
+        registry(context)[dest]?.sha256.orEmpty()
+
+    /** Pure update check so revision, size, and content digest mismatches are testable offline. */
+    internal fun needsUpdate(
+        localExists: Boolean,
+        localSize: Long,
+        installedRev: Int,
+        installedSha256: String,
+        catalogSize: Long,
+        catalogRev: Int,
+        catalogSha256: String,
+    ): Boolean {
+        if (!localExists) return false
+        if (catalogRev > 0 && installedRev < catalogRev) return true
+        if (catalogSize > 0L && localSize != catalogSize) return true
+        if (catalogSha256.isNotBlank() &&
+            installedSha256.isNotBlank() &&
+            !installedSha256.equals(catalogSha256, ignoreCase = true)
+        ) {
+            return true
+        }
+        return false
+    }
+
+    /**
+     * True when a locally downloaded copy exists and differs from the catalog entry
+     * by revision, byte size, or recorded SHA-256 digest.
+     */
+    fun hasUpdate(context: Context, entry: StoreEntry): Boolean {
+        val file = localFile(context, entry.dest)
+        val exists = file.isFile
+        return needsUpdate(
+            localExists = exists,
+            localSize = if (exists) file.length() else 0L,
+            installedRev = installedRev(context, entry.dest),
+            installedSha256 = installedSha256(context, entry.dest),
+            catalogSize = entry.size,
+            catalogRev = entry.rev,
+            catalogSha256 = entry.sha256,
+        )
+    }
+
+    internal fun sha256Hex(file: File): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buffer = ByteArray(64 * 1024)
+            while (true) {
+                val read = input.read(buffer)
+                if (read <= 0) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        val out = StringBuilder(64)
+        for (b in digest.digest()) out.append("%02x".format(Locale.US, b.toInt() and 0xff))
+        return out.toString()
+    }
 
     /** Names directly inside a downloaded content directory (mirrors AssetManager.list). */
     fun localFileNames(context: Context, destDir: String): List<String> =
@@ -168,7 +234,7 @@ object StoreContent {
                 StoreEntry(
                     dest = dest,
                     size = localFile(context, dest).length(),
-                    sha256 = "",
+                    sha256 = installedSha256(context, dest),
                     rev = installedRev(context, dest),
                     asset = catalogEntry?.asset.orEmpty(),
                     added = catalogEntry?.added.orEmpty(),
@@ -186,9 +252,13 @@ object StoreContent {
             .toList()
     }
 
+    @Synchronized
     internal fun markInstalled(context: Context, entry: StoreEntry) {
         val registry = registry(context)
-        registry[entry.dest] = entry.rev
+        registry[entry.dest] = InstalledRecord(
+            rev = entry.rev.coerceAtLeast(0),
+            sha256 = entry.sha256.trim().lowercase(Locale.US),
+        )
         saveRegistry(context, registry)
         installedVersion++
     }
@@ -201,6 +271,7 @@ object StoreContent {
     }
 
     /** Unregisters a file (moved to the trash, say) without touching its bytes. */
+    @Synchronized
     fun detach(context: Context, entry: StoreEntry) {
         val registry = registry(context)
         if (registry.remove(entry.dest) != null) saveRegistry(context, registry)
@@ -342,17 +413,25 @@ object StoreContent {
     // ------------------------------------------------------------ registry
 
     @Synchronized
-    private fun registry(context: Context): MutableMap<String, Int> {
+    private fun registry(context: Context): MutableMap<String, InstalledRecord> {
         registryCache?.let { return it }
         val file = registryFile(context)
-        val map = mutableMapOf<String, Int>()
+        val map = mutableMapOf<String, InstalledRecord>()
         if (file.isFile) {
             try {
                 val json = JSONObject(file.readText(Charsets.UTF_8))
                 val keys = json.keys()
                 while (keys.hasNext()) {
                     val key = keys.next()
-                    map[key] = json.optInt(key, 0)
+                    val obj = json.optJSONObject(key)
+                    map[key] = if (obj != null) {
+                        InstalledRecord(
+                            rev = obj.optInt("rev", 0).coerceAtLeast(0),
+                            sha256 = obj.optString("sha256").trim().lowercase(Locale.US),
+                        )
+                    } else {
+                        InstalledRecord(rev = json.optInt(key, 0).coerceAtLeast(0))
+                    }
                 }
             } catch (e: Exception) {
                 // A corrupt registry only loses revision numbers; files remain.
@@ -363,10 +442,17 @@ object StoreContent {
     }
 
     @Synchronized
-    private fun saveRegistry(context: Context, registry: Map<String, Int>) {
+    private fun saveRegistry(context: Context, registry: Map<String, InstalledRecord>) {
         try {
             val json = JSONObject()
-            registry.forEach { (dest, rev) -> json.put(dest, rev) }
+            registry.forEach { (dest, record) ->
+                json.put(
+                    dest,
+                    JSONObject()
+                        .put("rev", record.rev)
+                        .put("sha256", record.sha256),
+                )
+            }
             val file = registryFile(context)
             file.parentFile?.mkdirs()
             file.writeText(json.toString(), Charsets.UTF_8)

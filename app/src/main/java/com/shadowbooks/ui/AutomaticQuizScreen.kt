@@ -195,7 +195,7 @@ fun AutomaticQuizScreen(
             .distinctBy(StoreEntry::dest)
             .filter { entry ->
                 entry.isExamModel && entry.examSubjectNumber == book.number &&
-                    (!StoreContent.isInstalled(context, entry) || StoreContent.hasUpdate(context, entry))
+                    (!StoreContent.hasLocalFile(context, entry.dest) || StoreContent.hasUpdate(context, entry))
             }
             .sortedWith(
                 compareByDescending<StoreEntry> { quizYearFromSource(it.dest)?.toIntOrNull() ?: Int.MIN_VALUE }
@@ -1014,7 +1014,6 @@ private fun QuizPackDownloadCard(entry: StoreEntry) {
         ActivityResultContracts.RequestPermission(),
     ) { }
     val state = StoreDownloader.states[entry.dest]
-    val installed = StoreContent.isInstalled(context, entry)
     val hasUpdate = StoreContent.hasUpdate(context, entry)
     val running = state as? StoreDownloadState.Running
     val paused = state as? StoreDownloadState.Paused
@@ -1071,7 +1070,7 @@ private fun QuizPackDownloadCard(entry: StoreEntry) {
                         when {
                             running != null -> "إيقاف"
                             paused != null -> "استئناف"
-                            installed && hasUpdate -> "تحديث"
+                            hasUpdate -> "تحديث"
                             state is StoreDownloadState.Failed -> "إعادة المحاولة"
                             else -> "تنزيل"
                         },
@@ -1108,7 +1107,7 @@ private fun QuizPackDownloadCard(entry: StoreEntry) {
                 Text(state.message, color = QuizRed, fontFamily = QuizFont, fontSize = 12.sp, lineHeight = 18.sp)
             } else {
                 Text(
-                    if (installed && hasUpdate) "يتوفر تحديث للنماذج" else "الحجم ${formatQuizSize(entry.size)}",
+                    if (hasUpdate) "يتوفر تحديث للنماذج (تُحفظ النسخة القديمة في السلة)" else "الحجم ${formatQuizSize(entry.size)}",
                     color = QuizMuted,
                     fontFamily = QuizFont,
                     fontSize = 11.sp,
@@ -2867,10 +2866,12 @@ private fun quizEncouragement(scorePercent: Int): String = when {
     else -> "كل محاولة فرصة للتعلّم؛ راجع الإجابات ثم أعد الاختبار متى شئت."
 }
 
-private fun formatQuizTime(seconds: Int): String {
-    val minutes = seconds.coerceAtLeast(0) / 60
-    val remaining = seconds.coerceAtLeast(0) % 60
-    return "%02d:%02d".format(minutes, remaining)
+/** Formats quiz durations and countdowns as hours:minutes (e.g. `3:00`, `2:59`, `0:45`). */
+internal fun formatQuizTime(seconds: Int): String {
+    val safeSeconds = seconds.coerceAtLeast(0)
+    val hours = safeSeconds / 3600
+    val minutes = (safeSeconds % 3600) / 60
+    return "%d:%02d".format(Locale.US, hours, minutes)
 }
 
 private fun formatQuizSize(bytes: Long): String = when {

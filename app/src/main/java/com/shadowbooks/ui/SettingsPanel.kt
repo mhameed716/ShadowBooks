@@ -45,6 +45,7 @@ import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Switch
@@ -59,6 +60,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
@@ -81,7 +83,11 @@ import com.shadowbooks.reminder.StudySounds
 import com.shadowbooks.store.DeviceTrashItem
 import com.shadowbooks.store.TrashBin
 import com.shadowbooks.store.TrashItem
+import com.shadowbooks.store.TrashReason
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private val SettingsCard = Color(0xFF13233A)
 private val SettingsCyan = Color(0xFF65D4FA)
@@ -501,12 +507,14 @@ private fun SettingsRow(title: String, detail: String, onClick: () -> Unit) {
 @Composable
 private fun TrashDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val version = TrashBin.version
     val items = remember(version) { TrashBin.items(context) }
     val deviceItems = remember(version) { TrashBin.deviceItems(context) }
     var emptyConfirm by remember { mutableStateOf(false) }
     var foreverItem by remember { mutableStateOf<TrashItem?>(null) }
     var deleteDeviceItem by remember { mutableStateOf<DeviceTrashItem?>(null) }
+    var restoringId by remember { mutableStateOf<String?>(null) }
     // Store IDs, not model instances, so pending Android approval survives rotation.
     var restoreDeviceTargetId by rememberSaveable { mutableStateOf("") }
     var deleteDeviceTargetId by rememberSaveable { mutableStateOf("") }
@@ -586,7 +594,7 @@ private fun TrashDialog(onDismiss: () -> Unit) {
         text = {
             Column {
                 Text(
-                    "ملفات التطبيق تبقى هنا 30 يومًا. ملفات الهاتف تُنقل إلى سلة Android وتُستعاد إلى موقعها الأصلي، أو تُحذف نهائيًا، بعد موافقة النظام.",
+                    "ملفات التطبيق والنسخ القديمة المستبدلة بالتحديث تبقى هنا 30 يومًا. عند استعادة نسخة وهناك نسخة حالية، تُنقل الحالية تلقائيًا إلى السلة لتبديلهما بسهولة.",
                     color = SettingsMuted, fontFamily = SettingsFont, fontSize = 12.sp,
                 )
                 Spacer(Modifier.height(10.dp))
@@ -598,21 +606,67 @@ private fun TrashDialog(onDismiss: () -> Unit) {
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         items.forEach { item ->
+                            val reasonText = when (item.reason) {
+                                TrashReason.REPLACED_BY_UPDATE -> "نسخة قديمة (قبل التحديث)"
+                                TrashReason.SWAPPED_ON_RESTORE -> "نسخة سابقة (عند الاستعادة)"
+                                TrashReason.DELETED -> "ملف محذوف"
+                            }
+                            val revText = if (item.rev > 0) " · إصدار ${item.rev}" else ""
+                            val isRestoring = restoringId == item.id
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(
-                                        item.fileName.removeSuffix(".pdf").replace('_', ' '),
+                                        item.fileName
+                                            .removeSuffix(".pdf")
+                                            .removeSuffix(".json")
+                                            .replace('_', ' ')
+                                            .replace('-', ' '),
                                         color = Color.White, fontFamily = SettingsFont, fontSize = 13.sp, maxLines = 2,
                                     )
                                     Text(
-                                        "ملف من المتجر · ${formatSettingsSize(item.size)} · ${trashAge(item.deletedAt)}",
-                                        color = SettingsMuted, fontFamily = SettingsFont, fontSize = 11.sp,
+                                        "$reasonText$revText · ${formatSettingsSize(item.size)} · ${trashAge(item.deletedAt)}",
+                                        color = if (item.reason == TrashReason.DELETED) SettingsMuted else Color(0xFFFFD166),
+                                        fontFamily = SettingsFont,
+                                        fontSize = 11.sp,
                                     )
                                 }
-                                IconButton(onClick = { TrashBin.restore(context, item) }) {
-                                    Icon(Icons.Filled.Restore, contentDescription = "استرجاع", tint = SettingsCyan)
+                                IconButton(
+                                    enabled = restoringId == null,
+                                    onClick = {
+                                        restoringId = item.id
+                                        scope.launch {
+                                            val result = withContext(Dispatchers.IO) {
+                                                TrashBin.restore(context, item)
+                                            }
+                                            restoringId = null
+                                            val message = when {
+                                                !result.success -> "تعذّر استرجاع الملف."
+                                                result.swappedCurrentToTrash && result.hasNewerUpdate ->
+                                                    "تمت الاستعادة ونُقلت النسخة الحالية للسلة · يتوفر تحديث"
+                                                result.swappedCurrentToTrash ->
+                                                    "تمت الاستعادة ونُقلت النسخة السابقة إلى سلة المحذوفات"
+                                                result.hasNewerUpdate ->
+                                                    "تمت الاستعادة · هذه نسخة قديمة ويتوفر لها تحديث"
+                                                else -> "تمت استعادة الملف بنجاح"
+                                            }
+                                            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                                        }
+                                    },
+                                ) {
+                                    if (isRestoring) {
+                                        CircularProgressIndicator(
+                                            modifier = Modifier.size(18.dp),
+                                            strokeWidth = 2.dp,
+                                            color = SettingsCyan,
+                                        )
+                                    } else {
+                                        Icon(Icons.Filled.Restore, contentDescription = "استرجاع", tint = SettingsCyan)
+                                    }
                                 }
-                                IconButton(onClick = { foreverItem = item }) {
+                                IconButton(
+                                    enabled = restoringId == null,
+                                    onClick = { foreverItem = item },
+                                ) {
                                     Icon(Icons.Filled.DeleteOutline, contentDescription = "حذف نهائي", tint = SettingsDanger)
                                 }
                             }
