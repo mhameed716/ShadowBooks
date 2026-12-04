@@ -19,11 +19,11 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 
 /**
- * The downloader quietly compares installed versionCodes with the stable
- * release twice a day. Only when a strictly newer app or downloader build has
+ * The downloader quietly compares the installed ShadowBooks versionCode with
+ * the stable release twice a day. Only when a strictly newer app build has
  * been published there (ordinary builds never touch that channel) does it
- * notify, without offering a downgrade; a self-update still pending after a tap
- * is re-announced so a dismissed permission prompt cannot strand the user.
+ * notify, without offering a downgrade. It never installs anything by itself:
+ * the student taps the notice and then the button in the downloader.
  *
  * The first check happens 30 minutes after the watch is armed (not half a
  * day later), and re-opening the downloader NEVER pushes the alarm back:
@@ -73,7 +73,7 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
         }
     }
 
-    /** Synchronous full check (app update + downloader self-update), using one release snapshot. */
+    /** Synchronous app-update check, using one release snapshot. */
     static void runCheck(Context context) {
         try {
             checkRelease(context, VersionCheck.fetchReleaseManifest());
@@ -84,7 +84,6 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
 
     /** Share the activity's already-fetched release snapshot instead of hitting GitHub twice. */
     static void checkRelease(Context context, VersionCheck.ReleaseManifest release) {
-        checkSelfUpdate(context, release);
         checkAndNotify(context, release);
     }
 
@@ -130,69 +129,6 @@ public final class UpdateCheckReceiver extends BroadcastReceiver {
             prefs.edit().putString(KEY_LAST_NOTIFIED, releaseDigest).apply();
         } catch (Exception ignored) {
             // A missed check is retried at the next scheduled tick.
-        }
-    }
-
-    /**
-     * The downloader watches ITSELF too: when a newer downloader build is
-     * published on the same channel, the student hears about it once and
-     * can update in one tap — so this manual install is the last one.
-     */
-    private static void checkSelfUpdate(Context context, VersionCheck.ReleaseManifest release) {
-        try {
-            int published = release.downloader.versionCode;
-            int own = VersionCheck.ownVersionCode(context);
-            if (published <= 0 || own < 0) return;
-            SharedPreferences prefs = context.getSharedPreferences(
-                    DownloadService.PREFS, Context.MODE_PRIVATE);
-            if (published <= own) {
-                prefs.edit().putBoolean("pendingSelfUpdate", false)
-                        .putInt("pendingSelfUpdateTargetVersion", 0).apply();
-                return;
-            }
-            String publishedIdentity = published + ":" + release.downloader.size + ":"
-                    + release.downloader.sha256;
-            boolean selfUpdatePending = prefs.getBoolean("pendingSelfUpdate", false);
-            boolean sameNotifiedBuild = publishedIdentity.equals(prefs.getString(
-                    "lastNotifiedDownloaderIdentity", ""));
-            long lastNotifiedAt = prefs.getLong("lastNotifiedDownloaderAt", 0);
-            if (sameNotifiedBuild && (!selfUpdatePending
-                    || System.currentTimeMillis() - lastNotifiedAt < CHECK_INTERVAL_MS)) return;
-            if (Build.VERSION.SDK_INT >= 33
-                    && context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                            != PackageManager.PERMISSION_GRANTED) {
-                return;
-            }
-            NotificationManager manager = (NotificationManager)
-                    context.getSystemService(Context.NOTIFICATION_SERVICE);
-            if (manager == null) return;
-            if (Build.VERSION.SDK_INT >= 26) {
-                manager.createNotificationChannel(new NotificationChannel(
-                        CHANNEL_ID,
-                        "تحديثات ShadowBooks",
-                        NotificationManager.IMPORTANCE_DEFAULT));
-            }
-            Intent open = new Intent(context, MainActivity.class)
-                    .putExtra(MainActivity.EXTRA_SELF_UPDATE, true)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            int flags = PendingIntent.FLAG_UPDATE_CURRENT;
-            if (Build.VERSION.SDK_INT >= 23) flags |= PendingIntent.FLAG_IMMUTABLE;
-            PendingIntent pending = PendingIntent.getActivity(context, 44, open, flags);
-            Notification.Builder builder = Build.VERSION.SDK_INT >= 26
-                    ? new Notification.Builder(context, CHANNEL_ID)
-                    : new Notification.Builder(context);
-            builder.setSmallIcon(android.R.drawable.stat_sys_download_done)
-                    .setContentTitle("يتوفر تحديث جديد للمنزّل ⬇️")
-                    .setContentText("نُشرت نسخة أحدث من منزّل ShadowBooks (بناء " + published + "). اضغط لتحديثه الآن.")
-                    .setAutoCancel(true)
-                    .setContentIntent(pending);
-            Bitmap icon = appIconBitmap(context, context.getPackageName());
-            if (icon != null) builder.setLargeIcon(icon);
-            manager.notify(43, builder.build());
-            prefs.edit().putString("lastNotifiedDownloaderIdentity", publishedIdentity)
-                    .putLong("lastNotifiedDownloaderAt", System.currentTimeMillis()).apply();
-        } catch (Exception ignored) {
-            // Retried at the next scheduled tick.
         }
     }
 
