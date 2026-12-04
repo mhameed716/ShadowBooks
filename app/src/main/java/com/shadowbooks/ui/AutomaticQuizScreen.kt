@@ -1464,8 +1464,8 @@ private fun QuestionPage(
                         else "حظًا أوفر، الإجابة الصحيحة: ${question.options[checkNotNull(question.correctOptionIndex)]}",
                         modifier = Modifier.fillMaxWidth().padding(top = 1.dp),
                         color = if (isCorrect) QuizGreen else QuizRed,
-                        fontFamily = QuizFont,
-                        fontWeight = FontWeight.Bold,
+                        fontFamily = if (isCorrect) QuizFont else questionFont,
+                        fontWeight = if (isCorrect) FontWeight.Bold else FontWeight.Normal,
                         fontSize = 15.sp,
                         lineHeight = 22.sp,
                         textAlign = TextAlign.Start,
@@ -1496,8 +1496,8 @@ private fun QuestionPage(
                                 colors = CardDefaults.cardColors(containerColor = QuizGreenLight),
                             ) {
                                 Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Text("الإجابة الصحيحة: ${question.options[checkNotNull(question.correctOptionIndex)]}", color = QuizGreen, fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                                    Text(explanation, color = QuizInk, fontFamily = QuizFont, fontSize = 14.sp, lineHeight = 23.sp)
+                                    Text("الإجابة الصحيحة: ${question.options[checkNotNull(question.correctOptionIndex)]}", color = QuizGreen, fontFamily = questionFont, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                                    Text(explanation, color = QuizInk, fontFamily = questionFont, fontSize = 14.sp, lineHeight = 23.sp)
                                     question.bookPageForExplanation?.let { page ->
                                         Text("المرجع: صفحة $page", color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp)
                                     }
@@ -2416,16 +2416,21 @@ private fun QuestionIllustration(imageDataBase64: String) {
         }.getOrNull()
     }
     image?.let { bitmap ->
-        Image(
-            bitmap = bitmap,
-            contentDescription = "رسم توضيحي للسؤال",
+        Box(
             modifier = Modifier.fillMaxWidth()
-                .aspectRatio(bitmap.width.toFloat() / bitmap.height.coerceAtLeast(1))
                 .clip(RoundedCornerShape(14.dp))
-                .background(QuizSurface)
-                .border(1.dp, QuizLine, RoundedCornerShape(14.dp)),
-            contentScale = ContentScale.Fit,
-        )
+                .background(Color.White)
+                .border(1.dp, QuizLine, RoundedCornerShape(14.dp))
+                .padding(6.dp),
+        ) {
+            Image(
+                bitmap = bitmap,
+                contentDescription = "رسم توضيحي للسؤال",
+                modifier = Modifier.fillMaxWidth()
+                    .aspectRatio(bitmap.width.toFloat() / bitmap.height.coerceAtLeast(1)),
+                contentScale = ContentScale.Fit,
+            )
+        }
     }
 }
 
@@ -2754,7 +2759,7 @@ private fun ResultReviewCard(
                     fontSize = 13.sp,
                 )
                 question.explanation?.let { explanation ->
-                    Text(explanation, color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp, lineHeight = 19.sp)
+                    Text(explanation, color = QuizMuted, fontFamily = questionFont, fontSize = 12.sp, lineHeight = 19.sp)
                 }
                 question.bookPageForExplanation?.let { page ->
                     Text("المرجع: $referenceBookTitle، صفحة $page", color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp)
