@@ -12,6 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.key
 import androidx.core.content.ContextCompat
 import com.shadowbooks.data.QuizProgressStore
+import com.shadowbooks.reminder.StudyReminder
 import com.shadowbooks.store.PackImportRequest
 import com.shadowbooks.ui.ShadowBooksApp
 import com.shadowbooks.ui.theme.ShadowBooksTheme
@@ -28,6 +29,10 @@ class MainActivity : ComponentActivity() {
         window.statusBarColor = android.graphics.Color.rgb(10, 16, 32)
         window.navigationBarColor = android.graphics.Color.rgb(10, 16, 32)
         askFirstRunPermissions()
+        handleAlarmIntent(intent)
+        if (StudyReminder.isEnabled(this)) {
+            StudyReminder.scheduleNext(this)
+        }
         handlePackIntent(intent)
         setContent {
             key(compositionSessionKey) {
@@ -71,7 +76,14 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        handleAlarmIntent(intent)
         handlePackIntent(intent)
+    }
+
+    private fun handleAlarmIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(StudyReminder.EXTRA_FROM_ALARM, false) == true) {
+            StudyReminder.stopRinging(this)
+        }
     }
 
     /**

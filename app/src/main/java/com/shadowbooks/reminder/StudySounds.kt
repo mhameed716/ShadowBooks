@@ -74,12 +74,18 @@ object StudySounds {
         else -> "study_reminder_$key"
     }
 
+    /** Returns the bundled res/raw resource id for [key], or 0 when absent/system. */
+    fun rawResId(context: Context, key: String): Int {
+        if (key.isBlank() || key == SYSTEM_KEY) return 0
+        return context.resources.getIdentifier(key, "raw", context.packageName)
+    }
+
     /** The sound to ring for [key]: the bundled file, or the phone's alarm if the file is absent. */
     fun soundUri(context: Context, key: String): Uri? {
         if (key == SYSTEM_KEY) {
             ringtoneUri(context)?.let { return it }
-        } else if (key.isNotBlank()) {
-            val resId = context.resources.getIdentifier(key, "raw", context.packageName)
+        } else {
+            val resId = rawResId(context, key)
             if (resId != 0) return Uri.parse("android.resource://${context.packageName}/$resId")
         }
         return RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)

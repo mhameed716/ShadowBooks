@@ -54,11 +54,16 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.ui.semantics.Role
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -143,6 +148,14 @@ fun SettingsSheet(onDismiss: () -> Unit) {
             }
         }
         if (picked != null) {
+            try {
+                context.contentResolver.takePersistableUriPermission(
+                    picked,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                )
+            } catch (_: Exception) {
+                // System ringtone URIs do not require or support persistable grants.
+            }
             StudySounds.setRingtoneUri(context, picked)
             studySoundKey = StudySounds.SYSTEM_KEY
             StudySounds.setSelected(context, StudySounds.SYSTEM_KEY)
@@ -153,9 +166,27 @@ fun SettingsSheet(onDismiss: () -> Unit) {
     val trashCount = remember(trashVersion) { TrashBin.count(context) }
     val trashBytes = remember(trashVersion) { TrashBin.totalBytes(context) }
 
+    var alarmStatusTick by remember { mutableIntStateOf(0) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) alarmStatusTick++
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    val hasNotificationPermission = remember(alarmStatusTick) {
+        Build.VERSION.SDK_INT < 33 ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+    }
+    val canExactAlarm = remember(alarmStatusTick) { StudyReminder.canScheduleExactAlarms(context) }
+    val batteryUnrestricted = remember(alarmStatusTick) { StudyReminder.isIgnoringBatteryOptimizations(context) }
+    val canFullScreen = remember(alarmStatusTick) { StudyReminder.canUseFullScreenIntent(context) }
+    val alarmMuted = remember(alarmStatusTick) { StudyReminder.isAlarmVolumeMuted(context) }
+
     val notificationPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
-    ) { }
+    ) { alarmStatusTick++ }
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
@@ -238,6 +269,7 @@ fun SettingsSheet(onDismiss: () -> Unit) {
                             onCheckedChange = { enabled ->
                                 reminderOn = enabled
                                 StudyReminder.setEnabled(context, enabled)
+                                alarmStatusTick++
                                 if (enabled && Build.VERSION.SDK_INT >= 33 &&
                                     ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
                                 ) {
@@ -259,6 +291,85 @@ fun SettingsSheet(onDismiss: () -> Unit) {
                         }
                         TextButton(onClick = { showSoundPicker = true }) {
                             Text("تغيير", color = SettingsCyan, fontFamily = SettingsFont, fontSize = 13.sp)
+                        }
+                    }
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text("تجربة المنبّه في وضع السكون", color = Color.White, fontFamily = SettingsFont, fontSize = 14.sp)
+                            Text(
+                                "يرن بعد 10 ثوانٍ — اقفل الشاشة أو اخرج للتأكد",
+                                color = SettingsMuted, fontFamily = SettingsFont, fontSize = 11.sp,
+                            )
+                        }
+                        TextButton(onClick = {
+                            if (Build.VERSION.SDK_INT >= 33 && !hasNotificationPermission) {
+                                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            }
+                            StudyReminder.scheduleTestAlarm(context, delaySeconds = 10)
+                            Toast.makeText(
+                                context,
+                                "سيرن المنبّه التجريبي بعد 10 ثوانٍ — يمكنك قفل الشاشة الآن",
+                                Toast.LENGTH_LONG,
+                            ).show()
+                        }) {
+                            Text("جرّب", color = SettingsCyan, fontFamily = SettingsFont, fontSize = 13.sp)
+                        }
+                    }
+                    if (reminderOn) {
+                        val allReady = hasNotificationPermission && canExactAlarm && batteryUnrestricted && canFullScreen && !alarmMuted
+                        if (allReady) {
+                            Text(
+                                "جاهز — سيعمل المنبّه في وضع السكون وحتى بعد الخروج من التطبيق.",
+                                color = Color(0xFF7BE495),
+                                fontFamily = SettingsFont,
+                                fontSize = 11.sp,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
+                        } else {
+                            if (!batteryUnrestricted) {
+                                AlarmPermissionRow(
+                                    title = "السماح بالعمل في الخلفية (البطارية)",
+                                    detail = "مهم حتى لا يوقف الهاتف المنبّه أثناء النوم أو بعد إغلاق التطبيق",
+                                    actionLabel = "تفعيل",
+                                    onAction = { openUnrestrictedDownload(context) },
+                                )
+                            }
+                            if (!canExactAlarm) {
+                                AlarmPermissionRow(
+                                    title = "إذن المنبّهات الدقيقة",
+                                    detail = "لإيقاظ الهاتف في الدقيقة المحددة دون تأخير",
+                                    actionLabel = "تفعيل",
+                                    onAction = { StudyReminder.openExactAlarmSettings(context) },
+                                )
+                            }
+                            if (!hasNotificationPermission && Build.VERSION.SDK_INT >= 33) {
+                                AlarmPermissionRow(
+                                    title = "إذن الإشعارات",
+                                    detail = "لإظهار شاشة وزر إيقاف المنبّه",
+                                    actionLabel = "سماح",
+                                    onAction = { notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS) },
+                                )
+                            }
+                            if (!canFullScreen) {
+                                AlarmPermissionRow(
+                                    title = "إظهار المنبّه فوق شاشة القفل",
+                                    detail = "لإضاءة الشاشة وعرض أزرار الإيقاف والغفوة مباشرة",
+                                    actionLabel = "تفعيل",
+                                    onAction = { StudyReminder.openFullScreenIntentSettings(context) },
+                                )
+                            }
+                            if (alarmMuted) {
+                                Text(
+                                    "تنبيه: مستوى صوت المنبّه في هاتفك صفر — ارفعه من أزرار الصوت حتى تسمع الرنين.",
+                                    color = Color(0xFFFFD166),
+                                    fontFamily = SettingsFont,
+                                    fontSize = 11.sp,
+                                    modifier = Modifier.padding(top = 4.dp),
+                                )
+                            }
                         }
                     }
                 }
@@ -322,6 +433,32 @@ fun SettingsSheet(onDismiss: () -> Unit) {
         )
     }
     if (showTransfer) FileTransferSheet(onDismiss = { showTransfer = false })
+}
+
+@Composable
+private fun AlarmPermissionRow(
+    title: String,
+    detail: String,
+    actionLabel: String,
+    onAction: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(Color(0xFF1F2D3D))
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, color = Color(0xFFFFD166), fontFamily = SettingsFont, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+            Text(detail, color = SettingsMuted, fontFamily = SettingsFont, fontSize = 11.sp)
+        }
+        TextButton(onClick = onAction) {
+            Text(actionLabel, color = SettingsCyan, fontFamily = SettingsFont, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+        }
+    }
 }
 
 @Composable
