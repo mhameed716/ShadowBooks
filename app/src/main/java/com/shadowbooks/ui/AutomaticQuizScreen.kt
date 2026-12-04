@@ -86,9 +86,14 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
@@ -123,6 +128,7 @@ private val QuizSurface = Color.White
 private val QuizInk = Color(0xFF202335)
 private val QuizMuted = Color(0xFF77798B)
 private val QuizBlue = Color(0xFF1553D1)
+private const val PHYSICS_BOOK_NUMBER = 10
 private val QuizBlueLight = Color(0xFFEAF0FF)
 private val QuizGreen = Color(0xFF178446)
 private val QuizGreenLight = Color(0xFFEAF6E6)
@@ -498,6 +504,7 @@ private fun ExamQuizContent(
                 QuestionPage(
                     model = selectedModel,
                     isQuran = book.number == 1,
+                    showPhysicsConstants = book.number == PHYSICS_BOOK_NUMBER,
                     questionFont = examQuestionFont(book.number),
                     questionWeight = examQuestionWeight(book.number),
                     question = currentQuestion,
@@ -1243,6 +1250,7 @@ private fun QuizNotice(text: String) {
 private fun QuestionPage(
     model: ExamModel,
     isQuran: Boolean,
+    showPhysicsConstants: Boolean,
     questionFont: FontFamily,
     questionWeight: FontWeight,
     question: ExamQuestion,
@@ -1346,6 +1354,9 @@ private fun QuestionPage(
                 .padding(horizontal = 18.dp, vertical = 13.dp),
             verticalArrangement = Arrangement.spacedBy(13.dp),
         ) {
+            if (showPhysicsConstants) {
+                PhysicsConstantsPanel()
+            }
             Row(
                 modifier = Modifier.fillMaxWidth()
                     .clip(RoundedCornerShape(13.dp))
@@ -1536,6 +1547,87 @@ private fun QuestionPage(
                 }
             },
         )
+    }
+}
+
+private fun physicsFormula(symbol: String, value: String): AnnotatedString = buildAnnotatedString {
+    val sub = symbol.indexOf('_')
+    if (sub >= 0) {
+        append(symbol.substring(0, sub))
+        withStyle(SpanStyle(fontSize = 10.sp, baselineShift = BaselineShift.Subscript)) {
+            append(symbol.substring(sub + 1))
+        }
+    } else {
+        append(symbol)
+    }
+    append(" ")
+    append(value)
+}
+
+// Constants printed on the physics paper's data table.
+private val PhysicsConstants: List<AnnotatedString> = listOf(
+    physicsFormula("ك_ر", "= 6×10²⁴ كجم"),
+    physicsFormula("نق_ر", "= 6400 كم"),
+    physicsFormula("ج", "= 6.67×10⁻¹¹ نيوتن.م²/كجم²"),
+    physicsFormula("ع_ض", "= 3×10⁸ م/ث"),
+    physicsFormula("π", "= 22/7"),
+    physicsFormula("تسارع الجاذبية", "= 10 م/ث²"),
+    physicsFormula("نق_1", "= 0.528 Å"),
+    physicsFormula("ع_1", "= 2.2×10⁶ م/ث"),
+    physicsFormula("ط_1", "= -13.6 إ.ف"),
+    physicsFormula("R_H", "= 109677.6 سم⁻¹"),
+    physicsFormula("ش_e", "= 1.6×10⁻¹⁹ كولوم"),
+    physicsFormula("h", "= 6.625×10⁻³⁴ جول.ث"),
+    physicsFormula("h/2π", "= 1.054×10⁻³⁴ جول.ث"),
+)
+
+@Composable
+private fun PhysicsConstantsPanel() {
+    Column(
+        modifier = Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(13.dp))
+            .background(Color(0xFFF3F4FA))
+            .padding(horizontal = 13.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                "بيانات الفيزياء",
+                color = QuizInk,
+                fontFamily = QuizFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 13.sp,
+            )
+            Text(
+                "يسمح باستخدام الآلة الحاسبة",
+                color = QuizMuted,
+                fontFamily = QuizFont,
+                fontSize = 12.sp,
+            )
+        }
+        PhysicsConstants.chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                pair.forEach { constant ->
+                    Text(
+                        constant,
+                        modifier = Modifier.weight(1f),
+                        color = QuizInk,
+                        fontFamily = QuizFont,
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp,
+                        textAlign = TextAlign.Start,
+                    )
+                }
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
     }
 }
 
