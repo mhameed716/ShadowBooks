@@ -1,16 +1,22 @@
 package com.shadowbooks.ui
 
 import android.Manifest
+import android.app.Activity
 import android.app.TimePickerDialog
 import android.content.pm.PackageManager
 import android.os.Build
+import android.net.Uri
+import android.provider.MediaStore
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
@@ -19,6 +25,9 @@ import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,6 +52,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,6 +66,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shadowbooks.R
 import com.shadowbooks.reminder.StudyReminder
+import com.shadowbooks.store.DeviceTrashItem
 import com.shadowbooks.store.TrashBin
 import com.shadowbooks.store.TrashItem
 import java.util.Locale
@@ -103,7 +114,7 @@ fun SpinningGearButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
 @Composable
 fun SettingsSheet(onDismiss: () -> Unit) {
     val context = LocalContext.current
-    var showTrash by remember { mutableStateOf(false) }
+    var showTrash by rememberSaveable { mutableStateOf(false) }
     var showSupport by remember { mutableStateOf(false) }
     var showDownloaded by remember { mutableStateOf(false) }
     var showTransfer by remember { mutableStateOf(false) }
@@ -117,131 +128,117 @@ fun SettingsSheet(onDismiss: () -> Unit) {
     val notificationPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { }
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
         Column(
-            Modifier.fillMaxWidth(0.86f)
-                .clip(RoundedCornerShape(18.dp))
-                .background(SettingsCard)
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+            Modifier.fillMaxSize()
+                .background(Color(0xFF071326))
+                .safeDrawingPadding(),
         ) {
-            Text(
-                "الإعدادات",
-                color = Color.White,
-                fontFamily = SettingsFont,
-                fontWeight = FontWeight.Bold,
-                fontSize = 17.sp,
-            )
-            Spacer(Modifier.height(6.dp))
-            SettingsRow(
-                title = "سلة المحذوفات",
-                detail = when {
-                    trashCount == 0 -> "فارغة"
-                    else -> "$trashCount ملف · ${formatSettingsSize(trashBytes)}"
-                },
-            ) {
-                showTrash = true
-            }
-            SettingsRow(
-                title = "الملفات المحمّلة",
-                detail = "افتح أو احذف ملفاتك المنزّلة",
-            ) {
-                showDownloaded = true
-            }
-            SettingsRow(
-                title = "إرسال واستيراد الملفات",
-                detail = "أرسل ملفاتك لصديق أو استورد ملفاته",
-            ) {
-                showTransfer = true
-            }
             Row(
-                Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                Modifier.fillMaxWidth()
+                    .background(SettingsCard)
+                    .padding(horizontal = 18.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                Icon(Icons.Filled.Settings, contentDescription = null, tint = SettingsCyan, modifier = Modifier.size(24.dp))
+                Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(
-                        "تذكير المذاكرة اليومي",
-                        color = Color.White,
-                        fontFamily = SettingsFont,
-                        fontSize = 14.sp,
-                    )
-                    Text(
-                        if (reminderOn) {
-                            "الساعة " + StudyReminder.formatTime(reminderHour, reminderMinute)
-                        } else {
-                            "متوقف"
-                        },
-                        color = SettingsMuted,
-                        fontFamily = SettingsFont,
-                        fontSize = 11.sp,
-                    )
+                    Text("الإعدادات", color = Color.White, fontFamily = SettingsFont, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp)
+                    Text("خصّص ShadowBooks بالطريقة التي تناسبك", color = SettingsMuted, fontFamily = SettingsFont, fontSize = 12.sp)
                 }
-                if (reminderOn) {
-                    TextButton(onClick = {
-                        TimePickerDialog(
-                            context,
-                            { _, h, m ->
-                                reminderHour = h
-                                reminderMinute = m
-                                StudyReminder.setTime(context, h, m)
+                TextButton(onClick = onDismiss) {
+                    Text("إغلاق", color = SettingsCyan, fontFamily = SettingsFont, fontWeight = FontWeight.Bold)
+                }
+            }
+
+            Column(
+                Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                SettingsGroup("الملفات وسلة المحذوفات") {
+                    SettingsRow(
+                        title = "سلة المحذوفات",
+                        detail = when {
+                            trashCount == 0 -> "فارغة"
+                            else -> "$trashCount ملف · ${formatSettingsSize(trashBytes)}"
+                        },
+                    ) { showTrash = true }
+                    SettingsRow(
+                        title = "الملفات المحمّلة",
+                        detail = "افتح أو انقل ملفاتك المنزّلة إلى السلة",
+                    ) { showDownloaded = true }
+                    SettingsRow(
+                        title = "إرسال واستيراد الملفات",
+                        detail = "أرسل ملفاتك لصديق أو استورد ملفاته",
+                    ) { showTransfer = true }
+                }
+
+                SettingsGroup("التذكير اليومي") {
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text("تذكير المذاكرة اليومي", color = Color.White, fontFamily = SettingsFont, fontSize = 14.sp)
+                            Text(
+                                if (reminderOn) "الساعة " + StudyReminder.formatTime(reminderHour, reminderMinute) else "متوقف",
+                                color = SettingsMuted, fontFamily = SettingsFont, fontSize = 11.sp,
+                            )
+                        }
+                        if (reminderOn) {
+                            TextButton(onClick = {
+                                TimePickerDialog(
+                                    context,
+                                    { _, h, m ->
+                                        reminderHour = h
+                                        reminderMinute = m
+                                        StudyReminder.setTime(context, h, m)
+                                    },
+                                    reminderHour,
+                                    reminderMinute,
+                                    false,
+                                ).show()
+                            }) {
+                                Text("الوقت", color = SettingsCyan, fontFamily = SettingsFont, fontSize = 13.sp)
+                            }
+                        }
+                        Switch(
+                            checked = reminderOn,
+                            onCheckedChange = { enabled ->
+                                reminderOn = enabled
+                                StudyReminder.setEnabled(context, enabled)
+                                if (enabled && Build.VERSION.SDK_INT >= 33 &&
+                                    ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                                ) {
+                                    notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                }
                             },
-                            reminderHour,
-                            reminderMinute,
-                            false, // 12-hour clock (ص/م)
-                        ).show()
-                    }) {
-                        Text("الوقت", color = SettingsCyan, fontFamily = SettingsFont, fontSize = 13.sp)
+                        )
                     }
                 }
-                Switch(
-                    checked = reminderOn,
-                    onCheckedChange = { enabled ->
-                        reminderOn = enabled
-                        StudyReminder.setEnabled(context, enabled)
-                        if (enabled &&
-                            Build.VERSION.SDK_INT >= 33 &&
-                            ContextCompat.checkSelfPermission(
-                                context,
-                                Manifest.permission.POST_NOTIFICATIONS,
-                            ) != PackageManager.PERMISSION_GRANTED
-                        ) {
-                            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        }
-                    },
-                )
-            }
-            SettingsRow(
-                title = "التنزيل من غير قيود",
-                detail = "فعّله لتنزيل بلا مشاكل",
-            ) {
-                openUnrestrictedDownload(context)
-            }
-            SettingsRow(
-                title = "إعادة قفل بوابة القناة الآن",
-                detail = "سيُطلب إدخال الكود عند الدخول القادم",
-            ) {
-                lockChannelGate(context)
-                onDismiss()
-            }
-            SettingsRow(
-                title = "فريق الدعم",
-                detail = "إصدار التطبيق على هاتفك: بناء " + com.shadowbooks.BuildConfig.VERSION_CODE,
-            ) {
-                showSupport = true
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onDismiss) {
-                    Text("إغلاق", color = SettingsCyan, fontFamily = SettingsFont, fontSize = 13.sp)
+
+                SettingsGroup("التنزيل وإدارة التطبيق") {
+                    SettingsRow("التنزيل من غير قيود", "فعّله لتنزيل بلا مشاكل") {
+                        openUnrestrictedDownload(context)
+                    }
+                    SettingsRow("إعادة قفل بوابة القناة الآن", "سيُطلب إدخال الكود عند الدخول القادم") {
+                        lockChannelGate(context)
+                        onDismiss()
+                    }
+                    SettingsRow(
+                        title = "فريق الدعم",
+                        detail = "إصدار التطبيق على هاتفك: بناء " + com.shadowbooks.BuildConfig.VERSION_CODE,
+                    ) { showSupport = true }
                 }
             }
         }
     }
 
-    if (showTrash) {
-        TrashDialog(onDismiss = { showTrash = false })
-    }
-    if (showSupport) {
-        SupportDialog(onDismiss = { showSupport = false })
-    }
+    if (showTrash) TrashDialog(onDismiss = { showTrash = false })
+    if (showSupport) SupportDialog(onDismiss = { showSupport = false })
     if (showDownloaded) {
         DownloadedFilesSheet(
             onDismiss = { showDownloaded = false },
@@ -251,9 +248,22 @@ fun SettingsSheet(onDismiss: () -> Unit) {
             },
         )
     }
-    if (showTransfer) {
-        FileTransferSheet(onDismiss = { showTransfer = false })
-    }
+    if (showTransfer) FileTransferSheet(onDismiss = { showTransfer = false })
+}
+
+@Composable
+private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(SettingsCard)
+            .padding(horizontal = 13.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+        content = {
+            Text(title, color = SettingsCyan, fontFamily = SettingsFont, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+            content()
+        },
+    )
 }
 
 @Composable
@@ -283,74 +293,134 @@ private fun TrashDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
     val version = TrashBin.version
     val items = remember(version) { TrashBin.items(context) }
+    val deviceItems = remember(version) { TrashBin.deviceItems(context) }
     var emptyConfirm by remember { mutableStateOf(false) }
     var foreverItem by remember { mutableStateOf<TrashItem?>(null) }
+    var deleteDeviceItem by remember { mutableStateOf<DeviceTrashItem?>(null) }
+    // Store IDs, not model instances, so pending Android approval survives rotation.
+    var restoreDeviceTargetId by rememberSaveable { mutableStateOf("") }
+    var deleteDeviceTargetId by rememberSaveable { mutableStateOf("") }
+
+    val restoreDeviceLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult(),
+    ) { result ->
+        val targetId = restoreDeviceTargetId
+        restoreDeviceTargetId = ""
+        val target = TrashBin.deviceItems(context).firstOrNull { it.id == targetId }
+        if (target != null) {
+            if (result.resultCode == Activity.RESULT_OK) {
+                TrashBin.removeDeviceFile(context, target)
+                Toast.makeText(context, "أُعيد الملف إلى مكانه الأصلي.", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(context, "لم تتم الاستعادة؛ رفض Android الطلب أو منعها مزوّد الملفات.", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    val deleteDeviceLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult(),
+    ) { result ->
+        val targetId = deleteDeviceTargetId
+        deleteDeviceTargetId = ""
+        val target = TrashBin.deviceItems(context).firstOrNull { it.id == targetId }
+        if (target != null) {
+            if (result.resultCode == Activity.RESULT_OK) {
+                TrashBin.removeDeviceFile(context, target)
+                Toast.makeText(context, "حُذف الملف نهائيًا بموافقة Android.", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(context, "لم يوافق Android على الحذف النهائي؛ بقي الملف في السلة.", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    fun restorePhoneFile(item: DeviceTrashItem) {
+        if (Build.VERSION.SDK_INT < 30) {
+            Toast.makeText(context, "استعادة سلة ملفات الهاتف تتطلب Android 11 أو أحدث؛ لم يتغير الملف.", Toast.LENGTH_LONG).show()
+            return
+        }
+        runCatching {
+            val request = MediaStore.createTrashRequest(
+                context.contentResolver,
+                listOf(Uri.parse(item.uri)),
+                false,
+            )
+            restoreDeviceTargetId = item.id
+            restoreDeviceLauncher.launch(IntentSenderRequest.Builder(request.intentSender).build())
+        }.onFailure {
+            restoreDeviceTargetId = ""
+            Toast.makeText(context, "تعذّرت الاستعادة. تحقّق من صلاحية الملف ودعم مزوّد الملفات.", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    fun permanentlyDeletePhoneFile(item: DeviceTrashItem) {
+        if (Build.VERSION.SDK_INT < 30) {
+            Toast.makeText(context, "الحذف النهائي من سلة الهاتف يتطلب Android 11 أو أحدث.", Toast.LENGTH_LONG).show()
+            return
+        }
+        runCatching {
+            val request = MediaStore.createDeleteRequest(context.contentResolver, listOf(Uri.parse(item.uri)))
+            deleteDeviceTargetId = item.id
+            deleteDeviceLauncher.launch(IntentSenderRequest.Builder(request.intentSender).build())
+        }.onFailure {
+            deleteDeviceTargetId = ""
+            Toast.makeText(context, "تعذّر طلب الحذف النهائي من Android؛ بقي الملف في السلة.", Toast.LENGTH_LONG).show()
+        }
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = SettingsCard,
         title = {
-            Text(
-                "سلة المحذوفات",
-                color = Color.White,
-                fontFamily = SettingsFont,
-                fontWeight = FontWeight.Bold,
-            )
+            Text("سلة المحذوفات", color = Color.White, fontFamily = SettingsFont, fontWeight = FontWeight.Bold)
         },
         text = {
             Column {
                 Text(
-                    "المحذوفات تبقى هنا شهرًا ثم تُمسح نهائيًا وحدها. يمكنك استرجاع أي ملف إلى مكانه.",
-                    color = SettingsMuted,
-                    fontFamily = SettingsFont,
-                    fontSize = 12.sp,
+                    "ملفات التطبيق تبقى هنا 30 يومًا. ملفات الهاتف تُنقل إلى سلة Android وتُستعاد إلى موقعها الأصلي، أو تُحذف نهائيًا، بعد موافقة النظام.",
+                    color = SettingsMuted, fontFamily = SettingsFont, fontSize = 12.sp,
                 )
                 Spacer(Modifier.height(10.dp))
-                if (items.isEmpty()) {
-                    Text(
-                        "السلة فارغة.",
-                        color = Color.White,
-                        fontFamily = SettingsFont,
-                        fontSize = 14.sp,
-                    )
+                if (items.isEmpty() && deviceItems.isEmpty()) {
+                    Text("السلة فارغة.", color = Color.White, fontFamily = SettingsFont, fontSize = 14.sp)
                 } else {
                     Column(
                         Modifier.heightIn(max = 380.dp).verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         items.forEach { item ->
-                            Row(
-                                Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(
                                         item.fileName.removeSuffix(".pdf").replace('_', ' '),
-                                        color = Color.White,
-                                        fontFamily = SettingsFont,
-                                        fontSize = 13.sp,
-                                        maxLines = 2,
+                                        color = Color.White, fontFamily = SettingsFont, fontSize = 13.sp, maxLines = 2,
                                     )
                                     Text(
-                                        "${formatSettingsSize(item.size)} · ${trashAge(item.deletedAt)}",
-                                        color = SettingsMuted,
-                                        fontFamily = SettingsFont,
-                                        fontSize = 11.sp,
+                                        "ملف من المتجر · ${formatSettingsSize(item.size)} · ${trashAge(item.deletedAt)}",
+                                        color = SettingsMuted, fontFamily = SettingsFont, fontSize = 11.sp,
                                     )
                                 }
                                 IconButton(onClick = { TrashBin.restore(context, item) }) {
-                                    Icon(
-                                        Icons.Filled.Restore,
-                                        contentDescription = "استرجاع",
-                                        tint = SettingsCyan,
-                                    )
+                                    Icon(Icons.Filled.Restore, contentDescription = "استرجاع", tint = SettingsCyan)
                                 }
                                 IconButton(onClick = { foreverItem = item }) {
-                                    Icon(
-                                        Icons.Filled.DeleteOutline,
-                                        contentDescription = "حذف نهائي",
-                                        tint = SettingsDanger,
+                                    Icon(Icons.Filled.DeleteOutline, contentDescription = "حذف نهائي", tint = SettingsDanger)
+                                }
+                            }
+                        }
+                        deviceItems.forEach { item ->
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(item.displayName, color = Color.White, fontFamily = SettingsFont, fontSize = 13.sp, maxLines = 2)
+                                    Text(
+                                        "ملف هاتف في سلة Android · ${formatSettingsSize(item.size)} · ${trashAge(item.deletedAt)}",
+                                        color = SettingsMuted, fontFamily = SettingsFont, fontSize = 11.sp,
                                     )
+                                }
+                                IconButton(onClick = { restorePhoneFile(item) }) {
+                                    Icon(Icons.Filled.Restore, contentDescription = "استعادة ملف الهاتف", tint = SettingsCyan)
+                                }
+                                IconButton(onClick = { deleteDeviceItem = item }) {
+                                    Icon(Icons.Filled.DeleteOutline, contentDescription = "حذف ملف الهاتف نهائيًا", tint = SettingsDanger)
                                 }
                             }
                         }
@@ -362,7 +432,7 @@ private fun TrashDialog(onDismiss: () -> Unit) {
             Row {
                 if (items.isNotEmpty()) {
                     TextButton(onClick = { emptyConfirm = true }) {
-                        Text("إفراغ السلة", color = SettingsDanger, fontFamily = SettingsFont)
+                        Text("إفراغ ملفات التطبيق", color = SettingsDanger, fontFamily = SettingsFont)
                     }
                 }
                 TextButton(onClick = onDismiss) {
@@ -374,8 +444,8 @@ private fun TrashDialog(onDismiss: () -> Unit) {
 
     if (emptyConfirm) {
         ConfirmTwiceDialog(
-            what = "كل ما في سلة المحذوفات (${items.size} ملف)",
-            note = "مسح نهائي لا يمكن التراجع عنه.",
+            what = "ملفات المتجر المحذوفة (${items.size} ملف)",
+            note = "مسح نهائي لا يمكن التراجع عنه. ملفات الهاتف في سلة Android لا تتأثر.",
             onDismiss = { emptyConfirm = false },
             onConfirmed = {
                 emptyConfirm = false
@@ -391,6 +461,18 @@ private fun TrashDialog(onDismiss: () -> Unit) {
             onConfirmed = {
                 foreverItem = null
                 TrashBin.deleteForever(context, item)
+            },
+        )
+    }
+    deleteDeviceItem?.let { item ->
+        ConfirmTwiceDialog(
+            what = item.displayName,
+            note = "سيطلب Android موافقتك على الحذف النهائي. بعد تأكيد النظام لن يمكن استعادة الملف.",
+            confirmLabel = "طلب الحذف النهائي",
+            onDismiss = { deleteDeviceItem = null },
+            onConfirmed = {
+                deleteDeviceItem = null
+                permanentlyDeletePhoneFile(item)
             },
         )
     }

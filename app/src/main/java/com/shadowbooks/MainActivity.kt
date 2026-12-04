@@ -9,12 +9,17 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.key
 import androidx.core.content.ContextCompat
+import com.shadowbooks.data.QuizProgressStore
 import com.shadowbooks.store.PackImportRequest
 import com.shadowbooks.ui.ShadowBooksApp
 import com.shadowbooks.ui.theme.ShadowBooksTheme
 
 class MainActivity : ComponentActivity() {
+    // A recreated Activity starts a fresh Compose session instead of restoring its old navigation tree.
+    private val compositionSessionKey = Any()
+
     private val firstRunPermissions =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { }
 
@@ -25,10 +30,17 @@ class MainActivity : ComponentActivity() {
         askFirstRunPermissions()
         handlePackIntent(intent)
         setContent {
-            ShadowBooksTheme {
-                ShadowBooksApp(onExit = { finishAndRemoveTask() })
+            key(compositionSessionKey) {
+                ShadowBooksTheme {
+                    ShadowBooksApp(onExit = { finishAndRemoveTask() })
+                }
             }
         }
+    }
+
+    override fun onStop() {
+        QuizProgressStore.flush(this)
+        super.onStop()
     }
 
     /**

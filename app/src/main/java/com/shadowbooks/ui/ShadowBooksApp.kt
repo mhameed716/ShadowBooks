@@ -35,8 +35,8 @@ private fun Book.availableVolumes() = volumes.ifEmpty { listOf(BookVolume(title,
 
 @Composable
 fun ShadowBooksApp(onExit: () -> Unit) {
-    // A fresh launch opens the welcome screen; the versioned key discards the old library-first saved route.
-    // Preserve navigation in Android's restored task; timetable entries live in preferences.
+    val context = LocalContext.current
+    // Route state is saveable during this Activity instance; a recreated Activity starts at Welcome.
     var destination by rememberSaveable(key = "app_destination_welcome_v1") { mutableStateOf(AppDestination.Welcome) }
     var bookNumber by rememberSaveable { mutableIntStateOf(0) }
     var volumeFile by rememberSaveable { mutableStateOf("") }
@@ -57,7 +57,6 @@ fun ShadowBooksApp(onExit: () -> Unit) {
     var readerFromDevicePdfs by rememberSaveable { mutableStateOf(false) }
     var readerFromStore by rememberSaveable { mutableStateOf(false) }
     var storeSection by rememberSaveable { mutableIntStateOf(STORE_SECTION_LIBRARY) }
-    val context = LocalContext.current
     val libraryScroll = rememberLazyListState()
 
     // «شرح التطبيق» guided tour: on a fresh install it walks through the
@@ -91,8 +90,8 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             val previous = LastReadStore.load(context)
             val origin = when {
                 readerContentUri.isNotBlank() -> "device"
-                readerFromResources -> "resources"
                 readerFromStore -> "store"
+                readerFromResources -> "resources"
                 else -> "library"
             }
             val catalogTitle = BookCatalog.books
@@ -188,6 +187,9 @@ fun ShadowBooksApp(onExit: () -> Unit) {
         else -> bookVolume
     }
     val screen = when {
+        // The global, unfiltered summaries/exams landing page is intentionally not a navigation route.
+        // Study resources remain available from each book's own detail screen.
+        destination == AppDestination.StudyResources && studyBookNumberFilter == null -> AppDestination.Library
         destination == AppDestination.Reader && readerVolume == null -> AppDestination.Library
         destination == AppDestination.BookDetails && book == null -> AppDestination.Library
         destination == AppDestination.AutomaticQuiz && book == null -> AppDestination.Library
@@ -199,7 +201,13 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             AppDestination.Reader -> destination = when {
                 readerFromStore -> AppDestination.Store
                 readerFromDevicePdfs -> AppDestination.DevicePdfs
-                readerFromResources -> AppDestination.StudyResources
+                readerFromResources -> if (studyBookNumberFilter != null) {
+                    AppDestination.StudyResources
+                } else if (book != null) {
+                    AppDestination.BookDetails
+                } else {
+                    AppDestination.Library
+                }
                 readerFromBookDetails -> if ((book?.volumes?.size ?: 0) > 1) {
                     AppDestination.VolumeChooser
                 } else {
@@ -255,7 +263,10 @@ fun ShadowBooksApp(onExit: () -> Unit) {
             TourScreen.Library -> AppDestination.Library
             TourScreen.Store -> AppDestination.Store
             TourScreen.Study -> {
-                studyBookNumberFilter = null
+                // Keep the tour's study stop inside the same book-specific route students use normally.
+                bookNumber = 1
+                studyKind = StudyMaterialKind.Summary
+                studyBookNumberFilter = 1
                 AppDestination.StudyResources
             }
             TourScreen.Device -> AppDestination.DevicePdfs
@@ -273,7 +284,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
         // Keep the PDF reader excluded so its existing pinch-to-zoom stays unchanged.
         Box(
             Modifier.fillMaxSize().resumeLastReadOnTwoFingerTap(
-                enabled = hasLastRead && screen != AppDestination.Welcome && screen != AppDestination.Reader,
+                enabled = hasLastRead && screen != AppDestination.Welcome && screen != AppDestination.Reader && screen != AppDestination.AutomaticQuiz,
                 onResume = continueReading,
             ),
         ) {

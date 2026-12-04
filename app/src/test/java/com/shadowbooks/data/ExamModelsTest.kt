@@ -123,6 +123,39 @@ class ExamModelsTest {
     }
 
     @Test
+    fun parsesChemistry2025Model02WithTheOfficialKeyAndCompleteDiagram() {
+        val pack = ExamModelRepository.parseDownloadedModelPack(
+            chemistryModel02PackText(),
+            expectedSubjectNumber = 9,
+        )
+
+        assertEquals(9, pack.subjectNumber)
+        assertEquals("نماذج الاختبار الآلي للكيمياء 2025", pack.title)
+        val model = pack.models.single()
+        assertEquals("model-02", model.id)
+        assertEquals("النموذج الثاني", model.title)
+        assertEquals("2025", model.academicYear)
+        assertEquals((1..50).toList(), model.questions.map(ExamQuestion::number))
+        assertEquals(20, model.questions.count { it.type == ExamQuestionType.TrueFalse })
+        assertEquals(30, model.questions.count { it.type == ExamQuestionType.MultipleChoice })
+        assertEquals(
+            listOf(1, 2, 1, 1, 1, 1, 2, 1, 1, 2, 2, 1, 1, 2, 1, 1, 2, 1, 1, 2,
+                2, 1, 4, 3, 2, 2, 3, 2, 4, 3, 2, 3, 3, 3, 3, 3, 2, 2, 4, 3,
+                1, 4, 1, 2, 2, 3, 4, 2, 2, 2),
+            model.questions.map { checkNotNull(it.correctOptionIndex) + 1 },
+        )
+        assertEquals(80, model.questions.sumOf { it.points ?: 0 })
+
+        val question50 = model.questions[49]
+        assertEquals("نقل الإلكترونات", question50.options[1])
+        assertEquals(2, checkNotNull(question50.correctOptionIndex) + 1)
+        assertEquals("image/jpeg", question50.imageMimeType)
+        val jpeg = java.util.Base64.getDecoder().decode(checkNotNull(question50.imageDataBase64))
+        assertTrue(jpeg.size > 5_000)
+        assertTrue(jpeg.take(3).toByteArray().contentEquals(byteArrayOf(0xff.toByte(), 0xd8.toByte(), 0xff.toByte())))
+    }
+
+    @Test
     fun rejectsMalformedInlineQuestionImages() {
         val root = JSONObject(chemistryModel01PackText())
         root.getJSONArray("models").getJSONObject(0)
@@ -200,6 +233,15 @@ class ExamModelsTest {
             File("../store/packs/chemistry-2025-model-01.json"),
         ).firstOrNull { it.isFile }
         assertTrue("The chemistry 2025 model-01 store pack should be available to tests", pack != null)
+        return checkNotNull(pack).readText(Charsets.UTF_8)
+    }
+
+    private fun chemistryModel02PackText(): String {
+        val pack = listOf(
+            File("store/packs/chemistry-2025-model-02.json"),
+            File("../store/packs/chemistry-2025-model-02.json"),
+        ).firstOrNull { it.isFile }
+        assertTrue("The chemistry 2025 model-02 store pack should be available to tests", pack != null)
         return checkNotNull(pack).readText(Charsets.UTF_8)
     }
 
