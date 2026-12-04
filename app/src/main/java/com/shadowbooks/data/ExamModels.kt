@@ -4,6 +4,9 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 
+/** Length of every automatic exam model: 3 hours. */
+const val DEFAULT_EXAM_DURATION_SECONDS = 3 * 60 * 60
+
 /** Question types supported by reviewed automatic-exam model data. */
 enum class ExamQuestionType {
     TrueFalse,
@@ -25,6 +28,8 @@ data class ExamQuestion(
     /** Optional inline image, embedded in a downloadable pack as Base64. */
     val imageMimeType: String? = null,
     val imageDataBase64: String? = null,
+    /** Model answer for a written question; the student's text is checked against it. */
+    val modelAnswerText: String? = null,
 )
 
 data class ExamModel(
@@ -155,7 +160,8 @@ object ExamModelRepository {
 
             val id = modelObject.requiredText("id", "An approved model is missing its ID").trim()
             val title = modelObject.requiredText("title", "An approved model is missing its title").trim()
-            val duration = modelObject.optionalInt("duration_seconds")
+            // Every automatic exam model lasts 3 hours unless a pack states otherwise.
+            val duration = modelObject.optionalInt("duration_seconds") ?: DEFAULT_EXAM_DURATION_SECONDS
             require(duration == null || duration > 0) {
                 "Invalid duration_seconds for $id"
             }
@@ -252,6 +258,10 @@ object ExamModelRepository {
                 "Invalid or oversized image data in question $number"
             }
         }
+        val modelAnswerText = question.optionalText("model_answer_text")
+        require(modelAnswerText == null || type == ExamQuestionType.WrittenResponse) {
+            "Model answer is only allowed for written questions (question $number)"
+        }
         return ExamQuestion(
             id = questionId,
             number = number,
@@ -264,6 +274,7 @@ object ExamModelRepository {
             bookPageForExplanation = question.optionalInt("book_page_for_explanation"),
             imageMimeType = imageMimeType,
             imageDataBase64 = imageDataBase64,
+            modelAnswerText = modelAnswerText,
         )
     }
 

@@ -47,6 +47,32 @@ jobs:
           fi
           find "$staging" -type f | sort
 
+      - name: Stage reviewed automatic-exam packs from this checkout
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import re
+          import shutil
+          from pathlib import Path
+
+          staging = Path("app/build/store-content")
+          sources = json.loads(Path("store/sources.json").read_text(encoding="utf-8"))
+          for entry in sources.get("entries", []):
+              dest = entry.get("dest", "")
+              if not isinstance(dest, str) or not re.fullmatch(
+                  r"exams/\d{2}/[A-Za-z0-9][A-Za-z0-9._-]*\.json", dest
+              ):
+                  continue
+              source = Path("store/packs") / Path(dest).name
+              if not source.is_file():
+                  continue  # The catalog builder will use the declared intake URL.
+              target = staging / dest
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(source, target)
+              print(f"Staged reviewed model pack: {dest}")
+          PY
+
       - name: Install the cover renderer
         run: pip install PyMuPDF
 

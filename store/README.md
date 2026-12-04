@@ -68,7 +68,9 @@ The pack schema is:
   before download.
 
 - **By link**: add a `dest` ending in `.json` and a `url` to `sources.json`.
-  The publisher downloads and validates the JSON pack before publishing it.
+  The publisher first stages a matching checked-in `store/packs/<filename>` when
+  present, otherwise it downloads the declared URL, then validates the JSON
+  pack before publishing it.
 - **By hand**: upload the pack to the `store` release as the asset named
   `f-<SHA-256 of the UTF-8 destination>.json`, then add its metadata and
   checksum to `manual-entries.json`, for example:

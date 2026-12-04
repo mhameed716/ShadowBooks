@@ -1,0 +1,1576 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 9,
+  "title": "نماذج الاختبار الآلي للكيمياء 2025",
+  "year": 2025,
+  "models": [
+    {
+      "id": "model-09",
+      "title": "النموذج التاسع",
+      "academic_year": "2025",
+      "duration_seconds": null,
+      "source_pdf": "نماذج_اختبارات_الكيمياء_ثالث_ثانوي_2025م.pdf",
+      "source_pdf_sha256": "25643a36c97590d252074155d41800065632fa8aef6c65a6a6a4775129e3a236",
+      "source_pdf_pages": [
+        38,
+        39,
+        40
+      ],
+      "answer_key_pdf_page": 41,
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "نُقلت أرقام الإجابات الخمسين من مفتاح النموذج رقم (9) في صفحة PDF 41، مع استخراج نصي للمفتاح وتحقق من تطابقه مع القراءة البصرية.",
+        "نُقلت أسئلة النموذج التاسع من صفحات PDF 38 إلى 40 (الأسئلة 1–30 في صفحة 38، و31–49 في صفحة 39، والسؤال 50 في صفحة 40).",
+        "أسئلة الكيمياء قُرئت بصريًا من صفحات المصدر لأن النص مكتوب بترميز خط غير قابل للاستخراج؛ ويُنصح بمراجعة سريعة قبل الاعتماد النهائي.",
+        "السؤال 35: الترتيب المطبوع للمركبات (Fe₂O₃ ، Al₂O₃) مع القيم (−1669 ، −822) معكوس عن القيم المعروفة؛ المفتاح الرسمي 2 (−847) يوافق القيم الفعلية (ΔH = −1669 − (−822)).",
+        "السؤال 50: أُرفق الرسم وحده مقصوصًا من صفحة PDF 40 بدقة 300 نقطة في البوصة، مع السهم الذي يشير إلى الفولتميتر، ومن دون صف الخيارات."
+      ],
+      "questions": [
+        {
+          "id": "m09-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "تختلف الفلزات الانتقالية والفلزات الرئيسة (A) في الخواص الكيميائية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 1,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "الحجر الجيري أحد مكونات الشحنة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 2,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "المحتوى الحراري للنواتج أكبر من المحتوى الحراري للمتفاعلات في التفاعل الطارد للحرارة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 3,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "حرارة التعادل تغير حراري كيميائي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 4,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "تستخدم حرارة الاحتراق في حساب القيم الحرارية للأغذية المختلفة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 5,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "الحرارة النوعية للحديد أكبر من الحرارة النوعية للماء.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "يستخدم قانون هس في حساب حرارة التفاعلات الخطرة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "الأكسدة: عملية كيميائية يتم فيها اكتساب إلكترونات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 8,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "المصعد في الخلية الجلفانية شحنته سالبة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 9,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "يتوسط السلسلة الكهروكيميائية قطب الخارصين.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "تزداد جهود اختزال الأيونات السالبة بزيادة تركيز المحلول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 11,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "المادة المراد طلاؤها في خلية التحليل الكهربي توصل بالقطب الموجب للبطارية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 12,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "تجرى التفاعلات النووية في ظروف عادية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 13,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "جسيمات بيتا السالبة من القذائف النووية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 14,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "تميل نواة اليورانيوم (235) إلى التفاعلات الانشطارية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 15,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "تعد الأمينات من مشتقات الأمونيا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 16,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "يتحد النيتروجين مع الأكسجين مكونًا مجموعة فعالة تسمى سيانيد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 17,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "نسبة H : O في الكربوهيدرات 1:1.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 18,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "البروتينات تدخل في بناء الخلية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 19,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q20",
+          "number": 20,
+          "type": "true_false",
+          "text": "الصيغة الكيميائية لخام الهيماتيت Fe₂O₃.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 20,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q21",
+          "number": 21,
+          "type": "multiple_choice",
+          "text": "تقع عناصر السلسلة الانتقالية الرئيسة الثالثة في الدورة .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "الرابعة"
+            },
+            {
+              "number": 2,
+              "text": "الخامسة"
+            },
+            {
+              "number": 3,
+              "text": "السادسة"
+            },
+            {
+              "number": 4,
+              "text": "السابعة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "السادسة",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 21,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q22",
+          "number": 22,
+          "type": "multiple_choice",
+          "text": "المتغيرات الفيزيائية التي يمكن ملاحظتها أو قياسها تسمى ...... النظام.",
+          "options": [
+            {
+              "number": 1,
+              "text": "مكونات"
+            },
+            {
+              "number": 2,
+              "text": "عناصر"
+            },
+            {
+              "number": 3,
+              "text": "حدود"
+            },
+            {
+              "number": 4,
+              "text": "خواص"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "خواص",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q23",
+          "number": 23,
+          "type": "multiple_choice",
+          "text": "أشعة نووية سرعتها تساوي سرعة الضوء ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "ألفا"
+            },
+            {
+              "number": 2,
+              "text": "بيتا السالبة"
+            },
+            {
+              "number": 3,
+              "text": "جاما"
+            },
+            {
+              "number": 4,
+              "text": "بيتا الموجبة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "جاما",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 23,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q24",
+          "number": 24,
+          "type": "multiple_choice",
+          "text": "وظيفة المهدئ في المفاعل النووي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "إيقاف المفاعل"
+            },
+            {
+              "number": 2,
+              "text": "إبطاء سرعة النيوترونات"
+            },
+            {
+              "number": 3,
+              "text": "امتصاص الحرارة"
+            },
+            {
+              "number": 4,
+              "text": "منع تسرب الإشعاعات"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "إبطاء سرعة النيوترونات",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 24,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q25",
+          "number": 25,
+          "type": "multiple_choice",
+          "text": "تتفاعل الأمينات الأولية مع كلوريدات الحموض مكونة ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "نيتريلات"
+            },
+            {
+              "number": 2,
+              "text": "أميدات"
+            },
+            {
+              "number": 3,
+              "text": "أحماض أمينية"
+            },
+            {
+              "number": 4,
+              "text": "كحولات"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "أميدات",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 25,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "حمض أميني يحتوي على مجموعة واحدة من الأمينو ومجموعة كربوكسيل ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "الاسبارتيك"
+            },
+            {
+              "number": 2,
+              "text": "الجلوتاميك"
+            },
+            {
+              "number": 3,
+              "text": "الألانين"
+            },
+            {
+              "number": 4,
+              "text": "الأرجنين"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الألانين",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 26,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "يوجد سكر المالتوز في ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "العنب"
+            },
+            {
+              "number": 2,
+              "text": "البنجر"
+            },
+            {
+              "number": 3,
+              "text": "حليب الأبقار"
+            },
+            {
+              "number": 4,
+              "text": "بذور الشعير"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "بذور الشعير",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 27,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "الزيت المتطاير من التالي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "الذرة"
+            },
+            {
+              "number": 2,
+              "text": "القطن"
+            },
+            {
+              "number": 3,
+              "text": "الزيتون"
+            },
+            {
+              "number": 4,
+              "text": "القرفة"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "القرفة",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 28,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "فيتامين سهل الامتصاص وتخرج الزيادة منه عن طريق البول ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "B"
+            },
+            {
+              "number": 2,
+              "text": "A"
+            },
+            {
+              "number": 3,
+              "text": "E"
+            },
+            {
+              "number": 4,
+              "text": "D"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "B",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 29,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "التوزيع الإلكتروني لـ Cu₂₉ ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "[Ar]3d⁵ 4S²"
+            },
+            {
+              "number": 2,
+              "text": "[Ar]3d⁸ 4S²"
+            },
+            {
+              "number": 3,
+              "text": "[Ar]3d¹⁰ 4S²"
+            },
+            {
+              "number": 4,
+              "text": "[Ar]3d¹⁰ 4S¹"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "[Ar]3d¹⁰ 4S¹",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 30,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "(سكانديوم - يتريوم - لانثانوم - اكتينيوم) عناصر المجموعة ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "IB"
+            },
+            {
+              "number": 2,
+              "text": "VIIB"
+            },
+            {
+              "number": 3,
+              "text": "VIIIB"
+            },
+            {
+              "number": 4,
+              "text": "IIIB"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "IIIB",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 31,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "الناتج من التفاعل: 3Fe + 2O₂ → (Δ) ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "Fe₂O₃.nH₂O"
+            },
+            {
+              "number": 2,
+              "text": "Fe₂O₃"
+            },
+            {
+              "number": 3,
+              "text": "FeO"
+            },
+            {
+              "number": 4,
+              "text": "Fe₃O₄"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "Fe₃O₄",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 32,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "رمز حرارة التكوين ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "ΔHcon"
+            },
+            {
+              "number": 2,
+              "text": "ΔHN"
+            },
+            {
+              "number": 3,
+              "text": "ΔHf"
+            },
+            {
+              "number": 4,
+              "text": "ΔHvap"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "ΔHf",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 33,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "يصاحب التغير حرارة ..... NH₄NO₃(s) + H₂O(l) → NH₄⁺ + NO₃⁻",
+          "options": [
+            {
+              "number": 1,
+              "text": "الاحتراق"
+            },
+            {
+              "number": 2,
+              "text": "التعادل"
+            },
+            {
+              "number": 3,
+              "text": "التكوين"
+            },
+            {
+              "number": 4,
+              "text": "الذوبان"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "الذوبان",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 34,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "في التفاعل: 2Al + Fe₂O₃ → Al₂O₃ + 2Fe ، إذا علمت أن حرارة تكوين (Fe₂O₃ ، Al₂O₃) على الترتيب (−1669 ، −822) كيلوجول/مول؛ فإن حرارة التفاعل ...... كيلوجول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "+ 847"
+            },
+            {
+              "number": 2,
+              "text": "− 847"
+            },
+            {
+              "number": 3,
+              "text": "− 2491"
+            },
+            {
+              "number": 4,
+              "text": "+ 2491"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "− 847",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "المركب الأكثر ثباتًا حراريًا عند درجة حرارة الغرفة تكوينه ...... كيلوجول/مول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "− 635.1"
+            },
+            {
+              "number": 2,
+              "text": "− 426.8"
+            },
+            {
+              "number": 3,
+              "text": "− 393.5"
+            },
+            {
+              "number": 4,
+              "text": "+ 33.9"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "− 635.1",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "معدن كتلته 40 جم امتص حرارة مقدارها 890 جول ؛ فتغيرت درجة حرارته بمقدار 25°م فإن الحرارة النوعية للمعدن تساوي ...... جول/جم.°م",
+          "options": [
+            {
+              "number": 1,
+              "text": "0.449"
+            },
+            {
+              "number": 2,
+              "text": "0.89"
+            },
+            {
+              "number": 3,
+              "text": "0.129"
+            },
+            {
+              "number": 4,
+              "text": "0.13"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "0.89",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "العامل المؤكسد من التالي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "H₂S"
+            },
+            {
+              "number": 2,
+              "text": "Na₂S₂O₃"
+            },
+            {
+              "number": 3,
+              "text": "FeSO₄"
+            },
+            {
+              "number": 4,
+              "text": "F₂"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "F₂",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 38,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "خلية جلفانية المهبط فيها MnO₂ ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "القاعدية"
+            },
+            {
+              "number": 2,
+              "text": "الزنك"
+            },
+            {
+              "number": 3,
+              "text": "الوقود"
+            },
+            {
+              "number": 4,
+              "text": "خارصين - كربون"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "القاعدية",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "عدد تأكسد البوتاسيوم في KCl يساوي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "+1"
+            },
+            {
+              "number": 2,
+              "text": "−1"
+            },
+            {
+              "number": 3,
+              "text": "+2"
+            },
+            {
+              "number": 4,
+              "text": "−2"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "+1",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 40,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "الكتلة المترسبة من Al⁺³ (كتلته الذرية = 27) عند مرور كمية من الكهرباء مقدارها (2.5) فاراد تساوي ...... جم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "67.5"
+            },
+            {
+              "number": 2,
+              "text": "76.5"
+            },
+            {
+              "number": 3,
+              "text": "27"
+            },
+            {
+              "number": 4,
+              "text": "22.5"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "22.5",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 41,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "من رمز الخلية الجلفانية Cd / Cd²⁺ // Co²⁺ / Co ؛ تفاعل الأكسدة ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "Co²⁺ / Co"
+            },
+            {
+              "number": 2,
+              "text": "Co / Co²⁺"
+            },
+            {
+              "number": 3,
+              "text": "Cd / Cd²⁺"
+            },
+            {
+              "number": 4,
+              "text": "Cd²⁺ / Cd"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "Cd / Cd²⁺",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 42,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "إذا علمت أن جهد اختزال X = − 0.76 فولت وجهد اختزال Y = − 0.28 فولت؛ فإن القوة الدافعة الكهربية للخلية ...... فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "1.04"
+            },
+            {
+              "number": 2,
+              "text": "0.48"
+            },
+            {
+              "number": 3,
+              "text": "1.5"
+            },
+            {
+              "number": 4,
+              "text": "0.76"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "0.48",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 43,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "عدد النيوكليونات في ⁹²U²³⁴ يساوي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "92"
+            },
+            {
+              "number": 2,
+              "text": "234"
+            },
+            {
+              "number": 3,
+              "text": "142"
+            },
+            {
+              "number": 4,
+              "text": "326"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "234",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 44,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "النواة المستقرة من التالي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "₂₆Fe⁵⁶"
+            },
+            {
+              "number": 2,
+              "text": "₆C¹⁴"
+            },
+            {
+              "number": 3,
+              "text": "₈O¹⁵"
+            },
+            {
+              "number": 4,
+              "text": "₁₃Al²⁸"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "₂₆Fe⁵⁶",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 45,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "الناتج من التفاعل النووي: ₁₁Na²⁴ → ₁₂Mg²⁴ + ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "₀n¹"
+            },
+            {
+              "number": 2,
+              "text": "₋₁β⁰"
+            },
+            {
+              "number": 3,
+              "text": "₊₁β⁰"
+            },
+            {
+              "number": 4,
+              "text": "₁P¹"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "₋₁β⁰",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 46,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q47",
+          "number": 47,
+          "type": "multiple_choice",
+          "text": "إذا كانت نسبة وجود النظيرين (X⁵² ، X⁵³) في عينة على الترتيب (84% ، 16%)؛ فإن الكتلة الذرية للعنصر X ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "50.16"
+            },
+            {
+              "number": 2,
+              "text": "52.16"
+            },
+            {
+              "number": 3,
+              "text": "53.16"
+            },
+            {
+              "number": 4,
+              "text": "50.84"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "52.16",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 47,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q48",
+          "number": 48,
+          "type": "multiple_choice",
+          "text": "طاقة الترابط النووي لنواة العنصر X⁵⁶ (487.2) م.إ.ف ؛ فإن متوسط طاقة الترابط النووي ...... م.إ.ف",
+          "options": [
+            {
+              "number": 1,
+              "text": "5.4"
+            },
+            {
+              "number": 2,
+              "text": "5.5"
+            },
+            {
+              "number": 3,
+              "text": "5.6"
+            },
+            {
+              "number": 4,
+              "text": "8.7"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "8.7",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 48,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q49",
+          "number": 49,
+          "type": "multiple_choice",
+          "text": "يسمى المركب CH₃CH₂NH₂ ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "أمينو بروبان"
+            },
+            {
+              "number": 2,
+              "text": "أمينو إيثان"
+            },
+            {
+              "number": 3,
+              "text": "أمينو ميثان"
+            },
+            {
+              "number": 4,
+              "text": "أسيتاميد"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "أمينو إيثان",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 49,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m09-q50",
+          "number": 50,
+          "type": "multiple_choice",
+          "text": "الشكل المقابل رسم تخطيطي لخلية جلفانية، وظيفة الجزء المشار إليه بالسهم .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "نقل الإلكترونات"
+            },
+            {
+              "number": 2,
+              "text": "نقل الأيونات"
+            },
+            {
+              "number": 3,
+              "text": "قياس القوة الدافعة الكهربية"
+            },
+            {
+              "number": 4,
+              "text": "قطب قياسي"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "قياس القوة الدافعة الكهربية",
+          "points": 2,
+          "source_pdf_page": 40,
+          "source_question_number": 50,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app",
+          "image_mime_type": "image/png",
+          "image_data_base64": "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"
+        }
+      ]
+    }
+  ]
+}

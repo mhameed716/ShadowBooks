@@ -10,7 +10,7 @@ import org.json.JSONException
 import org.json.JSONObject
 import java.security.MessageDigest
 
-data class DevicePdfEntry(val uri: String, val displayName: String) {
+data class DevicePdfEntry(val uri: String, val displayName: String, val size: Long = 0L) {
     /** Stable reader/bookmark key without putting a potentially long content URI in preferences. */
     val readerKey: String
         get() {
@@ -93,7 +93,11 @@ object DevicePdfLibrary {
      */
     fun discover(context: Context): List<DevicePdfEntry> = runCatching {
         val collection = MediaStore.Files.getContentUri("external")
-        val projection = arrayOf(MediaStore.Files.FileColumns._ID, MediaStore.Files.FileColumns.DISPLAY_NAME)
+        val projection = arrayOf(
+            MediaStore.Files.FileColumns._ID,
+            MediaStore.Files.FileColumns.DISPLAY_NAME,
+            MediaStore.Files.FileColumns.SIZE,
+        )
         val selection = "${MediaStore.Files.FileColumns.MIME_TYPE} = ?"
         val found = mutableListOf<DevicePdfEntry>()
         context.applicationContext.contentResolver.query(
@@ -105,11 +109,13 @@ object DevicePdfLibrary {
         )?.use { cursor ->
             val idCol = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns._ID)
             val nameCol = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DISPLAY_NAME)
+            val sizeCol = cursor.getColumnIndex(MediaStore.Files.FileColumns.SIZE)
             while (cursor.moveToNext()) {
                 val name = cursor.getString(nameCol)?.trim().orEmpty()
                 if (name.isEmpty()) continue
                 val uri = ContentUris.withAppendedId(collection, cursor.getLong(idCol))
-                found += DevicePdfEntry(uri.toString(), name)
+                val size = if (sizeCol >= 0) cursor.getLong(sizeCol).coerceAtLeast(0L) else 0L
+                found += DevicePdfEntry(uri.toString(), name, size)
             }
         }
         found.distinctBy(DevicePdfEntry::uri)

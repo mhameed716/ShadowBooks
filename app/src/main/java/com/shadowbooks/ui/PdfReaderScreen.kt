@@ -107,7 +107,7 @@ fun PdfReaderScreen(
                 }
             }
         }
-        ReaderTheme(night) {
+        ReaderTheme(nightMode = night) {
             Box(Modifier.fillMaxSize().safeDrawingPadding()) {
                 val ready = document
                 if (ready != null) {
