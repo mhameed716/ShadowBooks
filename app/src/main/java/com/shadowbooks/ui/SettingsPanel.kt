@@ -4,6 +4,8 @@ import android.Manifest
 import android.app.Activity
 import android.app.TimePickerDialog
 import android.content.pm.PackageManager
+import android.content.Intent
+import android.media.RingtoneManager
 import android.os.Build
 import android.net.Uri
 import android.provider.MediaStore
@@ -128,6 +130,25 @@ fun SettingsSheet(onDismiss: () -> Unit) {
     var reminderMinute by remember { mutableStateOf(StudyReminder.minute(context)) }
     var studySoundKey by remember { mutableStateOf(StudySounds.selectedKey(context)) }
     var showSoundPicker by remember { mutableStateOf(false) }
+    val ringtoneLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+    ) { result ->
+        if (result.resultCode != android.app.Activity.RESULT_OK) return@rememberLauncherForActivityResult
+        val picked = result.data?.let { data ->
+            if (Build.VERSION.SDK_INT >= 33) {
+                data.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
+            } else {
+                @Suppress("DEPRECATION")
+                data.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+            }
+        }
+        if (picked != null) {
+            StudySounds.setRingtoneUri(context, picked)
+            studySoundKey = StudySounds.SYSTEM_KEY
+            StudySounds.setSelected(context, StudySounds.SYSTEM_KEY)
+            StudySounds.playPreview(context, StudySounds.SYSTEM_KEY)
+        }
+    }
     val trashVersion = TrashBin.version
     val trashCount = remember(trashVersion) { TrashBin.count(context) }
     val trashBytes = remember(trashVersion) { TrashBin.totalBytes(context) }
@@ -232,7 +253,7 @@ fun SettingsSheet(onDismiss: () -> Unit) {
                         Column(Modifier.weight(1f)) {
                             Text("صوت التذكير", color = Color.White, fontFamily = SettingsFont, fontSize = 14.sp)
                             Text(
-                                StudySounds.titleOf(studySoundKey) + " مع الاهتزاز",
+                                StudySounds.titleOf(context, studySoundKey) + " مع الاهتزاز",
                                 color = SettingsMuted, fontFamily = SettingsFont, fontSize = 11.sp,
                             )
                         }
@@ -262,9 +283,26 @@ fun SettingsSheet(onDismiss: () -> Unit) {
     if (showSoundPicker) StudySoundPickerDialog(
         selectedKey = studySoundKey,
         onSelect = { key ->
-            studySoundKey = key
-            StudySounds.setSelected(context, key)
-            StudySounds.playPreview(context, key)
+            if (key == StudySounds.SYSTEM_KEY) {
+                // The phone's own ringtone list; the choice is saved when the student picks one.
+                showSoundPicker = false
+                ringtoneLauncher.launch(
+                    Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
+                        putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALL)
+                        putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "اختر نغمة التذكير")
+                        putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+                        putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
+                        putExtra(
+                            RingtoneManager.EXTRA_RINGTONE_EXISTING_URI,
+                            StudySounds.ringtoneUri(context),
+                        )
+                    },
+                )
+            } else {
+                studySoundKey = key
+                StudySounds.setSelected(context, key)
+                StudySounds.playPreview(context, key)
+            }
         },
         onPreview = { key -> StudySounds.playPreview(context, key) },
         onDismiss = {

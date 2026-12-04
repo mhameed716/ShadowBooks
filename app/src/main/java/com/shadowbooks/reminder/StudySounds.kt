@@ -22,17 +22,19 @@ data class StudySound(val resName: String, val title: String)
 object StudySounds {
     private const val PREFS = "study_reminder"
     private const val KEY_SOUND = "sound"
+    private const val KEY_RINGTONE_URI = "ringtone_uri"
+    /** Choice that opens the phone's own ringtone list. */
+    const val SYSTEM_KEY = "system_ringtone"
     private const val PREVIEW_MILLIS = 6_000L
 
     /** The first entry is the phone's own alarm sound and stays available. */
     val options: List<StudySound> = listOf(
         StudySound("", "منبّه الهاتف"),
-        // Titles below are placeholders; replace them with the final names.
-        StudySound("study_sound_1", "الصوت الأول"),
-        StudySound("study_sound_2", "الصوت الثاني"),
-        StudySound("study_sound_3", "الصوت الثالث"),
-        StudySound("study_sound_4", "الصوت الرابع"),
-        StudySound("study_sound_5", "الصوت الخامس"),
+        StudySound("study_sound_1", "قم للطموح"),
+        StudySound("study_sound_2", "ماذا يقف في طريق نجاحك"),
+        StudySound("study_sound_3", "اذا لم تنهض اليوم فلن تنجح"),
+        StudySound("study_sound_4", "ولا حدا رح يعطيك الحياه التي ترغبها"),
+        StudySound(SYSTEM_KEY, "نغمة من هاتفك"),
     )
 
     private var preview: MediaPlayer? = null
@@ -46,16 +48,36 @@ object StudySounds {
         prefs(context).edit().putString(KEY_SOUND, key).apply()
     }
 
-    fun titleOf(key: String): String =
-        options.firstOrNull { it.resName == key }?.title ?: options.first().title
+    fun titleOf(context: Context, key: String): String {
+        if (key == SYSTEM_KEY) {
+            val chosen = ringtoneUri(context)
+            return if (chosen == null) "نغمة من هاتفك" else {
+                RingtoneManager.getRingtone(context, chosen)?.getTitle(context) ?: "نغمة من هاتفك"
+            }
+        }
+        return options.firstOrNull { it.resName == key }?.title ?: options.first().title
+    }
+
+    /** The ringtone the student picked from the phone, or null before a choice. */
+    fun ringtoneUri(context: Context): Uri? =
+        prefs(context).getString(KEY_RINGTONE_URI, null)?.let { Uri.parse(it) }
+
+    fun setRingtoneUri(context: Context, uri: Uri) {
+        prefs(context).edit().putString(KEY_RINGTONE_URI, uri.toString()).apply()
+    }
 
     /** Notification channels are keyed by sound, because Android fixes a channel's sound once created. */
-    fun channelId(key: String): String =
-        if (key.isBlank()) "study_reminder_alarm" else "study_reminder_$key"
+    fun channelId(context: Context, key: String): String = when {
+        key == SYSTEM_KEY -> "study_reminder_ringtone_" + (ringtoneUri(context)?.toString()?.hashCode() ?: 0)
+        key.isBlank() -> "study_reminder_alarm"
+        else -> "study_reminder_$key"
+    }
 
     /** The sound to ring for [key]: the bundled file, or the phone's alarm if the file is absent. */
     fun soundUri(context: Context, key: String): Uri? {
-        if (key.isNotBlank()) {
+        if (key == SYSTEM_KEY) {
+            ringtoneUri(context)?.let { return it }
+        } else if (key.isNotBlank()) {
             val resId = context.resources.getIdentifier(key, "raw", context.packageName)
             if (resId != 0) return Uri.parse("android.resource://${context.packageName}/$resId")
         }

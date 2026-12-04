@@ -139,7 +139,7 @@ object StudyReminder {
     /** Creates the channel for the chosen sound (if needed) and returns its id. */
     private fun ensureChannel(context: Context): String {
         val key = StudySounds.selectedKey(context)
-        val channelId = StudySounds.channelId(key)
+        val channelId = StudySounds.channelId(context, key)
         if (Build.VERSION.SDK_INT >= 26) {
             val manager = context.getSystemService(NotificationManager::class.java)
             val alarmSound = StudySounds.soundUri(context, key)
