@@ -8,14 +8,17 @@ import android.util.Base64
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -25,7 +28,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
@@ -40,11 +45,15 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.ZoomIn
+import androidx.compose.material.icons.filled.ZoomOut
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -57,7 +66,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -67,6 +78,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -79,22 +91,28 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -110,6 +128,11 @@ import com.shadowbooks.data.ExamQuestion
 import com.shadowbooks.data.QuizAttemptHistoryStore
 import com.shadowbooks.data.QuizProgressState
 import com.shadowbooks.data.QuizProgressStore
+import com.shadowbooks.data.WrittenCorrectionEntry
+import com.shadowbooks.data.WrittenCorrectionKind
+import com.shadowbooks.data.WrittenCorrectionResult
+import com.shadowbooks.data.WrittenSegmentKind
+import com.shadowbooks.data.analyzeWrittenAnswer
 import com.shadowbooks.data.hasUnfinishedAttempt
 import com.shadowbooks.store.StoreContent
 import com.shadowbooks.store.StoreDownloadState
@@ -134,6 +157,8 @@ private val QuizGreen = Color(0xFF178446)
 private val QuizGreenLight = Color(0xFFEAF6E6)
 private val QuizRed = Color(0xFFB51655)
 private val QuizRedLight = Color(0xFFFFEEF2)
+private val WrittenErrorRed = Color(0xFFC62828)
+private val WrittenErrorRedBg = Color(0xFFFFEBEE)
 private val QuizLine = Color(0xFFE3E5EC)
 private val QuizFont = FontFamily(
     Font(R.font.tajawal_regular),
@@ -1293,7 +1318,7 @@ private fun QuestionPage(
         listState.animateScrollToItem(questionIndex.coerceIn(0, activeQuestionIndices.lastIndex))
     }
 
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().imePadding()) {
         Row(
             modifier = Modifier.fillMaxWidth().background(QuizSurface).padding(horizontal = 10.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -1413,16 +1438,14 @@ private fun QuestionPage(
                         lineHeight = 22.sp,
                     )
                 }
-                OutlinedTextField(
-                    value = studentText,
+                WrittenAnswerEditorAndChecker(
+                    questionKey = "${model.id}:${question.id}",
+                    studentText = studentText,
+                    modelAnswer = question.modelAnswerText,
+                    questionFont = questionFont,
+                    isQuran = isQuran,
                     onValueChange = { onWrittenResponseChange(questionIndex, it) },
-                    modifier = Modifier.fillMaxWidth(),
-                    minLines = 4,
-                    label = { Text("اكتب إجابتك هنا", fontFamily = QuizFont) },
                 )
-                question.modelAnswerText?.let { modelAnswer ->
-                    WrittenAnswerChecker(studentText = studentText, modelAnswer = modelAnswer)
-                }
             } else {
                 question.options.forEachIndexed { optionIndex, option ->
                     val correctIndex = question.correctOptionIndex
@@ -1562,44 +1585,22 @@ private fun QuestionPage(
     }
 }
 
-private fun physicsFormula(symbol: String, value: String): AnnotatedString = buildAnnotatedString {
-    val sub = symbol.indexOf('_')
-    if (sub >= 0) {
-        append(symbol.substring(0, sub))
-        withStyle(SpanStyle(fontSize = 10.sp, baselineShift = BaselineShift.Subscript)) {
-            append(symbol.substring(sub + 1))
-        }
-    } else {
-        append(symbol)
-    }
-    append(" ")
-    append(value)
-}
-
-// Constants printed on the physics paper's data table.
-private val PhysicsConstants: List<AnnotatedString> = listOf(
-    physicsFormula("ك_ر", "= 6×10²⁴ كجم"),
-    physicsFormula("نق_ر", "= 6400 كم"),
-    physicsFormula("ج", "= 6.67×10⁻¹¹ نيوتن.م²/كجم²"),
-    physicsFormula("ع_ض", "= 3×10⁸ م/ث"),
-    physicsFormula("π", "= 22/7"),
-    physicsFormula("تسارع الجاذبية", "= 10 م/ث²"),
-    physicsFormula("نق_1", "= 0.528 Å"),
-    physicsFormula("ع_1", "= 2.2×10⁶ م/ث"),
-    physicsFormula("ط_1", "= -13.6 إ.ف"),
-    physicsFormula("R_H", "= 109677.6 سم⁻¹"),
-    physicsFormula("ش_e", "= 1.6×10⁻¹⁹ كولوم"),
-    physicsFormula("h", "= 6.625×10⁻³⁴ جول.ث"),
-    physicsFormula("h/2π", "= 1.054×10⁻³⁴ جول.ث"),
-)
-
 @Composable
 private fun PhysicsConstantsPanel() {
+    val context = LocalContext.current
+    val constantsBitmap = remember(context) {
+        val options = BitmapFactory.Options().apply { inScaled = false }
+        BitmapFactory.decodeResource(context.resources, R.drawable.physics_constants_strip, options)
+            ?.asImageBitmap()
+    }
+    var showZoomDialog by remember { mutableStateOf(false) }
+
     Column(
         modifier = Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(13.dp))
             .background(Color(0xFFF3F4FA))
-            .padding(horizontal = 13.dp, vertical = 10.dp),
+            .border(1.dp, QuizLine, RoundedCornerShape(13.dp))
+            .padding(horizontal = 11.dp, vertical = 9.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(
@@ -1608,36 +1609,241 @@ private fun PhysicsConstantsPanel() {
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                "بيانات الفيزياء",
+                "بيانات الفيزياء (من النموذج الوزاري)",
                 color = QuizInk,
                 fontFamily = QuizFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 13.sp,
             )
-            Text(
-                "يسمح باستخدام الآلة الحاسبة",
-                color = QuizMuted,
-                fontFamily = QuizFont,
-                fontSize = 12.sp,
-            )
-        }
-        PhysicsConstants.chunked(2).forEach { pair ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                pair.forEach { constant ->
+            if (constantsBitmap != null) {
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(QuizBlueLight)
+                        .clickable(role = Role.Button) { showZoomDialog = true }
+                        .padding(horizontal = 9.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(3.dp),
+                ) {
+                    Icon(
+                        Icons.Filled.ZoomIn,
+                        contentDescription = "تكبير بيانات الفيزياء",
+                        tint = QuizBlue,
+                        modifier = Modifier.size(15.dp),
+                    )
                     Text(
-                        constant,
-                        modifier = Modifier.weight(1f),
-                        color = QuizInk,
+                        "تكبير",
+                        color = QuizBlue,
                         fontFamily = QuizFont,
-                        fontSize = 12.sp,
-                        lineHeight = 18.sp,
-                        textAlign = TextAlign.Start,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp,
                     )
                 }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
+        if (constantsBitmap != null) {
+            val aspectRatio = constantsBitmap.width.toFloat() / constantsBitmap.height.toFloat().coerceAtLeast(1f)
+            val stripHeight = 76.dp
+            val scrollState = rememberScrollState()
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color.White)
+                    .border(1.dp, QuizLine, RoundedCornerShape(10.dp))
+                    .clickable(role = Role.Button) { showZoomDialog = true }
+                    .horizontalScroll(scrollState)
+                    .padding(vertical = 4.dp, horizontal = 4.dp),
+            ) {
+                Image(
+                    bitmap = constantsBitmap,
+                    contentDescription = "صورة جدول ثوابت وبيانات الفيزياء من النموذج الوزاري",
+                    contentScale = ContentScale.Fit,
+                    filterQuality = FilterQuality.High,
+                    modifier = Modifier
+                        .height(stripHeight)
+                        .width(stripHeight * aspectRatio),
+                )
+            }
+            Text(
+                "اسحب الصورة أفقيًا لعرض باقي البيانات أو اضغط عليها للتكبير",
+                color = QuizMuted,
+                fontFamily = QuizFont,
+                fontSize = 11.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+
+    if (showZoomDialog && constantsBitmap != null) {
+        PhysicsConstantsZoomDialog(
+            bitmap = constantsBitmap,
+            onDismiss = { showZoomDialog = false },
+        )
+    }
+}
+
+@Composable
+private fun PhysicsConstantsZoomDialog(
+    bitmap: ImageBitmap,
+    onDismiss: () -> Unit,
+) {
+    var scale by remember { mutableFloatStateOf(1f) }
+    var offset by remember { mutableStateOf(Offset.Zero) }
+    var rotated by remember { mutableStateOf(false) }
+    val aspectRatio = bitmap.width.toFloat() / bitmap.height.toFloat().coerceAtLeast(1f)
+
+    fun resetView() {
+        scale = 1f
+        offset = Offset.Zero
+    }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color(0xFF0E1320)),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color(0xFF151C2E))
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Filled.Close, contentDescription = "إغلاق", tint = Color.White)
+                    }
+                    Text(
+                        "بيانات الفيزياء",
+                        color = Color.White,
+                        fontFamily = QuizFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp,
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    TextButton(
+                        onClick = {
+                            rotated = !rotated
+                            resetView()
+                        },
+                    ) {
+                        Icon(
+                            Icons.Filled.ScreenRotation,
+                            contentDescription = "تدوير الصورة",
+                            tint = Color.White,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text("تدوير", color = Color.White, fontFamily = QuizFont, fontSize = 12.sp)
+                    }
+                    if (scale > 1.01f || offset != Offset.Zero) {
+                        TextButton(onClick = ::resetView) {
+                            Text("إعادة", color = Color(0xFF93B4FF), fontFamily = QuizFont, fontSize = 12.sp)
+                        }
+                    }
+                }
+
+                BoxWithConstraints(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .clip(RoundedCornerShape(0.dp))
+                        .pointerInput(rotated) {
+                            detectTransformGestures { _, pan, zoom, _ ->
+                                val nextScale = (scale * zoom).coerceIn(1f, 6f)
+                                scale = nextScale
+                                if (nextScale <= 1.01f) {
+                                    offset = Offset.Zero
+                                } else {
+                                    val maxX = size.width * (nextScale - 1f) * 0.8f + size.width * 0.25f
+                                    val maxY = size.height * (nextScale - 1f) * 0.8f + size.height * 0.25f
+                                    offset = Offset(
+                                        x = (offset.x + pan.x).coerceIn(-maxX, maxX),
+                                        y = (offset.y + pan.y).coerceIn(-maxY, maxY),
+                                    )
+                                }
+                            }
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val baseWidth = if (rotated) maxHeight * 0.94f else maxWidth * 0.96f
+                    val baseHeight = baseWidth / aspectRatio
+                    Box(
+                        modifier = Modifier
+                            .requiredWidth(baseWidth)
+                            .height(baseHeight)
+                            .graphicsLayer {
+                                scaleX = scale
+                                scaleY = scale
+                                rotationZ = if (rotated) 90f else 0f
+                                translationX = offset.x
+                                translationY = offset.y
+                            }
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(Color.White)
+                            .padding(3.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Image(
+                            bitmap = bitmap,
+                            contentDescription = "جدول ثوابت وبيانات الفيزياء مكبرًا",
+                            contentScale = ContentScale.Fit,
+                            filterQuality = FilterQuality.High,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color(0xFF151C2E))
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    IconButton(
+                        onClick = {
+                            val next = (scale - 0.75f).coerceAtLeast(1f)
+                            scale = next
+                            if (next <= 1.01f) offset = Offset.Zero
+                        },
+                        enabled = scale > 1.01f,
+                    ) {
+                        Icon(
+                            Icons.Filled.ZoomOut,
+                            contentDescription = "تصغير",
+                            tint = if (scale > 1.01f) Color.White else Color.White.copy(alpha = 0.35f),
+                        )
+                    }
+                    Text(
+                        "${(scale * 100).toInt()}%",
+                        color = Color.White,
+                        fontFamily = QuizFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(horizontal = 14.dp),
+                    )
+                    IconButton(
+                        onClick = { scale = (scale + 0.75f).coerceAtMost(6f) },
+                        enabled = scale < 5.99f,
+                    ) {
+                        Icon(
+                            Icons.Filled.ZoomIn,
+                            contentDescription = "تكبير",
+                            tint = if (scale < 5.99f) Color.White else Color.White.copy(alpha = 0.35f),
+                        )
+                    }
+                }
             }
         }
     }
@@ -1678,158 +1884,528 @@ private fun QuestionTextBlock(
     }
 }
 
-private data class WrittenMismatch(val written: String, val expected: String)
-
-private data class WrittenToken(val display: String, val normalized: String)
-
-/** Letters only, with hamza, ta-marbuta, alif-maqsura and ya variants unified; diacritics and spaces removed. */
-private fun normalizeWrittenWord(token: String): String = buildString {
-    for (ch in token) {
-        // Diacritics (harakat) and tatweel are not letters for this check.
-        if (!ch.isLetter() || ch == '\u0640') continue
-        when (ch) {
-            'أ', 'إ', 'آ', 'ٱ' -> append('ا')
-            'ؤ' -> append('و')
-            'ئ', 'ى' -> append('ي')
-            'ة' -> append('ه')
-            else -> append(ch)
-        }
-    }
-}
-
-private fun writtenTokens(text: String): List<WrittenToken> =
-    text.trim().split(Regex("\\s+")).mapNotNull { token ->
-        val normalized = normalizeWrittenWord(token)
-        if (normalized.isEmpty()) null else WrittenToken(token, normalized)
-    }
-
-/** Word-level comparison that ignores diacritics, spaces inside word joins, and listed spelling variants. */
-private fun compareWrittenAnswer(studentText: String, modelAnswer: String): List<WrittenMismatch> {
-    val student = writtenTokens(studentText)
-    val model = writtenTokens(modelAnswer)
-    val n = student.size
-    val m = model.size
-    val lcs = Array(n + 1) { IntArray(m + 1) }
-    for (i in n - 1 downTo 0) {
-        for (j in m - 1 downTo 0) {
-            lcs[i][j] = if (student[i].normalized == model[j].normalized) {
-                lcs[i + 1][j + 1] + 1
-            } else {
-                maxOf(lcs[i + 1][j], lcs[i][j + 1])
+private fun buildCorrectedAnnotatedString(result: WrittenCorrectionResult): AnnotatedString =
+    buildAnnotatedString {
+        result.segments.forEachIndexed { index, segment ->
+            if (index > 0) append(' ')
+            val style = when (segment.kind) {
+                WrittenSegmentKind.Correct -> SpanStyle(color = QuizInk)
+                WrittenSegmentKind.Wrong -> SpanStyle(
+                    color = WrittenErrorRed,
+                    fontWeight = FontWeight.Bold,
+                    background = WrittenErrorRedBg,
+                )
+                WrittenSegmentKind.Missing -> SpanStyle(
+                    color = WrittenErrorRed,
+                    fontWeight = FontWeight.Bold,
+                    textDecoration = TextDecoration.Underline,
+                    background = WrittenErrorRedBg,
+                )
+                WrittenSegmentKind.Extra -> SpanStyle(
+                    color = WrittenErrorRed,
+                    fontWeight = FontWeight.Bold,
+                    textDecoration = TextDecoration.LineThrough,
+                    background = WrittenErrorRedBg,
+                )
             }
+            withStyle(style) { append(segment.text) }
         }
     }
-    val result = mutableListOf<WrittenMismatch>()
-    val extra = mutableListOf<WrittenToken>()
-    val missing = mutableListOf<WrittenToken>()
-    fun flush() {
-        if (extra.isEmpty() && missing.isEmpty()) return
-        // Same letters joined differently (for example a merged or split word) are not errors.
-        if (extra.joinToString("") { it.normalized } == missing.joinToString("") { it.normalized }) {
-            extra.clear()
-            missing.clear()
-            return
-        }
-        val count = maxOf(extra.size, missing.size)
-        for (k in 0 until count) {
-            result += WrittenMismatch(
-                written = extra.getOrNull(k)?.display ?: "—",
-                expected = missing.getOrNull(k)?.display ?: "—",
+
+@Composable
+private fun WrittenAnswerEditorAndChecker(
+    questionKey: String,
+    studentText: String,
+    modelAnswer: String?,
+    questionFont: FontFamily,
+    isQuran: Boolean,
+    onValueChange: (String) -> Unit,
+) {
+    var correction by remember(questionKey, modelAnswer) { mutableStateOf<WrittenCorrectionResult?>(null) }
+    var emptyNotice by remember(questionKey, modelAnswer) { mutableStateOf(false) }
+
+    val activeCorrection = correction
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        if (activeCorrection == null) {
+            OutlinedTextField(
+                value = studentText,
+                onValueChange = {
+                    emptyNotice = false
+                    onValueChange(it)
+                },
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 5,
+                shape = RoundedCornerShape(14.dp),
+                textStyle = TextStyle(
+                    color = QuizInk,
+                    fontFamily = questionFont,
+                    fontSize = if (isQuran) 19.sp else 16.sp,
+                    lineHeight = if (isQuran) 34.sp else 26.sp,
+                    textAlign = TextAlign.Start,
+                    textDirection = TextDirection.ContentOrRtl,
+                ),
+                label = {
+                    Text(
+                        "اكتب إجابتك هنا",
+                        fontFamily = QuizFont,
+                        fontSize = 13.sp,
+                    )
+                },
+                placeholder = {
+                    Text(
+                        if (isQuran) "اكتب الآيات المطلوبة هنا..." else "اكتب الإجابة هنا...",
+                        fontFamily = QuizFont,
+                        fontSize = 14.sp,
+                        color = QuizMuted.copy(alpha = 0.75f),
+                    )
+                },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = QuizInk,
+                    unfocusedTextColor = QuizInk,
+                    disabledTextColor = QuizInk,
+                    cursorColor = QuizBlue,
+                    focusedContainerColor = QuizSurface,
+                    unfocusedContainerColor = QuizSurface,
+                    focusedBorderColor = QuizBlue,
+                    unfocusedBorderColor = Color(0xFFBDC2D2),
+                    focusedLabelColor = QuizBlue,
+                    unfocusedLabelColor = QuizMuted,
+                    focusedPlaceholderColor = QuizMuted,
+                    unfocusedPlaceholderColor = QuizMuted,
+                ),
+            )
+            if (modelAnswer != null) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Button(
+                        onClick = {
+                            if (studentText.isBlank()) {
+                                emptyNotice = true
+                                correction = null
+                            } else {
+                                emptyNotice = false
+                                correction = analyzeWrittenAnswer(studentText, modelAnswer)
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = QuizBlue,
+                            contentColor = Color.White,
+                        ),
+                    ) {
+                        Text("قم بتصحيحه", fontFamily = QuizFont, fontWeight = FontWeight.Bold)
+                    }
+                }
+                if (emptyNotice) {
+                    Text(
+                        "اكتب إجابتك أولًا ثم اضغط «قم بتصحيحه».",
+                        color = QuizMuted,
+                        fontFamily = QuizFont,
+                        fontSize = 14.sp,
+                    )
+                }
+            }
+        } else {
+            CorrectedWrittenAnswerBox(
+                result = activeCorrection,
+                questionFont = questionFont,
+                isQuran = isQuran,
+                onEditClick = { correction = null },
+            )
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                OutlinedButton(
+                    onClick = { correction = null },
+                    border = BorderStroke(1.dp, QuizBlue),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = QuizBlue),
+                ) {
+                    Icon(Icons.Filled.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("تعديل الإجابة", fontFamily = QuizFont, fontWeight = FontWeight.Bold)
+                }
+            }
+            WrittenCorrectionOutsideList(
+                result = activeCorrection,
+                questionFont = questionFont,
+                isQuran = isQuran,
             )
         }
-        extra.clear()
-        missing.clear()
     }
-    var i = 0
-    var j = 0
-    while (i < n || j < m) {
-        when {
-            i < n && j < m && student[i].normalized == model[j].normalized -> {
-                flush()
-                i++
-                j++
-            }
-            i < n && (j >= m || lcs[i + 1][j] >= lcs[i][j + 1]) -> {
-                extra += student[i]
-                i++
-            }
-            else -> {
-                missing += model[j]
-                j++
-            }
-        }
-    }
-    flush()
-    return result
 }
 
 @Composable
-private fun WrittenAnswerChecker(studentText: String, modelAnswer: String) {
-    var mismatches by remember(modelAnswer) { mutableStateOf<List<WrittenMismatch>?>(null) }
-    var emptyNotice by remember(modelAnswer) { mutableStateOf(false) }
+private fun WrittenAnswerReviewSection(
+    questionKey: String,
+    studentText: String,
+    modelAnswer: String?,
+    questionFont: FontFamily,
+    isQuran: Boolean,
+) {
+    var correction by remember(questionKey, studentText, modelAnswer) {
+        mutableStateOf<WrittenCorrectionResult?>(null)
+    }
+    val activeCorrection = correction
+
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            Button(
-                onClick = {
-                    if (studentText.isBlank()) {
-                        emptyNotice = true
-                        mismatches = null
-                    } else {
-                        emptyNotice = false
-                        mismatches = compareWrittenAnswer(studentText, modelAnswer)
-                    }
-                },
-                colors = ButtonDefaults.buttonColors(containerColor = QuizBlue),
+        if (activeCorrection == null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color(0xFFF8F9FC))
+                    .border(1.dp, QuizLine, RoundedCornerShape(12.dp))
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
             ) {
-                Text("قم بتصحيحه", fontFamily = QuizFont, fontWeight = FontWeight.Bold)
+                Text(
+                    text = if (studentText.isBlank()) "لم تُكتب إجابة في هذه المحاولة." else studentText,
+                    color = if (studentText.isBlank()) QuizMuted else QuizInk,
+                    fontFamily = if (studentText.isBlank()) QuizFont else questionFont,
+                    fontSize = if (studentText.isBlank()) 13.sp else if (isQuran) 18.sp else 14.sp,
+                    lineHeight = if (studentText.isBlank()) 21.sp else if (isQuran) 32.sp else 23.sp,
+                    style = TextStyle(textDirection = TextDirection.ContentOrRtl),
+                )
+            }
+            if (modelAnswer != null) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Button(
+                        onClick = { correction = analyzeWrittenAnswer(studentText, modelAnswer) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = QuizBlue,
+                            contentColor = Color.White,
+                        ),
+                    ) {
+                        Text("قم بتصحيحه", fontFamily = QuizFont, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        } else {
+            CorrectedWrittenAnswerBox(
+                result = activeCorrection,
+                questionFont = questionFont,
+                isQuran = isQuran,
+                onEditClick = null,
+            )
+            WrittenCorrectionOutsideList(
+                result = activeCorrection,
+                questionFont = questionFont,
+                isQuran = isQuran,
+            )
+        }
+    }
+}
+
+@Composable
+private fun CorrectedWrittenAnswerBox(
+    result: WrittenCorrectionResult,
+    questionFont: FontFamily,
+    isQuran: Boolean,
+    onEditClick: (() -> Unit)?,
+) {
+    val borderColor = if (result.isPerfect) QuizGreen else WrittenErrorRed.copy(alpha = 0.65f)
+    val annotated = remember(result) { buildCorrectedAnnotatedString(result) }
+    val hasWrong = result.segments.any { it.kind == WrittenSegmentKind.Wrong }
+    val hasMissing = result.segments.any { it.kind == WrittenSegmentKind.Missing }
+    val hasExtra = result.segments.any { it.kind == WrittenSegmentKind.Extra }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 120.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(QuizSurface)
+            .border(1.5.dp, borderColor, RoundedCornerShape(14.dp))
+            .then(if (onEditClick != null) Modifier.clickable(role = Role.Button, onClick = onEditClick) else Modifier)
+            .padding(horizontal = 14.dp, vertical = 11.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                if (result.isPerfect) "إجابتك — صحيحة بالكامل" else "التصحيح داخل المربع",
+                color = if (result.isPerfect) QuizGreen else WrittenErrorRed,
+                fontFamily = QuizFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+            )
+            if (onEditClick != null) {
+                Text(
+                    "اضغط للتعديل",
+                    color = QuizBlue,
+                    fontFamily = QuizFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 11.sp,
+                )
             }
         }
-        if (emptyNotice) {
-            Text("اكتب إجابتك أولًا ثم اضغط «قم بتصحيحه».", color = QuizMuted, fontFamily = QuizFont, fontSize = 14.sp)
+        Text(
+            text = annotated,
+            modifier = Modifier.fillMaxWidth(),
+            style = TextStyle(
+                color = QuizInk,
+                fontFamily = questionFont,
+                fontSize = if (isQuran) 19.sp else 16.sp,
+                lineHeight = if (isQuran) 34.sp else 26.sp,
+                textAlign = TextAlign.Start,
+                textDirection = TextDirection.ContentOrRtl,
+            ),
+        )
+        if (!result.isPerfect) {
+            HorizontalDivider(color = QuizLine, thickness = 0.8.dp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (hasWrong) {
+                    Text(
+                        "كلمة خاطئة",
+                        color = WrittenErrorRed,
+                        fontFamily = QuizFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(WrittenErrorRedBg)
+                            .padding(horizontal = 5.dp, vertical = 1.dp),
+                    )
+                }
+                if (hasMissing) {
+                    Text(
+                        "ناقص (لم يُكتب)",
+                        color = WrittenErrorRed,
+                        fontFamily = QuizFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp,
+                        textDecoration = TextDecoration.Underline,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(WrittenErrorRedBg)
+                            .padding(horizontal = 5.dp, vertical = 1.dp),
+                    )
+                }
+                if (hasExtra) {
+                    Text(
+                        "كلمة زائدة",
+                        color = WrittenErrorRed,
+                        fontFamily = QuizFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp,
+                        textDecoration = TextDecoration.LineThrough,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(WrittenErrorRedBg)
+                            .padding(horizontal = 5.dp, vertical = 1.dp),
+                    )
+                }
+            }
         }
-        mismatches?.let { list ->
-            if (list.isEmpty()) {
+    }
+}
+
+@Composable
+private fun WrittenCorrectionOutsideList(
+    result: WrittenCorrectionResult,
+    questionFont: FontFamily,
+    isQuran: Boolean,
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (result.isPerfect) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(QuizGreenLight)
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = QuizGreen, modifier = Modifier.size(20.dp))
                 Text(
                     "لا توجد أخطاء إملائية في الكتابة.",
                     color = QuizGreen,
                     fontFamily = QuizFont,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 15.sp,
-                )
-            } else {
-                Text(
-                    "عدد الكلمات المصححة: ${list.size}",
-                    color = QuizInk,
-                    fontFamily = QuizFont,
-                    fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
                 )
-                list.forEach { mismatch ->
-                    Column(
-                        modifier = Modifier.fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(QuizRed.copy(alpha = 0.08f))
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp),
-                    ) {
-                        Text(
-                            mismatch.written,
-                            color = QuizRed,
-                            fontFamily = QuizFont,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 16.sp,
-                        )
-                        Text(
-                            mismatch.expected,
-                            color = QuizGreen,
-                            fontFamily = QuizFont,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 16.sp,
-                        )
-                    }
+            }
+        } else {
+            Text(
+                "تفاصيل التصحيح (${result.entries.size})",
+                color = QuizInk,
+                fontFamily = QuizFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp,
+            )
+            result.entries.forEach { entry ->
+                WrittenCorrectionEntryRow(
+                    entry = entry,
+                    questionFont = questionFont,
+                    isQuran = isQuran,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun WrittenCorrectionEntryRow(
+    entry: WrittenCorrectionEntry,
+    questionFont: FontFamily,
+    isQuran: Boolean,
+) {
+    val itemFontSize = if (isQuran) 17.sp else 15.sp
+    val itemLineHeight = if (isQuran) 30.sp else 24.sp
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(Color(0xFFF8F9FC))
+            .border(1.dp, QuizLine, RoundedCornerShape(12.dp))
+            .padding(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        when (entry.kind) {
+            WrittenCorrectionKind.Wrong -> {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(WrittenErrorRedBg)
+                        .padding(horizontal = 10.dp, vertical = 7.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(
+                        "كتبتها",
+                        color = WrittenErrorRed.copy(alpha = 0.85f),
+                        fontFamily = QuizFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp,
+                    )
+                    Text(
+                        entry.written,
+                        color = WrittenErrorRed,
+                        fontFamily = questionFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = itemFontSize,
+                        lineHeight = itemLineHeight,
+                        style = TextStyle(textDirection = TextDirection.ContentOrRtl),
+                    )
+                }
+                Text(
+                    "←",
+                    color = QuizMuted,
+                    fontFamily = QuizFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp,
+                )
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(QuizGreenLight)
+                        .padding(horizontal = 10.dp, vertical = 7.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(
+                        "الصحيح",
+                        color = QuizGreen.copy(alpha = 0.85f),
+                        fontFamily = QuizFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp,
+                    )
+                    Text(
+                        entry.expected,
+                        color = QuizGreen,
+                        fontFamily = questionFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = itemFontSize,
+                        lineHeight = itemLineHeight,
+                        style = TextStyle(textDirection = TextDirection.ContentOrRtl),
+                    )
+                }
+            }
+
+            WrittenCorrectionKind.Missing -> {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(QuizGreenLight)
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                ) {
+                    Text(
+                        entry.expected,
+                        color = QuizGreen,
+                        fontFamily = questionFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = itemFontSize,
+                        lineHeight = itemLineHeight,
+                        style = TextStyle(textDirection = TextDirection.ContentOrRtl),
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(WrittenErrorRedBg)
+                        .border(1.dp, WrittenErrorRed.copy(alpha = 0.35f), RoundedCornerShape(9.dp))
+                        .padding(horizontal = 10.dp, vertical = 7.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        "لم تكتب هذا",
+                        color = WrittenErrorRed,
+                        fontFamily = QuizFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 12.sp,
+                    )
+                }
+            }
+
+            WrittenCorrectionKind.Extra -> {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(WrittenErrorRedBg)
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                ) {
+                    Text(
+                        entry.written,
+                        color = WrittenErrorRed,
+                        fontFamily = questionFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = itemFontSize,
+                        lineHeight = itemLineHeight,
+                        textDecoration = TextDecoration.LineThrough,
+                        style = TextStyle(textDirection = TextDirection.ContentOrRtl),
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(WrittenErrorRedBg)
+                        .border(1.dp, WrittenErrorRed.copy(alpha = 0.35f), RoundedCornerShape(9.dp))
+                        .padding(horizontal = 10.dp, vertical = 7.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        "كلمة زائدة",
+                        color = WrittenErrorRed,
+                        fontFamily = QuizFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 12.sp,
+                    )
                 }
             }
         }
@@ -2160,17 +2736,13 @@ private fun ResultReviewCard(
                 if (question.modelAnswerText == null) {
                     Text("سؤال كتابي — لا توجد إجابة نموذجية في مفتاح التصحيح.", color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp, lineHeight = 19.sp)
                 }
-                Text(
-                    if (writtenResponse.isBlank()) "لم تُكتب إجابة في هذه المحاولة."
-                    else "إجابتك للمراجعة الذاتية: $writtenResponse",
-                    color = QuizInk,
-                    fontFamily = QuizFont,
-                    fontSize = 13.sp,
-                    lineHeight = 21.sp,
+                WrittenAnswerReviewSection(
+                    questionKey = question.id,
+                    studentText = writtenResponse,
+                    modelAnswer = question.modelAnswerText,
+                    questionFont = questionFont,
+                    isQuran = isQuran,
                 )
-                question.modelAnswerText?.let { modelAnswer ->
-                    WrittenAnswerChecker(studentText = writtenResponse, modelAnswer = modelAnswer)
-                }
             } else {
                 val correctIndex = checkNotNull(question.correctOptionIndex)
                 Text(
