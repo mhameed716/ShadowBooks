@@ -164,16 +164,12 @@ private val QuizFont = FontFamily(
     Font(R.font.tajawal_regular),
     Font(R.font.tajawal_extrabold, FontWeight.ExtraBold),
 )
-// Chemistry reuses the same serif face as the Quran automatic quiz, as requested.
-internal fun examQuestionFont(bookNumber: Int): FontFamily = when (bookNumber) {
-    1, 9 -> FontFamily.Serif
-    else -> QuizFont
-}
+// All automatic-quiz subjects share the same serif face and regular weight as the Quran and Chemistry exams.
+internal fun examQuestionFont(@Suppress("UNUSED_PARAMETER") bookNumber: Int): FontFamily =
+    FontFamily.Serif
 
-internal fun examQuestionWeight(bookNumber: Int): FontWeight = when (bookNumber) {
-    1, 9 -> FontWeight.Normal
-    else -> FontWeight.Bold
-}
+internal fun examQuestionWeight(@Suppress("UNUSED_PARAMETER") bookNumber: Int): FontWeight =
+    FontWeight.Normal
 
 private enum class QuizStage { Models, Intro, Questions, Results }
 
@@ -2462,7 +2458,7 @@ private fun QuizAnswerOption(
     isSelected: Boolean,
     showFeedback: Boolean,
     enabled: Boolean,
-    questionFont: FontFamily = QuizFont,
+    questionFont: FontFamily = FontFamily.Serif,
     onClick: () -> Unit,
 ) {
     val backgroundColor = when {
