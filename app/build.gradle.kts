@@ -4,9 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// Only the pupil translation and Quran recitations stay bundled with the app;
-// textbooks and study PDFs are delivered by the in-app store (see store/).
+// Only the pupil translation, Quran recitations, and study reminder sounds stay
+// bundled with the app; textbooks and study PDFs are delivered by the in-app store (see store/).
 val generatedBundledAssets = layout.buildDirectory.dir("generated/bundled-assets")
+val generatedBundledRes = layout.buildDirectory.dir("generated/bundled-res")
 
 android {
     namespace = "com.shadowbooks"
@@ -69,6 +70,8 @@ android {
         getByName("main").assets.setSrcDirs(listOf("src/shared/assets"))
         getByName("debug").assets.srcDir(generatedBundledAssets)
         getByName("release").assets.srcDir(generatedBundledAssets)
+        getByName("debug").res.srcDir(generatedBundledRes)
+        getByName("release").res.srcDir(generatedBundledRes)
         // src/trial/assets provides five-page samples for every book and study file plus an offline sample catalog; shared assets remain available to every variant.
     }
 

@@ -79,6 +79,7 @@ jobs:
           set -euo pipefail
           python3 scripts/verify_prepared_book.py --apk app/build/outputs/apk/release/app-release.apk | tee -a "$GITHUB_STEP_SUMMARY"
           python3 scripts/verify_quran_audio.py --apk app/build/outputs/apk/release/app-release.apk | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 scripts/verify_study_sounds.py --apk app/build/outputs/apk/release/app-release.apk --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" | tee -a "$GITHUB_STEP_SUMMARY"
           python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           from zipfile import ZipFile
           with ZipFile("app/build/outputs/apk/release/app-release.apk") as apk:

@@ -147,8 +147,8 @@ path = pathlib.Path(sys.argv[1])
 if not path.is_file() or path.stat().st_size <= 1024:
     raise SystemExit(1)
 with path.open('rb') as audio:
-    header = audio.read(3)
-is_mp3 = header == b'ID3' or (len(header) >= 2 and header[0] == 0xFF and (header[1] & 0xE0) == 0xE0)
+    header = audio.read(4096).lstrip(b'\x00')
+is_mp3 = header.startswith(b'ID3') or (len(header) >= 2 and header[0] == 0xFF and (header[1] & 0xE0) == 0xE0)
 raise SystemExit(0 if is_mp3 else 1)
 PY
 }
@@ -205,6 +205,51 @@ else
   mv -n -- "$SOBHI_TEMP" "$SOBHI_TARGET"
 fi
 
+# Bundle the four daily study reminder alarm sounds into generated res/raw for
+# debug/release variants (never trial). Fetched from public Google Drive links
+# using the same download method as textbooks so no audio blobs live in Git.
+STUDY_SOUNDS_DIR="$ROOT_DIR/app/build/generated/bundled-res/raw"
+mkdir -p "$STUDY_SOUNDS_DIR"
+STUDY_SOUNDS=(
+  'study_sound_1.mp3|1RluVv6Hb0B7uRrPkF4qzrMjKPuWx77ht' # قم للطموح
+  'study_sound_2.mp3|1s3iSofp36RIn5gFag5zrtQ-jfX-QcLSe' # ماذا يقف في طريق نجاحك
+  'study_sound_3.mp3|1nlQOWrFNyBQDvB3HCsYsWVx_nwwrO6Vw' # اذا لم تنهض اليوم فلن تنجح
+  'study_sound_4.mp3|1r-ti0BtMt4fgLGP-bVdbf9-ADRlioVM6' # ولا حدا رح يعطيك الحياه التي ترغبها
+)
+for entry in "${STUDY_SOUNDS[@]}"; do
+  filename="${entry%%|*}"
+  file_id="${entry#*|}"
+  target="$STUDY_SOUNDS_DIR/$filename"
+  temporary="$target.$$.part"
+  if [[ -e "$target" ]]; then
+    if audio_is_valid "$target"; then
+      echo "Already present: study reminder sound $filename"
+      continue
+    fi
+    echo "ERROR: refusing to replace an existing file that is not valid MP3 audio: $target" >&2
+    exit 1
+  fi
+  if [[ -e "$temporary" ]]; then
+    echo "ERROR: refusing to overwrite an existing partial download: $temporary" >&2
+    exit 1
+  fi
+  echo "Downloading study reminder sound $filename ..."
+  curl --fail --location --retry 3 --retry-all-errors --retry-delay 2 \
+    --connect-timeout 30 --max-time 300 \
+    "https://drive.usercontent.google.com/u/0/uc?id=${file_id}&export=download" \
+    --output "$temporary"
+  if ! audio_is_valid "$temporary"; then
+    echo "ERROR: $filename did not download as a valid MP3 (the link may require access or use another container)." >&2
+    command -v file >/dev/null 2>&1 && file "$temporary" >&2 || true
+    python3 -c 'import pathlib,sys; b=pathlib.Path(sys.argv[1]).read_bytes()[:64]; print("size=", pathlib.Path(sys.argv[1]).stat().st_size, "hex=", b[:32].hex(), "repr=", repr(b), file=sys.stderr)' "$temporary" || true
+    exit 1
+  fi
+  if [[ -e "$target" ]] || ! mv -n -- "$temporary" "$target" || [[ -e "$temporary" ]]; then
+    echo "ERROR: refusing to overwrite a file that appeared during download: $target" >&2
+    exit 1
+  fi
+done
+
 # The light app bundles nothing else: textbooks and study PDFs ship via the store.
 # Assemble exactly the assets that stay in the APK and stop here.
 if [[ "$ASSET_MODE" == "light" ]]; then
@@ -222,7 +267,7 @@ if [[ "$ASSET_MODE" == "light" ]]; then
   # read how to use the ministry models before downloading anything at all.
   cp "$ROOT_DIR/app/src/main/assets/books/study/exams/كيف_تستفيد_من_النماذج_الوزارية.pdf" "$BUNDLED/books/study/exams/"
   cp "$ROOT_DIR/app/src/main/assets/books/study/exams/الفرق_بين_النموذج_وبنك_الأسئلة.pdf" "$BUNDLED/books/study/exams/"
-  echo "Light bundled assets ready: pupil translation pair, both Quran recitations, and the two ministry-model guides."
+  echo "Light bundled assets ready: pupil translation pair, both Quran recitations, four study reminder sounds, and the two ministry-model guides."
   exit 0
 fi
 

@@ -49,9 +49,9 @@ jobs:
       - name: Install Android 35 SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      # Light app: only the pupil translation and Quran recitations stay bundled.
+      # Light app: only the pupil translation, Quran recitations, and study reminder sounds stay bundled.
       # Textbooks and study PDFs are published separately by publish-store.yml.
-      - name: Prepare bundled assets (pupil translation and Quran audio)
+      - name: Prepare bundled assets (pupil translation, Quran audio, and reminder sounds)
         if: env.FULL_BOOKS == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -165,6 +165,14 @@ jobs:
       - name: Verify packaged Quran recitation
         if: env.FULL_BOOKS == 'true'
         run: python3 scripts/verify_quran_audio.py --apk app/build/outputs/apk/release/app-release.apk | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify packaged study reminder sounds
+        if: env.FULL_BOOKS == 'true'
+        run: |
+          set -eo pipefail
+          python3 scripts/verify_study_sounds.py \
+            --apk app/build/outputs/apk/release/app-release.apk \
+            --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" | tee -a "$GITHUB_STEP_SUMMARY"
 
       # The printed certificate fingerprint must stay identical across releases;
       # it proves every update is signed with the same permanent key.
@@ -376,7 +384,7 @@ jobs:
           release_title="ShadowBooks — بناء ${app_version}"
           # Machine-readable versions on the first line, for the Downloader's
           # automatic update watch (app + its own self-update).
-          release_notes="SBVERSIONS app=${app_version} downloader=${downloader_version} Recommended: install ShadowBooks-Downloader.apk first, open it, and let it download ShadowBooks for you. The downloader supports parallel, resumable downloads and verifies the APK size, SHA-256, package ID, versionCode, and permanent signing certificate before saving it to Downloads; it never installs anything by itself: it updates ShadowBooks or itself only when the student presses its button. New in ShadowBooks 1.6.4 (build ${app_version}): every automatic exam model lasts 3 hours; the model picker keeps the year bar fixed at the top with shorter model cards; written questions can be checked against the printed model answer (spelling only, with diacritics and spaces ignored), and the typed answer is kept after leaving the app; physics models show the constants table above every question; the app tour explains the main screens and, after an update, only what is new. Earlier in 1.6.3: the automatic quiz opens the model picker on entry instead of reopening the last model; each model keeps its own saved attempt, answers, and timer, and resuming requires explicitly selecting that model. Chemistry 2025 model 2 is available in the content store, question illustrations keep their full aspect ratio, and chemistry questions use the same serif face as the Quran automatic quiz. Existing 1.6 features remain: MediaStore phone PDFs can be moved into Android's recoverable trash and restored or permanently deleted with system approval; summaries and exams remain available from each book without a duplicate unfiltered landing page; and the lightweight Store edition bundles Quran recitation, the English translation companion, the scientific calculator, and the class timetable while textbooks and study PDFs download on demand for offline use. Reviewed automatic-exam model packs are validated before installation. Students can also share their downloaded library offline and import verified files from a friend."
+          release_notes="SBVERSIONS app=${app_version} downloader=${downloader_version} Recommended: install ShadowBooks-Downloader.apk first, open it, and let it download ShadowBooks for you. The downloader supports parallel, resumable downloads and verifies the APK size, SHA-256, package ID, versionCode, and permanent signing certificate before saving it to Downloads; it never installs anything by itself: it updates ShadowBooks or itself only when the student presses its button. New in ShadowBooks 1.6.4 (build ${app_version}): every automatic exam model lasts 3 hours; the model picker keeps the year bar fixed at the top with shorter model cards; written questions can be checked against the printed model answer (spelling only, with diacritics and spaces ignored), and the typed answer is kept after leaving the app; physics models show the constants table above every question; the daily study reminder lets students pick from four bundled motivational alarm sounds or any phone ringtone, with vibration; the app tour explains the main screens and, after an update, only what is new. Earlier in 1.6.3: the automatic quiz opens the model picker on entry instead of reopening the last model; each model keeps its own saved attempt, answers, and timer, and resuming requires explicitly selecting that model. Chemistry 2025 model 2 is available in the content store, question illustrations keep their full aspect ratio, and chemistry questions use the same serif face as the Quran automatic quiz. Existing 1.6 features remain: MediaStore phone PDFs can be moved into Android's recoverable trash and restored or permanently deleted with system approval; summaries and exams remain available from each book without a duplicate unfiltered landing page; and the lightweight Store edition bundles Quran recitation, the English translation companion, the scientific calculator, and the class timetable while textbooks and study PDFs download on demand for offline use. Reviewed automatic-exam model packs are validated before installation. Students can also share their downloaded library offline and import verified files from a friend."
           if gh release view v1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             # Upload only assets whose versionCode advanced. Same-version assets
             # stay byte-for-byte identical, which makes retries safe and keeps

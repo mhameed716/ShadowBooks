@@ -16,7 +16,8 @@ data class StudySound(val resName: String, val title: String)
 
 /**
  * The sounds a student can pick for the daily study reminder. The audio files
- * are bundled in res/raw as study_sound_1 … study_sound_5. If a file is missing,
+ * are bundled in res/raw as study_sound_1 … study_sound_4 (and the fifth choice
+ * opens the phone's own ringtone picker). If a file is missing,
  * that choice quietly uses the phone's alarm sound, so the app always works.
  */
 object StudySounds {
