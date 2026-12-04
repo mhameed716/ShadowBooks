@@ -48,6 +48,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.ui.semantics.Role
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,6 +69,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shadowbooks.R
 import com.shadowbooks.reminder.StudyReminder
+import com.shadowbooks.reminder.StudySound
+import com.shadowbooks.reminder.StudySounds
 import com.shadowbooks.store.DeviceTrashItem
 import com.shadowbooks.store.TrashBin
 import com.shadowbooks.store.TrashItem
@@ -121,6 +126,8 @@ fun SettingsSheet(onDismiss: () -> Unit) {
     var reminderOn by remember { mutableStateOf(StudyReminder.isEnabled(context)) }
     var reminderHour by remember { mutableStateOf(StudyReminder.hour(context)) }
     var reminderMinute by remember { mutableStateOf(StudyReminder.minute(context)) }
+    var studySoundKey by remember { mutableStateOf(StudySounds.selectedKey(context)) }
+    var showSoundPicker by remember { mutableStateOf(false) }
     val trashVersion = TrashBin.version
     val trashCount = remember(trashVersion) { TrashBin.count(context) }
     val trashBytes = remember(trashVersion) { TrashBin.totalBytes(context) }
@@ -218,6 +225,21 @@ fun SettingsSheet(onDismiss: () -> Unit) {
                             },
                         )
                     }
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text("صوت التذكير", color = Color.White, fontFamily = SettingsFont, fontSize = 14.sp)
+                            Text(
+                                StudySounds.titleOf(studySoundKey) + " مع الاهتزاز",
+                                color = SettingsMuted, fontFamily = SettingsFont, fontSize = 11.sp,
+                            )
+                        }
+                        TextButton(onClick = { showSoundPicker = true }) {
+                            Text("تغيير", color = SettingsCyan, fontFamily = SettingsFont, fontSize = 13.sp)
+                        }
+                    }
                 }
 
                 SettingsGroup("التنزيل وإدارة التطبيق") {
@@ -237,6 +259,19 @@ fun SettingsSheet(onDismiss: () -> Unit) {
         }
     }
 
+    if (showSoundPicker) StudySoundPickerDialog(
+        selectedKey = studySoundKey,
+        onSelect = { key ->
+            studySoundKey = key
+            StudySounds.setSelected(context, key)
+            StudySounds.playPreview(context, key)
+        },
+        onPreview = { key -> StudySounds.playPreview(context, key) },
+        onDismiss = {
+            StudySounds.stopPreview()
+            showSoundPicker = false
+        },
+    )
     if (showTrash) TrashDialog(onDismiss = { showTrash = false })
     if (showSupport) SupportDialog(onDismiss = { showSupport = false })
     if (showDownloaded) {
@@ -586,4 +621,53 @@ private fun SupportDialog(onDismiss: () -> Unit) {
             }
         }
     }
+}
+
+@Composable
+private fun StudySoundPickerDialog(
+    selectedKey: String,
+    onSelect: (String) -> Unit,
+    onPreview: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Color(0xFF122338),
+        title = {
+            Text("صوت التذكير", color = Color.White, fontFamily = SettingsFont, fontWeight = FontWeight.ExtraBold)
+        },
+        text = {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                StudySounds.options.forEach { option: StudySound ->
+                    Row(
+                        Modifier.fillMaxWidth()
+                            .clickable(role = Role.RadioButton) { onSelect(option.resName) }
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = option.resName == selectedKey,
+                            onClick = { onSelect(option.resName) },
+                            colors = RadioButtonDefaults.colors(selectedColor = SettingsCyan),
+                        )
+                        Text(
+                            option.title,
+                            modifier = Modifier.weight(1f),
+                            color = Color.White,
+                            fontFamily = SettingsFont,
+                            fontSize = 14.sp,
+                        )
+                        TextButton(onClick = { onPreview(option.resName) }) {
+                            Text("استماع", color = SettingsCyan, fontFamily = SettingsFont, fontSize = 13.sp)
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text("تم", color = SettingsCyan, fontFamily = SettingsFont, fontWeight = FontWeight.Bold)
+            }
+        },
+    )
 }

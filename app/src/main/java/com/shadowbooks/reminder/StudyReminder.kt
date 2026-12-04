@@ -9,7 +9,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
-import android.media.RingtoneManager
+import android.media.AudioManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import com.shadowbooks.MainActivity
@@ -22,7 +22,6 @@ import java.util.Calendar
  */
 object StudyReminder {
     private const val PREFS = "study_reminder"
-    private const val CHANNEL_ID = "study_reminder_alarm"
     private const val NOTIFICATION_ID = 77
     private const val REQUEST_CODE = 7701
     const val ACTION_STOP = "com.shadowbooks.reminder.STOP"
@@ -90,7 +89,7 @@ object StudyReminder {
     }
 
     internal fun fire(context: Context) {
-        ensureChannel(context)
+        val channelId = ensureChannel(context)
         val openApp = PendingIntent.getActivity(
             context,
             5,
@@ -104,7 +103,8 @@ object StudyReminder {
             Intent(context, StudyReminderReceiver::class.java).setAction(ACTION_STOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+        val soundUri = StudySounds.soundUri(context, StudySounds.selectedKey(context))
+        val notification = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle("حان وقت المذاكرة 📚")
             .setContentText("جلسة تركيز قصيرة اليوم تصنع فرقًا كبيرًا غدًا. افتح ShadowBooks وتابع.")
@@ -116,6 +116,13 @@ object StudyReminder {
             .setContentIntent(openApp)
             .setFullScreenIntent(openApp, true)
             .addAction(0, "إيقاف التذكير", stop)
+            .apply {
+                // Phones before Android 8 read the sound and vibration from the notification itself.
+                if (Build.VERSION.SDK_INT < 26) {
+                    setSound(soundUri, AudioManager.STREAM_ALARM)
+                    setVibrate(longArrayOf(0, 900, 400, 900, 400, 900))
+                }
+            }
             .build()
         // Ring the alarm sound again and again until the student acts,
         // exactly like the phone's own alarm clock.
@@ -129,17 +136,19 @@ object StudyReminder {
         scheduleNext(context)
     }
 
-    private fun ensureChannel(context: Context) {
+    /** Creates the channel for the chosen sound (if needed) and returns its id. */
+    private fun ensureChannel(context: Context): String {
+        val key = StudySounds.selectedKey(context)
+        val channelId = StudySounds.channelId(key)
         if (Build.VERSION.SDK_INT >= 26) {
             val manager = context.getSystemService(NotificationManager::class.java)
-            val alarmSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
-                ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            val alarmSound = StudySounds.soundUri(context, key)
             val attributes = AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_ALARM)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                 .build()
             val channel = NotificationChannel(
-                CHANNEL_ID,
+                channelId,
                 "تذكير المذاكرة (منبّه)",
                 NotificationManager.IMPORTANCE_HIGH,
             ).apply {
@@ -149,6 +158,7 @@ object StudyReminder {
             }
             manager?.createNotificationChannel(channel)
         }
+        return channelId
     }
 
     private fun pendingIntent(context: Context): PendingIntent =
