@@ -316,7 +316,15 @@ private fun ExamQuizContent(
     }
     var questionIndex by rememberSaveable(selectedModel.id) { mutableIntStateOf(savedProgress?.questionIndex ?: 0) }
     var secondsRemaining by rememberSaveable(selectedModel.id) {
-        mutableIntStateOf(savedProgress?.secondsRemaining ?: selectedModel.durationSeconds ?: 0)
+        // Attempts saved before models had a timer hold 0 here: resume them with
+        // the time left from the full duration instead of ending them at once.
+        mutableIntStateOf(
+            savedProgress?.secondsRemaining?.takeIf { it > 0 }
+                ?: selectedModel.durationSeconds?.let { duration ->
+                    (duration - (savedProgress?.elapsedSeconds ?: 0)).coerceAtLeast(0)
+                }
+                ?: 0
+        )
     }
     var elapsedSeconds by rememberSaveable(selectedModel.id) { mutableIntStateOf(savedProgress?.elapsedSeconds ?: 0) }
     var attemptCount by rememberSaveable(selectedModel.id) {
@@ -777,10 +785,10 @@ private fun ModelPicker(
     val canStartSelectedModel = visibleModels.any { it.index == selectedModelIndex }
 
     Column(modifier = modifier.fillMaxSize().background(QuizBackground)) {
+        // Fixed header: the title and the year chips stay on screen while the model list scrolls.
         Column(
-            modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
-                .padding(horizontal = 18.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(13.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
                 text = "نماذج $bookTitle",
@@ -789,14 +797,6 @@ private fun ModelPicker(
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 24.sp,
             )
-            Text(
-                "اختر سنة الاختبار والنموذج، أو نزّل نموذجًا معتمدًا مباشرةً من هنا.",
-                color = QuizMuted,
-                fontFamily = QuizFont,
-                fontSize = 14.sp,
-                lineHeight = 21.sp,
-            )
-
             if (availableYears.isNotEmpty()) {
                 Row(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -821,6 +821,12 @@ private fun ModelPicker(
                 }
             }
 
+        }
+        Column(
+            modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
+                .padding(horizontal = 18.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(13.dp),
+        ) {
             if (models.isEmpty()) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -926,7 +932,7 @@ private fun ModelCard(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(14.dp)
     val autoCount = model.questions.count { it.correctOptionIndex != null }
     val totalPoints = model.questions.sumOf { question ->
         question.points ?: if (question.correctOptionIndex != null) 1 else 0
@@ -939,17 +945,21 @@ private fun ModelCard(
         colors = CardDefaults.cardColors(containerColor = if (selected) QuizBlueLight else QuizSurface),
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(11.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 9.dp),
+            verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     Text(
                         model.title,
                         color = QuizInk,
                         fontFamily = QuizFont,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 18.sp,
+                        fontSize = 16.sp,
                     )
                     modelAcademicYear(model)?.let { year ->
                         Text("عام $year", color = QuizMuted, fontFamily = QuizFont, fontSize = 13.sp)
@@ -959,12 +969,15 @@ private fun ModelCard(
                     Icon(Icons.Filled.CheckCircle, contentDescription = "النموذج المحدد", tint = QuizBlue)
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 QuizInfoChip("${model.questions.size} سؤال")
                 QuizInfoChip("$totalPoints نقطة")
                 if (autoCount != model.questions.size) QuizInfoChip("$autoCount آليًا")
+                model.durationSeconds?.let { QuizInfoChip("المدة ${formatQuizTime(it)}") }
             }
-            model.durationSeconds?.let { QuizInfoChip("المدة ${formatQuizTime(it)}") }
         }
     }
 }
@@ -1383,34 +1396,33 @@ private fun QuestionPage(
                     )
                 }
             }
-            Text(
-                text = question.text,
-                modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 2.dp),
-                color = QuizInk,
-                fontFamily = questionFont,
-                fontWeight = questionWeight,
-                fontSize = if (isQuran) 23.sp else 21.sp,
-                lineHeight = if (isQuran) 39.sp else 34.sp,
-                textAlign = TextAlign.Start,
+            QuestionTextBlock(
+                question = question,
+                questionFont = questionFont,
+                questionWeight = questionWeight,
+                isQuran = isQuran,
             )
-            question.imageDataBase64?.let { imageData ->
-                QuestionIllustration(imageData)
-            }
             if (question.correctOptionIndex == null) {
-                Text(
-                    "إجابة كتابية — لا يتضمن مفتاح النموذج إجابة نصية للتصحيح الآلي.",
-                    color = QuizMuted,
-                    fontFamily = QuizFont,
-                    fontSize = 14.sp,
-                    lineHeight = 22.sp,
-                )
+                val studentText = writtenResponses.getOrNull(activeQuestionIndices[questionIndex]).orEmpty()
+                if (question.modelAnswerText == null) {
+                    Text(
+                        "إجابة كتابية — لا يتضمن مفتاح النموذج إجابة نصية للتصحيح الآلي.",
+                        color = QuizMuted,
+                        fontFamily = QuizFont,
+                        fontSize = 14.sp,
+                        lineHeight = 22.sp,
+                    )
+                }
                 OutlinedTextField(
-                    value = writtenResponses.getOrNull(activeQuestionIndices[questionIndex]).orEmpty(),
+                    value = studentText,
                     onValueChange = { onWrittenResponseChange(questionIndex, it) },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 4,
-                    label = { Text("اكتب إجابتك للمراجعة الذاتية", fontFamily = QuizFont) },
+                    label = { Text("اكتب إجابتك هنا", fontFamily = QuizFont) },
                 )
+                question.modelAnswerText?.let { modelAnswer ->
+                    WrittenAnswerChecker(studentText = studentText, modelAnswer = modelAnswer)
+                }
             } else {
                 question.options.forEachIndexed { optionIndex, option ->
                     val correctIndex = question.correctOptionIndex
@@ -1626,6 +1638,199 @@ private fun PhysicsConstantsPanel() {
                     )
                 }
                 if (pair.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+/** Marks where a question's illustration appears inside the question text. */
+internal const val INLINE_IMAGE_MARKER = "{{image}}"
+
+@Composable
+private fun QuestionTextBlock(
+    question: ExamQuestion,
+    questionFont: FontFamily,
+    questionWeight: FontWeight,
+    isQuran: Boolean,
+) {
+    val parts = question.text.split(INLINE_IMAGE_MARKER)
+    val hasInlineImage = parts.size > 1
+    parts.forEachIndexed { index, part ->
+        if (index > 0) {
+            question.imageDataBase64?.let { QuestionIllustration(it) }
+        }
+        val cleaned = part.trim()
+        if (cleaned.isNotEmpty()) {
+            Text(
+                text = cleaned,
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 2.dp),
+                color = QuizInk,
+                fontFamily = questionFont,
+                fontWeight = questionWeight,
+                fontSize = if (isQuran) 23.sp else 21.sp,
+                lineHeight = if (isQuran) 39.sp else 34.sp,
+                textAlign = TextAlign.Start,
+            )
+        }
+    }
+    if (!hasInlineImage) {
+        question.imageDataBase64?.let { QuestionIllustration(it) }
+    }
+}
+
+private data class WrittenMismatch(val written: String, val expected: String)
+
+private data class WrittenToken(val display: String, val normalized: String)
+
+/** Letters only, with hamza, ta-marbuta, alif-maqsura and ya variants unified; diacritics and spaces removed. */
+private fun normalizeWrittenWord(token: String): String = buildString {
+    for (ch in token) {
+        // Diacritics (harakat) and tatweel are not letters for this check.
+        if (!ch.isLetter() || ch == '\u0640') continue
+        when (ch) {
+            'أ', 'إ', 'آ', 'ٱ' -> append('ا')
+            'ؤ' -> append('و')
+            'ئ', 'ى' -> append('ي')
+            'ة' -> append('ه')
+            else -> append(ch)
+        }
+    }
+}
+
+private fun writtenTokens(text: String): List<WrittenToken> =
+    text.trim().split(Regex("\\s+")).mapNotNull { token ->
+        val normalized = normalizeWrittenWord(token)
+        if (normalized.isEmpty()) null else WrittenToken(token, normalized)
+    }
+
+/** Word-level comparison that ignores diacritics, spaces inside word joins, and listed spelling variants. */
+private fun compareWrittenAnswer(studentText: String, modelAnswer: String): List<WrittenMismatch> {
+    val student = writtenTokens(studentText)
+    val model = writtenTokens(modelAnswer)
+    val n = student.size
+    val m = model.size
+    val lcs = Array(n + 1) { IntArray(m + 1) }
+    for (i in n - 1 downTo 0) {
+        for (j in m - 1 downTo 0) {
+            lcs[i][j] = if (student[i].normalized == model[j].normalized) {
+                lcs[i + 1][j + 1] + 1
+            } else {
+                maxOf(lcs[i + 1][j], lcs[i][j + 1])
+            }
+        }
+    }
+    val result = mutableListOf<WrittenMismatch>()
+    val extra = mutableListOf<WrittenToken>()
+    val missing = mutableListOf<WrittenToken>()
+    fun flush() {
+        if (extra.isEmpty() && missing.isEmpty()) return
+        // Same letters joined differently (for example a merged or split word) are not errors.
+        if (extra.joinToString("") { it.normalized } == missing.joinToString("") { it.normalized }) {
+            extra.clear()
+            missing.clear()
+            return
+        }
+        val count = maxOf(extra.size, missing.size)
+        for (k in 0 until count) {
+            result += WrittenMismatch(
+                written = extra.getOrNull(k)?.display ?: "—",
+                expected = missing.getOrNull(k)?.display ?: "—",
+            )
+        }
+        extra.clear()
+        missing.clear()
+    }
+    var i = 0
+    var j = 0
+    while (i < n || j < m) {
+        when {
+            i < n && j < m && student[i].normalized == model[j].normalized -> {
+                flush()
+                i++
+                j++
+            }
+            i < n && (j >= m || lcs[i + 1][j] >= lcs[i][j + 1]) -> {
+                extra += student[i]
+                i++
+            }
+            else -> {
+                missing += model[j]
+                j++
+            }
+        }
+    }
+    flush()
+    return result
+}
+
+@Composable
+private fun WrittenAnswerChecker(studentText: String, modelAnswer: String) {
+    var mismatches by remember(modelAnswer) { mutableStateOf<List<WrittenMismatch>?>(null) }
+    var emptyNotice by remember(modelAnswer) { mutableStateOf(false) }
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            Button(
+                onClick = {
+                    if (studentText.isBlank()) {
+                        emptyNotice = true
+                        mismatches = null
+                    } else {
+                        emptyNotice = false
+                        mismatches = compareWrittenAnswer(studentText, modelAnswer)
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = QuizBlue),
+            ) {
+                Text("قم بتصحيحه", fontFamily = QuizFont, fontWeight = FontWeight.Bold)
+            }
+        }
+        if (emptyNotice) {
+            Text("اكتب إجابتك أولًا ثم اضغط «قم بتصحيحه».", color = QuizMuted, fontFamily = QuizFont, fontSize = 14.sp)
+        }
+        mismatches?.let { list ->
+            if (list.isEmpty()) {
+                Text(
+                    "لا توجد أخطاء إملائية في الكتابة.",
+                    color = QuizGreen,
+                    fontFamily = QuizFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                )
+            } else {
+                Text(
+                    "عدد الكلمات المصححة: ${list.size}",
+                    color = QuizInk,
+                    fontFamily = QuizFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp,
+                )
+                list.forEach { mismatch ->
+                    Column(
+                        modifier = Modifier.fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(QuizRed.copy(alpha = 0.08f))
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        Text(
+                            mismatch.written,
+                            color = QuizRed,
+                            fontFamily = QuizFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp,
+                        )
+                        Text(
+                            mismatch.expected,
+                            color = QuizGreen,
+                            fontFamily = QuizFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp,
+                        )
+                    }
+                }
             }
         }
     }
@@ -1941,7 +2146,7 @@ private fun ResultReviewCard(
             verticalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             Text(
-                "السؤال ${question.number}: ${question.text}",
+                "السؤال ${question.number}: ${question.text.replace(INLINE_IMAGE_MARKER, " ")}",
                 color = QuizInk,
                 fontFamily = questionFont,
                 fontWeight = questionWeight,
@@ -1952,7 +2157,9 @@ private fun ResultReviewCard(
                 QuestionIllustration(imageData)
             }
             if (question.correctOptionIndex == null) {
-                Text("سؤال كتابي — لا توجد إجابة نموذجية في مفتاح التصحيح.", color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp, lineHeight = 19.sp)
+                if (question.modelAnswerText == null) {
+                    Text("سؤال كتابي — لا توجد إجابة نموذجية في مفتاح التصحيح.", color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp, lineHeight = 19.sp)
+                }
                 Text(
                     if (writtenResponse.isBlank()) "لم تُكتب إجابة في هذه المحاولة."
                     else "إجابتك للمراجعة الذاتية: $writtenResponse",
@@ -1961,6 +2168,9 @@ private fun ResultReviewCard(
                     fontSize = 13.sp,
                     lineHeight = 21.sp,
                 )
+                question.modelAnswerText?.let { modelAnswer ->
+                    WrittenAnswerChecker(studentText = writtenResponse, modelAnswer = modelAnswer)
+                }
             } else {
                 val correctIndex = checkNotNull(question.correctOptionIndex)
                 Text(

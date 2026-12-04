@@ -221,6 +221,9 @@ def _validate_exam_question(question: object, model_id: str) -> None:
     elif question_type == "written_response":
         # Written questions deliberately have no answer key, including free text.
         valid = not option_texts and correct is None and question.get("correct_answer_text") is None
+        model_answer = question.get("model_answer_text")
+        if model_answer is not None and (not isinstance(model_answer, str) or not model_answer.strip()):
+            raise ValueError(f"Invalid model answer in {model_id}, question {number}")
     else:
         valid = False
     if not valid:
