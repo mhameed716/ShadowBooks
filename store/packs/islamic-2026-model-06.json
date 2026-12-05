@@ -1,0 +1,1590 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 2,
+  "title": "نماذج الاختبار الآلي للتربية الإسلامية 2026",
+  "year": 2026,
+  "models": [
+    {
+      "id": "model-06",
+      "title": "النموذج السادس",
+      "academic_year": "2026",
+      "academic_year_hijri": "1447هـ",
+      "duration_seconds": null,
+      "source_pdf": "بنك_الاسئله_في_الإسلاميةcompressed.pdf",
+      "source_pdf_sha256": "ca5d8842fc1ce7bbe43052d7d749dc53f524bf79a27a8320fb481983cd9dc6ca",
+      "source_pdf_pages": [
+        23,
+        25,
+        62,
+        63,
+        115,
+        116,
+        160,
+        161
+      ],
+      "answer_key_pdf_page": 23,
+      "source_book_pages": [
+        6,
+        7,
+        20,
+        21,
+        36,
+        37,
+        60,
+        62
+      ],
+      "source_model_label": "نموذج شامل متوازن من بنك الأسئلة - المنهج الجديد 1447هـ (سلسلة الحزمي)",
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "النموذج السادس للتربية الإسلامية (المنهج الجديد 1447هـ / 2026م) — نموذج شامل متوازن من بنك الأسئلة المطبوع ومفاتيحه الرسمية أسفل كل صفحة (بنك_الاسئله_في_الإسلاميةcompressed.pdf).",
+        "توزيع الفروع (50 سؤالًا = 80 درجة): الإيمان (5 صح/خطأ + 7 اختيار)، الحديث (5 + 7)، الفقه (5 + 8)، السيرة (5 + 8)؛ دون أي تكرار مع النماذج 1–5.",
+        "الدروس المغطاة: العدل والقسط والمسؤولية والتقوى (ص6–7)، التحذير من اتباع سنن بني إسرائيل وعوامل الاستقامة والانحراف (ص20–21)، عقوبتا شرب الخمر والسرقة (ص36–37)، غزوة مؤتة وفتح مكة (ص60 و62).",
+        "جميع المفاتيح مطابقة لجداول الإجابات المطبوعة أسفل الصفحات، مع ضبط الإملاء والهمزات (مثل: التميز → التمييز، جمادي → جمادى، هك → هاك، حلفائهم → حلفاؤهم، ثلاثين ألف → ثلاثين ألفًا)؛ وجميع الأسئلة نصية واضحة تمامًا."
+      ],
+      "questions": [
+        {
+          "id": "m06-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "حمل الإنسان الأمانة بعد أن رفضتها السماوات والأرض والجبال.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 161,
+          "source_question_number": 1,
+          "answer_key_pdf_page": 161,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "المسؤولية الفردية تشمل فقط العلاقة بين العبد وربه.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 161,
+          "source_question_number": 2,
+          "answer_key_pdf_page": 161,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "المسؤولية الجماعية هي التي تقع على عاتق كل شخص في أقواله وأفعاله وتحركاته.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 161,
+          "source_question_number": 12,
+          "answer_key_pdf_page": 161,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "قال تعالى: ﴿كُنْتُمْ خَيْرَ أُمَّةٍ أُخْرِجَتْ لِلنَّاسِ تَأْمُرُونَ بِالْمَعْرُوفِ وَتَنْهَوْنَ عَنِ الْمُنْكَرِ﴾ تدل الآية على المسؤولية الجماعية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 160,
+          "source_question_number": 14,
+          "answer_key_pdf_page": 160,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "التقوى مأخوذة من الوقاية، أي الحذر من معصية الله.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 160,
+          "source_question_number": 1,
+          "answer_key_pdf_page": 160,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "المرض القلبي يزيد بالمعاصي والإصرار عليها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 115,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 115,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "يتمثل التحريف في التصورات الصائبة التي أخذتها الأمة من بني إسرائيل.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 115,
+          "source_question_number": 14,
+          "answer_key_pdf_page": 115,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "اعتقاد اليهود بأنهم سينالون المغفرة دون الإقلاع عن المعاصي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 115,
+          "source_question_number": 23,
+          "answer_key_pdf_page": 115,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "محاسبة النفس ليست مهمة للمؤمن.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 116,
+          "source_question_number": 5,
+          "answer_key_pdf_page": 116,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "خيانة المال العام من الأطماع المعنوية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 116,
+          "source_question_number": 16,
+          "answer_key_pdf_page": 116,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "تجوز الشفاعة في حد السرقة بعد رفعه إلى القاضي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 62,
+          "source_question_number": 4,
+          "answer_key_pdf_page": 62,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "تُقطع يد السارق إذا سرق ماءً.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 62,
+          "source_question_number": 13,
+          "answer_key_pdf_page": 62,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "الدينار المعمول به في زمن النبي ﷺ يساوي (4.25) جرام ذهب.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 62,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 62,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "حدد القانون اليمني نصاب حد السرقة بما يساوي نصف جنيه ذهب.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 62,
+          "source_question_number": 20,
+          "answer_key_pdf_page": 62,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "يثبت حد السرقة باليمين.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 63,
+          "source_question_number": 29,
+          "answer_key_pdf_page": 63,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "عسكر الروم وحلفاؤهم من العرب في أرض البلقاء بالشام.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 23,
+          "source_question_number": 2,
+          "answer_key_pdf_page": 23,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "قُطعت يده اليمنى فأخذ الراية بيده اليسرى فقُطعت فاحتضنها بعضديه واستشهد هو عبد الله بن رواحة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 23,
+          "source_question_number": 4,
+          "answer_key_pdf_page": 23,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "كان زيد بن حارثة أول قائد في مؤتة استشهد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 23,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 23,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "سُمّيت معركة مؤتة بالغزوة لأن الرسول ﷺ خرج فيها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 23,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 23,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q20",
+          "number": 20,
+          "type": "true_false",
+          "text": "جعل الرسول ﷺ الحجابة على البيت الحرام لبني هاشم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 23,
+          "source_question_number": 3,
+          "answer_key_pdf_page": 23,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q21",
+          "number": 21,
+          "type": "multiple_choice",
+          "text": "تكون الشهادة لله بالقسط:",
+          "options": [
+            {
+              "number": 1,
+              "text": "بإهمال العدل"
+            },
+            {
+              "number": 2,
+              "text": "باتباع الهوى"
+            },
+            {
+              "number": 3,
+              "text": "بتطبيق تشريعاته"
+            },
+            {
+              "number": 4,
+              "text": "بالظلم"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "بتطبيق تشريعاته",
+          "points": 2,
+          "source_pdf_page": 161,
+          "source_question_number": 18,
+          "answer_key_pdf_page": 161,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q22",
+          "number": 22,
+          "type": "multiple_choice",
+          "text": "معنى القسط:",
+          "options": [
+            {
+              "number": 1,
+              "text": "الظلم"
+            },
+            {
+              "number": 2,
+              "text": "العدل"
+            },
+            {
+              "number": 3,
+              "text": "التفرقة"
+            },
+            {
+              "number": 4,
+              "text": "الجور"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "العدل",
+          "points": 2,
+          "source_pdf_page": 161,
+          "source_question_number": 24,
+          "answer_key_pdf_page": 161,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q23",
+          "number": 23,
+          "type": "multiple_choice",
+          "text": "الإسلام دين العدل والقسط هو المعلم ...... من معالم الإسلام:",
+          "options": [
+            {
+              "number": 1,
+              "text": "الثاني"
+            },
+            {
+              "number": 2,
+              "text": "الثالث"
+            },
+            {
+              "number": 3,
+              "text": "الرابع"
+            },
+            {
+              "number": 4,
+              "text": "الخامس"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الرابع",
+          "points": 2,
+          "source_pdf_page": 161,
+          "source_question_number": 25,
+          "answer_key_pdf_page": 161,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q24",
+          "number": 24,
+          "type": "multiple_choice",
+          "text": "جميع ما يأتي من ثمار إقامة العدل والقسط ما عدا ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "التمييز والمحسوبية"
+            },
+            {
+              "number": 2,
+              "text": "التحرر من الظلم"
+            },
+            {
+              "number": 3,
+              "text": "الأجر والمعونة"
+            },
+            {
+              "number": 4,
+              "text": "صلاح واقع الأمة"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "التمييز والمحسوبية",
+          "points": 2,
+          "source_pdf_page": 161,
+          "source_question_number": 28,
+          "answer_key_pdf_page": 161,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q25",
+          "number": 25,
+          "type": "multiple_choice",
+          "text": "الأمانة التي حملها الإنسان ..........",
+          "options": [
+            {
+              "number": 1,
+              "text": "المال"
+            },
+            {
+              "number": 2,
+              "text": "القوة"
+            },
+            {
+              "number": 3,
+              "text": "العلم"
+            },
+            {
+              "number": 4,
+              "text": "المسؤولية"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "المسؤولية",
+          "points": 2,
+          "source_pdf_page": 160,
+          "source_question_number": 18,
+          "answer_key_pdf_page": 160,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "وصف الله الإنسان في آية الأمانة ..........",
+          "options": [
+            {
+              "number": 1,
+              "text": "ظلوم جهول"
+            },
+            {
+              "number": 2,
+              "text": "كريم عليم"
+            },
+            {
+              "number": 3,
+              "text": "صابر شكور"
+            },
+            {
+              "number": 4,
+              "text": "قوي أمين"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "ظلوم جهول",
+          "points": 2,
+          "source_pdf_page": 160,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 160,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "جميع ما يلي من جوانب المسؤوليات الجماعية في القرآن الكريم ما عدا ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "مسؤولية الرجل في أهله"
+            },
+            {
+              "number": 2,
+              "text": "الجهاد في سبيل الله"
+            },
+            {
+              "number": 3,
+              "text": "إقامة القسط"
+            },
+            {
+              "number": 4,
+              "text": "الأمر بالمعروف والنهي عن المنكر"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "مسؤولية الرجل في أهله",
+          "points": 2,
+          "source_pdf_page": 160,
+          "source_question_number": 29,
+          "answer_key_pdf_page": 160,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "سبب قسوة قلوب بعض بني إسرائيل ..........",
+          "options": [
+            {
+              "number": 1,
+              "text": "طول الأمد"
+            },
+            {
+              "number": 2,
+              "text": "كثرة المال"
+            },
+            {
+              "number": 3,
+              "text": "قلة العلم"
+            },
+            {
+              "number": 4,
+              "text": "ضعف الإيمان"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "طول الأمد",
+          "points": 2,
+          "source_pdf_page": 115,
+          "source_question_number": 24,
+          "answer_key_pdf_page": 115,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "من نتائج التحريف الفكري ..........",
+          "options": [
+            {
+              "number": 1,
+              "text": "صلاح الأعمال"
+            },
+            {
+              "number": 2,
+              "text": "ضلال التصورات"
+            },
+            {
+              "number": 3,
+              "text": "زيادة الإيمان"
+            },
+            {
+              "number": 4,
+              "text": "تقوى القلوب"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "ضلال التصورات",
+          "points": 2,
+          "source_pdf_page": 115,
+          "source_question_number": 26,
+          "answer_key_pdf_page": 115,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "من علامات المرض القلبي ..........",
+          "options": [
+            {
+              "number": 1,
+              "text": "حب الخير"
+            },
+            {
+              "number": 2,
+              "text": "موالاة الأعداء"
+            },
+            {
+              "number": 3,
+              "text": "الصبر"
+            },
+            {
+              "number": 4,
+              "text": "الإخلاص"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "موالاة الأعداء",
+          "points": 2,
+          "source_pdf_page": 115,
+          "source_question_number": 29,
+          "answer_key_pdf_page": 115,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "سبب فرار المسلمين في حنين ..........",
+          "options": [
+            {
+              "number": 1,
+              "text": "الإعجاب بالكثرة"
+            },
+            {
+              "number": 2,
+              "text": "قلة العدد"
+            },
+            {
+              "number": 3,
+              "text": "الخوف من الله"
+            },
+            {
+              "number": 4,
+              "text": "التخطيط والتجهيز"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "الإعجاب بالكثرة",
+          "points": 2,
+          "source_pdf_page": 115,
+          "source_question_number": 30,
+          "answer_key_pdf_page": 115,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "«ذراعًا بذراع» تدل على ..........",
+          "options": [
+            {
+              "number": 1,
+              "text": "الإبداع"
+            },
+            {
+              "number": 2,
+              "text": "الاجتهاد"
+            },
+            {
+              "number": 3,
+              "text": "المساواة في الشر"
+            },
+            {
+              "number": 4,
+              "text": "الاختلاف"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "المساواة في الشر",
+          "points": 2,
+          "source_pdf_page": 115,
+          "source_question_number": 31,
+          "answer_key_pdf_page": 115,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "جميع ما يلي من أشكال الزيغ والانحراف عدا ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "المعاصي المباشرة"
+            },
+            {
+              "number": 2,
+              "text": "التفريط والتقصير في المسؤولية"
+            },
+            {
+              "number": 3,
+              "text": "الاعوجاج العملي"
+            },
+            {
+              "number": 4,
+              "text": "الإقلاع عن المعاصي"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "الإقلاع عن المعاصي",
+          "points": 2,
+          "source_pdf_page": 116,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 116,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "من عوامل الاستقامة ..........",
+          "options": [
+            {
+              "number": 1,
+              "text": "الغرور"
+            },
+            {
+              "number": 2,
+              "text": "الالتجاء إلى الله"
+            },
+            {
+              "number": 3,
+              "text": "الطغيان"
+            },
+            {
+              "number": 4,
+              "text": "الكسل"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "الالتجاء إلى الله",
+          "points": 2,
+          "source_pdf_page": 116,
+          "source_question_number": 24,
+          "answer_key_pdf_page": 116,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "الخمر اسم لكل ما خامر ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "البطن"
+            },
+            {
+              "number": 2,
+              "text": "الفم"
+            },
+            {
+              "number": 3,
+              "text": "العقل"
+            },
+            {
+              "number": 4,
+              "text": "الروح"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "العقل",
+          "points": 2,
+          "source_pdf_page": 62,
+          "source_question_number": 17,
+          "answer_key_pdf_page": 62,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "لعن الله الخمر وكل ما له صلة بالخمر .........",
+          "options": [
+            {
+              "number": 1,
+              "text": "ثلاثة"
+            },
+            {
+              "number": 2,
+              "text": "خمسة"
+            },
+            {
+              "number": 3,
+              "text": "سبعة"
+            },
+            {
+              "number": 4,
+              "text": "عشرة"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "عشرة",
+          "points": 2,
+          "source_pdf_page": 62,
+          "source_question_number": 18,
+          "answer_key_pdf_page": 62,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "قال رسول الله ﷺ: (اجتنبوا الخمر فإنها أم .......):",
+          "options": [
+            {
+              "number": 1,
+              "text": "الكبائر"
+            },
+            {
+              "number": 2,
+              "text": "الخبائث"
+            },
+            {
+              "number": 3,
+              "text": "المصائب"
+            },
+            {
+              "number": 4,
+              "text": "الجرائم"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "الخبائث",
+          "points": 2,
+          "source_pdf_page": 62,
+          "source_question_number": 19,
+          "answer_key_pdf_page": 62,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "جميع ما يلي من الشبهات التي يسقط بها الحد عن السارق عدا ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "السرقة بين الشركاء"
+            },
+            {
+              "number": 2,
+              "text": "السرقة بين الزوجين"
+            },
+            {
+              "number": 3,
+              "text": "السرقة بين الأصول والفروع"
+            },
+            {
+              "number": 4,
+              "text": "انتفاء الشبهة"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "انتفاء الشبهة",
+          "points": 2,
+          "source_pdf_page": 63,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 63,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "حكم من سرق أقل من النصاب ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الحد والتعزير"
+            },
+            {
+              "number": 2,
+              "text": "الحد فقط"
+            },
+            {
+              "number": 3,
+              "text": "التعزير فقط"
+            },
+            {
+              "number": 4,
+              "text": "لا حد ولا تعزير"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "التعزير فقط",
+          "points": 2,
+          "source_pdf_page": 63,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 63,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "حدد الفقه الإسلامي نصاب القطع في حد السرقة بـ ....... دينار فصاعدًا:",
+          "options": [
+            {
+              "number": 1,
+              "text": "ثُمن"
+            },
+            {
+              "number": 2,
+              "text": "سُبع"
+            },
+            {
+              "number": 3,
+              "text": "ربع"
+            },
+            {
+              "number": 4,
+              "text": "ثلث"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "ربع",
+          "points": 2,
+          "source_pdf_page": 63,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 63,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "عقوبة حد السرقة قطع يد السارق اليمنى من مفصل .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "الكتف"
+            },
+            {
+              "number": 2,
+              "text": "الكف"
+            },
+            {
+              "number": 3,
+              "text": "الكعب"
+            },
+            {
+              "number": 4,
+              "text": "المرفق"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "الكف",
+          "points": 2,
+          "source_pdf_page": 63,
+          "source_question_number": 40,
+          "answer_key_pdf_page": 63,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "كل ما يأتي من مسقطات حد السرقة عدا ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "الجنون والإكراه"
+            },
+            {
+              "number": 2,
+              "text": "وجود الشبهة"
+            },
+            {
+              "number": 3,
+              "text": "غير مكلف"
+            },
+            {
+              "number": 4,
+              "text": "وصولها للحاكم"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "وصولها للحاكم",
+          "points": 2,
+          "source_pdf_page": 63,
+          "source_question_number": 48,
+          "answer_key_pdf_page": 63,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "عدد المسلمين في غزوة مؤتة ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "ألفين"
+            },
+            {
+              "number": 2,
+              "text": "ثلاثة آلاف"
+            },
+            {
+              "number": 3,
+              "text": "ستة آلاف"
+            },
+            {
+              "number": 4,
+              "text": "ثلاثين ألفًا"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "ثلاثة آلاف",
+          "points": 2,
+          "source_pdf_page": 23,
+          "source_question_number": 17,
+          "answer_key_pdf_page": 23,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "وقعت غزوة مؤتة في جمادى الأولى من السنة ....... للهجرة:",
+          "options": [
+            {
+              "number": 1,
+              "text": "السابعة"
+            },
+            {
+              "number": 2,
+              "text": "الثامنة"
+            },
+            {
+              "number": 3,
+              "text": "التاسعة"
+            },
+            {
+              "number": 4,
+              "text": "العاشرة"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "الثامنة",
+          "points": 2,
+          "source_pdf_page": 23,
+          "source_question_number": 18,
+          "answer_key_pdf_page": 23,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "بلغ عدد جيش الروم وحلفائهم من العرب في غزوة مؤتة .... ألف:",
+          "options": [
+            {
+              "number": 1,
+              "text": "مائة"
+            },
+            {
+              "number": 2,
+              "text": "مائتين"
+            },
+            {
+              "number": 3,
+              "text": "ثلاثمائة"
+            },
+            {
+              "number": 4,
+              "text": "أربعمائة"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "مائتين",
+          "points": 2,
+          "source_pdf_page": 23,
+          "source_question_number": 19,
+          "answer_key_pdf_page": 23,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "(ما نقاتل الناس بعدد ولا قوة ولا كثرة فانطلقوا فإنما هي إحدى الحسنيين) القائل ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "زيد بن حارثة"
+            },
+            {
+              "number": 2,
+              "text": "عبد الله بن رواحة"
+            },
+            {
+              "number": 3,
+              "text": "جعفر بن أبي طالب"
+            },
+            {
+              "number": 4,
+              "text": "خالد بن الوليد"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "عبد الله بن رواحة",
+          "points": 2,
+          "source_pdf_page": 23,
+          "source_question_number": 20,
+          "answer_key_pdf_page": 23,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q47",
+          "number": 47,
+          "type": "multiple_choice",
+          "text": "كان فتح مكة في شهر ....",
+          "options": [
+            {
+              "number": 1,
+              "text": "محرم"
+            },
+            {
+              "number": 2,
+              "text": "شعبان"
+            },
+            {
+              "number": 3,
+              "text": "رمضان"
+            },
+            {
+              "number": 4,
+              "text": "شوال"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "رمضان",
+          "points": 2,
+          "source_pdf_page": 25,
+          "source_question_number": 38,
+          "answer_key_pdf_page": 25,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q48",
+          "number": 48,
+          "type": "multiple_choice",
+          "text": "الآية الكريمة ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَتَّخِذُوا عَدُوِّي وَعَدُوَّكُمْ أَوْلِيَاءَ﴾ نزلت في ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "حاطب بن أبي بلتعة"
+            },
+            {
+              "number": 2,
+              "text": "أبي ذر الغفاري"
+            },
+            {
+              "number": 3,
+              "text": "دحية الكلبي"
+            },
+            {
+              "number": 4,
+              "text": "مصعب بن عمير"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "حاطب بن أبي بلتعة",
+          "points": 2,
+          "source_pdf_page": 25,
+          "source_question_number": 42,
+          "answer_key_pdf_page": 25,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q49",
+          "number": 49,
+          "type": "multiple_choice",
+          "text": "يُطلق على أهل مكة الذين عفا عنهم رسول الله ﷺ يوم الفتح ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الطلقاء"
+            },
+            {
+              "number": 2,
+              "text": "الأمناء"
+            },
+            {
+              "number": 3,
+              "text": "الأوفياء"
+            },
+            {
+              "number": 4,
+              "text": "الطغاة"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "الطلقاء",
+          "points": 2,
+          "source_pdf_page": 25,
+          "source_question_number": 48,
+          "answer_key_pdf_page": 25,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m06-q50",
+          "number": 50,
+          "type": "multiple_choice",
+          "text": "(هاك مفتاحك يا عثمان، اليوم يوم برّ ووفاء) المقصود بعثمان في مقولة النبي ﷺ السابقة:",
+          "options": [
+            {
+              "number": 1,
+              "text": "عثمان بن طلحة"
+            },
+            {
+              "number": 2,
+              "text": "عثمان بن عفان"
+            },
+            {
+              "number": 3,
+              "text": "عثمان بن أسيد"
+            },
+            {
+              "number": 4,
+              "text": "عثمان بن عوف"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "عثمان بن طلحة",
+          "points": 2,
+          "source_pdf_page": 25,
+          "source_question_number": 51,
+          "answer_key_pdf_page": 25,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        }
+      ]
+    }
+  ]
+}
