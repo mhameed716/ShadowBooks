@@ -60,7 +60,7 @@ object StudySounds {
         private set
 
     private var preview: MediaPlayer? = null
-    private val handler = Handler(Looper.getMainLooper())
+    private val handler: Handler by lazy { Handler(Looper.getMainLooper()) }
     private val stopPreviewRunnable = Runnable { stopPreview() }
 
     fun storeKey(dest: String): String = STORE_PREFIX + dest
