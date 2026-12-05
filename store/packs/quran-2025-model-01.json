@@ -1,0 +1,1496 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 1,
+  "title": "نماذج الاختبار الآلي للقرآن الكريم 2025",
+  "year": 2025,
+  "models": [
+    {
+      "id": "model-01",
+      "title": "النموذج الأول",
+      "academic_year": "2025",
+      "academic_year_hijri": "1446هـ",
+      "academic_year_gregorian": "2024–2025م",
+      "exam_type": "اختبار الشهادة الثانوية العامة (القسم العلمي)",
+      "exam_code": "P.87",
+      "answer_sheet_model_code": "3P.87",
+      "duration_seconds": null,
+      "source_pdf": "نماذج 2025.pdf",
+      "source_pdf_sha256": "049f34dcde1427dead582cc3eacd7f8f370966fced462d90ed6c7d86fa24531d",
+      "source_pdf_pages": [
+        3,
+        4
+      ],
+      "answer_key_pdf_page": 5,
+      "question_count_from_source": 47,
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "نُقل النموذج الأول (رمز P.87) بصريًا من صفحتَي PDF 3 و4 (الأسئلة 1–16 صح/خطأ و17–28 اختيار من متعدد في ص3، والأسئلة 29–46 اختيار من متعدد وسؤال الحفظ 47 في ص4).",
+        "طوبقت جميع الإجابات (1–46) مع جدول التصحيح الإلكتروني وورقة التظليل الرسمية 3P.87 في صفحة PDF 5 (درجة التصحيح الآلي 76/76 + 4 درجات لسؤال الحفظ = 80 درجة).",
+        "تعديلات إملائية طفيفة دون تغيير المعنى أو الإجابة: س2 (إتهام ← اتهام)، س7 (ثلاث أوقات ← ثلاثة أوقات)، س20 (جاء ← جاءت)، س33 خيار 3 (أصدقائكم ← أصدقاؤكم)، وضبط التشديد في س12 (يُقرّب) وس37 (كوّن).",
+        "أُضيفت الإجابة النموذجية لسؤال الحفظ 47 (سورة النور: 4–5) مضبوطة بالشكل لتعمل ميزة فحص الإجابة الكتابية في التطبيق.",
+        "جميع فقرات النموذج واضحة تمامًا ولا تحتوي على رموز غامضة أو رسومات تحتاج إلى قصّ صورة."
+      ],
+      "questions": [
+        {
+          "id": "m01-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "سورة النور من السور المدنية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 1,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "القذف هو اتهام شخص لآخر بالنفاق.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 2,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "يكتفي المسلم بترك نقل الإشاعة دون التصدي لها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 3,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "تهدم الأسر يعدُّ أحد آثار الزنى في حياة الفرد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 4,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "جرت الحكمة الإلهية أن تتناسب معجزات الأنبياء مع حال الناس المبعوث فيهم النبي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 5,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "النون الساكنة تثبت لفظًا وخطًا ووصلًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "يستأذن الأطفال إذا بلغوا الحلم ثلاثة أوقات داخل البيوت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "يجوز للمرأة أن تظهر زينتها أمام زوج أختها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 8,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "يجوز إعطاء العبيد المكاتبين من أموال الزكاة لإعانتهم في مال المكاتبة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 9,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "يشترط أن يكون المفسر على معرفة بأصول العلوم المتصلة بالقرآن الكريم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "للميم الساكنة أربعة أحكام.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 11,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "ضرب الأمثال في القرآن الكريم يُقرّب المعنى إلى الأذهان.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 12,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "الطيور تعلم كيف تؤدي صلاتها وتسبيحها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 13,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "يقبل المنافقون الاحتكام لشرع الله عندما تكون نتائج الحكم لصالحهم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 14,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "تحدى القرآن الكريم المكذبين أن يأتوا بمثل عشر سور منه في المرحلة الثانية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 15,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "حروف القلقلة مجموعة في كلمة (يرملون).",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 3,
+          "source_question_number": 16,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q17",
+          "number": 17,
+          "type": "multiple_choice",
+          "text": "بداية الآية التي تدل على تمكين الله للمؤمنين دينهم هي قوله تعالى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "قُلْ أَطِيعُوا اللَّهَ"
+            },
+            {
+              "number": 2,
+              "text": "وَأَقِيمُوا الصَّلَاةَ"
+            },
+            {
+              "number": 3,
+              "text": "وَعَدَ اللَّهُ الَّذِينَ آمَنُوا"
+            },
+            {
+              "number": 4,
+              "text": "وَمَنْ يُطِعِ اللَّهَ وَرَسُولَهُ"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "وَعَدَ اللَّهُ الَّذِينَ آمَنُوا",
+          "points": 2,
+          "source_pdf_page": 3,
+          "source_question_number": 17,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q18",
+          "number": 18,
+          "type": "multiple_choice",
+          "text": "دخول الصغير والمملوك بدون استئذان في غير أوقات الخلوة المعتادة جائز، الآية الدالة على ذلك هي قوله تعالى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "وَأَنْ يَسْتَعْفِفْنَ خَيْرٌ لَهُنَّ"
+            },
+            {
+              "number": 2,
+              "text": "لَيْسَ عَلَيْكُمْ وَلَا عَلَيْهِمْ جُنَاحٌ بَعْدَهُنَّ"
+            },
+            {
+              "number": 3,
+              "text": "وَإِذَا بَلَغَ الْأَطْفَالُ مِنْكُمُ الْحُلُمَ"
+            },
+            {
+              "number": 4,
+              "text": "فَلَيْسَ عَلَيْهِنَّ جُنَاحٌ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "لَيْسَ عَلَيْكُمْ وَلَا عَلَيْهِمْ جُنَاحٌ بَعْدَهُنَّ",
+          "points": 2,
+          "source_pdf_page": 3,
+          "source_question_number": 18,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q19",
+          "number": 19,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (فَلْيَحْذَرِ الَّذِينَ ......... أَنْ تُصِيبَهُمْ فِتْنَةٌ)",
+          "options": [
+            {
+              "number": 1,
+              "text": "يُخَالِفُونَ عَنْ أَمْرِهِ"
+            },
+            {
+              "number": 2,
+              "text": "يُحِبُّونَ أَنْ تَشِيعَ"
+            },
+            {
+              "number": 3,
+              "text": "يَتَسَلَّلُونَ مِنْكُمْ لِوَاذًا"
+            },
+            {
+              "number": 4,
+              "text": "لَا يَجِدُونَ نِكَاحًا"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "يُخَالِفُونَ عَنْ أَمْرِهِ",
+          "points": 2,
+          "source_pdf_page": 3,
+          "source_question_number": 19,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q20",
+          "number": 20,
+          "type": "multiple_choice",
+          "text": "عقوبة الزاني والزانية في الإسلام جاءت في قوله تعالى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الزَّانِي لَا يَنْكِحُ"
+            },
+            {
+              "number": 2,
+              "text": "وَلَا تَقْبَلُوا لَهُمْ شَهَادَةً أَبَدًا"
+            },
+            {
+              "number": 3,
+              "text": "فَاجْلِدُوهُمْ ثَمَانِينَ جَلْدَةً"
+            },
+            {
+              "number": 4,
+              "text": "فَاجْلِدُوا كُلَّ وَاحِدٍ مِنْهُمَا مِئَةَ جَلْدَةٍ"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "فَاجْلِدُوا كُلَّ وَاحِدٍ مِنْهُمَا مِئَةَ جَلْدَةٍ",
+          "points": 2,
+          "source_pdf_page": 3,
+          "source_question_number": 20,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q21",
+          "number": 21,
+          "type": "multiple_choice",
+          "text": "شرع الله تعالى ....... لحماية خصوصية الآخرين، ومنعًا للتضييق عليهم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "حد القذف"
+            },
+            {
+              "number": 2,
+              "text": "اللعان"
+            },
+            {
+              "number": 3,
+              "text": "الاستئذان"
+            },
+            {
+              "number": 4,
+              "text": "أحكام الزينة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الاستئذان",
+          "points": 2,
+          "source_pdf_page": 3,
+          "source_question_number": 21,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q22",
+          "number": 22,
+          "type": "multiple_choice",
+          "text": "العقوبة المعنوية للقاذف إسقاط أهليته في ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الأموال"
+            },
+            {
+              "number": 2,
+              "text": "الشهادة"
+            },
+            {
+              "number": 3,
+              "text": "الحضانة"
+            },
+            {
+              "number": 4,
+              "text": "الكفالة"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "الشهادة",
+          "points": 2,
+          "source_pdf_page": 3,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q23",
+          "number": 23,
+          "type": "multiple_choice",
+          "text": "من أخفى أعماله القبيحة في الدنيا فإن جوارحه يوم القيامة تكون ....... له.",
+          "options": [
+            {
+              "number": 1,
+              "text": "فاضحة"
+            },
+            {
+              "number": 2,
+              "text": "نافعة"
+            },
+            {
+              "number": 3,
+              "text": "منكرة"
+            },
+            {
+              "number": 4,
+              "text": "ساترة"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "فاضحة",
+          "points": 2,
+          "source_pdf_page": 3,
+          "source_question_number": 23,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q24",
+          "number": 24,
+          "type": "multiple_choice",
+          "text": "قال تعالى: (لَا تَتَّبِعُوا خُطُوَاتِ الشَّيْطَانِ) المقصود بـ (خُطُوَاتِ) ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "مصير"
+            },
+            {
+              "number": 2,
+              "text": "عاقبة"
+            },
+            {
+              "number": 3,
+              "text": "جزاء"
+            },
+            {
+              "number": 4,
+              "text": "وساوس"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "وساوس",
+          "points": 2,
+          "source_pdf_page": 3,
+          "source_question_number": 24,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q25",
+          "number": 25,
+          "type": "multiple_choice",
+          "text": "المقصود بقوله تعالى: (أَوْ مَا مَلَكْتُمْ مَفَاتِحَهُ) أي ما ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "كان ملكًا لكم"
+            },
+            {
+              "number": 2,
+              "text": "كان لكم حق التصرف فيه"
+            },
+            {
+              "number": 3,
+              "text": "لم يكن لكم فيه حق التصرف"
+            },
+            {
+              "number": 4,
+              "text": "لم يسمح لكم التصرف فيه"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "كان لكم حق التصرف فيه",
+          "points": 2,
+          "source_pdf_page": 3,
+          "source_question_number": 25,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "معجزة سيدنا عيسى عليه السلام كانت ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "البلاغة والبيان"
+            },
+            {
+              "number": 2,
+              "text": "العصا التي تحدى بها السحر"
+            },
+            {
+              "number": 3,
+              "text": "علاج الأمراض المستعصية"
+            },
+            {
+              "number": 4,
+              "text": "الفصاحة والبلاغة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "علاج الأمراض المستعصية",
+          "points": 2,
+          "source_pdf_page": 3,
+          "source_question_number": 26,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "حكم الراء في أحد الأمثلة التالية (التفخيم)",
+          "options": [
+            {
+              "number": 1,
+              "text": "وَإِرْصَادًا"
+            },
+            {
+              "number": 2,
+              "text": "لِكُلِّ امْرِئٍ"
+            },
+            {
+              "number": 3,
+              "text": "فِرْعَوْنَ"
+            },
+            {
+              "number": 4,
+              "text": "وَلَا تُصَعِّرْ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "وَإِرْصَادًا",
+          "points": 2,
+          "source_pdf_page": 3,
+          "source_question_number": 27,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (وَلَقَدْ أَنْزَلْنَا إِلَيْكُمْ آيَاتٍ ....... وَمَثَلًا مِنَ الَّذِينَ خَلَوْا مِنْ قَبْلِكُمْ)",
+          "options": [
+            {
+              "number": 1,
+              "text": "مُحْكَمَاتٌ"
+            },
+            {
+              "number": 2,
+              "text": "مُبَيِّنَاتٍ"
+            },
+            {
+              "number": 3,
+              "text": "بَيِّنَاتٌ"
+            },
+            {
+              "number": 4,
+              "text": "مُفَصَّلَاتٍ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "مُبَيِّنَاتٍ",
+          "points": 2,
+          "source_pdf_page": 3,
+          "source_question_number": 28,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (وَاللَّهُ خَلَقَ كُلَّ دَابَّةٍ مِنْ ......)",
+          "options": [
+            {
+              "number": 1,
+              "text": "نُطْفَةٍ"
+            },
+            {
+              "number": 2,
+              "text": "تُرَابٌ"
+            },
+            {
+              "number": 3,
+              "text": "مَاءٍ"
+            },
+            {
+              "number": 4,
+              "text": "عَلَقَةٍ"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "مَاءٍ",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 29,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى في سورة النور: (وَيَضْرِبُ اللَّهُ الْأَمْثَالَ لِلنَّاسِ .........)",
+          "options": [
+            {
+              "number": 1,
+              "text": "لَعَلَّهُمْ يَتَفَكَّرُونَ"
+            },
+            {
+              "number": 2,
+              "text": "وَمَا يَعْقِلُهَا إِلَّا الْعَالِمُونَ"
+            },
+            {
+              "number": 3,
+              "text": "لَعَلَّهُمْ يَتَذَكَّرُونَ"
+            },
+            {
+              "number": 4,
+              "text": "وَاللَّهُ بِكُلِّ شَيْءٍ عَلِيمٌ"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "وَاللَّهُ بِكُلِّ شَيْءٍ عَلِيمٌ",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 30,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "قال تعالى: (ثُمَّ يَتَوَلَّى فَرِيقٌ مِنْهُمْ) يعود الضمير في (مِنْهُمْ) على ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "يهود المدينة"
+            },
+            {
+              "number": 2,
+              "text": "المشركين"
+            },
+            {
+              "number": 3,
+              "text": "المنافقين"
+            },
+            {
+              "number": 4,
+              "text": "كفار قريش"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "المنافقين",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 31,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "وَعْدُ الله الثاني للمؤمنين في مسألة الاستخلاف في سورة النور هو ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "إقامة الشرائع"
+            },
+            {
+              "number": 2,
+              "text": "التمكين في الدين"
+            },
+            {
+              "number": 3,
+              "text": "الأمن بعد الخوف"
+            },
+            {
+              "number": 4,
+              "text": "القيام بالمسؤولية"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "التمكين في الدين",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 32,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (لِيَسْتَأْذِنْكُمُ الَّذِينَ مَلَكَتْ أَيْمَانُكُمْ) المقصود بقوله تعالى (مَلَكَتْ أَيْمَانُكُمْ) ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "مماليككم"
+            },
+            {
+              "number": 2,
+              "text": "أطفالكم"
+            },
+            {
+              "number": 3,
+              "text": "أصدقاؤكم"
+            },
+            {
+              "number": 4,
+              "text": "أهليكم"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "مماليككم",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 33,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (قَدْ يَعْلَمُ اللَّهُ الَّذِينَ يَتَسَلَّلُونَ مِنْكُمْ) المقصود بقوله (يَتَسَلَّلُونَ) أي ينصرفون ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "مستأذنين"
+            },
+            {
+              "number": 2,
+              "text": "متوارين"
+            },
+            {
+              "number": 3,
+              "text": "ظاهرين"
+            },
+            {
+              "number": 4,
+              "text": "طائعين"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "متوارين",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 34,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "من آثار الزنى في حياة المجتمع: تفشي أنواع الانحراف مثل الجرأة على ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الحسد"
+            },
+            {
+              "number": 2,
+              "text": "الكبر"
+            },
+            {
+              "number": 3,
+              "text": "الكسب الحرام"
+            },
+            {
+              "number": 4,
+              "text": "الغيبة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الكسب الحرام",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "المد اللازم الكلمي المثقل هو أن يأتي بعد حرف المد حرف ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "مفتوح"
+            },
+            {
+              "number": 2,
+              "text": "مكسور"
+            },
+            {
+              "number": 3,
+              "text": "مضموم"
+            },
+            {
+              "number": 4,
+              "text": "مشدد"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "مشدد",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "كوّن المفسرون مكتبة عملاقة تضم مئات التفاسير في ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "عصور ما بعد التابعين"
+            },
+            {
+              "number": 2,
+              "text": "عصر التابعين"
+            },
+            {
+              "number": 3,
+              "text": "عصر الصحابة"
+            },
+            {
+              "number": 4,
+              "text": "عصر النبوة"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "عصور ما بعد التابعين",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (وَالْخَامِسَةَ أَنَّ غَضَبَ اللَّهِ عَلَيْهَا) ختمت هذه الآية بقوله تعالى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "إِنَّهُ لَمِنَ الْكَاذِبِينَ"
+            },
+            {
+              "number": 2,
+              "text": "إِنْ كَانَ مِنَ الصَّادِقِينَ"
+            },
+            {
+              "number": 3,
+              "text": "إِنْ كَانَ مِنَ الْكَاذِبِينَ"
+            },
+            {
+              "number": 4,
+              "text": "إِنَّهُ لَمِنَ الصَّادِقِينَ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "إِنْ كَانَ مِنَ الصَّادِقِينَ",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 38,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (سُبْحَانَكَ هَذَا بُهْتَانٌ عَظِيمٌ) بدأت هذه الآية بقوله تعالى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "وَلَوْلَا فَضْلُ اللَّهِ عَلَيْكُمْ"
+            },
+            {
+              "number": 2,
+              "text": "وَيُبَيِّنُ اللَّهُ لَكُمُ الْآيَاتِ"
+            },
+            {
+              "number": 3,
+              "text": "وَلَوْلَا إِذْ سَمِعْتُمُوهُ قُلْتُمْ"
+            },
+            {
+              "number": 4,
+              "text": "يَعِظُكُمُ اللَّهُ"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "وَلَوْلَا إِذْ سَمِعْتُمُوهُ قُلْتُمْ",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (...... تُحِبُّونَ أَنْ يَغْفِرَ اللَّهُ لَكُمْ)",
+          "options": [
+            {
+              "number": 1,
+              "text": "مِمَّا"
+            },
+            {
+              "number": 2,
+              "text": "بَلَى"
+            },
+            {
+              "number": 3,
+              "text": "بَلْ"
+            },
+            {
+              "number": 4,
+              "text": "أَلَا"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "أَلَا",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 40,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "التريث بعد الاستئذان يعد من ..... الاستئذان.",
+          "options": [
+            {
+              "number": 1,
+              "text": "آداب"
+            },
+            {
+              "number": 2,
+              "text": "شروط"
+            },
+            {
+              "number": 3,
+              "text": "أوقات"
+            },
+            {
+              "number": 4,
+              "text": "عادات"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "آداب",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 41,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (وَلَا يَضْرِبْنَ بِأَرْجُلِهِنَّ) الآية تشمل النهي عن كل ما يلي عدا ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "إبداء الزينة"
+            },
+            {
+              "number": 2,
+              "text": "الاحتشام"
+            },
+            {
+              "number": 3,
+              "text": "ما يلفت الانتباه"
+            },
+            {
+              "number": 4,
+              "text": "رش العطور"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "الاحتشام",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 42,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "من أضرار ...... التسبب في حدوث البلايا والكوارث التي تعم المجتمع.",
+          "options": [
+            {
+              "number": 1,
+              "text": "الحدود"
+            },
+            {
+              "number": 2,
+              "text": "اللعان"
+            },
+            {
+              "number": 3,
+              "text": "البغاء"
+            },
+            {
+              "number": 4,
+              "text": "القذف"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "البغاء",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 43,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "السراب صورة ماء يلمع في أرض مستوية نتيجة انعكاس ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "حركة الكواكب"
+            },
+            {
+              "number": 2,
+              "text": "لمعان النجوم"
+            },
+            {
+              "number": 3,
+              "text": "ضوء القمر"
+            },
+            {
+              "number": 4,
+              "text": "أشعة الشمس"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "أشعة الشمس",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 44,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (وَإِنْ يَسْلُبْهُمُ الذُّبَابُ شَيْئًا لَا يَسْتَنْقِذُوهُ مِنْهُ) في الآية إعجاز ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "علمي"
+            },
+            {
+              "number": 2,
+              "text": "غيبي"
+            },
+            {
+              "number": 3,
+              "text": "تشريعي"
+            },
+            {
+              "number": 4,
+              "text": "عددي"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "علمي",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 45,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "يخرج حرف الميم من ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الجوف"
+            },
+            {
+              "number": 2,
+              "text": "الشفتين"
+            },
+            {
+              "number": 3,
+              "text": "الحلق"
+            },
+            {
+              "number": 4,
+              "text": "اللسان"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "الشفتين",
+          "points": 2,
+          "source_pdf_page": 4,
+          "source_question_number": 46,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m01-q47",
+          "number": 47,
+          "type": "written_response",
+          "text": "اكتب (خلف ورقة الأسئلة) من قوله تعالى: (وَالَّذِينَ يَرْمُونَ الْمُحْصَنَاتِ) إلى قوله تعالى: (فَإِنَّ اللَّهَ غَفُورٌ رَحِيمٌ).",
+          "options": [],
+          "correct_option_number": null,
+          "correct_answer_text": null,
+          "points": 4,
+          "source_pdf_page": 4,
+          "source_question_number": 47,
+          "answer_key_pdf_page": 5,
+          "answer_status": "no_automatic_answer_in_source_key",
+          "answer_key_printed_value": "0",
+          "answer_status_note": "ورقة الأسئلة تذكر لسؤال الحفظ (47) أربع درجات، بينما يعرض جدول التصحيح الإلكتروني الدرجة 0 ولا يتضمن نص الإجابة النموذجية؛ أُضيف نص الآيتين في model_answer_text للمراجعة والتصحيح الكتابي داخل التطبيق.",
+          "model_answer_text": "وَالَّذِينَ يَرْمُونَ الْمُحْصَنَاتِ ثُمَّ لَمْ يَأْتُوا بِأَرْبَعَةِ شُهَدَاءَ فَاجْلِدُوهُمْ ثَمَانِينَ جَلْدَةً وَلَا تَقْبَلُوا لَهُمْ شَهَادَةً أَبَدًا وَأُولَئِكَ هُمُ الْفَاسِقُونَ إِلَّا الَّذِينَ تَابُوا مِنْ بَعْدِ ذَلِكَ وَأَصْلَحُوا فَإِنَّ اللَّهَ غَفُورٌ رَحِيمٌ",
+          "model_answer_source": "سورة النور، الآيتان 4–5 (برواية حفص عن عاصم بالرسم الإملائي المضبوط).",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        }
+      ]
+    }
+  ]
+}
