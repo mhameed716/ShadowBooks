@@ -2330,7 +2330,7 @@ private fun StoreAlarmSoundDownloadRow(
         }
         if (failed != null) {
             Text(
-                text = failed.reason,
+                text = failed.message,
                 color = RemDanger,
                 fontFamily = SettingsFont,
                 fontSize = 11.sp,
