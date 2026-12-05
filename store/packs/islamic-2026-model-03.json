@@ -1,0 +1,1579 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 2,
+  "title": "نماذج الاختبار الآلي للتربية الإسلامية 2026",
+  "year": 2026,
+  "models": [
+    {
+      "id": "model-03",
+      "title": "النموذج الثالث",
+      "academic_year": "2026",
+      "academic_year_hijri": "1447هـ",
+      "duration_seconds": null,
+      "source_pdf": "بنك_الاسئله_في_الإسلاميةcompressed.pdf",
+      "source_pdf_sha256": "ca5d8842fc1ce7bbe43052d7d749dc53f524bf79a27a8320fb481983cd9dc6ca",
+      "source_pdf_pages": [
+        8,
+        9
+      ],
+      "answer_key_pdf_page": 7,
+      "source_book_pages": [
+        83,
+        84,
+        85
+      ],
+      "source_model_label": "النموذج التجريبي الرابع - العام الدراسي 1447هـ (سلسلة الحزمي - المنهج الجديد)",
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "النموذج الثالث المنشور للتربية الإسلامية (المنهج الجديد 1447هـ / 2026م)، مأخوذ من «النموذج التجريبي الرابع» في ملف بنك_الاسئله_في_الإسلاميةcompressed.pdf (صفحات PDF: 8–9، ورقة الإجابة صفحة 7؛ صفحات الملزمة المطبوعة: 83–85).",
+        "تمت مراجعة جميع الأسئلة الخمسين (20 صح/خطأ + 30 اختيار من متعدد = 80 درجة) ومطابقة ورقة التظليل بصريًا وآليًا (50/50 تطابق تام بهامش سطوع > 65).",
+        "جميع الأسئلة نصية واضحة تمامًا في الورقة المصوّرة دون رسوم أو عبارات غامضة.",
+        "التصويبات الإملائية المضبوطة: س5 (بلمسؤولية → بالمسؤولية)، س9 (مسؤولياته → مسؤولية)، س14 (ذو الكلالة → ذي الكلالة)، س17 (حذافه → حذافة)، س18 (ضان → ضأن)، س19 (أسامه → أسامة)، س25 (امراض → أمراض)، س29 (اتاكم → أتاكم)، س31 (المعطاة → المعطاءة)، س37 (بلزنا → بالزنا)، س43 (اسقاط → إسقاط)، س45 (رواحه → رواحة)، س46 (ابي/اعلامه/اخفاءه/ايصاله/اظهار → أبي/إعلامه/إخفاءه/إيصاله/إظهار)، س47 (اثم → إثم)، س48 (الاشعري → الأشعري)، س49 (الجعرانه → الجعرانة)."
+      ],
+      "questions": [
+        {
+          "id": "m03-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "من آثار الإيمان بعظمة الله اللجوء إلى الله والتضرع إليه.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 1,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "مبدأ التحرر من الطاغوت فرز الأمة إلى ثلاثة اتجاهات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 2,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "المسؤولية الجماعية لا تعفي الفرد من مسؤولياته الشخصية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 3,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "التسويف بالتوبة من أكبر المخاطر التي تلهي الإنسان وتهوّن عليه المعاصي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 4,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "قال تعالى: ﴿وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا﴾ تدل الآية على وحدة الصف والارتباط بالمسؤولية الجماعية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 5,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "القعود عن الجهاد يؤثر على الأمة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "عفة البطن تكون بالكف عن الاعتداء على الآخرين بضرب وأخذ حقوقهم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "من أسباب ضعف الأمة حب الدنيا وكراهية الموت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 8,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "قال تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الْقِصَاصُ فِي الْقَتْلَى﴾ تدل الآية على أن إقامة الحدود مسؤولية جماعية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 9,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "العقوبة المقدرة شرعًا تسمى تعزيرًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "يسقط حد الزنا برجوع المقر عن إقراره ولو بعد الحكم عليه.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 11,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "تتنوع عقوبة الحرابة حسب تنوع الفعل الذي حصلت به.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 12,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "دية الخطأ وشبه العمد وأرشها على الجاني.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 13,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "تأخذ الأخت الشقيقة النصف من إرث أخيها ذي الكلالة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 14,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "عثمان بن عفان أول من اختاره الرسول ﷺ سفيرًا إلى قريش للتفاوض.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 15,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "لم يسلم من الملوك إلا النجاشي الأصحم ملك الحبشة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 16,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "حامل كتاب النبي ﷺ إلى كسرى ملك فارس عبد الله بن حذافة السهمي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 17,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "(راعي ضأن والله، وهل يرد المنهزم شيء!) قائل هذه العبارة عروة بن مسعود.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 18,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "أوصى النبي ﷺ أسامة بن زيد أن يصل بالجيش إلى تخوم البلقاء من أرض الشام.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 19,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q20",
+          "number": 20,
+          "type": "true_false",
+          "text": "وصل الرسول ﷺ والمسلمون مكة لأداء الحج في الرابع من ذي الحجة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 8,
+          "source_question_number": 20,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q21",
+          "number": 21,
+          "type": "multiple_choice",
+          "text": "مبدأ التحرر من الطاغوت فرز الأمة إلى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "اتجاهين"
+            },
+            {
+              "number": 2,
+              "text": "ثلاثة اتجاهات"
+            },
+            {
+              "number": 3,
+              "text": "أربعة اتجاهات"
+            },
+            {
+              "number": 4,
+              "text": "خمسة اتجاهات"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "اتجاهين",
+          "points": 2,
+          "source_pdf_page": 8,
+          "source_question_number": 21,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q22",
+          "number": 22,
+          "type": "multiple_choice",
+          "text": "قال تعالى: ﴿وَقَالُوا لَنْ تَمَسَّنَا النَّارُ إِلَّا أَيَّامًا مَعْدُودَةً﴾ المقصود في الآية:",
+          "options": [
+            {
+              "number": 1,
+              "text": "كفار قريش"
+            },
+            {
+              "number": 2,
+              "text": "المنافقون"
+            },
+            {
+              "number": 3,
+              "text": "النصارى"
+            },
+            {
+              "number": 4,
+              "text": "اليهود"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "اليهود",
+          "points": 2,
+          "source_pdf_page": 8,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q23",
+          "number": 23,
+          "type": "multiple_choice",
+          "text": "من أمثلة لبس الحق بالباطل ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "مقاومة الظلم"
+            },
+            {
+              "number": 2,
+              "text": "الاحتلال على أنه تحرير"
+            },
+            {
+              "number": 3,
+              "text": "الدعوة إلى الصدق"
+            },
+            {
+              "number": 4,
+              "text": "نشر العدل"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "الاحتلال على أنه تحرير",
+          "points": 2,
+          "source_pdf_page": 8,
+          "source_question_number": 23,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q24",
+          "number": 24,
+          "type": "multiple_choice",
+          "text": "هو التأثير على سلوك الآخرين وخلق حالة من الولاء والطاعة لأهل الكتاب:",
+          "options": [
+            {
+              "number": 1,
+              "text": "الفساد"
+            },
+            {
+              "number": 2,
+              "text": "التفريق"
+            },
+            {
+              "number": 3,
+              "text": "التطويع"
+            },
+            {
+              "number": 4,
+              "text": "الضلال"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "التطويع",
+          "points": 2,
+          "source_pdf_page": 8,
+          "source_question_number": 24,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q25",
+          "number": 25,
+          "type": "multiple_choice",
+          "text": "قال تعالى: ﴿وَيُعَذِّبَ الْمُنَافِقِينَ وَالْمُنَافِقَاتِ وَالْمُشْرِكِينَ وَالْمُشْرِكَاتِ الظَّانِّينَ بِاللَّهِ ظَنَّ السَّوْءِ﴾ تدل الآية على:",
+          "options": [
+            {
+              "number": 1,
+              "text": "أمراض القلب"
+            },
+            {
+              "number": 2,
+              "text": "انعدام الثقة بالله"
+            },
+            {
+              "number": 3,
+              "text": "ابتغاء العزة"
+            },
+            {
+              "number": 4,
+              "text": "لا شيء مما سبق"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "انعدام الثقة بالله",
+          "points": 2,
+          "source_pdf_page": 8,
+          "source_question_number": 25,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "عصارة جلود أهل النار هو ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الزقوم"
+            },
+            {
+              "number": 2,
+              "text": "الصديد"
+            },
+            {
+              "number": 3,
+              "text": "الضريع"
+            },
+            {
+              "number": 4,
+              "text": "الغسلين"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "الغسلين",
+          "points": 2,
+          "source_pdf_page": 8,
+          "source_question_number": 26,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "يوجد في الحياة ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "خط واحد"
+            },
+            {
+              "number": 2,
+              "text": "خطان"
+            },
+            {
+              "number": 3,
+              "text": "ثلاثة خطوط"
+            },
+            {
+              "number": 4,
+              "text": "أربعة خطوط"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطان",
+          "points": 2,
+          "source_pdf_page": 8,
+          "source_question_number": 27,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "أرقى حضارة تميزت بالارتقاء العلمي والإيماني والأخلاقي والعسكري في عهد ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "موسى وهارون"
+            },
+            {
+              "number": 2,
+              "text": "عيسى ويحيى"
+            },
+            {
+              "number": 3,
+              "text": "إسحاق ويعقوب"
+            },
+            {
+              "number": 4,
+              "text": "داود وسليمان"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "داود وسليمان",
+          "points": 2,
+          "source_pdf_page": 8,
+          "source_question_number": 28,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "قال رسول الله ﷺ: (فما أتاكم عني ......... على كتاب الله):",
+          "options": [
+            {
+              "number": 1,
+              "text": "فاعرضوه"
+            },
+            {
+              "number": 2,
+              "text": "فقدموه"
+            },
+            {
+              "number": 3,
+              "text": "فقيسوه"
+            },
+            {
+              "number": 4,
+              "text": "فأخروه"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "فاعرضوه",
+          "points": 2,
+          "source_pdf_page": 8,
+          "source_question_number": 29,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "الصلاة على النبي ﷺ واجبة ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "يوم الجمعة"
+            },
+            {
+              "number": 2,
+              "text": "في التشهد الأوسط من الصلاة"
+            },
+            {
+              "number": 3,
+              "text": "في التشهد الأخير من الصلاة"
+            },
+            {
+              "number": 4,
+              "text": "في كل وقت"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "في التشهد الأخير من الصلاة",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 30,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "من العوامل التي تساعد على الاستقامة ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "الروح المعطاءة"
+            },
+            {
+              "number": 2,
+              "text": "ترسيخ حالة العبودية لله"
+            },
+            {
+              "number": 3,
+              "text": "الاستشعار بالتقصير"
+            },
+            {
+              "number": 4,
+              "text": "كل ما سبق"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "كل ما سبق",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 31,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "جميع ما يلي من أهمية الجهاد في سبيل الله عدا ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "نصرة المستضعفين"
+            },
+            {
+              "number": 2,
+              "text": "مداهنة الكافرين"
+            },
+            {
+              "number": 3,
+              "text": "المعيار الحقيقي"
+            },
+            {
+              "number": 4,
+              "text": "كبح الظالمين"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "مداهنة الكافرين",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 32,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "قال تعالى: ﴿تَعْرِفُهُمْ بِسِيمَاهُمْ لَا يَسْأَلُونَ النَّاسَ إِلْحَافًا﴾ تدل الآية على ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "عفة البصر"
+            },
+            {
+              "number": 2,
+              "text": "عفة اليد"
+            },
+            {
+              "number": 3,
+              "text": "عفة البطن"
+            },
+            {
+              "number": 4,
+              "text": "عفة اللسان"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "عفة اليد",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 33,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "الأمة الإسلامية اليوم يبلغ عددها ملياري مسلم تقف:",
+          "options": [
+            {
+              "number": 1,
+              "text": "عاجزة"
+            },
+            {
+              "number": 2,
+              "text": "قوية"
+            },
+            {
+              "number": 3,
+              "text": "شامخة"
+            },
+            {
+              "number": 4,
+              "text": "مهابة"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "عاجزة",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 34,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "جميع ما يأتي عقوبات بدنية عدا ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "الحدود"
+            },
+            {
+              "number": 2,
+              "text": "التعزير"
+            },
+            {
+              "number": 3,
+              "text": "الدية"
+            },
+            {
+              "number": 4,
+              "text": "القصاص"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الدية",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "جميع ما يلي يوجب التعزير عدا ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "الرشوة"
+            },
+            {
+              "number": 2,
+              "text": "السرقة"
+            },
+            {
+              "number": 3,
+              "text": "الغش في البيع"
+            },
+            {
+              "number": 4,
+              "text": "عقوق الوالدين"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "السرقة",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "جميع ما يأتي يسقط حد القذف ما عدا ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "تراجع الشاهدين أو أحدهما"
+            },
+            {
+              "number": 2,
+              "text": "وفاة أحد الشهود"
+            },
+            {
+              "number": 3,
+              "text": "إقرار المقذوف بالزنا"
+            },
+            {
+              "number": 4,
+              "text": "عفو المقذوف عن القاذف بعد الحكم عليه"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "عفو المقذوف عن القاذف بعد الحكم عليه",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "بلوغ واتفاق أولياء الدم شرط أساسي لـ ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "استيفاء القصاص"
+            },
+            {
+              "number": 2,
+              "text": "حبس القاتل"
+            },
+            {
+              "number": 3,
+              "text": "نفي القاتل"
+            },
+            {
+              "number": 4,
+              "text": "دفع الدية"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "استيفاء القصاص",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 38,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "إذا تعذر المساواة بين الجناية في المجني عليه والقصاص من الجاني يجب ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الدية والقصاص"
+            },
+            {
+              "number": 2,
+              "text": "القصاص"
+            },
+            {
+              "number": 3,
+              "text": "الدية والأرش"
+            },
+            {
+              "number": 4,
+              "text": "العفو"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الدية والأرش",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "من النساء الوارثات بالتعصيب ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الجدة"
+            },
+            {
+              "number": 2,
+              "text": "الأخت لأب"
+            },
+            {
+              "number": 3,
+              "text": "الزوجة"
+            },
+            {
+              "number": 4,
+              "text": "الأم"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "الأخت لأب",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 40,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "تثبت الدعوى بـ ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "صدق المدعي"
+            },
+            {
+              "number": 2,
+              "text": "حكم الحاكم"
+            },
+            {
+              "number": 3,
+              "text": "إقرار المدعى عليه"
+            },
+            {
+              "number": 4,
+              "text": "العلم بالدعوى"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "إقرار المدعى عليه",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 41,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "جميع ما يأتي من الآثار السيئة لتعاطي الخمور والمخدرات عدا ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "ضعف المناعة"
+            },
+            {
+              "number": 2,
+              "text": "ضعف الجسم"
+            },
+            {
+              "number": 3,
+              "text": "الأمراض النفسية"
+            },
+            {
+              "number": 4,
+              "text": "قوة الجسم"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "قوة الجسم",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 42,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "أول الأحداث الآتية وقوعًا:",
+          "options": [
+            {
+              "number": 1,
+              "text": "كتابة صلح الحديبية"
+            },
+            {
+              "number": 2,
+              "text": "توقف الناقة القصواء"
+            },
+            {
+              "number": 3,
+              "text": "إسقاط عادة الثأر"
+            },
+            {
+              "number": 4,
+              "text": "فتح خيبر"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "توقف الناقة القصواء",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 43,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "(إن كان ما قلتم حقًا فسيملك موضع قدميّ هاتين) قائل هذه العبارة ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "ملك مصر"
+            },
+            {
+              "number": 2,
+              "text": "ملك الروم"
+            },
+            {
+              "number": 3,
+              "text": "ملك الحبشة"
+            },
+            {
+              "number": 4,
+              "text": "ملك فارس"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "ملك الروم",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 44,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "(يا حبذا الجنة واقترابها طيبة وبارد شرابها) قائل هذه العبارة ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "زيد بن حارثة"
+            },
+            {
+              "number": 2,
+              "text": "عبد الله بن رواحة"
+            },
+            {
+              "number": 3,
+              "text": "جعفر بن أبي طالب"
+            },
+            {
+              "number": 4,
+              "text": "خالد بن الوليد"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "جعفر بن أبي طالب",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 45,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "أمر الرسول ﷺ بحبس أبي سفيان حيث يمر جيش الفتح بهدف:",
+          "options": [
+            {
+              "number": 1,
+              "text": "إعلامه بحقيقة الإسلام"
+            },
+            {
+              "number": 2,
+              "text": "إخفاءه عن القوم"
+            },
+            {
+              "number": 3,
+              "text": "إيصاله إلى قريش"
+            },
+            {
+              "number": 4,
+              "text": "إظهار قوة المسلمين"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "إظهار قوة المسلمين",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 46,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q47",
+          "number": 47,
+          "type": "multiple_choice",
+          "text": "الدرس المستفاد من قصة المخلفين أن التخلف عن الخروج للجهاد ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "نقص في الإيمان"
+            },
+            {
+              "number": 2,
+              "text": "إثم لا توبة فيه"
+            },
+            {
+              "number": 3,
+              "text": "راحة وسكينة"
+            },
+            {
+              "number": 4,
+              "text": "نجاة للنفس"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "نقص في الإيمان",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 47,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q48",
+          "number": 48,
+          "type": "multiple_choice",
+          "text": "أوفدت ملوك حمير إلى الرسول ﷺ وفدًا بقيادة ..",
+          "options": [
+            {
+              "number": 1,
+              "text": "مالك بن النمط"
+            },
+            {
+              "number": 2,
+              "text": "أبو موسى الأشعري"
+            },
+            {
+              "number": 3,
+              "text": "مالك بن مرة الرهاوي"
+            },
+            {
+              "number": 4,
+              "text": "عمرو بن معد يكرب"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "مالك بن مرة الرهاوي",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 48,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q49",
+          "number": 49,
+          "type": "multiple_choice",
+          "text": "بعد إكمال مناسك الحج وصل النبي ﷺ ومعه الحجاج إلى مكان يقال له ...... أوصى فيه بالإمام علي:",
+          "options": [
+            {
+              "number": 1,
+              "text": "ذي الحليفة"
+            },
+            {
+              "number": 2,
+              "text": "مر الظهران"
+            },
+            {
+              "number": 3,
+              "text": "الجعرانة"
+            },
+            {
+              "number": 4,
+              "text": "غدير خم"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "غدير خم",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 49,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m03-q50",
+          "number": 50,
+          "type": "multiple_choice",
+          "text": "شعرت القبائل العربية أن لا طاقة لها في مواجهة المسلمين بعد:",
+          "options": [
+            {
+              "number": 1,
+              "text": "صلح الحديبية"
+            },
+            {
+              "number": 2,
+              "text": "فتح مكة"
+            },
+            {
+              "number": 3,
+              "text": "غزوة تبوك"
+            },
+            {
+              "number": 4,
+              "text": "فتح خيبر"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "غزوة تبوك",
+          "points": 2,
+          "source_pdf_page": 9,
+          "source_question_number": 50,
+          "answer_key_pdf_page": 7,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": null,
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        }
+      ]
+    }
+  ]
+}
