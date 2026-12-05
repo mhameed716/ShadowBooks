@@ -6,6 +6,12 @@ name: Publish Store Content
 # fixed "store" release, and publishes the catalog last.
 on:
   workflow_dispatch:
+    inputs:
+      packs_only:
+        description: "Sync only local store/packs/*.json against the live catalog (skip PDF/Drive downloads)"
+        type: boolean
+        required: false
+        default: false
   push:
     branches: [main]
     paths:
@@ -31,11 +37,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Collect textbooks, study PDFs, and Quran audio from their sources
+        if: ${{ !inputs.packs_only }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: bash scripts/download_books.sh
 
       - name: Stage bundled textbooks and study PDFs
+        if: ${{ !inputs.packs_only }}
         run: |
           set -euo pipefail
           staging=app/build/store-content
@@ -48,6 +56,7 @@ jobs:
           find "$staging" -type f | sort
 
       - name: Stage reviewed automatic-exam packs from this checkout
+        if: ${{ !inputs.packs_only }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -77,12 +86,121 @@ jobs:
           PY
 
       - name: Install the cover renderer
+        if: ${{ !inputs.packs_only }}
         run: pip install PyMuPDF
 
       - name: Build the store catalog
+        if: ${{ !inputs.packs_only }}
         run: python3 scripts/build_store_catalog.py
 
       - name: Publish to the store release
+        if: ${{ !inputs.packs_only }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/publish_store.sh
+
+      - name: Publish reviewed automatic-exam packs only (preserve live PDF/audio entries)
+        if: ${{ inputs.packs_only }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import re
+          import shutil
+          import subprocess
+          import sys
+          import tempfile
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          import build_store_catalog as b
+
+          repo = "mhameed716/ShadowBooks"
+          tag = "store"
+          with tempfile.TemporaryDirectory() as tmp:
+              tmp_dir = Path(tmp)
+              subprocess.run(
+                  ["gh", "release", "download", tag, "--repo", repo, "--pattern", "catalog.json", "--dir", str(tmp_dir)],
+                  check=True,
+              )
+              catalog_path = tmp_dir / "catalog.json"
+              catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+              entries_by_dest = {str(e["dest"]): e for e in catalog.get("entries", [])}
+              assert entries_by_dest, "Live catalog.json is empty; aborting."
+
+              sources = json.loads(Path("store/sources.json").read_text(encoding="utf-8"))
+              added = updated = skipped = 0
+              for item in sources.get("entries", []):
+                  dest = str(item.get("dest", "")).strip()
+                  if not re.fullmatch(r"exams/\d{2}/[A-Za-z0-9][A-Za-z0-9._-]*\.json", dest):
+                      continue
+                  pack = Path("store/packs") / Path(dest).name
+                  if not pack.is_file():
+                      continue
+                  metadata = b.parse_exam_model_pack(pack, dest)
+                  size = pack.stat().st_size
+                  digest = b.sha256_file(pack)
+                  asset = b.asset_name(dest)
+                  old = entries_by_dest.get(dest)
+                  if old and old.get("sha256") == digest and old.get("size") == size and old.get("asset") == asset:
+                      # Also check if metadata changed without byte change (unlikely).
+                      if all(old.get(k) == v for k, v in metadata.items()):
+                          skipped += 1
+                          continue
+                  rev = (
+                      int(old["rev"])
+                      if old and old.get("sha256") == digest
+                      else (int(old["rev"]) + 1 if old else 1)
+                  )
+                  added_date = (
+                      str(old.get("added", ""))
+                      if old
+                      else datetime.now(timezone.utc).date().isoformat()
+                  )
+                  upload_file = tmp_dir / asset
+                  shutil.copyfile(pack, upload_file)
+                  print(f"Uploading {dest} -> {asset} ({size} B, rev {rev}) ...")
+                  subprocess.run(
+                      ["gh", "release", "upload", tag, str(upload_file), "--clobber", "--repo", repo],
+                      check=True,
+                  )
+                  upload_file.unlink()
+                  new_entry = {
+                      "dest": dest,
+                      "size": size,
+                      "sha256": digest,
+                      "rev": rev,
+                      "asset": asset,
+                      **metadata,
+                  }
+                  if added_date:
+                      new_entry["added"] = added_date
+                  entries_by_dest[dest] = new_entry
+                  if old:
+                      updated += 1
+                  else:
+                      added += 1
+
+              if added == 0 and updated == 0:
+                  print(f"All {skipped} local exam packs already match live catalog; nothing uploaded.")
+                  sys.exit(0)
+
+              out_entries = sorted(entries_by_dest.values(), key=lambda e: str(e["dest"]))
+              out_catalog = {"version": 1, "entries": out_entries}
+              quiz_sections = b.load_quiz_sections()
+              if quiz_sections:
+                  out_catalog["quizSections"] = quiz_sections
+              catalog_path.write_text(
+                  json.dumps(out_catalog, ensure_ascii=False, indent=1),
+                  encoding="utf-8",
+              )
+              print(f"Uploading catalog.json ({len(out_entries)} entries: +{added} added, ~{updated} updated, ={skipped} unchanged) ...")
+              subprocess.run(
+                  ["gh", "release", "upload", tag, str(catalog_path), "--clobber", "--repo", repo],
+                  check=True,
+              )
+              print("Pack-only store publish complete.")
+          PY
