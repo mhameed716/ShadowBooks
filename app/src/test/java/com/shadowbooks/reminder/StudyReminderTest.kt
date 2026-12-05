@@ -74,4 +74,71 @@ class StudyReminderTest {
         assertEquals("7:00 م", StudyReminder.formatTime(19, 0))
         assertEquals("11:59 م", StudyReminder.formatTime(23, 59))
     }
+
+    @Test
+    fun schedulesNextSelectedWeekdayAcrossWeekBoundaries() {
+        // 2026-12-04 is Friday.
+        val fridayEvening = utcMillis(2026, 12, 4, 18, 0)
+        // Picking Monday & Wednesday jumps to Monday 2026-12-07 at 06:30.
+        val expectedMonday = utcMillis(2026, 12, 7, 6, 30)
+        assertEquals(
+            expectedMonday,
+            StudyReminder.computeNextTriggerMillisForDays(
+                hour = 6,
+                minute = 30,
+                daysOfWeek = setOf(Calendar.MONDAY, Calendar.WEDNESDAY),
+                nowMillis = fridayEvening,
+                timeZone = utc,
+            ),
+        )
+        // Picking Friday after 18:00 rolls forward a full 7 days to Friday 2026-12-11.
+        val expectedNextFriday = utcMillis(2026, 12, 11, 17, 0)
+        assertEquals(
+            expectedNextFriday,
+            StudyReminder.computeNextTriggerMillisForDays(
+                hour = 17,
+                minute = 0,
+                daysOfWeek = setOf(Calendar.FRIDAY),
+                nowMillis = fridayEvening,
+                timeZone = utc,
+            ),
+        )
+        // Picking Friday later the same evening triggers today.
+        val expectedSameFriday = utcMillis(2026, 12, 4, 20, 15)
+        assertEquals(
+            expectedSameFriday,
+            StudyReminder.computeNextTriggerMillisForDays(
+                hour = 20,
+                minute = 15,
+                daysOfWeek = setOf(Calendar.FRIDAY),
+                nowMillis = fridayEvening,
+                timeZone = utc,
+            ),
+        )
+    }
+
+    @Test
+    fun formatsDaysSummaryRespectingWeekStart() {
+        assertEquals("مرة واحدة", StudyReminder.formatDaysSummary(emptySet()))
+        assertEquals("كل يوم", StudyReminder.formatDaysSummary(StudyReminder.ALL_DAYS))
+        assertEquals(
+            "السبت، الإثنين",
+            StudyReminder.formatDaysSummary(setOf(Calendar.MONDAY, Calendar.SATURDAY), Calendar.SATURDAY),
+        )
+        assertEquals(
+            "الإثنين، السبت",
+            StudyReminder.formatDaysSummary(setOf(Calendar.MONDAY, Calendar.SATURDAY), Calendar.SUNDAY),
+        )
+    }
+
+    @Test
+    fun parsesVolumeButtonActionAndStoreSoundKeys() {
+        assertEquals(VolumeButtonAction.SNOOZE, VolumeButtonAction.fromStored(null))
+        assertEquals(VolumeButtonAction.DISMISS, VolumeButtonAction.fromStored("dismiss"))
+        assertEquals(VolumeButtonAction.NONE, VolumeButtonAction.fromStored("none"))
+        val key = StudySounds.storeKey("audio/alarms/morning.mp3")
+        assertEquals("store:audio/alarms/morning.mp3", key)
+        assertEquals("audio/alarms/morning.mp3", StudySounds.storeDestOrNull(key))
+        assertEquals(null, StudySounds.storeDestOrNull("study_sound_1"))
+    }
 }

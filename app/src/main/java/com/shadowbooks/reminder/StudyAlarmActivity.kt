@@ -3,8 +3,10 @@ package com.shadowbooks.reminder
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -80,7 +82,15 @@ class StudyAlarmActivity : ComponentActivity() {
         StudyAlarmState.addStopListener(onAlarmStopped)
 
         val isTest = intent?.getBooleanExtra(StudyReminder.EXTRA_IS_TEST, false) == true
-        val soundTitle = StudySounds.titleOf(this, StudySounds.selectedKey(this))
+        val alarmLabel = intent?.getStringExtra(StudyReminder.EXTRA_ALARM_LABEL)?.trim().orEmpty()
+        val soundKey = if (intent?.hasExtra(StudyReminder.EXTRA_SOUND_KEY) == true) {
+            intent.getStringExtra(StudyReminder.EXTRA_SOUND_KEY).orEmpty()
+        } else {
+            StudySounds.selectedKey(this)
+        }
+        val ringtoneUri = intent?.getStringExtra(StudyReminder.EXTRA_RINGTONE_URI)?.let { Uri.parse(it) }
+        val soundTitle = StudySounds.titleOf(this, soundKey, ringtoneUri)
+        val snoozeMin = StudyReminder.snoozeMinutes(this)
         val now = Calendar.getInstance()
         val timeLabel = StudyReminder.formatTime(
             now.get(Calendar.HOUR_OF_DAY),
@@ -95,7 +105,9 @@ class StudyAlarmActivity : ComponentActivity() {
                     StudyAlarmScreen(
                         timeLabel = timeLabel,
                         isTest = isTest,
+                        alarmLabel = alarmLabel,
                         soundTitle = soundTitle,
+                        snoozeMinutes = snoozeMin,
                         onOpenApp = ::openAppAndStop,
                         onSnooze = ::snoozeAndClose,
                         onStop = ::stopAndClose,
@@ -103,6 +115,24 @@ class StudyAlarmActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val code = event.keyCode
+        if (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN) {
+            val action = StudyReminder.volumeButtonAction(this)
+            if (action != VolumeButtonAction.NONE) {
+                if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                    when (action) {
+                        VolumeButtonAction.SNOOZE -> snoozeAndClose()
+                        VolumeButtonAction.DISMISS -> stopAndClose()
+                        VolumeButtonAction.NONE -> Unit
+                    }
+                }
+                return true
+            }
+        }
+        return super.dispatchKeyEvent(event)
     }
 
     override fun onDestroy() {
@@ -132,10 +162,11 @@ class StudyAlarmActivity : ComponentActivity() {
     }
 
     private fun snoozeAndClose() {
-        StudyReminder.scheduleSnooze(this, StudyReminder.SNOOZE_MINUTES)
+        val snoozeMin = StudyReminder.snoozeMinutes(this)
+        StudyReminder.scheduleSnooze(this, snoozeMin)
         Toast.makeText(
             this,
-            "تم تأجيل المنبّه ${StudyReminder.SNOOZE_MINUTES} دقائق",
+            "تم تأجيل المنبّه ${StudyReminder.formatSnooze(snoozeMin)}",
             Toast.LENGTH_SHORT,
         ).show()
         finish()
@@ -179,7 +210,9 @@ private val AlarmFont = FontFamily(
 private fun StudyAlarmScreen(
     timeLabel: String,
     isTest: Boolean,
+    alarmLabel: String,
     soundTitle: String,
+    snoozeMinutes: Int,
     onOpenApp: () -> Unit,
     onSnooze: () -> Unit,
     onStop: () -> Unit,
@@ -250,7 +283,11 @@ private fun StudyAlarmScreen(
                 fontSize = 46.sp,
             )
             Text(
-                text = if (isTest) "تجربة منبّه المذاكرة" else "حان وقت المذاكرة",
+                text = when {
+                    isTest -> "تجربة منبّه المذاكرة"
+                    alarmLabel.isNotBlank() -> alarmLabel
+                    else -> "حان وقت المذاكرة"
+                },
                 color = Color.White,
                 fontFamily = AlarmFont,
                 fontWeight = FontWeight.Bold,
@@ -305,7 +342,7 @@ private fun StudyAlarmScreen(
                 Icon(Icons.Filled.Snooze, contentDescription = null, modifier = Modifier.size(19.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    "غفوة ${StudyReminder.SNOOZE_MINUTES} دقائق",
+                    "غفوة ${StudyReminder.formatSnooze(snoozeMinutes)}",
                     fontFamily = AlarmFont,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 14.sp,

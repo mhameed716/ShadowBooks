@@ -60,17 +60,20 @@ jobs:
           sources = json.loads(Path("store/sources.json").read_text(encoding="utf-8"))
           for entry in sources.get("entries", []):
               dest = entry.get("dest", "")
-              if not isinstance(dest, str) or not re.fullmatch(
-                  r"exams/\d{2}/[A-Za-z0-9][A-Za-z0-9._-]*\.json", dest
-              ):
+              if not isinstance(dest, str):
                   continue
-              source = Path("store/packs") / Path(dest).name
+              if re.fullmatch(r"exams/\d{2}/[A-Za-z0-9][A-Za-z0-9._-]*\.json", dest):
+                  source = Path("store/packs") / Path(dest).name
+              elif dest.startswith("audio/alarms/") and len(dest.split("/")) == 3:
+                  source = Path("store/sounds") / Path(dest).name
+              else:
+                  continue
               if not source.is_file():
                   continue  # The catalog builder will use the declared intake URL.
               target = staging / dest
               target.parent.mkdir(parents=True, exist_ok=True)
               shutil.copyfile(source, target)
-              print(f"Staged reviewed model pack: {dest}")
+              print(f"Staged local store asset: {dest}")
           PY
 
       - name: Install the cover renderer

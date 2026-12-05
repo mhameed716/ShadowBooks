@@ -248,7 +248,9 @@ object StoreDownloader {
                 }
             }
             target.parentFile?.mkdirs()
-            val archivedOld = if (target.isFile) {
+            val shouldArchive = TrashBin.isArchiveOnUpdateEnabled(context)
+            var tempBackup: File? = null
+            val archivedOld = if (target.isFile && shouldArchive) {
                 val oldRev = StoreContent.installedRev(context, dest)
                 val oldSha = StoreContent.installedSha256(context, dest)
                     .ifBlank { runCatching { StoreContent.sha256Hex(target) }.getOrDefault("") }
@@ -262,6 +264,15 @@ object StoreDownloader {
                 )
                 if (archived == null && target.exists()) target.delete()
                 archived
+            } else if (target.isFile) {
+                val backup = File(target.path + ".replacing")
+                if (backup.exists()) backup.delete()
+                if (target.renameTo(backup)) {
+                    tempBackup = backup
+                } else {
+                    target.delete()
+                }
+                null
             } else {
                 null
             }
@@ -277,9 +288,12 @@ object StoreDownloader {
             if (!installedNew) {
                 if (archivedOld != null) {
                     TrashBin.rollbackArchive(context, archivedOld, target)
+                } else if (tempBackup != null && tempBackup.isFile) {
+                    tempBackup.renameTo(target)
                 }
                 throw IOException("تعذر حفظ الملف في مكانه.")
             }
+            tempBackup?.delete()
             progressFile(context, entry).delete()
             StoreContent.markInstalled(context, entry)
             states.remove(dest)

@@ -18,30 +18,52 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.os.SystemClock
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.core.app.NotificationCompat
+import java.io.File
 
 /**
  * Foreground service (`mediaPlayback`) that holds a [PowerManager.PARTIAL_WAKE_LOCK],
- * loops the chosen study-reminder audio directly on [AudioAttributes.USAGE_ALARM],
- * vibrates continuously, and displays the full-screen lock-screen alarm notification.
- *
- * Playing via [MediaPlayer] inside a foreground service avoids SystemUI notification
- * ringtone truncation/silencing on long bundled MP3 files while the phone sleeps or
- * after the student swipes the app out of recents.
+ * loops the chosen study-reminder audio directly on [AudioAttributes.USAGE_ALARM]
+ * (including bundled MP3s, store-downloaded alarm sounds under `audio/alarms/...`,
+ * and device ringtones), supports gradual volume ramp-up and configurable auto-silence,
+ * optionally vibrates, and displays the full-screen lock-screen alarm notification.
  */
 class StudyAlarmService : Service() {
     companion object {
         private const val SERVICE_CHANNEL_ID = "study_reminder_alarm_service_v2"
-        private const val AUTO_STOP_MILLIS = 5 * 60 * 1000L
+        private const val MAX_WAKE_LOCK_MILLIS = 60 * 60 * 1000L
+        private const val CRESCENDO_TICK_MS = 250L
+        private const val CRESCENDO_START_VOL = 0.08f
         private val VIBRATION_PATTERN = longArrayOf(0, 800, 500, 800, 900)
     }
 
     private val handler = Handler(Looper.getMainLooper())
     private val autoStopRunnable = Runnable { stopSelf() }
+    private var crescendoStartMs: Long = 0L
+    private var crescendoDurationMs: Long = 0L
+    private val crescendoRunnable = object : Runnable {
+        override fun run() {
+            val player = mediaPlayer ?: return
+            val duration = crescendoDurationMs
+            if (duration <= 0L) {
+                runCatching { player.setVolume(1f, 1f) }
+                return
+            }
+            val elapsed = (SystemClock.elapsedRealtime() - crescendoStartMs).coerceAtLeast(0L)
+            val fraction = (elapsed.toFloat() / duration.toFloat()).coerceIn(0f, 1f)
+            val vol = CRESCENDO_START_VOL + (1f - CRESCENDO_START_VOL) * fraction
+            runCatching { player.setVolume(vol, vol) }
+            if (fraction < 1f) {
+                handler.postDelayed(this, CRESCENDO_TICK_MS)
+            }
+        }
+    }
+
     private var mediaPlayer: MediaPlayer? = null
     private var serviceWakeLock: PowerManager.WakeLock? = null
     private var audioFocusRequest: AudioFocusRequest? = null
@@ -63,7 +85,29 @@ class StudyAlarmService : Service() {
         }
 
         val isTest = intent?.getBooleanExtra(StudyReminder.EXTRA_IS_TEST, false) == true
-        val notification = buildAlarmNotification(isTest)
+        val alarmLabel = intent?.getStringExtra(StudyReminder.EXTRA_ALARM_LABEL)?.trim().orEmpty()
+        val soundKey = if (intent?.hasExtra(StudyReminder.EXTRA_SOUND_KEY) == true) {
+            intent.getStringExtra(StudyReminder.EXTRA_SOUND_KEY).orEmpty()
+        } else {
+            StudySounds.selectedKey(this)
+        }
+        val ringtoneUriString = intent?.getStringExtra(StudyReminder.EXTRA_RINGTONE_URI)
+            ?: StudySounds.ringtoneUri(this)?.toString()
+        val vibrateEnabled = intent?.getBooleanExtra(
+            StudyReminder.EXTRA_VIBRATE,
+            StudyReminder.defaultVibrate(this),
+        ) ?: StudyReminder.defaultVibrate(this)
+
+        val silentAfterMin = StudyReminder.silentAfterMinutes(this)
+        val autoStopMs = if (silentAfterMin > 0) silentAfterMin * 60_000L else 0L
+        val crescendoSec = StudyReminder.crescendoSeconds(this)
+
+        val notification = buildAlarmNotification(
+            isTest = isTest,
+            alarmLabel = alarmLabel,
+            soundKey = soundKey,
+            ringtoneUriString = ringtoneUriString,
+        )
         if (Build.VERSION.SDK_INT >= 29) {
             startForeground(
                 StudyReminder.NOTIFICATION_ID,
@@ -74,20 +118,30 @@ class StudyAlarmService : Service() {
             startForeground(StudyReminder.NOTIFICATION_ID, notification)
         }
 
-        acquireServiceWakeLock()
+        acquireServiceWakeLock(autoStopMs)
         AlarmWakeLock.release()
         StudyAlarmState.setRinging(true)
 
-        startAlarmSound()
-        startVibration()
+        startAlarmSound(
+            soundKey = soundKey,
+            customRingtoneUri = ringtoneUriString?.let { Uri.parse(it) },
+            crescendoMs = crescendoSec * 1_000L,
+        )
+        stopVibration()
+        if (vibrateEnabled) {
+            startVibration()
+        }
 
         handler.removeCallbacks(autoStopRunnable)
-        handler.postDelayed(autoStopRunnable, AUTO_STOP_MILLIS)
+        if (autoStopMs > 0L) {
+            handler.postDelayed(autoStopRunnable, autoStopMs)
+        }
         return START_NOT_STICKY
     }
 
     override fun onDestroy() {
         handler.removeCallbacks(autoStopRunnable)
+        handler.removeCallbacks(crescendoRunnable)
         stopAlarmSound()
         stopVibration()
         abandonAudioFocus()
@@ -102,15 +156,32 @@ class StudyAlarmService : Service() {
         super.onDestroy()
     }
 
-    private fun buildAlarmNotification(isTest: Boolean): Notification {
+    private fun buildAlarmNotification(
+        isTest: Boolean,
+        alarmLabel: String,
+        soundKey: String,
+        ringtoneUriString: String?,
+    ): Notification {
         ensureSilentAlarmChannel()
-        val alarmUi = StudyReminder.alarmActivityPendingIntent(this, isTest)
-        val soundTitle = StudySounds.titleOf(this, StudySounds.selectedKey(this))
-        val title = if (isTest) "تجربة منبّه المذاكرة" else "حان وقت المذاكرة"
+        val parsedUri = ringtoneUriString?.let { Uri.parse(it) }
+        val alarmUi = StudyReminder.alarmActivityPendingIntent(
+            context = this,
+            isTest = isTest,
+            label = alarmLabel,
+            soundKey = soundKey,
+            ringtoneUri = ringtoneUriString,
+        )
+        val soundTitle = StudySounds.titleOf(this, soundKey, parsedUri)
+        val snoozeMin = StudyReminder.snoozeMinutes(this)
+        val title = when {
+            isTest -> "تجربة منبّه المذاكرة"
+            alarmLabel.isNotBlank() -> alarmLabel
+            else -> "حان وقت المذاكرة"
+        }
         return NotificationCompat.Builder(this, SERVICE_CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle(title)
-            .setContentText("جلسة تركيز قصيرة اليوم تصنع فرقًا كبيرًا غدًا · $soundTitle")
+            .setContentText("منبّه المذاكرة · $soundTitle")
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -121,7 +192,7 @@ class StudyAlarmService : Service() {
             .setContentIntent(alarmUi)
             .setFullScreenIntent(alarmUi, true)
             .addAction(0, "إيقاف", StudyReminder.stopPendingIntent(this))
-            .addAction(0, "غفوة ${StudyReminder.SNOOZE_MINUTES} د", StudyReminder.snoozePendingIntent(this))
+            .addAction(0, "غفوة $snoozeMin د", StudyReminder.snoozePendingIntent(this))
             .addAction(0, "فتح التطبيق", StudyReminder.openAppPendingIntent(this))
             .build()
     }
@@ -135,7 +206,6 @@ class StudyAlarmService : Service() {
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
             description = "يعرض منبّه المذاكرة فوق شاشة القفل ويشغّل الصوت في وضع السكون."
-            // Audio and vibration are driven directly by MediaPlayer & Vibrator below.
             setSound(null, null)
             enableVibration(false)
             setBypassDnd(true)
@@ -145,40 +215,62 @@ class StudyAlarmService : Service() {
         manager.createNotificationChannel(channel)
     }
 
-    private fun startAlarmSound() {
+    private fun startAlarmSound(
+        soundKey: String,
+        customRingtoneUri: Uri?,
+        crescendoMs: Long,
+    ) {
         StudySounds.stopPreview()
         stopAlarmSound()
         requestAudioFocus()
-        val key = StudySounds.selectedKey(this)
-        val rawId = StudySounds.rawResId(this, key)
-        if (rawId != 0 && tryPlayRawResource(rawId)) return
+        crescendoDurationMs = crescendoMs
+        val initialVol = if (crescendoMs > 0L) CRESCENDO_START_VOL else 1f
+
+        val storeFile = StudySounds.localFileForKey(this, soundKey)
+        if (storeFile != null && tryPlayFile(storeFile, initialVol)) {
+            beginCrescendoIfNeeded()
+            return
+        }
+
+        val rawId = StudySounds.rawResId(this, soundKey)
+        if (rawId != 0 && tryPlayRawResource(rawId, initialVol)) {
+            beginCrescendoIfNeeded()
+            return
+        }
 
         val candidateUris = buildList<Uri> {
-            if (key == StudySounds.SYSTEM_KEY) {
-                StudySounds.ringtoneUri(this@StudyAlarmService)?.let(::add)
+            if (soundKey == StudySounds.SYSTEM_KEY) {
+                (customRingtoneUri ?: StudySounds.ringtoneUri(this@StudyAlarmService))?.let(::add)
             }
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)?.let(::add)
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)?.let(::add)
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)?.let(::add)
         }
         for (uri in candidateUris) {
-            if (tryPlayUri(uri, allowFallbackOnError = uri == StudySounds.ringtoneUri(this))) return
+            val isCustom = uri == customRingtoneUri || uri == StudySounds.ringtoneUri(this)
+            if (tryPlayUri(uri, initialVol, allowFallbackOnError = isCustom)) {
+                beginCrescendoIfNeeded()
+                return
+            }
         }
     }
 
-    private fun tryPlayRawResource(resId: Int): Boolean {
+    private fun beginCrescendoIfNeeded() {
+        handler.removeCallbacks(crescendoRunnable)
+        if (crescendoDurationMs > 0L) {
+            crescendoStartMs = SystemClock.elapsedRealtime()
+            handler.postDelayed(crescendoRunnable, CRESCENDO_TICK_MS)
+        }
+    }
+
+    private fun tryPlayFile(file: File, initialVol: Float): Boolean {
         val player = MediaPlayer()
         return try {
             player.setAudioAttributes(alarmAudioAttributes)
             player.setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK)
-            val afd = resources.openRawResourceFd(resId)
-            try {
-                player.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
-            } finally {
-                afd.close()
-            }
+            player.setDataSource(file.absolutePath)
             player.isLooping = true
-            player.setVolume(1f, 1f)
+            player.setVolume(initialVol, initialVol)
             player.setOnErrorListener { _, _, _ ->
                 playDefaultFallbackUri()
                 true
@@ -193,14 +285,41 @@ class StudyAlarmService : Service() {
         }
     }
 
-    private fun tryPlayUri(uri: Uri, allowFallbackOnError: Boolean): Boolean {
+    private fun tryPlayRawResource(resId: Int, initialVol: Float): Boolean {
+        val player = MediaPlayer()
+        return try {
+            player.setAudioAttributes(alarmAudioAttributes)
+            player.setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK)
+            val afd = resources.openRawResourceFd(resId)
+            try {
+                player.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+            } finally {
+                afd.close()
+            }
+            player.isLooping = true
+            player.setVolume(initialVol, initialVol)
+            player.setOnErrorListener { _, _, _ ->
+                playDefaultFallbackUri()
+                true
+            }
+            player.prepare()
+            player.start()
+            mediaPlayer = player
+            true
+        } catch (_: Exception) {
+            safeRelease(player)
+            false
+        }
+    }
+
+    private fun tryPlayUri(uri: Uri, initialVol: Float, allowFallbackOnError: Boolean): Boolean {
         val player = MediaPlayer()
         return try {
             player.setAudioAttributes(alarmAudioAttributes)
             player.setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK)
             player.setDataSource(this, uri)
             player.isLooping = true
-            player.setVolume(1f, 1f)
+            player.setVolume(initialVol, initialVol)
             player.setOnErrorListener { _, _, _ ->
                 if (allowFallbackOnError) playDefaultFallbackUri()
                 true
@@ -221,10 +340,13 @@ class StudyAlarmService : Service() {
             ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
             ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
             ?: return
-        tryPlayUri(fallback, allowFallbackOnError = false)
+        if (tryPlayUri(fallback, initialVol = 1f, allowFallbackOnError = false)) {
+            crescendoDurationMs = 0L
+        }
     }
 
     private fun stopAlarmSound() {
+        handler.removeCallbacks(crescendoRunnable)
         val current = mediaPlayer ?: return
         mediaPlayer = null
         safeRelease(current)
@@ -318,13 +440,18 @@ class StudyAlarmService : Service() {
         vibrator = null
     }
 
-    private fun acquireServiceWakeLock() {
+    private fun acquireServiceWakeLock(autoStopMs: Long) {
         try {
             releaseServiceWakeLock()
             val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return
             val wl = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ShadowBooks:StudyAlarmRinging")
             wl.setReferenceCounted(false)
-            wl.acquire(AUTO_STOP_MILLIS + 30_000L)
+            val lockMs = if (autoStopMs > 0L) {
+                (autoStopMs + 30_000L).coerceAtMost(MAX_WAKE_LOCK_MILLIS)
+            } else {
+                MAX_WAKE_LOCK_MILLIS
+            }
+            wl.acquire(lockMs)
             serviceWakeLock = wl
         } catch (_: Exception) {
             serviceWakeLock = null
@@ -335,7 +462,7 @@ class StudyAlarmService : Service() {
         try {
             serviceWakeLock?.let { if (it.isHeld) it.release() }
         } catch (_: Exception) {
-            // Ignore.
+            // Already released.
         }
         serviceWakeLock = null
     }

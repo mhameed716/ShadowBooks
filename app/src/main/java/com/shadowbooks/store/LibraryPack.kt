@@ -199,7 +199,9 @@ object LibraryPack {
                         val sha = item.optString("sha256")
                         if (isValidDest(dest) && size > 0 && sha.length == 64 &&
                             (!StoreContent.isExamModelDest(dest) ||
-                                size <= ExamModelRepository.MAX_DOWNLOAD_PACK_BYTES.toLong())
+                                size <= ExamModelRepository.MAX_DOWNLOAD_PACK_BYTES.toLong()) &&
+                            (!StoreContent.isAlarmSoundDest(dest) ||
+                                size <= StoreContent.MAX_ALARM_SOUND_BYTES)
                         ) {
                             add(PackFile(dest, size, sha, item.optInt("rev", 1)))
                         }
@@ -247,7 +249,9 @@ object LibraryPack {
                                 val nextSize = bytes + count
                                 if (nextSize > packFile.size ||
                                     (StoreContent.isExamModelDest(packFile.dest) &&
-                                        nextSize > ExamModelRepository.MAX_DOWNLOAD_PACK_BYTES)
+                                        nextSize > ExamModelRepository.MAX_DOWNLOAD_PACK_BYTES) ||
+                                    (StoreContent.isAlarmSoundDest(packFile.dest) &&
+                                        nextSize > StoreContent.MAX_ALARM_SOUND_BYTES)
                                 ) {
                                     break
                                 }

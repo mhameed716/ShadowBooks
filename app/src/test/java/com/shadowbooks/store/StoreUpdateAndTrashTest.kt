@@ -117,6 +117,17 @@ class StoreUpdateAndTrashTest {
     }
 
     @Test
+    fun trashRemainingDaysComputesCountdownAndDisablesWhenZero() {
+        val dayMs = 24L * 60L * 60L * 1000L
+        val deletedAt = 10_000_000L
+        assertEquals(null, TrashBin.remainingDays(deletedAt, retentionDays = 0, nowMillis = deletedAt + 5 * dayMs))
+        assertEquals(30, TrashBin.remainingDays(deletedAt, retentionDays = 30, nowMillis = deletedAt))
+        assertEquals(25, TrashBin.remainingDays(deletedAt, retentionDays = 30, nowMillis = deletedAt + 5 * dayMs))
+        assertEquals(1, TrashBin.remainingDays(deletedAt, retentionDays = 7, nowMillis = deletedAt + 6 * dayMs + 1_000L))
+        assertEquals(0, TrashBin.remainingDays(deletedAt, retentionDays = 7, nowMillis = deletedAt + 8 * dayMs))
+    }
+
+    @Test
     fun formatQuizTimeDisplaysHoursAndMinutes() {
         assertEquals("3:00", formatQuizTime(3 * 60 * 60))
         assertEquals("2:59", formatQuizTime(3 * 60 * 60 - 1))

@@ -44,9 +44,12 @@ data class StoreEntry(
     val examSubjectNumber: Int? = null,
     val packTitle: String = "",
     val modelTitles: List<String> = emptyList(),
+    /** Display label used only by downloadable alarm sounds (`audio/alarms/...`). */
+    val soundTitle: String = "",
 ) {
     val fileName: String get() = dest.substringAfterLast('/')
     val isExamModel: Boolean get() = StoreContent.isExamModelDest(dest)
+    val isAlarmSound: Boolean get() = StoreContent.isAlarmSoundDest(dest)
     val isBook: Boolean get() = dest.startsWith("books/") &&
         dest.endsWith(".pdf", ignoreCase = true) && !dest.startsWith("books/study/")
     val isStudy: Boolean get() = dest.startsWith("books/study/") &&
@@ -55,13 +58,37 @@ data class StoreEntry(
 
 object StoreContent {
     private val EXAM_MODEL_DEST = Regex("^exams/(\\d{2})/([A-Za-z0-9][A-Za-z0-9._-]*\\.json)$")
+    private val ALARM_SOUND_EXTENSIONS = setOf("mp3", "m4a", "ogg", "wav")
+    const val MAX_ALARM_SOUND_BYTES = 25L * 1024L * 1024L
 
     const val CATALOG_URL =
         "https://github.com/mhameed716/ShadowBooks/releases/download/store/catalog.json"
     private const val TRIAL_CATALOG_ASSET = "store/catalog.json"
 
-    /** The one non-PDF content type accepted by the store: reviewed quiz-model packs. */
+    /** Reviewed automatic quiz-model packs (`exams/XX/<name>.json`). */
     fun isExamModelDest(dest: String): Boolean = EXAM_MODEL_DEST.matches(dest)
+
+    /** Extensible downloadable alarm sounds (`audio/alarms/<name>.<mp3|m4a|ogg|wav>`). */
+    fun isAlarmSoundDest(dest: String): Boolean {
+        if (!dest.startsWith("audio/alarms/") || dest.startsWith('/') || dest.contains('\\') || dest.contains("..")) {
+            return false
+        }
+        val segments = dest.split('/')
+        if (segments.size != 3) return false
+        val name = segments[2]
+        if (name.isBlank() || name.startsWith('.') || name == "." || name == "..") return false
+        val ext = name.substringAfterLast('.', "").lowercase(Locale.US)
+        return ext in ALARM_SOUND_EXTENSIONS
+    }
+
+    fun defaultAlarmSoundTitle(dest: String): String =
+        dest.substringAfterLast('/')
+            .substringBeforeLast('.')
+            .replace('_', ' ')
+            .replace('-', ' ')
+            .replace(Regex("\\s+"), " ")
+            .trim()
+            .ifBlank { dest.substringAfterLast('/') }
 
     fun examModelSubjectNumber(dest: String): Int? =
         EXAM_MODEL_DEST.matchEntire(dest)?.groupValues?.getOrNull(1)?.toIntOrNull()
@@ -75,6 +102,7 @@ object StoreContent {
         if (segments.any { it.isBlank() || it == "." || it == ".." }) return false
         val subjectNumber = examModelSubjectNumber(dest)
         return (isExamModelDest(dest) && subjectNumber != null && subjectNumber in 1..13) ||
+            isAlarmSoundDest(dest) ||
             (dest.startsWith("books/") && dest.endsWith(".pdf", ignoreCase = true))
     }
 
@@ -247,6 +275,8 @@ object StoreContent {
                             ""
                         },
                     modelTitles = catalogEntry?.modelTitles.orEmpty(),
+                    soundTitle = catalogEntry?.soundTitle?.takeIf { it.isNotBlank() }
+                        ?: if (isAlarmSoundDest(dest)) defaultAlarmSoundTitle(dest) else "",
                 )
             }
             .toList()
@@ -371,6 +401,27 @@ object StoreContent {
                             examSubjectNumber = subjectNumber,
                             packTitle = packTitle,
                             modelTitles = modelTitles,
+                        ),
+                    )
+                } else if (isAlarmSoundDest(dest)) {
+                    if (size > MAX_ALARM_SOUND_BYTES) continue
+                    val contentType = item.opt("contentType")
+                    if (contentType != null && contentType != JSONObject.NULL && contentType != "alarm_sound") {
+                        continue
+                    }
+                    val soundTitle = (item.opt("soundTitle") as? String)?.trim()?.takeIf { it.isNotEmpty() }
+                        ?: (item.opt("title") as? String)?.trim()?.takeIf { it.isNotEmpty() }
+                        ?: defaultAlarmSoundTitle(dest)
+                    add(
+                        StoreEntry(
+                            dest = dest,
+                            size = size,
+                            sha256 = sha,
+                            rev = rev,
+                            asset = asset,
+                            added = added,
+                            cover = "",
+                            soundTitle = soundTitle,
                         ),
                     )
                 } else {

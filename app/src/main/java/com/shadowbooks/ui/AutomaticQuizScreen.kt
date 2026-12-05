@@ -8,6 +8,13 @@ import android.util.Base64
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -48,6 +55,9 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.Timer
@@ -336,10 +346,18 @@ private fun ExamQuizContent(
     }
 
     val selectedModel = models.getOrElse(selectedModelIndex) { models.first() }
-    val savedProgress = remember(quizGroupNumber, selectedModel.id) {
+    var progressRefreshTick by remember(quizGroupNumber) { mutableIntStateOf(0) }
+    val unfinishedModelIds = remember(quizGroupNumber, models, progressRefreshTick) {
+        models.mapNotNull { model ->
+            val state = QuizProgressStore.load(context, quizGroupNumber, model.id)
+            if (state.hasUnfinishedAttempt()) model.id else null
+        }.toSet()
+    }
+    val savedProgress = remember(quizGroupNumber, selectedModel.id, progressRefreshTick) {
         QuizProgressStore.load(context, quizGroupNumber, selectedModel.id)
     }
-    val canResumeSavedAttempt = savedProgress.hasUnfinishedAttempt()
+    val canResumeSavedAttempt = selectedModelIndex >= 0 && savedProgress.hasUnfinishedAttempt()
+    var showResumeChoice by remember(selectedModel.id) { mutableStateOf(false) }
     var stage by remember(selectedModel.id) {
         mutableStateOf(QuizStage.Models)
     }
@@ -463,7 +481,10 @@ private fun ExamQuizContent(
     fun goBack() {
         when (stage) {
             QuizStage.Models -> onBack()
-            QuizStage.Intro, QuizStage.Results -> stage = QuizStage.Models
+            QuizStage.Intro, QuizStage.Results -> {
+                progressRefreshTick++
+                stage = QuizStage.Models
+            }
             QuizStage.Questions -> showExitConfirmation = true
         }
     }
@@ -510,11 +531,21 @@ private fun ExamQuizContent(
                     models = models,
                     downloadablePacks = downloadablePacks,
                     selectedModelIndex = selectedModelIndex,
-                    onModelSelect = { selectedModelId = models.getOrNull(it)?.id.orEmpty() },
-                    onStart = {
-                        stage = if (canResumeSavedAttempt) QuizStage.Questions else QuizStage.Intro
+                    unfinishedModelIds = unfinishedModelIds,
+                    onModelSelect = { index ->
+                        selectedModelId = models.getOrNull(index)?.id.orEmpty()
+                        showResumeChoice = false
                     },
-                    startLabel = if (canResumeSavedAttempt) "استئناف الاختبار" else "متابعة إلى التعليمات",
+                    onStart = {
+                        if (selectedModelIndex >= 0) {
+                            if (canResumeSavedAttempt) {
+                                showResumeChoice = true
+                            } else {
+                                stage = QuizStage.Intro
+                            }
+                        }
+                    },
+                    startLabel = "دخول الاختبار",
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -598,6 +629,96 @@ private fun ExamQuizContent(
                 )
             }
         }
+    }
+
+    if (showResumeChoice && stage == QuizStage.Models && canResumeSavedAttempt) {
+        val savedAnswered = savedProgress?.let { progress ->
+            questions.indices.count { idx ->
+                val q = questions[idx]
+                if (q.correctOptionIndex != null) {
+                    progress.answers.getOrNull(idx) != null
+                } else {
+                    progress.writtenResponses.getOrNull(idx).orEmpty().isNotBlank()
+                }
+            }
+        } ?: 0
+        AlertDialog(
+            onDismissRequest = { showResumeChoice = false },
+            containerColor = QuizSurface,
+            shape = RoundedCornerShape(22.dp),
+            title = {
+                Text(
+                    text = "متابعة أم اختبار جديد؟",
+                    color = QuizInk,
+                    fontFamily = QuizFont,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 18.sp,
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = "لديك محاولة سابقة غير مكتملة في ${selectedModel.title} (أجبت عن $savedAnswered من ${questions.size} سؤال). ماذا تريد أن تفعل؟",
+                        color = QuizMuted,
+                        fontFamily = QuizFont,
+                        fontSize = 14.sp,
+                        lineHeight = 22.sp,
+                    )
+                    Button(
+                        onClick = {
+                            showResumeChoice = false
+                            stage = QuizStage.Questions
+                        },
+                        modifier = Modifier.fillMaxWidth().height(48.dp),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = QuizBlue),
+                    ) {
+                        Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(19.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            "استكمال الاختبار السابق",
+                            fontFamily = QuizFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 15.sp,
+                        )
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            showResumeChoice = false
+                            QuizProgressStore.clearModel(context, quizGroupNumber, selectedModel.id)
+                            answers.indices.forEach { answers[it] = null }
+                            writtenResponses.indices.forEach { writtenResponses[it] = "" }
+                            questionScopeCsv = ""
+                            questionIndex = 0
+                            secondsRemaining = selectedModel.durationSeconds ?: 0
+                            elapsedSeconds = 0
+                            attemptId = ""
+                            progressRefreshTick++
+                            stage = QuizStage.Intro
+                        },
+                        modifier = Modifier.fillMaxWidth().height(48.dp),
+                        shape = RoundedCornerShape(14.dp),
+                        border = BorderStroke(1.2.dp, QuizBlue),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = QuizBlue),
+                    ) {
+                        Icon(Icons.Filled.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            "بدء اختبار جديد",
+                            fontFamily = QuizFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 15.sp,
+                        )
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(onClick = { showResumeChoice = false }) {
+                    Text("إلغاء", color = QuizMuted, fontFamily = QuizFont)
+                }
+            },
+        )
     }
 
     if (showExitConfirmation && stage == QuizStage.Questions) {
@@ -799,139 +920,352 @@ private fun ModelPicker(
     selectedModelIndex: Int,
     onModelSelect: (Int) -> Unit,
     onStart: (() -> Unit)?,
-    startLabel: String = "متابعة إلى التعليمات",
+    unfinishedModelIds: Set<String> = emptySet(),
+    startLabel: String = "دخول الاختبار",
     modifier: Modifier = Modifier,
 ) {
     var selectedYear by rememberSaveable(bookTitle) { mutableStateOf("") }
+    // Comma-separated set of expanded folder keys ("2026", "2025", or "other").
+    // Folders start collapsed so large year sets stay tidy as "نماذج اختبار 2025", etc.
+    var expandedCsv by rememberSaveable(bookTitle) { mutableStateOf("") }
+    val expandedKeys = remember(expandedCsv) {
+        expandedCsv.split(',').filter { it.isNotBlank() }.toSet()
+    }
+    fun setFolderExpanded(key: String, expanded: Boolean) {
+        val next = expandedKeys.toMutableSet()
+        if (expanded) next.add(key) else next.remove(key)
+        expandedCsv = next.joinToString(",")
+    }
+
     val availableYears = remember(models, downloadablePacks) {
         (models.mapNotNull(::modelAcademicYear) + downloadablePacks.mapNotNull { quizYearFromSource(it.dest) })
             .distinct()
             .sortedByDescending { it.toIntOrNull() ?: 0 }
     }
-    val visibleModels = models.withIndex().filter { (_, model) ->
-        selectedYear.isBlank() || modelAcademicYear(model) == selectedYear
-    }
-    val visiblePacks = downloadablePacks.filter { entry ->
-        selectedYear.isBlank() || quizYearFromSource(entry.dest) == selectedYear
-    }
-    val canStartSelectedModel = visibleModels.any { it.index == selectedModelIndex }
-
-    Column(modifier = modifier.fillMaxSize().background(QuizBackground)) {
-        // Fixed header: the title and the year chips stay on screen while the model list scrolls.
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Text(
-                text = "نماذج $bookTitle",
-                color = QuizInk,
-                fontFamily = QuizFont,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 24.sp,
+    val folderGroups = remember(models, downloadablePacks, selectedYear) {
+        val indexedModels = models.withIndex().filter { (_, model) ->
+            selectedYear.isBlank() || modelAcademicYear(model) == selectedYear
+        }
+        val filteredPacks = downloadablePacks.filter { entry ->
+            selectedYear.isBlank() || quizYearFromSource(entry.dest) == selectedYear
+        }
+        val keys = (indexedModels.map { modelAcademicYear(it.value).orEmpty() } +
+            filteredPacks.map { quizYearFromSource(it.dest).orEmpty() })
+            .distinct()
+            .sortedWith(
+                compareByDescending<String> { it.isNotBlank() }
+                    .thenByDescending { it.toIntOrNull() ?: 0 }
+                    .thenBy { it },
             )
-            if (availableYears.isNotEmpty()) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    QuizFilterChip(
-                        label = "كل الأعوام",
-                        selected = selectedYear.isBlank(),
-                        onClick = { selectedYear = "" },
-                    )
-                    availableYears.forEach { year ->
+        keys.map { year ->
+            QuizYearFolder(
+                key = year.ifBlank { "other" },
+                year = year,
+                title = if (year.isNotBlank()) "نماذج اختبار $year" else "نماذج اختبار أخرى",
+                models = indexedModels.filter { modelAcademicYear(it.value).orEmpty() == year },
+                packs = filteredPacks.filter { quizYearFromSource(it.dest).orEmpty() == year },
+            )
+        }
+    }
+
+    // Floating entry button is visible ONLY when a model inside an currently expanded folder is selected.
+    val selectedFolderKey = remember(folderGroups, selectedModelIndex) {
+        folderGroups.firstOrNull { folder ->
+            folder.models.any { it.index == selectedModelIndex }
+        }?.key
+    }
+    val canStartSelectedModel = onStart != null &&
+        selectedModelIndex >= 0 &&
+        selectedFolderKey != null &&
+        selectedFolderKey in expandedKeys
+    val selectedHasUnfinished = canStartSelectedModel &&
+        models.getOrNull(selectedModelIndex)?.id in unfinishedModelIds
+
+    Box(modifier = modifier.fillMaxSize().background(QuizBackground)) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            // Fixed header: title and year chips stay visible while the folder list scrolls.
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = "نماذج $bookTitle",
+                    color = QuizInk,
+                    fontFamily = QuizFont,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 24.sp,
+                )
+                if (availableYears.isNotEmpty()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         QuizFilterChip(
-                            label = year,
-                            selected = selectedYear == year,
-                            onClick = {
-                                selectedYear = year
-                                val firstForYear = models.indexOfFirst { modelAcademicYear(it) == year }
-                                if (firstForYear >= 0) onModelSelect(firstForYear)
-                            },
+                            label = "كل الأعوام",
+                            selected = selectedYear.isBlank(),
+                            onClick = { selectedYear = "" },
                         )
+                        availableYears.forEach { year ->
+                            QuizFilterChip(
+                                label = year,
+                                selected = selectedYear == year,
+                                onClick = {
+                                    selectedYear = year
+                                    setFolderExpanded(year, true)
+                                    val selectedStillVisible = models.getOrNull(selectedModelIndex)
+                                        ?.let(::modelAcademicYear) == year
+                                    if (!selectedStillVisible) onModelSelect(-1)
+                                },
+                            )
+                        }
                     }
                 }
             }
 
+            Column(
+                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
+                    .padding(
+                        start = 18.dp,
+                        end = 18.dp,
+                        top = 8.dp,
+                        bottom = if (canStartSelectedModel) 92.dp else 20.dp,
+                    ),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                if (folderGroups.isEmpty()) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(18.dp),
+                        colors = CardDefaults.cardColors(containerColor = QuizSurface),
+                    ) {
+                        Text(
+                            if (selectedYear.isNotBlank()) {
+                                "لا توجد نماذج متاحة لعام $selectedYear حاليًا."
+                            } else {
+                                "لا توجد نماذج متاحة بعد لهذه المادة."
+                            },
+                            modifier = Modifier.padding(16.dp),
+                            color = QuizMuted,
+                            fontFamily = QuizFont,
+                            fontSize = 14.sp,
+                            lineHeight = 22.sp,
+                        )
+                    }
+                } else {
+                    if (models.isEmpty()) {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(16.dp),
+                            colors = CardDefaults.cardColors(containerColor = QuizSurface),
+                        ) {
+                            Text(
+                                "افتح مجلد العام أدناه لتنزيل أي نموذج وبدء الاختبار مباشرة.",
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                                color = QuizMuted,
+                                fontFamily = QuizFont,
+                                fontSize = 13.sp,
+                                lineHeight = 20.sp,
+                            )
+                        }
+                    }
+
+                    folderGroups.forEach { folder ->
+                        val isExpanded = folder.key in expandedKeys
+                        val unfinishedCount = folder.models.count { it.value.id in unfinishedModelIds }
+                        QuizYearFolderCard(
+                            folder = folder,
+                            expanded = isExpanded,
+                            unfinishedCount = unfinishedCount,
+                            onToggle = {
+                                val nextExpanded = !isExpanded
+                                setFolderExpanded(folder.key, nextExpanded)
+                                if (!nextExpanded && folder.models.any { it.index == selectedModelIndex }) {
+                                    onModelSelect(-1)
+                                }
+                            },
+                        ) {
+                            Column(
+                                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                folder.models.forEach { (index, model) ->
+                                    ModelCard(
+                                        model = model,
+                                        selected = index == selectedModelIndex,
+                                        hasUnfinished = model.id in unfinishedModelIds,
+                                        onClick = { onModelSelect(index) },
+                                    )
+                                }
+                                if (folder.packs.isNotEmpty()) {
+                                    if (folder.models.isNotEmpty()) {
+                                        Text(
+                                            "نماذج قابلة للتنزيل",
+                                            color = QuizMuted,
+                                            fontFamily = QuizFont,
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 13.sp,
+                                            modifier = Modifier.padding(top = 4.dp, start = 4.dp),
+                                        )
+                                    }
+                                    folder.packs.forEach { entry ->
+                                        QuizPackDownloadCard(entry)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
-        Column(
-            modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
-                .padding(horizontal = 18.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(13.dp),
+
+        // Semi-transparent floating button: hidden until a student chooses an exam model.
+        AnimatedVisibility(
+            visible = canStartSelectedModel,
+            enter = fadeIn() + slideInVertically { it / 2 },
+            exit = fadeOut() + slideOutVertically { it / 2 },
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp, vertical = 16.dp),
         ) {
-            if (models.isEmpty()) {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(18.dp),
-                    colors = CardDefaults.cardColors(containerColor = QuizSurface),
+            val pillShape = RoundedCornerShape(28.dp)
+            Surface(
+                onClick = { onStart?.invoke() },
+                shape = pillShape,
+                color = QuizBlue.copy(alpha = 0.78f),
+                contentColor = Color.White,
+                border = BorderStroke(1.2.dp, Color.White.copy(alpha = 0.50f)),
+                shadowElevation = 6.dp,
+                modifier = Modifier.fillMaxWidth().height(54.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
                 ) {
+                    Icon(
+                        imageVector = Icons.Filled.PlayArrow,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(21.dp),
+                    )
+                    Spacer(Modifier.width(8.dp))
                     Text(
-                        "لا توجد نماذج مثبتة بعد. نزّل نموذجًا أدناه ليظهر في هذه القائمة ويمكنك بدء الاختبار دون الرجوع إلى المتجر.",
-                        modifier = Modifier.padding(16.dp),
-                        color = QuizMuted,
+                        text = if (selectedHasUnfinished) "متابعة أو اختبار جديد" else startLabel,
+                        color = Color.White,
                         fontFamily = QuizFont,
-                        fontSize = 14.sp,
-                        lineHeight = 22.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 16.sp,
                     )
                 }
-            } else if (visibleModels.isEmpty()) {
-                Text(
-                    "لا توجد نماذج متاحة لهذا العام حاليًا.",
-                    color = QuizMuted,
-                    fontFamily = QuizFont,
-                    fontSize = 14.sp,
-                )
-            } else {
-                Text(
-                    if (selectedYear.isBlank()) "النماذج المتاحة" else "نماذج عام $selectedYear",
-                    color = QuizInk,
-                    fontFamily = QuizFont,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 17.sp,
-                )
-                visibleModels.forEach { (index, model) ->
-                    ModelCard(
-                        model = model,
-                        selected = index == selectedModelIndex,
-                        onClick = { onModelSelect(index) },
-                    )
-                }
-            }
-
-            if (visiblePacks.isNotEmpty()) {
-                Text(
-                    "نماذج أخرى قابلة للتنزيل",
-                    color = QuizInk,
-                    fontFamily = QuizFont,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 17.sp,
-                    modifier = Modifier.padding(top = 5.dp),
-                )
-                visiblePacks.forEach { entry ->
-                    QuizPackDownloadCard(entry)
-                }
-            }
-            if (downloadablePacks.isNotEmpty() && visiblePacks.isEmpty() && selectedYear.isNotBlank()) {
-                Text(
-                    "لا توجد حزم تنزيل مسجلة لعام $selectedYear.",
-                    color = QuizMuted,
-                    fontFamily = QuizFont,
-                    fontSize = 13.sp,
-                )
             }
         }
+    }
+}
 
-        if (onStart != null) {
-            Surface(color = QuizSurface, shadowElevation = 5.dp) {
-                Button(
-                    onClick = onStart,
-                    enabled = canStartSelectedModel,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp).height(54.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = QuizBlue),
-                    contentPadding = PaddingValues(horizontal = 18.dp),
+private data class QuizYearFolder(
+    val key: String,
+    val year: String,
+    val title: String,
+    val models: List<IndexedValue<ExamModel>>,
+    val packs: List<StoreEntry>,
+)
+
+@Composable
+private fun QuizYearFolderCard(
+    folder: QuizYearFolder,
+    expanded: Boolean,
+    unfinishedCount: Int,
+    onToggle: () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    val shape = RoundedCornerShape(18.dp)
+    val countParts = buildList {
+        if (folder.models.isNotEmpty()) add("${folder.models.size} مثبت")
+        if (folder.packs.isNotEmpty()) add("${folder.packs.size} للتنزيل")
+    }.joinToString(" · ")
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.2.dp, if (expanded) QuizBlue.copy(alpha = 0.65f) else QuizLine, shape),
+        shape = shape,
+        colors = CardDefaults.cardColors(containerColor = QuizSurface),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp)) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(role = Role.Button, onClick = onToggle)
+                    .padding(vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (expanded) QuizBlue.copy(alpha = 0.16f) else QuizBlueLight),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Text(startLabel, fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                    Icon(
+                        imageVector = if (expanded) Icons.Filled.FolderOpen else Icons.Filled.Folder,
+                        contentDescription = null,
+                        tint = QuizBlue,
+                        modifier = Modifier.size(25.dp),
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = folder.title,
+                        color = QuizInk,
+                        fontFamily = QuizFont,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 16.sp,
+                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        if (countParts.isNotBlank()) {
+                            Text(
+                                text = countParts,
+                                color = QuizMuted,
+                                fontFamily = QuizFont,
+                                fontSize = 12.sp,
+                            )
+                        }
+                        if (unfinishedCount > 0) {
+                            Text(
+                                text = "$unfinishedCount غير مكتمل",
+                                color = QuizBlue,
+                                fontFamily = QuizFont,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 11.sp,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(QuizBlueLight)
+                                    .padding(horizontal = 7.dp, vertical = 2.dp),
+                            )
+                        }
+                    }
+                }
+                Icon(
+                    imageVector = if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                    contentDescription = if (expanded) "طي المجلد" else "فتح المجلد",
+                    tint = QuizBlue,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+            AnimatedVisibility(
+                visible = expanded,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut(),
+            ) {
+                Column {
+                    Spacer(Modifier.height(8.dp))
+                    HorizontalDivider(color = QuizLine)
+                    content()
                 }
             }
         }
@@ -962,6 +1296,7 @@ private fun QuizFilterChip(
 private fun ModelCard(
     model: ExamModel,
     selected: Boolean,
+    hasUnfinished: Boolean = false,
     onClick: () -> Unit,
 ) {
     val shape = RoundedCornerShape(14.dp)
@@ -993,8 +1328,19 @@ private fun ModelCard(
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                     )
-                    modelAcademicYear(model)?.let { year ->
-                        Text("عام $year", color = QuizMuted, fontFamily = QuizFont, fontSize = 13.sp)
+                    if (hasUnfinished) {
+                        Text(
+                            text = "غير مكتمل",
+                            color = QuizBlue,
+                            fontFamily = QuizFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 11.sp,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(Color.White.copy(alpha = if (selected) 0.85f else 0.0f))
+                                .border(1.dp, QuizBlue.copy(alpha = 0.5f), RoundedCornerShape(8.dp))
+                                .padding(horizontal = 6.dp, vertical = 1.dp),
+                        )
                     }
                 }
                 if (selected) {

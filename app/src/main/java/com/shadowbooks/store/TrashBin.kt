@@ -63,12 +63,52 @@ data class DeviceTrashItem(
  * - Anything older than 30 days is purged automatically when the app starts.
  */
 object TrashBin {
-    private const val RETENTION_MILLIS = 30L * 24 * 60 * 60 * 1000
+    private const val PREFS = "trash_bin_prefs"
+    private const val KEY_RETENTION_DAYS = "retention_days"
+    private const val KEY_ARCHIVE_ON_UPDATE = "archive_on_update"
+    const val DEFAULT_RETENTION_DAYS = 30
+    /** Allowed auto-purge retention choices; 0 disables automatic purging. */
+    val RETENTION_CHOICES_DAYS: List<Int> = listOf(7, 15, 30, 60, 0)
+    private const val DAY_MILLIS = 24L * 60 * 60 * 1000
     private val idSequence = AtomicInteger(0)
 
     /** Bumped on every change so the settings UI refreshes. */
     var version by mutableIntStateOf(0)
         private set
+
+    fun retentionDays(context: Context): Int {
+        val raw = prefs(context).getInt(KEY_RETENTION_DAYS, DEFAULT_RETENTION_DAYS)
+        return if (raw in RETENTION_CHOICES_DAYS) raw else DEFAULT_RETENTION_DAYS
+    }
+
+    fun setRetentionDays(context: Context, days: Int) {
+        val safe = if (days in RETENTION_CHOICES_DAYS) days else DEFAULT_RETENTION_DAYS
+        prefs(context).edit().putInt(KEY_RETENTION_DAYS, safe).apply()
+        version++
+    }
+
+    fun isArchiveOnUpdateEnabled(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_ARCHIVE_ON_UPDATE, true)
+
+    fun setArchiveOnUpdateEnabled(context: Context, enabled: Boolean) {
+        prefs(context).edit().putBoolean(KEY_ARCHIVE_ON_UPDATE, enabled).apply()
+        version++
+    }
+
+    /** Days left before [deletedAt] expires under [retentionDays], or null when auto-purge is off. */
+    fun remainingDays(
+        deletedAt: Long,
+        retentionDays: Int,
+        nowMillis: Long = System.currentTimeMillis(),
+    ): Int? {
+        if (retentionDays <= 0) return null
+        val expiresAt = deletedAt + retentionDays.toLong() * DAY_MILLIS
+        val remainingMs = (expiresAt - nowMillis).coerceAtLeast(0L)
+        return ((remainingMs + DAY_MILLIS - 1L) / DAY_MILLIS).toInt().coerceIn(0, retentionDays)
+    }
+
+    private fun prefs(context: Context) =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     @Synchronized
     fun items(context: Context): List<TrashItem> =
@@ -286,25 +326,41 @@ object TrashBin {
     }
 
     @Synchronized
+    fun deleteForeverBatch(context: Context, targets: Collection<TrashItem>): Int {
+        if (targets.isEmpty()) return 0
+        val ids = targets.mapTo(HashSet()) { it.id }
+        val index = readIndex(context)
+        val removed = index.filter { it.id in ids }
+        if (removed.isEmpty()) return 0
+        removed.forEach { File(trashDir(context), it.id).delete() }
+        writeIndex(context, index.filterNot { it.id in ids })
+        version++
+        return removed.size
+    }
+
+    @Synchronized
     fun emptyAll(context: Context) {
         readIndex(context).forEach { File(trashDir(context), it.id).delete() }
         writeIndex(context, emptyList())
         version++
     }
 
-    /** Monthly auto-empty, run at app start: purge anything older than 30 days. */
+    /** Auto-empty using the configured retention window (no-op when disabled). Returns purged count. */
     @Synchronized
-    fun purgeExpired(context: Context) {
-        val cutoff = System.currentTimeMillis() - RETENTION_MILLIS
+    fun purgeExpired(context: Context): Int {
+        val days = retentionDays(context)
+        if (days <= 0) return 0
+        val cutoff = System.currentTimeMillis() - days.toLong() * DAY_MILLIS
         val index = readIndex(context)
         val expired = index.filter { it.deletedAt < cutoff }
         val deviceIndex = readDeviceIndex(context)
         val expiredDevice = deviceIndex.filter { it.deletedAt < cutoff }
-        if (expired.isEmpty() && expiredDevice.isEmpty()) return
+        if (expired.isEmpty() && expiredDevice.isEmpty()) return 0
         expired.forEach { File(trashDir(context), it.id).delete() }
         writeIndex(context, index - expired.toSet())
         writeDeviceIndex(context, deviceIndex - expiredDevice.toSet())
         version++
+        return expired.size + expiredDevice.size
     }
 
     // ------------------------------------------------------------ internals

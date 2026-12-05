@@ -46,6 +46,8 @@ EXAM_MODEL_PACK_KIND = "shadowbooks_exam_models"
 EXAM_MODEL_PACK_SCHEMA_VERSION = 1
 EXAM_MODEL_DELIVERY_STATUS = "store_asset"
 MAX_EXAM_MODEL_PACK_BYTES = 10 * 1024 * 1024
+MAX_ALARM_SOUND_BYTES = 25 * 1024 * 1024
+ALARM_SOUND_EXTENSIONS = {".mp3", ".m4a", ".ogg", ".wav"}
 MAX_QUESTION_IMAGE_BYTES = 2 * 1024 * 1024
 MAX_QUESTION_IMAGE_BASE64_CHARS = ((MAX_QUESTION_IMAGE_BYTES + 2) // 3) * 4
 EXAM_MODEL_DEST = re.compile(r"^exams/(\d{2})/([A-Za-z0-9][A-Za-z0-9._-]*\.json)$")
@@ -72,7 +74,7 @@ def asset_name(dest: str) -> str:
     extension is kept, so old PDF asset names remain byte-for-byte unchanged.
     """
     suffix = Path(dest).suffix.lower()
-    if suffix not in {".pdf", ".json"}:
+    if suffix not in {".pdf", ".json"} | ALARM_SOUND_EXTENSIONS:
         raise ValueError(f"Unsupported store content extension: {dest}")
     return "f-" + hashlib.sha256(dest.encode("utf-8")).hexdigest() + suffix
 
@@ -148,6 +150,57 @@ def is_pdf_destination(dest: str) -> bool:
     return not dest.startswith("/") and "\\" not in dest and ".." not in dest and all(
         segment not in ("", ".", "..") for segment in dest.split("/")
     )
+
+
+def is_alarm_sound_destination(dest: str) -> bool:
+    if not dest.startswith("audio/alarms/"):
+        return False
+    if dest.startswith("/") or "\\" in dest or ".." in dest:
+        return False
+    segments = dest.split("/")
+    if len(segments) != 3:
+        return False
+    filename = segments[2]
+    if not filename or filename.startswith(".") or filename in (".", ".."):
+        return False
+    return Path(filename).suffix.lower() in ALARM_SOUND_EXTENSIONS
+
+
+def default_alarm_sound_title(dest: str) -> str:
+    stem = Path(dest).stem.replace("_", " ").replace("-", " ").strip()
+    return re.sub(r"\s+", " ", stem) or Path(dest).name
+
+
+def is_valid_alarm_sound(path: Path, dest: str) -> bool:
+    if not is_alarm_sound_destination(dest) or not path.is_file():
+        return False
+    size = path.stat().st_size
+    if size <= 12 or size > MAX_ALARM_SOUND_BYTES:
+        return False
+    with path.open("rb") as stream:
+        header = stream.read(16)
+    suffix = Path(dest).suffix.lower()
+    if suffix == ".mp3":
+        return header.startswith(b"ID3") or (len(header) >= 2 and header[0] == 0xFF and (header[1] & 0xE0) == 0xE0)
+    if suffix == ".ogg":
+        return header.startswith(b"OggS")
+    if suffix == ".wav":
+        return len(header) >= 12 and header[:4] == b"RIFF" and header[8:12] == b"WAVE"
+    if suffix == ".m4a":
+        return len(header) >= 8 and header[4:8] == b"ftyp"
+    return False
+
+
+def alarm_sound_metadata(dest: str, explicit_title: object = None) -> dict[str, object]:
+    title = (
+        explicit_title.strip()
+        if isinstance(explicit_title, str) and explicit_title.strip()
+        else default_alarm_sound_title(dest)
+    )
+    return {
+        "contentType": "alarm_sound",
+        "soundTitle": title,
+    }
 
 
 def _required_text(value: object, field: str) -> str:
@@ -314,12 +367,18 @@ def manual_exam_pack_metadata(entry: dict[str, object], dest: str) -> dict[str, 
 
 
 def is_store_content(dest: str) -> bool:
-    return is_pdf_destination(dest) or exam_model_destination_subject(dest) is not None
+    return (
+        is_pdf_destination(dest)
+        or exam_model_destination_subject(dest) is not None
+        or is_alarm_sound_destination(dest)
+    )
 
 
 def is_valid_store_content(path: Path, dest: str) -> bool:
     if is_pdf_destination(dest):
         return is_pdf(path)
+    if is_alarm_sound_destination(dest):
+        return is_valid_alarm_sound(path, dest)
     try:
         parse_exam_model_pack(path, dest)
         return True
@@ -474,6 +533,45 @@ def main() -> int:
         entries.append(entry)
         seen.add(dest)
 
+    # Downloadable alarm sounds appear automatically inside the app's alarm
+    # sound picker with a download button whenever added under audio/alarms/.
+    source_titles = {
+        str(item.get("dest", "")).strip(): item.get("title") or item.get("soundTitle")
+        for item in load_json(SOURCES_PATH, {"entries": []}).get("entries", [])
+        if isinstance(item, dict)
+    }
+    alarm_sounds = sorted(
+        path for path in STAGING.glob("audio/alarms/*") if path.is_file()
+    )
+    for sound in alarm_sounds:
+        dest = sound.relative_to(STAGING).as_posix()
+        if not is_valid_alarm_sound(sound, dest):
+            failures.append(f"Invalid alarm sound {dest}")
+            continue
+        size = sound.stat().st_size
+        digest = sha256_file(sound)
+        old = previous.get(dest)
+        rev = int(old["rev"]) if old and old["sha256"] == digest else (
+            int(old["rev"]) + 1 if old else 1
+        )
+        added = (
+            str(old.get("added", ""))
+            if old
+            else datetime.now(timezone.utc).date().isoformat()
+        )
+        entry = {
+            "dest": dest,
+            "size": size,
+            "sha256": digest,
+            "rev": rev,
+            "asset": asset_name(dest),
+            **alarm_sound_metadata(dest, source_titles.get(dest)),
+        }
+        if added:
+            entry["added"] = added
+        entries.append(entry)
+        seen.add(dest)
+
     # Manually uploaded files are not staged locally; their declared placement
     # joins the catalog verbatim (publish_store.sh verifies them on the release).
     manual = load_json(MANUAL_PATH, {"entries": []}).get("entries", [])
@@ -503,6 +601,11 @@ def main() -> int:
             except ValueError as error:
                 failures.append(f"Invalid manual model entry {dest}: {error}")
                 continue
+        elif is_alarm_sound_destination(dest):
+            if size > MAX_ALARM_SOUND_BYTES:
+                failures.append(f"Invalid manual alarm sound {dest}: exceeds size limit")
+                continue
+            metadata = alarm_sound_metadata(dest, entry.get("soundTitle") or entry.get("title"))
         old = previous.get(dest)
         rev = int(entry.get("rev", 1))
         if old and old["sha256"] == digest:

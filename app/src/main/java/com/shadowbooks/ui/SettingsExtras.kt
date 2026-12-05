@@ -27,6 +27,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -41,6 +42,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,6 +64,7 @@ import com.shadowbooks.data.BookCatalog
 import com.shadowbooks.data.BookVolume
 import com.shadowbooks.data.StudyMaterialCatalog
 import com.shadowbooks.data.StudyMaterialKind
+import com.shadowbooks.reminder.StudySounds
 import com.shadowbooks.store.LibraryPack
 import com.shadowbooks.store.StoreContent
 import com.shadowbooks.store.StoreCovers
@@ -126,6 +129,9 @@ fun openUnrestrictedDownload(context: Context) {
 @Composable
 fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
     val context = LocalContext.current
+    DisposableEffect(Unit) {
+        onDispose { StudySounds.stopPreview() }
+    }
     val installedVersion = StoreContent.installedVersion
     val trashVersion = TrashBin.version
     val entries = remember(installedVersion, trashVersion) {
@@ -252,14 +258,15 @@ private fun DownloadedFileRow(
     val failed = downloadState as? StoreDownloadState.Failed
     var cover by remember(entry.dest) { mutableStateOf(StoreCovers.peek(entry.dest)) }
     LaunchedEffect(entry.dest) {
-        if (!entry.isExamModel && cover == null) {
+        if (!entry.isExamModel && !entry.isAlarmSound && cover == null) {
             cover = StoreCovers.loadForDest(context, entry.dest)
         }
     }
-    val title = remember(entry.dest, entry.packTitle) { downloadedTitle(entry) }
+    val title = remember(entry.dest, entry.packTitle, entry.soundTitle) { downloadedTitle(entry) }
     val sectionLabel = when {
         entry.isExamModel -> "الاختبار الآلي · " +
             entry.examSubjectNumber?.let(StudyMaterialCatalog::automaticQuizGroupTitle).orEmpty()
+        entry.isAlarmSound -> "صوت منبّه"
         entry.dest.startsWith("books/study/summaries/") -> "ملخصات"
         entry.dest.startsWith("books/study/exams/") -> "اختبارات"
         else -> "المكتبة"
@@ -272,6 +279,8 @@ private fun DownloadedFileRow(
                 if (entry.isExamModel) {
                     SettingsOpenRequest.pendingAutomaticQuizBookNumber = entry.examSubjectNumber
                     onOpen()
+                } else if (entry.isAlarmSound) {
+                    StudySounds.togglePreview(context, StudySounds.storeKey(entry.dest))
                 } else {
                     val isStudy = entry.dest.startsWith("books/study/")
                     val kind = if (entry.dest.contains("/summaries/")) {
@@ -306,6 +315,8 @@ private fun DownloadedFileRow(
                 val bitmap = cover
                 if (entry.isExamModel) {
                     Icon(Icons.Filled.Bolt, contentDescription = null, tint = ExtraGold, modifier = Modifier.size(24.dp))
+                } else if (entry.isAlarmSound) {
+                    Icon(Icons.Filled.MusicNote, contentDescription = null, tint = ExtraCyan, modifier = Modifier.size(24.dp))
                 } else if (bitmap != null) {
                     Image(
                         bitmap.asImageBitmap(),
@@ -408,6 +419,9 @@ private fun DownloadedFileRow(
 
 private fun downloadedTitle(entry: StoreEntry): String {
     if (entry.isExamModel && entry.packTitle.isNotBlank()) return entry.packTitle
+    if (entry.isAlarmSound) {
+        return entry.soundTitle.ifBlank { StoreContent.defaultAlarmSoundTitle(entry.dest) }
+    }
     BookCatalog.books.forEach { book ->
         val volumes = book.volumes.ifEmpty { listOf(BookVolume(book.title, book.fileName)) }
         volumes.firstOrNull { "books/${it.fileName}" == entry.dest }?.let { return it.title }

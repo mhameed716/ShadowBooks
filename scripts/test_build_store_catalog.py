@@ -242,6 +242,30 @@ class StoreCatalogContentTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 catalog_builder.parse_exam_model_pack(staged_pack, "exams/01/quran-models.json")
 
+    def test_alarm_sound_destination_validation_and_metadata(self) -> None:
+        self.assertTrue(catalog_builder.is_alarm_sound_destination("audio/alarms/fajr_motivation.mp3"))
+        self.assertTrue(catalog_builder.is_alarm_sound_destination("audio/alarms/نهضة_الفجر.m4a"))
+        self.assertTrue(catalog_builder.is_store_content("audio/alarms/bell.ogg"))
+        self.assertFalse(catalog_builder.is_alarm_sound_destination("audio/alarms/nested/a.mp3"))
+        self.assertFalse(catalog_builder.is_alarm_sound_destination("audio/alarms/../evil.mp3"))
+        self.assertFalse(catalog_builder.is_alarm_sound_destination("audio/alarms/note.txt"))
+        self.assertTrue(catalog_builder.asset_name("audio/alarms/نهضة_الفجر.mp3").endswith(".mp3"))
+        self.assertEqual(
+            {"contentType": "alarm_sound", "soundTitle": "نهضة الفجر"},
+            catalog_builder.alarm_sound_metadata("audio/alarms/نهضة_الفجر.mp3"),
+        )
+        self.assertEqual(
+            {"contentType": "alarm_sound", "soundTitle": "همّة عالية"},
+            catalog_builder.alarm_sound_metadata("audio/alarms/clip1.mp3", "همّة عالية"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            mp3 = Path(directory) / "clip.mp3"
+            mp3.write_bytes(b"ID3\x03\x00\x00\x00\x00\x00\x00" + b"\x00" * 32)
+            self.assertTrue(catalog_builder.is_valid_alarm_sound(mp3, "audio/alarms/clip.mp3"))
+            fake = Path(directory) / "fake.mp3"
+            fake.write_bytes(b"<html>not audio</html>")
+            self.assertFalse(catalog_builder.is_valid_alarm_sound(fake, "audio/alarms/fake.mp3"))
+
 
 if __name__ == "__main__":
     unittest.main()
