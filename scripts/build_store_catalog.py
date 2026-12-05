@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STAGING = ROOT / "app" / "build" / "store-content"
 SOURCES_PATH = ROOT / "store" / "sources.json"
 MANUAL_PATH = ROOT / "store" / "manual-entries.json"
+QUIZ_SECTIONS_PATH = ROOT / "store" / "quiz_sections.json"
 CATALOG_URL = (
     "https://github.com/mhameed716/ShadowBooks/releases/download/store/catalog.json"
 )
@@ -339,12 +340,22 @@ def parse_exam_model_pack(path: Path, dest: str) -> dict[str, object]:
 
     if not approved_titles:
         raise ValueError("Automatic-exam pack contains no approved store models")
-    return {
+    metadata: dict[str, object] = {
         "contentType": "exam_models",
         "subjectNumber": subject_number,
         "packTitle": pack_title,
         "modelTitles": approved_titles,
     }
+    raw_section = data.get("section")
+    raw_section_label = data.get("section_label")
+    if (not isinstance(raw_section, str) or not raw_section.strip()) and len(models) == 1 and isinstance(models[0], dict):
+        raw_section = models[0].get("section")
+        raw_section_label = raw_section_label or models[0].get("section_label")
+    if isinstance(raw_section, str) and raw_section.strip():
+        metadata["section"] = raw_section.strip()
+    if isinstance(raw_section_label, str) and raw_section_label.strip():
+        metadata["sectionLabel"] = raw_section_label.strip()
+    return metadata
 
 
 def manual_exam_pack_metadata(entry: dict[str, object], dest: str) -> dict[str, object]:
@@ -358,12 +369,55 @@ def manual_exam_pack_metadata(entry: dict[str, object], dest: str) -> dict[str, 
     if not isinstance(titles, list) or not titles:
         raise ValueError("Manual modelTitles must be a non-empty list")
     model_titles = [_required_text(title, "Manual model title") for title in titles]
-    return {
+    metadata: dict[str, object] = {
         "contentType": "exam_models",
         "subjectNumber": subject_number,
         "packTitle": pack_title,
         "modelTitles": model_titles,
     }
+    raw_section = entry.get("section")
+    raw_label = entry.get("sectionLabel") or entry.get("section_label")
+    if isinstance(raw_section, str) and raw_section.strip():
+        metadata["section"] = raw_section.strip()
+    if isinstance(raw_label, str) and raw_label.strip():
+        metadata["sectionLabel"] = raw_label.strip()
+    return metadata
+
+
+def load_quiz_sections(path: Path = QUIZ_SECTIONS_PATH) -> dict[str, list[object]]:
+    """Read optional per-subject custom navigation strips (`store/quiz_sections.json`)."""
+    if not path.is_file():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError("quiz_sections.json must be a JSON object mapping subject numbers to tab arrays")
+    cleaned: dict[str, list[object]] = {}
+    for key, items in raw.items():
+        key_str = str(key).strip()
+        if key_str != "default":
+            if not key_str.isdigit() or not (1 <= int(key_str) <= 13):
+                raise ValueError(f"Invalid subject key in quiz_sections.json: {key!r}")
+            key_str = str(int(key_str))
+        if not isinstance(items, list) or not items:
+            raise ValueError(f"Section list for subject {key_str} must be a non-empty array")
+        out_items: list[object] = []
+        for item in items:
+            if isinstance(item, str) and item.strip():
+                out_items.append(item.strip())
+            elif isinstance(item, dict):
+                label = item.get("label") or item.get("title")
+                if not isinstance(label, str) or not label.strip():
+                    raise ValueError(f"Section object in subject {key_str} is missing a label")
+                entry_obj: dict[str, object] = {"label": label.strip()}
+                if isinstance(item.get("id"), str) and item["id"].strip():
+                    entry_obj["id"] = item["id"].strip()
+                if isinstance(item.get("milestone"), bool):
+                    entry_obj["milestone"] = item["milestone"]
+                out_items.append(entry_obj)
+            else:
+                raise ValueError(f"Invalid section entry in subject {key_str}: {item!r}")
+        cleaned[key_str] = out_items
+    return cleaned
 
 
 def is_store_content(dest: str) -> bool:
@@ -635,7 +689,10 @@ def main() -> int:
         return 1
 
     entries.sort(key=lambda item: str(item["dest"]))
-    catalog = {"version": 1, "entries": entries}
+    catalog: dict[str, object] = {"version": 1, "entries": entries}
+    quiz_sections = load_quiz_sections()
+    if quiz_sections:
+        catalog["quizSections"] = quiz_sections
     catalog_path = STAGING / "catalog.json"
     catalog_path.write_text(
         json.dumps(catalog, ensure_ascii=False, indent=1), encoding="utf-8"

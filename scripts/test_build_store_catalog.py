@@ -266,6 +266,37 @@ class StoreCatalogContentTest(unittest.TestCase):
             fake.write_bytes(b"<html>not audio</html>")
             self.assertFalse(catalog_builder.is_valid_alarm_sound(fake, "audio/alarms/fake.mp3"))
 
+    def test_optional_quiz_sections_and_pack_section_metadata(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            sec_path = Path(directory) / "quiz_sections.json"
+            sec_path.write_text(
+                json.dumps(
+                    {
+                        "09": [
+                            {"id": "t1_u1", "label": "الوحدة الأولى"},
+                            {"id": "midterm", "label": "اختبار نصف العام", "milestone": True},
+                            "الوحدة الخامسة",
+                        ],
+                        "default": ["الوحدة الأولى", "اختبار آخر العام"],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            loaded = catalog_builder.load_quiz_sections(sec_path)
+            self.assertIn("9", loaded)
+            self.assertIn("default", loaded)
+            self.assertEqual("الوحدة الخامسة", loaded["9"][2])
+
+            pack = self.quran_store_pack()
+            pack["section"] = "t1_u1"
+            pack["section_label"] = "الوحدة الأولى"
+            pack_path = Path(directory) / "unit1.json"
+            pack_path.write_text(json.dumps(pack, ensure_ascii=False), encoding="utf-8")
+            meta = catalog_builder.parse_exam_model_pack(pack_path, "exams/01/unit1.json")
+            self.assertEqual("t1_u1", meta["section"])
+            self.assertEqual("الوحدة الأولى", meta["sectionLabel"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -138,6 +138,8 @@ import com.shadowbooks.data.ExamQuestion
 import com.shadowbooks.data.QuizAttemptHistoryStore
 import com.shadowbooks.data.QuizProgressState
 import com.shadowbooks.data.QuizProgressStore
+import com.shadowbooks.data.QuizSectionTab
+import com.shadowbooks.data.QuizSections
 import com.shadowbooks.data.StudyMaterialCatalog
 import com.shadowbooks.data.WrittenCorrectionEntry
 import com.shadowbooks.data.WrittenCorrectionKind
@@ -195,6 +197,9 @@ fun AutomaticQuizScreen(
     var models by remember(quizGroupNumber) { mutableStateOf<List<ExamModel>?>(null) }
     var loadFailed by remember(quizGroupNumber) { mutableStateOf(false) }
     var catalog by remember(quizGroupNumber) { mutableStateOf(StoreContent.cachedCatalog(context)) }
+    var configuredSections by remember(quizGroupNumber) {
+        mutableStateOf(StoreContent.cachedQuizSections(context, quizGroupNumber))
+    }
     val downloadedEntries = remember(installedVersion) {
         StoreContent.downloadedEntries(context)
     }
@@ -213,7 +218,10 @@ fun AutomaticQuizScreen(
     }
 
     LaunchedEffect(quizGroupNumber) {
-        StoreContent.refreshCatalog(context).onSuccess { catalog = it }
+        StoreContent.refreshCatalog(context).onSuccess {
+            catalog = it
+            configuredSections = StoreContent.cachedQuizSections(context, quizGroupNumber)
+        }
     }
 
     LaunchedEffect(quizGroupNumber, installedVersion, context) {
@@ -261,13 +269,9 @@ fun AutomaticQuizScreen(
                 loading = true,
                 onBack = onBack,
             )
-            models.isNullOrEmpty() && downloadablePacks.isEmpty() -> QuizStatusScreen(
+            models.isNullOrEmpty() && downloadablePacks.isEmpty() && loadFailed -> QuizStatusScreen(
                 title = "الاختبار الآلي",
-                message = if (loadFailed) {
-                    "تعذّر تحميل النماذج الآن. تحقّق من اتصالك وحاول مجددًا لاحقًا."
-                } else {
-                    "لا توجد نماذج اختبار آلي متاحة لهذه المادة حتى الآن."
-                },
+                message = "تعذّر تحميل النماذج الآن. تحقّق من اتصالك وحاول مجددًا لاحقًا.",
                 loading = false,
                 onBack = onBack,
             )
@@ -276,6 +280,7 @@ fun AutomaticQuizScreen(
                 book = book,
                 models = checkNotNull(models),
                 downloadablePacks = downloadablePacks,
+                configuredSections = configuredSections,
                 onBack = onBack,
             )
         }
@@ -320,6 +325,7 @@ private fun ExamQuizContent(
     book: Book,
     models: List<ExamModel>,
     downloadablePacks: List<StoreEntry>,
+    configuredSections: List<QuizSectionTab>?,
     onBack: () -> Unit,
 ) {
     // Always enter through the model list. An unfinished draft is resumed only
@@ -331,11 +337,12 @@ private fun ExamQuizContent(
 
     if (models.isEmpty()) {
         Column(Modifier.fillMaxSize().background(QuizBackground)) {
-            QuizTopBar(title = "نماذج $quizSubjectTitle", onBack = onBack)
+            QuizTopBar(title = "الاختبار الآلي · $quizSubjectTitle", onBack = onBack)
             ModelPicker(
                 bookTitle = quizSubjectTitle,
                 models = models,
                 downloadablePacks = downloadablePacks,
+                configuredSections = configuredSections,
                 selectedModelIndex = -1,
                 onModelSelect = {},
                 onStart = null,
@@ -530,6 +537,7 @@ private fun ExamQuizContent(
                     bookTitle = quizSubjectTitle,
                     models = models,
                     downloadablePacks = downloadablePacks,
+                    configuredSections = configuredSections,
                     selectedModelIndex = selectedModelIndex,
                     unfinishedModelIds = unfinishedModelIds,
                     onModelSelect = { index ->
@@ -827,7 +835,7 @@ private fun QuizTopBar(
     Row(
         modifier = Modifier.fillMaxWidth()
             .background(QuizSurface)
-            .padding(horizontal = 10.dp, vertical = 5.dp),
+            .padding(horizontal = 8.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onBack) {
@@ -839,11 +847,11 @@ private fun QuizTopBar(
         }
         Text(
             text = title,
-            modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+            modifier = Modifier.weight(1f).padding(horizontal = 6.dp),
             color = QuizInk,
             fontFamily = QuizFont,
             fontWeight = FontWeight.Bold,
-            fontSize = 18.sp,
+            fontSize = 15.sp,
             textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -920,10 +928,25 @@ private fun ModelPicker(
     selectedModelIndex: Int,
     onModelSelect: (Int) -> Unit,
     onStart: (() -> Unit)?,
+    configuredSections: List<QuizSectionTab>? = null,
     unfinishedModelIds: Set<String> = emptySet(),
     startLabel: String = "دخول الاختبار",
     modifier: Modifier = Modifier,
 ) {
+    val sectionTabs = remember(configuredSections, models, downloadablePacks) {
+        val itemSections = models.map { it.section to it.sectionLabel } +
+            downloadablePacks.map {
+                it.section.ifBlank { null } to it.sectionLabel.ifBlank { null }
+            }
+        QuizSections.resolveTabs(configuredSections, itemSections)
+    }
+    var selectedSectionId by rememberSaveable(bookTitle) { mutableStateOf(QuizSections.ALL_ID) }
+    val activeSectionId = remember(sectionTabs, selectedSectionId) {
+        if (sectionTabs.any { it.id == selectedSectionId }) selectedSectionId else QuizSections.ALL_ID
+    }
+    val activeSectionTab = remember(sectionTabs, activeSectionId) {
+        sectionTabs.firstOrNull { it.id == activeSectionId }
+    }
     var selectedYear by rememberSaveable(bookTitle) { mutableStateOf("") }
     // Comma-separated set of expanded folder keys ("2026", "2025", or "other").
     // Folders start collapsed so large year sets stay tidy as "نماذج اختبار 2025", etc.
@@ -942,12 +965,22 @@ private fun ModelPicker(
             .distinct()
             .sortedByDescending { it.toIntOrNull() ?: 0 }
     }
-    val folderGroups = remember(models, downloadablePacks, selectedYear) {
+    val folderGroups = remember(models, downloadablePacks, sectionTabs, activeSectionId, selectedYear) {
         val indexedModels = models.withIndex().filter { (_, model) ->
-            selectedYear.isBlank() || modelAcademicYear(model) == selectedYear
+            val sectionMatches = activeSectionId == QuizSections.ALL_ID ||
+                QuizSections.resolveItemSectionId(model.section, model.sectionLabel, sectionTabs) == activeSectionId
+            val yearMatches = selectedYear.isBlank() || modelAcademicYear(model) == selectedYear
+            sectionMatches && yearMatches
         }
         val filteredPacks = downloadablePacks.filter { entry ->
-            selectedYear.isBlank() || quizYearFromSource(entry.dest) == selectedYear
+            val sectionMatches = activeSectionId == QuizSections.ALL_ID ||
+                QuizSections.resolveItemSectionId(
+                    entry.section.ifBlank { null },
+                    entry.sectionLabel.ifBlank { null },
+                    sectionTabs,
+                ) == activeSectionId
+            val yearMatches = selectedYear.isBlank() || quizYearFromSource(entry.dest) == selectedYear
+            sectionMatches && yearMatches
         }
         val keys = (indexedModels.map { modelAcademicYear(it.value).orEmpty() } +
             filteredPacks.map { quizYearFromSource(it.dest).orEmpty() })
@@ -983,22 +1016,52 @@ private fun ModelPicker(
 
     Box(modifier = modifier.fillMaxSize().background(QuizBackground)) {
         Column(modifier = Modifier.fillMaxSize()) {
-            // Fixed header: title and year chips stay visible while the folder list scrolls.
+            // Compact fixed header: subject title, ultra-slim scrollable unit/term strip, and compact year bar.
             Column(
-                modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 6.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp),
             ) {
                 Text(
                     text = "نماذج $bookTitle",
                     color = QuizInk,
                     fontFamily = QuizFont,
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 24.sp,
+                    fontSize = 15.sp,
+                    lineHeight = 20.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    sectionTabs.forEach { tab ->
+                        QuizSectionChip(
+                            label = tab.label,
+                            selected = activeSectionId == tab.id,
+                            isMilestone = tab.isExamMilestone,
+                            onClick = {
+                                selectedSectionId = tab.id
+                                val selectedModel = models.getOrNull(selectedModelIndex)
+                                val stillMatches = selectedModel != null && (
+                                    tab.id == QuizSections.ALL_ID ||
+                                        QuizSections.resolveItemSectionId(
+                                            selectedModel.section,
+                                            selectedModel.sectionLabel,
+                                            sectionTabs,
+                                        ) == tab.id
+                                    )
+                                if (!stillMatches && selectedModelIndex >= 0) onModelSelect(-1)
+                            },
+                        )
+                    }
+                }
                 if (availableYears.isNotEmpty()) {
                     Row(
                         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         QuizFilterChip(
                             label = "كل الأعوام",
@@ -1014,7 +1077,7 @@ private fun ModelPicker(
                                     setFolderExpanded(year, true)
                                     val selectedStillVisible = models.getOrNull(selectedModelIndex)
                                         ?.let(::modelAcademicYear) == year
-                                    if (!selectedStillVisible) onModelSelect(-1)
+                                    if (!selectedStillVisible && selectedModelIndex >= 0) onModelSelect(-1)
                                 },
                             )
                         }
@@ -1025,30 +1088,36 @@ private fun ModelPicker(
             Column(
                 modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
                     .padding(
-                        start = 18.dp,
-                        end = 18.dp,
-                        top = 8.dp,
+                        start = 16.dp,
+                        end = 16.dp,
+                        top = 6.dp,
                         bottom = if (canStartSelectedModel) 92.dp else 20.dp,
                     ),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 if (folderGroups.isEmpty()) {
+                    val emptyMessage = when {
+                        activeSectionId != QuizSections.ALL_ID && selectedYear.isNotBlank() ->
+                            "لا توجد نماذج متاحة لقسم «${activeSectionTab?.label.orEmpty()}» لعام $selectedYear حاليًا."
+                        activeSectionId != QuizSections.ALL_ID ->
+                            "لا توجد نماذج متاحة لقسم «${activeSectionTab?.label.orEmpty()}» حاليًا."
+                        selectedYear.isNotBlank() ->
+                            "لا توجد نماذج متاحة لعام $selectedYear حاليًا."
+                        else ->
+                            "لا توجد نماذج متاحة بعد لهذه المادة."
+                    }
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(18.dp),
+                        shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = QuizSurface),
                     ) {
                         Text(
-                            if (selectedYear.isNotBlank()) {
-                                "لا توجد نماذج متاحة لعام $selectedYear حاليًا."
-                            } else {
-                                "لا توجد نماذج متاحة بعد لهذه المادة."
-                            },
+                            emptyMessage,
                             modifier = Modifier.padding(16.dp),
                             color = QuizMuted,
                             fontFamily = QuizFont,
-                            fontSize = 14.sp,
-                            lineHeight = 22.sp,
+                            fontSize = 13.sp,
+                            lineHeight = 20.sp,
                         )
                     }
                 } else {
@@ -1272,23 +1341,71 @@ private fun QuizYearFolderCard(
     }
 }
 
+/** Ultra-compact unit/term pill displayed above the academic-year strip. */
+@Composable
+private fun QuizSectionChip(
+    label: String,
+    selected: Boolean,
+    isMilestone: Boolean,
+    onClick: () -> Unit,
+) {
+    val shape = RoundedCornerShape(6.dp)
+    val bgColor = when {
+        selected -> QuizBlue
+        isMilestone -> QuizBlueLight.copy(alpha = 0.65f)
+        else -> QuizSurface
+    }
+    val borderColor = when {
+        selected -> QuizBlue
+        isMilestone -> QuizBlue.copy(alpha = 0.42f)
+        else -> QuizLine
+    }
+    val textColor = when {
+        selected -> Color.White
+        isMilestone -> QuizInk
+        else -> QuizMuted
+    }
+    Text(
+        text = label,
+        maxLines = 1,
+        softWrap = false,
+        modifier = Modifier
+            .clip(shape)
+            .background(bgColor)
+            .border(0.8.dp, borderColor, shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 2.dp),
+        color = textColor,
+        fontFamily = QuizFont,
+        fontWeight = if (selected || isMilestone) FontWeight.Bold else FontWeight.Normal,
+        fontSize = 10.sp,
+        lineHeight = 14.sp,
+    )
+}
+
+/** Compact academic-year rectangle (shorter than before, slightly taller than [QuizSectionChip]). */
 @Composable
 private fun QuizFilterChip(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
 ) {
+    val shape = RoundedCornerShape(8.dp)
     Text(
         text = label,
-        modifier = Modifier.clip(RoundedCornerShape(12.dp))
+        maxLines = 1,
+        softWrap = false,
+        modifier = Modifier
+            .clip(shape)
             .background(if (selected) QuizBlueLight else QuizSurface)
-            .border(1.dp, if (selected) QuizBlue else QuizLine, RoundedCornerShape(12.dp))
+            .border(1.dp, if (selected) QuizBlue else QuizLine, shape)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 15.dp, vertical = 9.dp),
+            .padding(horizontal = 11.dp, vertical = 4.5.dp),
         color = if (selected) QuizBlue else QuizMuted,
         fontFamily = QuizFont,
         fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-        fontSize = 14.sp,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
     )
 }
 

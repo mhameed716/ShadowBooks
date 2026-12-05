@@ -13,6 +13,8 @@ import java.util.Locale
 import com.shadowbooks.data.Book
 import com.shadowbooks.data.BookVolume
 import com.shadowbooks.data.ExamModelRepository
+import com.shadowbooks.data.QuizSectionTab
+import com.shadowbooks.data.QuizSections
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -44,6 +46,9 @@ data class StoreEntry(
     val examSubjectNumber: Int? = null,
     val packTitle: String = "",
     val modelTitles: List<String> = emptyList(),
+    /** Optional unit/term key or free label for automatic-exam filtering (blank → final_exam). */
+    val section: String = "",
+    val sectionLabel: String = "",
     /** Display label used only by downloadable alarm sounds (`audio/alarms/...`). */
     val soundTitle: String = "",
 ) {
@@ -333,6 +338,39 @@ object StoreContent {
         }
     }
 
+    /** Optional per-subject custom unit/term navigation strip embedded in `catalog.json`. */
+    fun cachedQuizSections(context: Context, subjectGroupNumber: Int): List<QuizSectionTab>? {
+        val text = if (BuildConfig.BUILD_TYPE == "trial") {
+            runCatching {
+                context.assets.open(TRIAL_CATALOG_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }
+            }.getOrNull()
+        } else {
+            val cache = catalogCacheFile(context)
+            if (cache.isFile) runCatching { cache.readText(Charsets.UTF_8) }.getOrNull() else null
+        } ?: return null
+        val parsed = runCatching { parseQuizSections(text) }.getOrDefault(emptyMap())
+        return parsed[subjectGroupNumber.toString()] ?: parsed["default"]
+    }
+
+    fun parseQuizSections(text: String): Map<String, List<QuizSectionTab>> {
+        val root = JSONObject(text)
+        val obj = root.optJSONObject("quizSections") ?: return emptyMap()
+        val result = linkedMapOf<String, List<QuizSectionTab>>()
+        val keys = obj.keys()
+        while (keys.hasNext()) {
+            val rawKey = keys.next()
+            val arr = obj.optJSONArray(rawKey) ?: continue
+            val tabs = QuizSections.parseSectionArray(arr)
+            if (tabs.isNotEmpty()) {
+                val normalizedKey = rawKey.trim().let { k ->
+                    k.toIntOrNull()?.toString() ?: k
+                }
+                result[normalizedKey] = tabs
+            }
+        }
+        return result
+    }
+
     suspend fun refreshCatalog(context: Context): Result<List<StoreEntry>> =
         withContext(Dispatchers.IO) {
             if (BuildConfig.BUILD_TYPE == "trial") {
@@ -389,6 +427,10 @@ object StoreContent {
                     ) {
                         continue
                     }
+                    val section = (item.opt("section") as? String)?.trim().orEmpty()
+                    val sectionLabel = (item.opt("sectionLabel") as? String)?.trim()
+                        ?.takeIf { it.isNotEmpty() }
+                        ?: (item.opt("section_label") as? String)?.trim().orEmpty()
                     add(
                         StoreEntry(
                             dest = dest,
@@ -401,6 +443,8 @@ object StoreContent {
                             examSubjectNumber = subjectNumber,
                             packTitle = packTitle,
                             modelTitles = modelTitles,
+                            section = section,
+                            sectionLabel = sectionLabel,
                         ),
                     )
                 } else if (isAlarmSoundDest(dest)) {
