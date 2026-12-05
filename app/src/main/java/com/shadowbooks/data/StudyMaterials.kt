@@ -74,6 +74,36 @@ object StudyMaterialCatalog {
         else -> filesByBook[number].orEmpty()
     }
 
+    /** Canonical subject number storing shared Islamic automatic-quiz packs (الإيمان، الفقه، الحديث، السيرة). */
+    const val ISLAMIC_EXAM_CANONICAL_NUMBER = 2
+
+    /** Canonical subject number storing shared Arabic automatic-quiz packs (النحو، القراءة، الأدب والنصوص). */
+    const val ARABIC_EXAM_CANONICAL_NUMBER = 6
+
+    /**
+     * Canonical subject number shared by automatic-quiz packs, in-progress drafts, and attempt history.
+     * - Islamic branches (2..5) share canonical key 2 while keeping Quran (1) independent.
+     * - Arabic branches (6..8) share canonical key 6.
+     * - Every other subject uses its own book number.
+     */
+    fun automaticQuizGroupNumber(bookNumber: Int): Int = when {
+        isIslamicBook(bookNumber) -> ISLAMIC_EXAM_CANONICAL_NUMBER
+        isArabicBook(bookNumber) -> ARABIC_EXAM_CANONICAL_NUMBER
+        else -> bookNumber
+    }
+
+    /** True when an automatic-exam pack belongs to the same subject or shared group as [bookNumber]. */
+    fun matchesAutomaticQuizSubject(bookNumber: Int, packSubjectNumber: Int?): Boolean =
+        packSubjectNumber != null &&
+            automaticQuizGroupNumber(bookNumber) == automaticQuizGroupNumber(packSubjectNumber)
+
+    /** Display title for a grouped automatic-quiz subject, or the book's own title otherwise. */
+    fun automaticQuizGroupTitle(bookNumber: Int): String = when {
+        isIslamicBook(bookNumber) -> "التربية الإسلامية"
+        isArabicBook(bookNumber) -> "اللغة العربية"
+        else -> BookCatalog.books.firstOrNull { it.number == bookNumber }?.title.orEmpty()
+    }
+
     /** Advisory guide cards shown beside the subject exam cards; each holds a single file matched by its exact name (no numeric prefix). */
     const val MINISTRY_MODELS_GUIDE_NUMBER = 14
     const val MODEL_VS_QUESTION_BANK_NUMBER = 15

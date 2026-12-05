@@ -17,8 +17,8 @@ android {
         applicationId = "com.shadowbooks"
         minSdk = 24
         targetSdk = 35
-        versionCode = 32
-        versionName = "1.6.7"
+        versionCode = 33
+        versionName = "1.6.8"
         manifestPlaceholders["appLabel"] = "ShadowBooks"
     }
 

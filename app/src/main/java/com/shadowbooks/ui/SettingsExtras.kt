@@ -60,6 +60,7 @@ import androidx.core.content.FileProvider
 import com.shadowbooks.R
 import com.shadowbooks.data.BookCatalog
 import com.shadowbooks.data.BookVolume
+import com.shadowbooks.data.StudyMaterialCatalog
 import com.shadowbooks.data.StudyMaterialKind
 import com.shadowbooks.store.LibraryPack
 import com.shadowbooks.store.StoreContent
@@ -258,7 +259,7 @@ private fun DownloadedFileRow(
     val title = remember(entry.dest, entry.packTitle) { downloadedTitle(entry) }
     val sectionLabel = when {
         entry.isExamModel -> "الاختبار الآلي · " +
-            BookCatalog.books.firstOrNull { it.number == entry.examSubjectNumber }?.title.orEmpty()
+            entry.examSubjectNumber?.let(StudyMaterialCatalog::automaticQuizGroupTitle).orEmpty()
         entry.dest.startsWith("books/study/summaries/") -> "ملخصات"
         entry.dest.startsWith("books/study/exams/") -> "اختبارات"
         else -> "المكتبة"

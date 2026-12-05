@@ -130,4 +130,53 @@ class StudyMaterialsTest {
             )
         }
     }
+
+    @Test fun automaticQuizSharesIslamicAndArabicGroupsWhileKeepingOthersSeparate() {
+        val islamicBranches = listOf(2, 3, 4, 5)
+        val arabicBranches = listOf(6, 7, 8)
+        val standaloneSubjects = listOf(1, 9, 10, 11, 12, 13)
+
+        islamicBranches.forEach { branch ->
+            assertEquals(
+                StudyMaterialCatalog.ISLAMIC_EXAM_CANONICAL_NUMBER,
+                StudyMaterialCatalog.automaticQuizGroupNumber(branch),
+            )
+            assertEquals("التربية الإسلامية", StudyMaterialCatalog.automaticQuizGroupTitle(branch))
+            islamicBranches.forEach { packSubject ->
+                assertTrue(StudyMaterialCatalog.matchesAutomaticQuizSubject(branch, packSubject))
+            }
+            (arabicBranches + standaloneSubjects + listOf(StudyMaterialCatalog.GENERAL_ISLAMIC_NUMBER)).forEach { other ->
+                assertFalse(StudyMaterialCatalog.matchesAutomaticQuizSubject(branch, other))
+            }
+            assertFalse(StudyMaterialCatalog.matchesAutomaticQuizSubject(branch, null))
+        }
+
+        arabicBranches.forEach { branch ->
+            assertEquals(
+                StudyMaterialCatalog.ARABIC_EXAM_CANONICAL_NUMBER,
+                StudyMaterialCatalog.automaticQuizGroupNumber(branch),
+            )
+            assertEquals("اللغة العربية", StudyMaterialCatalog.automaticQuizGroupTitle(branch))
+            arabicBranches.forEach { packSubject ->
+                assertTrue(StudyMaterialCatalog.matchesAutomaticQuizSubject(branch, packSubject))
+            }
+            (islamicBranches + standaloneSubjects + listOf(StudyMaterialCatalog.GENERAL_ISLAMIC_NUMBER)).forEach { other ->
+                assertFalse(StudyMaterialCatalog.matchesAutomaticQuizSubject(branch, other))
+            }
+            assertFalse(StudyMaterialCatalog.matchesAutomaticQuizSubject(branch, null))
+        }
+
+        standaloneSubjects.forEach { subject ->
+            assertEquals(subject, StudyMaterialCatalog.automaticQuizGroupNumber(subject))
+            assertEquals(
+                BookCatalog.books.first { it.number == subject }.title,
+                StudyMaterialCatalog.automaticQuizGroupTitle(subject),
+            )
+            assertTrue(StudyMaterialCatalog.matchesAutomaticQuizSubject(subject, subject))
+            (BookCatalog.books.map(Book::number) - subject).forEach { other ->
+                assertFalse(StudyMaterialCatalog.matchesAutomaticQuizSubject(subject, other))
+            }
+            assertFalse(StudyMaterialCatalog.matchesAutomaticQuizSubject(subject, null))
+        }
+    }
 }

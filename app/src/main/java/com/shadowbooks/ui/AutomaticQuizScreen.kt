@@ -128,6 +128,7 @@ import com.shadowbooks.data.ExamQuestion
 import com.shadowbooks.data.QuizAttemptHistoryStore
 import com.shadowbooks.data.QuizProgressState
 import com.shadowbooks.data.QuizProgressStore
+import com.shadowbooks.data.StudyMaterialCatalog
 import com.shadowbooks.data.WrittenCorrectionEntry
 import com.shadowbooks.data.WrittenCorrectionKind
 import com.shadowbooks.data.WrittenCorrectionResult
@@ -180,17 +181,19 @@ fun AutomaticQuizScreen(
 ) {
     val context = LocalContext.current.applicationContext
     val installedVersion = StoreContent.installedVersion
-    var models by remember(book.number) { mutableStateOf<List<ExamModel>?>(null) }
-    var loadFailed by remember(book.number) { mutableStateOf(false) }
-    var catalog by remember(book.number) { mutableStateOf(StoreContent.cachedCatalog(context)) }
+    val quizGroupNumber = StudyMaterialCatalog.automaticQuizGroupNumber(book.number)
+    var models by remember(quizGroupNumber) { mutableStateOf<List<ExamModel>?>(null) }
+    var loadFailed by remember(quizGroupNumber) { mutableStateOf(false) }
+    var catalog by remember(quizGroupNumber) { mutableStateOf(StoreContent.cachedCatalog(context)) }
     val downloadedEntries = remember(installedVersion) {
         StoreContent.downloadedEntries(context)
     }
-    val downloadablePacks = remember(catalog, downloadedEntries, installedVersion, book.number) {
+    val downloadablePacks = remember(catalog, downloadedEntries, installedVersion, quizGroupNumber) {
         (catalog + downloadedEntries)
             .distinctBy(StoreEntry::dest)
             .filter { entry ->
-                entry.isExamModel && entry.examSubjectNumber == book.number &&
+                entry.isExamModel &&
+                    StudyMaterialCatalog.matchesAutomaticQuizSubject(book.number, entry.examSubjectNumber) &&
                     (!StoreContent.hasLocalFile(context, entry.dest) || StoreContent.hasUpdate(context, entry))
             }
             .sortedWith(
@@ -199,11 +202,11 @@ fun AutomaticQuizScreen(
             )
     }
 
-    LaunchedEffect(book.number) {
+    LaunchedEffect(quizGroupNumber) {
         StoreContent.refreshCatalog(context).onSuccess { catalog = it }
     }
 
-    LaunchedEffect(book.number, installedVersion, context) {
+    LaunchedEffect(quizGroupNumber, installedVersion, context) {
         val loaded = withContext(Dispatchers.IO) {
             val found = mutableListOf<ExamModel>()
             var failed = false
@@ -213,13 +216,16 @@ fun AutomaticQuizScreen(
                     .onFailure { failed = true }
             }
             StoreContent.downloadedEntries(context)
-                .filter { it.isExamModel && it.examSubjectNumber == book.number }
+                .filter {
+                    it.isExamModel &&
+                        StudyMaterialCatalog.matchesAutomaticQuizSubject(book.number, it.examSubjectNumber)
+                }
                 .forEach { entry ->
                     val file = StoreContent.localFile(context, entry.dest)
                     runCatching {
                         ExamModelRepository.parseDownloadedModelPack(
                             file.readText(Charsets.UTF_8),
-                            expectedSubjectNumber = book.number,
+                            expectedSubjectNumber = entry.examSubjectNumber,
                         )
                     }.onSuccess { pack ->
                         val packYear = quizYearFromSource(entry.dest)
@@ -308,14 +314,16 @@ private fun ExamQuizContent(
 ) {
     // Always enter through the model list. An unfinished draft is resumed only
     // after the student explicitly selects that model and taps the resume button.
-    var selectedModelId by remember(book.number) { mutableStateOf("") }
+    val quizGroupNumber = StudyMaterialCatalog.automaticQuizGroupNumber(book.number)
+    val quizSubjectTitle = StudyMaterialCatalog.automaticQuizGroupTitle(book.number).ifBlank { book.title }
+    var selectedModelId by remember(quizGroupNumber) { mutableStateOf("") }
     val selectedModelIndex = models.indexOfFirst { it.id == selectedModelId }
 
     if (models.isEmpty()) {
         Column(Modifier.fillMaxSize().background(QuizBackground)) {
-            QuizTopBar(title = "نماذج ${book.title}", onBack = onBack)
+            QuizTopBar(title = "نماذج $quizSubjectTitle", onBack = onBack)
             ModelPicker(
-                bookTitle = book.title,
+                bookTitle = quizSubjectTitle,
                 models = models,
                 downloadablePacks = downloadablePacks,
                 selectedModelIndex = -1,
@@ -328,8 +336,8 @@ private fun ExamQuizContent(
     }
 
     val selectedModel = models.getOrElse(selectedModelIndex) { models.first() }
-    val savedProgress = remember(book.number, selectedModel.id) {
-        QuizProgressStore.load(context, book.number, selectedModel.id)
+    val savedProgress = remember(quizGroupNumber, selectedModel.id) {
+        QuizProgressStore.load(context, quizGroupNumber, selectedModel.id)
     }
     val canResumeSavedAttempt = savedProgress.hasUnfinishedAttempt()
     var stage by remember(selectedModel.id) {
@@ -349,7 +357,10 @@ private fun ExamQuizContent(
     }
     var elapsedSeconds by rememberSaveable(selectedModel.id) { mutableIntStateOf(savedProgress?.elapsedSeconds ?: 0) }
     var attemptCount by rememberSaveable(selectedModel.id) {
-        mutableIntStateOf(savedProgress?.attemptCount ?: QuizAttemptHistoryStore.completed(context, book.number, selectedModel.id).size)
+        mutableIntStateOf(
+            savedProgress?.attemptCount
+                ?: QuizAttemptHistoryStore.completed(context, quizGroupNumber, selectedModel.id).size
+        )
     }
     var questionScopeCsv by rememberSaveable(selectedModel.id) {
         mutableStateOf(savedProgress?.questionScopeIndices?.joinToString(",").orEmpty())
@@ -369,8 +380,8 @@ private fun ExamQuizContent(
             repeat(selectedModel.questions.size) { index -> add(savedProgress?.writtenResponses?.getOrNull(index).orEmpty()) }
         }
     }
-    var attemptHistory by remember(selectedModel.id) {
-        mutableStateOf(QuizAttemptHistoryStore.completed(context, book.number, selectedModel.id))
+    var attemptHistory by remember(quizGroupNumber, selectedModel.id) {
+        mutableStateOf(QuizAttemptHistoryStore.completed(context, quizGroupNumber, selectedModel.id))
     }
     var showAttemptHistory by rememberSaveable(selectedModel.id) { mutableStateOf(false) }
     var historicalAttempt by remember { mutableStateOf<CompletedQuizAttempt?>(null) }
@@ -393,7 +404,7 @@ private fun ExamQuizContent(
             QuizProgressStore.save(
                 context,
                 QuizProgressState(
-                    bookNumber = book.number,
+                    bookNumber = quizGroupNumber,
                     modelId = selectedModel.id,
                     stage = stage.name,
                     questionIndex = questionIndex,
@@ -435,7 +446,7 @@ private fun ExamQuizContent(
             context,
             CompletedQuizAttempt(
                 id = attemptId,
-                bookNumber = book.number,
+                bookNumber = quizGroupNumber,
                 model = selectedModel,
                 answers = answers.toList(),
                 writtenResponses = writtenResponses.toList(),
@@ -445,7 +456,7 @@ private fun ExamQuizContent(
                 completedAt = System.currentTimeMillis(),
             ),
         )
-        attemptHistory = QuizAttemptHistoryStore.completed(context, book.number, selectedModel.id)
+        attemptHistory = QuizAttemptHistoryStore.completed(context, quizGroupNumber, selectedModel.id)
         stage = QuizStage.Results
     }
 
@@ -493,9 +504,9 @@ private fun ExamQuizContent(
     Column(modifier = Modifier.fillMaxSize().background(QuizBackground)) {
         when (stage) {
             QuizStage.Models -> {
-                QuizTopBar(title = "الاختبار الآلي · ${book.title}", onBack = ::goBack)
+                QuizTopBar(title = "الاختبار الآلي · $quizSubjectTitle", onBack = ::goBack)
                 ModelPicker(
-                    bookTitle = book.title,
+                    bookTitle = quizSubjectTitle,
                     models = models,
                     downloadablePacks = downloadablePacks,
                     selectedModelIndex = selectedModelIndex,
@@ -510,7 +521,7 @@ private fun ExamQuizContent(
             QuizStage.Intro -> {
                 QuizTopBar(title = selectedModel.title, onBack = ::goBack)
                 QuizIntroPage(
-                    bookTitle = book.title,
+                    bookTitle = quizSubjectTitle,
                     model = selectedModel,
                     feedbackEnabled = instantFeedback,
                     onFeedbackEnabledChange = { instantFeedback = it },
@@ -565,7 +576,7 @@ private fun ExamQuizContent(
                 QuizTopBar(title = selectedModel.title, onBack = ::goBack)
                 ResultsPage(
                     model = selectedModel,
-                    bookTitle = book.title,
+                    bookTitle = quizSubjectTitle,
                     isQuran = book.number == 1,
                     questionFont = examQuestionFont(book.number),
                     questionWeight = examQuestionWeight(book.number),
@@ -660,7 +671,7 @@ private fun ExamQuizContent(
                 QuizTopBar(title = "نتيجة محاولة سابقة") { historicalAttempt = null }
                 ResultsPage(
                     model = attempt.model,
-                    bookTitle = book.title,
+                    bookTitle = quizSubjectTitle,
                     isQuran = attempt.bookNumber == 1,
                     questionFont = examQuestionFont(attempt.bookNumber),
                     questionWeight = examQuestionWeight(attempt.bookNumber),
