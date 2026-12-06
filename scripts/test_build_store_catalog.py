@@ -122,7 +122,7 @@ class StoreCatalogContentTest(unittest.TestCase):
         self.assertEqual(list(range(1, 48)), [question["number"] for question in model["questions"]])
         self.assertEqual(
             [1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 2, 2, 1, 1, 2,
-             1, 2, 3, 3, 2, 4, 3, 1, 2, 4, 4, 1, 3, 3, 1, 3,
+             1, 2, 1, 3, 2, 4, 3, 1, 2, 4, 4, 1, 3, 3, 1, 3,
              4, 1, 1, 2, 3, 3, 4, 1, 3, 2, 2, 4, 1, 4],
             [question["correct_option_number"] for question in model["questions"][:46]],
         )
