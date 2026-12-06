@@ -132,10 +132,25 @@ jobs:
               assert entries_by_dest, "Live catalog.json is empty; aborting."
 
               sources = json.loads(Path("store/sources.json").read_text(encoding="utf-8"))
+              exam_re = re.compile(r"exams/\d{2}/[A-Za-z0-9][A-Za-z0-9._-]*\.json")
+              declared_exams = {
+                  str(item.get("dest", "")).strip()
+                  for item in sources.get("entries", [])
+                  if exam_re.fullmatch(str(item.get("dest", "")).strip())
+              }
+              assert declared_exams, "No exam entries declared in store/sources.json; aborting."
+              manual = json.loads(Path("store/manual-entries.json").read_text(encoding="utf-8"))
+              manual_exams = {
+                  str(item.get("dest", "")).strip()
+                  for item in manual.get("entries", [])
+                  if exam_re.fullmatch(str(item.get("dest", "")).strip())
+              }
+              keep_exams = declared_exams | manual_exams
+
               added = updated = skipped = 0
               for item in sources.get("entries", []):
                   dest = str(item.get("dest", "")).strip()
-                  if not re.fullmatch(r"exams/\d{2}/[A-Za-z0-9][A-Za-z0-9._-]*\.json", dest):
+                  if not exam_re.fullmatch(dest):
                       continue
                   pack = Path("store/packs") / Path(dest).name
                   if not pack.is_file():
@@ -184,7 +199,16 @@ jobs:
                   else:
                       added += 1
 
-              if added == 0 and updated == 0:
+              removed_assets = []
+              for dest in sorted(list(entries_by_dest.keys())):
+                  if exam_re.fullmatch(dest) and dest not in keep_exams:
+                      old_entry = entries_by_dest.pop(dest)
+                      old_asset = str(old_entry.get("asset", "")).strip()
+                      print(f"Pruning removed exam pack from catalog: {dest} ({old_asset})")
+                      if old_asset:
+                          removed_assets.append(old_asset)
+
+              if added == 0 and updated == 0 and not removed_assets:
                   print(f"All {skipped} local exam packs already match live catalog; nothing uploaded.")
                   sys.exit(0)
 
@@ -197,10 +221,16 @@ jobs:
                   json.dumps(out_catalog, ensure_ascii=False, indent=1),
                   encoding="utf-8",
               )
-              print(f"Uploading catalog.json ({len(out_entries)} entries: +{added} added, ~{updated} updated, ={skipped} unchanged) ...")
+              print(f"Uploading catalog.json ({len(out_entries)} entries: +{added} added, ~{updated} updated, -{len(removed_assets)} removed, ={skipped} unchanged) ...")
               subprocess.run(
                   ["gh", "release", "upload", tag, str(catalog_path), "--clobber", "--repo", repo],
                   check=True,
               )
+              for old_asset in removed_assets:
+                  print(f"Deleting obsolete release asset {old_asset} ...")
+                  subprocess.run(
+                      ["gh", "release", "delete-asset", tag, old_asset, "--yes", "--repo", repo],
+                      check=False,
+                  )
               print("Pack-only store publish complete.")
           PY
