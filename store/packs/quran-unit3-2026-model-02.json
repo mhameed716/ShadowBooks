@@ -15,18 +15,18 @@
       "academic_year_gregorian": "2025–2026م",
       "section": "t1_u3",
       "section_label": "الوحدة الثالثة",
-      "exam_type": "نماذج الوحدة الثالثة المجمّعة — علوم القرآن والتجويد (2025م)",
+      "exam_type": "نماذج الوحدة الثالثة المجمّعة — أحكام التجويد (الميم الساكنة والراء والمدود)",
       "exam_code": "U3.M02",
       "duration_seconds": null,
-      "question_count_from_source": 37,
-      "total_points": 57,
-      "auto_graded_points": 57,
+      "question_count_from_source": 26,
+      "total_points": 40,
+      "auto_graded_points": 40,
       "review_status": "approved_for_app",
       "app_delivery_status": "store_asset",
       "review_notes_ar": [
-        "نموذج مجمّع للوحدة الثالثة من مادة القرآن الكريم — علم التفسير (نشأته ومدارسه ومناهجه) وأحكام الميم الساكنة والراء والمدود من مقرر 2025م (37 سؤالًا: 17 صح/خطأ + 20 اختيار من متعدد؛ مجموع الدرجات 57 منها 57 للتصحيح الآلي).",
-        "مجمّع من النماذج الوزارية المعتمدة في التطبيق (من 2026: 0، ومن 2025: 37) بعد حذف التكرارات المتطابقة، ومزوّد بتوضيح موثّق لكل سؤال يدعم الإجابة الصحيحة وينفي الخيارات الخاطئة.",
-        "توزيع الدروس: التفسير ونشأته ومدارسه ومناهجه (2025) (19)، أحكام المدود (2025) (7)، أحكام الميم الساكنة (2025) (5)، أحكام الراء (2025) (6).",
+        "نموذج مجمّع للوحدة الثالثة من مادة القرآن الكريم — أحكام الميم الساكنة والراء والمدود من مقرر 2025م (دون أسئلة علم التفسير) (26 سؤالًا: 12 صح/خطأ + 14 اختيار من متعدد؛ مجموع الدرجات 40 منها 40 للتصحيح الآلي).",
+        "مجمّع من النماذج الوزارية المعتمدة في التطبيق (من 2026: 0، ومن 2025: 26) بعد حذف التكرارات المتطابقة، ومزوّد بتوضيح موثّق لكل سؤال يدعم الإجابة الصحيحة وينفي الخيارات الخاطئة.",
+        "توزيع الدروس: أحكام المدود (2025) (9)، أحكام الميم الساكنة (2025) (8)، أحكام الراء (2025) (9).",
         "ملحوظة: هذه الموضوعات من مقرر طبعة 2025م وغير مدرجة في كتاب طبعة 2026م، لذا أُرفق التوضيح العلمي لكل سؤال دون رقم صفحة من كتاب 2026م."
       ],
       "questions": [
@@ -34,7 +34,7 @@
           "id": "u3-m02-q01",
           "number": 1,
           "type": "true_false",
-          "text": "تناول المفسر بيان معنى آيات القرآن الكريم آية آية بحسب ترتيب السور من مميزات التفسير الموضوعي.",
+          "text": "المد الطبيعي هو أن يأتي بعد حرف المد همزة أو سكون.",
           "options": [
             {
               "number": 1,
@@ -48,20 +48,20 @@
           "correct_option_number": 2,
           "correct_answer_text": "خطأ",
           "points": 1,
-          "source_pdf_page": 6,
-          "source_question_number": 10,
-          "answer_key_pdf_page": 8,
+          "source_pdf_page": 27,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 29,
           "answer_status": "transcribed_from_answer_key",
-          "explanation": "العبارة خاطئة؛ فالتفسير حسب ترتيب الآيات والسور وسهولة الوصول للآية ومراعاة سياقها من مميزات التفسير التجزيئي، لا الموضوعي. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
+          "explanation": "العبارة خاطئة؛ فمجيء همزة أو سكون بعد حرف المد هو سبب المد الفرعي؛ أما المد الطبيعي فلا يأتي بعده همز ولا سكون. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
           "book_page_for_explanation": null,
           "review_status": "approved_for_app",
-          "source_model": "2025-M02"
+          "source_model": "2025-M08"
         },
         {
           "id": "u3-m02-q02",
           "number": 2,
           "type": "true_false",
-          "text": "يجوز تفسير القرآن الكريم بما يتناسب مع الموروثات المذهبية.",
+          "text": "نوع المد في كلمة (السَّمَاءِ) جائز منفصل.",
           "options": [
             {
               "number": 1,
@@ -74,235 +74,19 @@
           ],
           "correct_option_number": 2,
           "correct_answer_text": "خطأ",
-          "points": 1,
-          "source_pdf_page": 12,
-          "source_question_number": 10,
-          "answer_key_pdf_page": 14,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "العبارة خاطئة؛ فلا يجوز إخضاع القرآن الكريم للأهواء أو القيود والموروثات المذهبية، بل يُفسَّر بالقرآن والسنة وأقوال الصحابة واللغة العربية الصحيحة. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M04"
-        },
-        {
-          "id": "u3-m02-q03",
-          "number": 3,
-          "type": "true_false",
-          "text": "لفظ (القرء) من الألفاظ التي تطلق على معنيين في اللغة العربية.",
-          "options": [
-            {
-              "number": 1,
-              "text": "صح"
-            },
-            {
-              "number": 2,
-              "text": "خطأ"
-            }
-          ],
-          "correct_option_number": 1,
-          "correct_answer_text": "صح",
-          "points": 1,
-          "source_pdf_page": 21,
-          "source_question_number": 10,
-          "answer_key_pdf_page": 23,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "العبارة صحيحة؛ فلفظ «القَرْء» من المشترك اللفظي في العربية ويُطلق على معنيين متقابلين: الطُّهر والحيض، وهذا من أسباب الحاجة إلى التفسير. ولذلك يُستبعد خيار «خطأ» (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M06"
-        },
-        {
-          "id": "u3-m02-q04",
-          "number": 4,
-          "type": "true_false",
-          "text": "لفظ القرء في قوله تعالى: (ثَلَاثَةَ قُرُوءٍ) يحتمل معنيين.",
-          "options": [
-            {
-              "number": 1,
-              "text": "صح"
-            },
-            {
-              "number": 2,
-              "text": "خطأ"
-            }
-          ],
-          "correct_option_number": 1,
-          "correct_answer_text": "صح",
-          "points": 1,
-          "source_pdf_page": 30,
-          "source_question_number": 10,
-          "answer_key_pdf_page": 32,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "العبارة صحيحة؛ فلفظ «القَرْء» من المشترك اللفظي في العربية ويُطلق على معنيين متقابلين: الطُّهر والحيض، وهذا من أسباب الحاجة إلى التفسير. ولذلك يُستبعد خيار «خطأ» (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M09"
-        },
-        {
-          "id": "u3-m02-q05",
-          "number": 5,
-          "type": "true_false",
-          "text": "تفسير القرآن الكريم بحسب ترتيب الآيات والسور هو أحد مميزات التفسير الموضوعي.",
-          "options": [
-            {
-              "number": 1,
-              "text": "صح"
-            },
-            {
-              "number": 2,
-              "text": "خطأ"
-            }
-          ],
-          "correct_option_number": 2,
-          "correct_answer_text": "خطأ",
-          "points": 1,
-          "source_pdf_page": 43,
-          "source_question_number": 5,
-          "answer_key_pdf_page": 45,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "العبارة خاطئة؛ فالتفسير حسب ترتيب الآيات والسور وسهولة الوصول للآية ومراعاة سياقها من مميزات التفسير التجزيئي، لا الموضوعي. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M12"
-        },
-        {
-          "id": "u3-m02-q06",
-          "number": 6,
-          "type": "true_false",
-          "text": "من الوسائل التي اعتمدها الصحابة في تفسير القرآن الكريم: معايشة الوقائع والأحداث.",
-          "options": [
-            {
-              "number": 1,
-              "text": "صح"
-            },
-            {
-              "number": 2,
-              "text": "خطأ"
-            }
-          ],
-          "correct_option_number": 1,
-          "correct_answer_text": "صح",
           "points": 1,
           "source_pdf_page": 49,
-          "source_question_number": 10,
+          "source_question_number": 11,
           "answer_key_pdf_page": 51,
           "answer_status": "transcribed_from_answer_key",
-          "explanation": "العبارة صحيحة؛ فقد اعتمد الصحابة في فهم القرآن على معايشة الوقائع والأحداث ومشاهدة التنزيل وفهم النص مباشرة. ولذلك يُستبعد خيار «خطأ» (من مقرر طبعة 2025م).",
+          "explanation": "العبارة خاطئة؛ فحرف المد والهمزة اجتمعا في كلمة واحدة (السَّمَاءِ)، لذا فهو مد واجب متصل، لا جائز منفصل. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
           "book_page_for_explanation": null,
           "review_status": "approved_for_app",
           "source_model": "2025-M14"
         },
         {
-          "id": "u3-m02-q07",
-          "number": 7,
-          "type": "true_false",
-          "text": "مدرسة ابن مسعود لتفسير القرآن الكريم كانت في مكة.",
-          "options": [
-            {
-              "number": 1,
-              "text": "صح"
-            },
-            {
-              "number": 2,
-              "text": "خطأ"
-            }
-          ],
-          "correct_option_number": 2,
-          "correct_answer_text": "خطأ",
-          "points": 1,
-          "source_pdf_page": 58,
-          "source_question_number": 10,
-          "answer_key_pdf_page": 60,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "العبارة خاطئة؛ فمدرسة عبد الله بن مسعود كانت في العراق (الكوفة)، أما مدرسة مكة فهي مدرسة عبد الله بن عباس رضي الله عنهما. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M16"
-        },
-        {
-          "id": "u3-m02-q08",
-          "number": 8,
-          "type": "true_false",
-          "text": "مراعاة السياق الذي وردت فيه الآيات يعدّ من مميزات التفسير الموضوعي.",
-          "options": [
-            {
-              "number": 1,
-              "text": "صح"
-            },
-            {
-              "number": 2,
-              "text": "خطأ"
-            }
-          ],
-          "correct_option_number": 2,
-          "correct_answer_text": "خطأ",
-          "points": 1,
-          "source_pdf_page": 64,
-          "source_question_number": 10,
-          "answer_key_pdf_page": 66,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "العبارة خاطئة؛ فالتفسير حسب ترتيب الآيات والسور وسهولة الوصول للآية ومراعاة سياقها من مميزات التفسير التجزيئي، لا الموضوعي. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M18"
-        },
-        {
-          "id": "u3-m02-q09",
-          "number": 9,
-          "type": "true_false",
-          "text": "من شروط المفسر العلم باللغة العربية لفظًا وإعرابًا ونظمًا.",
-          "options": [
-            {
-              "number": 1,
-              "text": "صح"
-            },
-            {
-              "number": 2,
-              "text": "خطأ"
-            }
-          ],
-          "correct_option_number": 1,
-          "correct_answer_text": "صح",
-          "points": 1,
-          "source_pdf_page": 73,
-          "source_question_number": 15,
-          "answer_key_pdf_page": 75,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "العبارة صحيحة؛ فقد اشترط العلماء في المفسر العلم باللغة العربية لفظًا وإعرابًا ونظمًا، ومعرفة أصول العلوم المتصلة بالقرآن (كأسباب النزول والناسخ والمنسوخ وغيرها). ولذلك يُستبعد خيار «خطأ» (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M20"
-        },
-        {
-          "id": "u3-m02-q10",
-          "number": 10,
-          "type": "true_false",
-          "text": "حرف المد إذا سبقه همز في بداية الكلمة فإنه يسمى واجب متصل.",
-          "options": [
-            {
-              "number": 1,
-              "text": "صح"
-            },
-            {
-              "number": 2,
-              "text": "خطأ"
-            }
-          ],
-          "correct_option_number": 2,
-          "correct_answer_text": "خطأ",
-          "points": 1,
-          "source_pdf_page": 46,
-          "source_question_number": 11,
-          "answer_key_pdf_page": 48,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "العبارة خاطئة؛ فإذا تقدّم الهمز على حرف المد في كلمة واحدة سُمّي مدّ بدل (نحو: آمَنُوا)، لا مدًا واجبًا متصلًا (الذي يتأخر فيه الهمز). ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M13"
-        },
-        {
-          "id": "u3-m02-q11",
-          "number": 11,
+          "id": "u3-m02-q03",
+          "number": 3,
           "type": "true_false",
           "text": "نوع المد في كلمة الصافات في قوله تعالى: (وَالصَّافَّاتِ) مد لازم كلمي مثقل.",
           "options": [
@@ -328,10 +112,10 @@
           "source_model": "2025-M18"
         },
         {
-          "id": "u3-m02-q12",
-          "number": 12,
+          "id": "u3-m02-q04",
+          "number": 4,
           "type": "true_false",
-          "text": "حكم الميم الساكنة في قوله تعالى: (حَقَّتْ عَلَيْهِمْ كَلِمَةُ رَبِّكَ) إظهار شفوي.",
+          "text": "للميم الساكنة أحكام ثلاثة.",
           "options": [
             {
               "number": 1,
@@ -345,18 +129,45 @@
           "correct_option_number": 1,
           "correct_answer_text": "صح",
           "points": 1,
-          "source_pdf_page": 9,
+          "source_pdf_page": 6,
           "source_question_number": 11,
-          "answer_key_pdf_page": 11,
+          "answer_key_pdf_page": 8,
           "answer_status": "transcribed_from_answer_key",
-          "explanation": "العبارة صحيحة؛ لوقوع حرف الكاف بعد الميم الساكنة، وهو ليس باءً ولا ميمًا، فالحكم إظهار شفوي. ولذلك يُستبعد خيار «خطأ» (من مقرر طبعة 2025م).",
+          "explanation": "العبارة صحيحة؛ فأحكام الميم الساكنة ثلاثة فقط: الإخفاء الشفوي (عند الباء)، وإدغام المتماثلين (عند الميم)، والإظهار الشفوي (عند بقية الحروف الستة والعشرين). ولذلك يُستبعد خيار «خطأ» (من مقرر طبعة 2025م).",
           "book_page_for_explanation": null,
           "review_status": "approved_for_app",
-          "source_model": "2025-M03"
+          "source_model": "2025-M02"
         },
         {
-          "id": "u3-m02-q13",
-          "number": 13,
+          "id": "u3-m02-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "الحكم التجويدي في قوله تعالى: (وَمَا صَاحِبُكُمْ بِمَجْنُونٍ) إخفاء حقيقي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 12,
+          "source_question_number": 11,
+          "answer_key_pdf_page": 14,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خاطئة؛ فالميم الساكنة جاء بعدها حرف الباء، فحكمها إخفاء شفوي بغنة، لا إخفاء حقيقي ولا إظهار شفوي. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app",
+          "source_model": "2025-M04"
+        },
+        {
+          "id": "u3-m02-q06",
+          "number": 6,
           "type": "true_false",
           "text": "حكم الميم الساكنة في قوله تعالى: (مِنْهُمْ فِرَارًا) إخفاء شفوي.",
           "options": [
@@ -382,10 +193,10 @@
           "source_model": "2025-M07"
         },
         {
-          "id": "u3-m02-q14",
-          "number": 14,
+          "id": "u3-m02-q07",
+          "number": 7,
           "type": "true_false",
-          "text": "الحرف الذي تدغم عنده الميم الساكنة هو (الباء).",
+          "text": "تدغم الميم الساكنة إذا جاء بعدها حرف (اللام).",
           "options": [
             {
               "number": 1,
@@ -399,18 +210,45 @@
           "correct_option_number": 2,
           "correct_answer_text": "خطأ",
           "points": 1,
-          "source_pdf_page": 43,
-          "source_question_number": 11,
-          "answer_key_pdf_page": 45,
+          "source_pdf_page": 39,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 41,
           "answer_status": "transcribed_from_answer_key",
           "explanation": "العبارة خاطئة؛ فتُدغم الميم الساكنة عند حرف الميم فقط (إدغام متماثلين)، لا عند اللام (إظهار شفوي) ولا الباء (إخفاء شفوي). ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
           "book_page_for_explanation": null,
           "review_status": "approved_for_app",
-          "source_model": "2025-M12"
+          "source_model": "2025-M11"
         },
         {
-          "id": "u3-m02-q15",
-          "number": 15,
+          "id": "u3-m02-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "للميم الساكنة أحكام أربعة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 49,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 51,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خاطئة؛ فالصواب أن للميم الساكنة ثلاثة أحكام فقط (الإخفاء الشفوي، إدغام المتماثلين، الإظهار الشفوي)، لا أربعة ولا ستة. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app",
+          "source_model": "2025-M14"
+        },
+        {
+          "id": "u3-m02-q09",
+          "number": 9,
           "type": "true_false",
           "text": "حكم الراء في قوله تعالى: (مِنْ أَبْصَارِهِنَّ) جواز الوجهين.",
           "options": [
@@ -436,10 +274,10 @@
           "source_model": "2025-M03"
         },
         {
-          "id": "u3-m02-q16",
-          "number": 16,
+          "id": "u3-m02-q10",
+          "number": 10,
           "type": "true_false",
-          "text": "حكم الراء في قوله تعالى: (لِيُبْدِيَ لَهُمَا مَا وُورِيَ عَنْهُمَا) تفخيم.",
+          "text": "ترقق الراء إذا كانت مضمومة.",
           "options": [
             {
               "number": 1,
@@ -453,18 +291,45 @@
           "correct_option_number": 2,
           "correct_answer_text": "خطأ",
           "points": 1,
-          "source_pdf_page": 36,
+          "source_pdf_page": 30,
           "source_question_number": 16,
-          "answer_key_pdf_page": 38,
+          "answer_key_pdf_page": 32,
           "answer_status": "transcribed_from_answer_key",
-          "explanation": "العبارة خاطئة؛ فالراء في الكلمة مكسورة، وحكم الراء المكسورة الترقيق دائمًا، لا التفخيم. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
+          "explanation": "العبارة خاطئة؛ فالراء المضمومة حكمها التفخيم، وإنما تُرقّق إذا كانت مكسورة (أو بشروط الترقيق عند سكونها). ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
           "book_page_for_explanation": null,
           "review_status": "approved_for_app",
-          "source_model": "2025-M10"
+          "source_model": "2025-M09"
         },
         {
-          "id": "u3-m02-q17",
-          "number": 17,
+          "id": "u3-m02-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "حكم الراء في كلمة (لَبِالْمِرْصَادِ) ترقيق.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 39,
+          "source_question_number": 16,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خاطئة؛ ففي ﴿لَبِالْمِرْصَادِ﴾ سكنت الراء بعد كسر أصلي ولكن تلاها حرف استعلاء مفتوح (الصاد) في نفس الكلمة، فحكمها التفخيم لا الترقيق. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app",
+          "source_model": "2025-M11"
+        },
+        {
+          "id": "u3-m02-q12",
+          "number": 12,
           "type": "true_false",
           "text": "حكم الراء في كلمة أمر في قوله تعالى: (عَلَى أَمْرٍ جَامِعٍ) تفخيم.",
           "options": [
@@ -490,393 +355,43 @@
           "source_model": "2025-M18"
         },
         {
-          "id": "u3-m02-q18",
-          "number": 18,
+          "id": "u3-m02-q13",
+          "number": 13,
           "type": "multiple_choice",
-          "text": "معايشة الوقائع والأحداث مكنت ... من معرفة أسباب النزول.",
+          "text": "المد الفرعي يكون بأن يأتي بعد حرف المد ...",
           "options": [
             {
               "number": 1,
-              "text": "تابع التابعين"
+              "text": "ضم أو فتح"
             },
             {
               "number": 2,
-              "text": "المجتهدين"
+              "text": "همز أو سكون"
             },
             {
               "number": 3,
-              "text": "الصحابة"
+              "text": "كسر أو نصب"
             },
             {
               "number": 4,
-              "text": "المفسرين"
+              "text": "خفض أو رفع"
             }
           ],
-          "correct_option_number": 3,
-          "correct_answer_text": "الصحابة",
+          "correct_option_number": 2,
+          "correct_answer_text": "همز أو سكون",
           "points": 2,
           "source_pdf_page": 7,
-          "source_question_number": 45,
+          "source_question_number": 37,
           "answer_key_pdf_page": 8,
           "answer_status": "transcribed_from_answer_key",
-          "explanation": "«الصحابة» هو الصواب؛ لأن الصحابة هم الذين عاصروا الوحي وعاشوا أحداث النزول ووقائعه مباشرةً؛ أما بقية الخيارات («تابع التابعين»، «المجتهدين»، «المفسرين») فلم يعاصروا التنزيل ولم يشاهدوا وقائعه مباشرة. (من مقرر طبعة 2025م).",
+          "explanation": "«همز أو سكون» هو الصواب؛ إذ يُسمّى المد فرعيًا لتوقّفه على سبب من همز أو سكون بعد حرف المد، بخلاف المد الطبيعي؛ أما بقية الخيارات («ضم أو فتح»، «كسر أو نصب»، «خفض أو رفع») فهي حركات أو حالات إعرابية ليست أسبابًا للمد الفرعي. (من مقرر طبعة 2025م).",
           "book_page_for_explanation": null,
           "review_status": "approved_for_app",
           "source_model": "2025-M02"
         },
         {
-          "id": "u3-m02-q19",
-          "number": 19,
-          "type": "multiple_choice",
-          "text": "معايشة الوقائع والأحداث مكنت الصحابة من معرفة ...",
-          "options": [
-            {
-              "number": 1,
-              "text": "أسباب النزول"
-            },
-            {
-              "number": 2,
-              "text": "قواعد الإعراب"
-            },
-            {
-              "number": 3,
-              "text": "فوائد التفسير"
-            },
-            {
-              "number": 4,
-              "text": "أهمية التفسير"
-            }
-          ],
-          "correct_option_number": 1,
-          "correct_answer_text": "أسباب النزول",
-          "points": 2,
-          "source_pdf_page": 13,
-          "source_question_number": 45,
-          "answer_key_pdf_page": 14,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "«أسباب النزول» هو الصواب؛ إذ إن معايشة الوقائع التي نزلت فيها الآيات مكّنت الصحابة من معرفة أسباب النزول بدقة؛ أما بقية الخيارات («قواعد الإعراب»، «فوائد التفسير»، «أهمية التفسير») فلا تنتج مباشرة عن معايشة وقائع التنزيل. (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M04"
-        },
-        {
-          "id": "u3-m02-q20",
-          "number": 20,
-          "type": "multiple_choice",
-          "text": "في العصور التي تلت عصر التابعين دوّن التفسير على أنه باب من أبواب ...",
-          "options": [
-            {
-              "number": 1,
-              "text": "الحديث"
-            },
-            {
-              "number": 2,
-              "text": "السيرة"
-            },
-            {
-              "number": 3,
-              "text": "الفقه"
-            },
-            {
-              "number": 4,
-              "text": "اللغة"
-            }
-          ],
-          "correct_option_number": 1,
-          "correct_answer_text": "الحديث",
-          "points": 2,
-          "source_pdf_page": 22,
-          "source_question_number": 45,
-          "answer_key_pdf_page": 23,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "«الحديث» هو الصواب؛ ففي بداية عصور ما بعد التابعين دُوِّن التفسير أولًا بوصفه بابًا من أبواب كتب الحديث النبوي، قبل أن يُفرَد بالتصنيف المستقل؛ أما بقية الخيارات («السيرة»، «الفقه»، «اللغة») فلم يُدوَّن التفسير أولًا بوصفه بابًا منها. (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M06"
-        },
-        {
-          "id": "u3-m02-q21",
-          "number": 21,
-          "type": "multiple_choice",
-          "text": "في عصر التابعين تشكلت عدة مدارس للتفسير مثل مدرسة ... في مكة.",
-          "options": [
-            {
-              "number": 1,
-              "text": "الحسن البصري"
-            },
-            {
-              "number": 2,
-              "text": "ابن مسعود"
-            },
-            {
-              "number": 3,
-              "text": "عكرمة مولى ابن عباس"
-            },
-            {
-              "number": 4,
-              "text": "ابن عباس"
-            }
-          ],
-          "correct_option_number": 4,
-          "correct_answer_text": "ابن عباس",
-          "points": 2,
-          "source_pdf_page": 27,
-          "source_question_number": 26,
-          "answer_key_pdf_page": 29,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "«ابن عباس» هو الصواب؛ إذ أُسّست مدرسة مكة للتفسير على يد حبر الأمة عبد الله بن عباس رضي الله عنهما وتلاميذه، بينما مدرسة ابن مسعود في العراق؛ أما بقية الخيارات («الحسن البصري»، «ابن مسعود»، «عكرمة مولى ابن عباس») فليس هو مؤسس مدرسة مكة. (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M08"
-        },
-        {
-          "id": "u3-m02-q22",
-          "number": 22,
-          "type": "multiple_choice",
-          "text": "كلما ابتعد الناس عن عصر ... أصبح التفسير مطلبًا ملحًا.",
-          "options": [
-            {
-              "number": 1,
-              "text": "البلاغة"
-            },
-            {
-              "number": 2,
-              "text": "الرسالة"
-            },
-            {
-              "number": 3,
-              "text": "الفصاحة"
-            },
-            {
-              "number": 4,
-              "text": "القوة"
-            }
-          ],
-          "correct_option_number": 2,
-          "correct_answer_text": "الرسالة",
-          "points": 2,
-          "source_pdf_page": 36,
-          "source_question_number": 26,
-          "answer_key_pdf_page": 38,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "«الرسالة» هو الصواب؛ لأن الابتعاد عن عصر الرسالة وتعدد احتمالات الألفاظ العربية يجعلان التفسير ضرورةً لفهم كتاب الله تعالى؛ أما بقية الخيارات («البلاغة»، «الفصاحة»، «القوة») فلا توافق السياق المقرر لأهمية التفسير. (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M10"
-        },
-        {
-          "id": "u3-m02-q23",
-          "number": 23,
-          "type": "multiple_choice",
-          "text": "التفسير ... هو المنهج الذي يتناول فيه المفسر معنى آيات القرآن حسب ترتيب الآيات والسور.",
-          "options": [
-            {
-              "number": 1,
-              "text": "الفقهي"
-            },
-            {
-              "number": 2,
-              "text": "التجزيئي"
-            },
-            {
-              "number": 3,
-              "text": "البياني"
-            },
-            {
-              "number": 4,
-              "text": "الموضوعي"
-            }
-          ],
-          "correct_option_number": 2,
-          "correct_answer_text": "التجزيئي",
-          "points": 2,
-          "source_pdf_page": 40,
-          "source_question_number": 45,
-          "answer_key_pdf_page": 41,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "«التجزيئي» هو الصواب؛ فالتفسير التجزيئي هو المنهج الذي يفسّر القرآن آيةً آية بحسب ترتيب السور والأجزاء في المصحف؛ بخلاف الموضوعي الذي يجمع آيات موضوع واحد؛ أما بقية الخيارات («الفقهي»، «البياني»، «الموضوعي») فلا تصف المنهج القائم على ترتيب الآيات والسور. (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M11"
-        },
-        {
-          "id": "u3-m02-q24",
-          "number": 24,
-          "type": "multiple_choice",
-          "text": "من أشهر المفسرين في عصر التابعين ...",
-          "options": [
-            {
-              "number": 1,
-              "text": "عبد الله بن مسعود"
-            },
-            {
-              "number": 2,
-              "text": "عبد الله بن عباس"
-            },
-            {
-              "number": 3,
-              "text": "علي بن أبي طالب"
-            },
-            {
-              "number": 4,
-              "text": "عكرمة مولى ابن عباس"
-            }
-          ],
-          "correct_option_number": 4,
-          "correct_answer_text": "عكرمة مولى ابن عباس",
-          "points": 2,
-          "source_pdf_page": 46,
-          "source_question_number": 26,
-          "answer_key_pdf_page": 48,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "«عكرمة مولى ابن عباس» هو الصواب؛ فإن «عكرمة مولى ابن عباس» من كبار التابعين وتلامذة مدارس التفسير؛ بينما عبد الله بن عباس وعبد الله بن مسعود وعلي بن أبي طالب وسعد بن معاذ من الصحابة رضي الله عنهم؛ أما بقية الخيارات («عبد الله بن مسعود»، «عبد الله بن عباس»، «علي بن أبي طالب») فهم من طبقة الصحابة لا التابعين. (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M13"
-        },
-        {
-          "id": "u3-m02-q25",
-          "number": 25,
-          "type": "multiple_choice",
-          "text": "اعتمد ... في تفسير القرآن الكريم على فهم النص مباشرة ومعايشة الأحداث ومشاهدة التنزيل.",
-          "options": [
-            {
-              "number": 1,
-              "text": "المفسرون"
-            },
-            {
-              "number": 2,
-              "text": "الصحابة"
-            },
-            {
-              "number": 3,
-              "text": "التابعون"
-            },
-            {
-              "number": 4,
-              "text": "تابع التابعين"
-            }
-          ],
-          "correct_option_number": 2,
-          "correct_answer_text": "الصحابة",
-          "points": 2,
-          "source_pdf_page": 56,
-          "source_question_number": 36,
-          "answer_key_pdf_page": 57,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "«الصحابة» هو الصواب؛ لأن الصحابة هم الذين عاصروا الوحي وعاشوا أحداث النزول ووقائعه مباشرةً؛ أما بقية الخيارات («المفسرون»، «التابعون»، «تابع التابعين») فلم يعاصروا التنزيل ولم يشاهدوا وقائعه مباشرة. (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M15"
-        },
-        {
-          "id": "u3-m02-q26",
-          "number": 26,
-          "type": "multiple_choice",
-          "text": "من كبار التابعين الذين اشتهروا بالتفسير ...",
-          "options": [
-            {
-              "number": 1,
-              "text": "سعد بن معاذ"
-            },
-            {
-              "number": 2,
-              "text": "قتادة بن دعامة"
-            },
-            {
-              "number": 3,
-              "text": "عبد الله بن مسعود"
-            },
-            {
-              "number": 4,
-              "text": "عبد الله بن عباس"
-            }
-          ],
-          "correct_option_number": 2,
-          "correct_answer_text": "قتادة بن دعامة",
-          "points": 2,
-          "source_pdf_page": 62,
-          "source_question_number": 45,
-          "answer_key_pdf_page": 63,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "«قتادة بن دعامة» هو الصواب؛ فإن «قتادة بن دعامة» من كبار التابعين وتلامذة مدارس التفسير؛ بينما عبد الله بن عباس وعبد الله بن مسعود وعلي بن أبي طالب وسعد بن معاذ من الصحابة رضي الله عنهم؛ أما بقية الخيارات («سعد بن معاذ»، «عبد الله بن مسعود»، «عبد الله بن عباس») فهم من طبقة الصحابة لا التابعين. (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M17"
-        },
-        {
-          "id": "u3-m02-q27",
-          "number": 27,
-          "type": "multiple_choice",
-          "text": "لفظ (قرء) من الألفاظ العربية التي لها ...",
-          "options": [
-            {
-              "number": 1,
-              "text": "معنى واحد"
-            },
-            {
-              "number": 2,
-              "text": "معنيان"
-            },
-            {
-              "number": 3,
-              "text": "ثلاثة معانٍ"
-            },
-            {
-              "number": 4,
-              "text": "أربعة معانٍ"
-            }
-          ],
-          "correct_option_number": 2,
-          "correct_answer_text": "معنيان",
-          "points": 2,
-          "source_pdf_page": 67,
-          "source_question_number": 26,
-          "answer_key_pdf_page": 69,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "«معنيان» هو الصواب؛ إذ يُطلق لفظ «القَرْء» في اللغة العربية على معنيين: الطُّهر والحيض؛ أما بقية الخيارات («معنى واحد»، «ثلاثة معانٍ»، «أربعة معانٍ») فلا تطابق عدد المعاني اللغوية المقررة للفظ. (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M19"
-        },
-        {
-          "id": "u3-m02-q28",
-          "number": 28,
-          "type": "multiple_choice",
-          "text": "المد اللازم الكلمي المثقل هو أن يأتي بعد حرف المد حرف ...",
-          "options": [
-            {
-              "number": 1,
-              "text": "مفتوح"
-            },
-            {
-              "number": 2,
-              "text": "مكسور"
-            },
-            {
-              "number": 3,
-              "text": "مضموم"
-            },
-            {
-              "number": 4,
-              "text": "مشدد"
-            }
-          ],
-          "correct_option_number": 4,
-          "correct_answer_text": "مشدد",
-          "points": 2,
-          "source_pdf_page": 4,
-          "source_question_number": 36,
-          "answer_key_pdf_page": 5,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "«مشدد» هو الصواب؛ فالمد اللازم الكلمي المثقل أن يأتي بعد حرف المد حرف ساكن مدغم (مشدد) في كلمة واحدة نحو ﴿الْحَاقَّةُ﴾ و﴿وَالصَّافَّاتِ﴾؛ أما بقية الخيارات («مفتوح»، «مكسور»، «مضموم») فغير المشدد لا يُنتج مدًا لازمًا مثقلًا. (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M01"
-        },
-        {
-          "id": "u3-m02-q29",
-          "number": 29,
+          "id": "u3-m02-q14",
+          "number": 14,
           "type": "multiple_choice",
           "text": "عدد حروف المد ...",
           "options": [
@@ -910,43 +425,78 @@
           "source_model": "2025-M04"
         },
         {
-          "id": "u3-m02-q30",
-          "number": 30,
+          "id": "u3-m02-q15",
+          "number": 15,
           "type": "multiple_choice",
-          "text": "من شروط المد أن يكون حرف الألف ساكنًا وقبله ...",
+          "text": "من شروط المد أن يكون (الألف) ساكنًا وقبله ...",
           "options": [
             {
               "number": 1,
-              "text": "مرفوع"
+              "text": "كسر"
             },
             {
               "number": 2,
-              "text": "مكسور"
+              "text": "فتح"
             },
             {
               "number": 3,
-              "text": "مضموم"
+              "text": "ضم"
             },
             {
               "number": 4,
-              "text": "مفتوح"
+              "text": "رفع"
             }
           ],
-          "correct_option_number": 4,
-          "correct_answer_text": "مفتوح",
+          "correct_option_number": 2,
+          "correct_answer_text": "فتح",
           "points": 2,
-          "source_pdf_page": 24,
-          "source_question_number": 27,
-          "answer_key_pdf_page": 26,
+          "source_pdf_page": 22,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 23,
           "answer_status": "transcribed_from_answer_key",
-          "explanation": "«مفتوح» هو الصواب؛ فالألف لا تكون إلا ساكنة ولا يكون ما قبلها إلا مفتوحًا مثل ﴿قَالَ﴾؛ أما بقية الخيارات («مرفوع»، «مكسور»، «مضموم») فلا يصح سبق الألف بضم أو كسر. (من مقرر طبعة 2025م).",
+          "explanation": "«فتح» هو الصواب؛ فالألف لا تكون إلا ساكنة ولا يكون ما قبلها إلا مفتوحًا مثل ﴿قَالَ﴾؛ أما بقية الخيارات («كسر»، «ضم»، «رفع») فلا يصح سبق الألف بضم أو كسر. (من مقرر طبعة 2025م).",
           "book_page_for_explanation": null,
           "review_status": "approved_for_app",
-          "source_model": "2025-M07"
+          "source_model": "2025-M06"
         },
         {
-          "id": "u3-m02-q31",
-          "number": 31,
+          "id": "u3-m02-q16",
+          "number": 16,
+          "type": "multiple_choice",
+          "text": "المد اللازم ينقسم إلى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "ثلاثة"
+            },
+            {
+              "number": 2,
+              "text": "قسمين"
+            },
+            {
+              "number": 3,
+              "text": "أربعة"
+            },
+            {
+              "number": 4,
+              "text": "خمسة"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "قسمين",
+          "points": 2,
+          "source_pdf_page": 30,
+          "source_question_number": 27,
+          "answer_key_pdf_page": 32,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«قسمين» هو الصواب؛ فينقسم المد اللازم إلى قسمين رئيسين: مد لازم كلمي ومد لازم حرفي (وكل منهما مثقل ومخفف)؛ أما بقية الخيارات («ثلاثة»، «أربعة»، «خمسة») فلا تطابق التقسيم الرئيس للمد اللازم. (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app",
+          "source_model": "2025-M09"
+        },
+        {
+          "id": "u3-m02-q17",
+          "number": 17,
           "type": "multiple_choice",
           "text": "حروف المد عددها ...",
           "options": [
@@ -980,43 +530,43 @@
           "source_model": "2025-M12"
         },
         {
-          "id": "u3-m02-q32",
-          "number": 32,
+          "id": "u3-m02-q18",
+          "number": 18,
           "type": "multiple_choice",
-          "text": "قال تعالى: (وَجَاءَتْ كُلُّ نَفْسٍ) نوع المد في كلمة (وَجَاءَتْ) ...",
+          "text": "من شروط المد أن يكون حرف (الواو) ساكنًا وقبله ...",
           "options": [
             {
               "number": 1,
-              "text": "لازم كلمي"
+              "text": "مفتوح"
             },
             {
               "number": 2,
-              "text": "صلة كبرى"
+              "text": "مضموم"
             },
             {
               "number": 3,
-              "text": "جائز منفصل"
+              "text": "مكسور"
             },
             {
               "number": 4,
-              "text": "واجب متصل"
+              "text": "مجرور"
             }
           ],
-          "correct_option_number": 4,
-          "correct_answer_text": "واجب متصل",
+          "correct_option_number": 2,
+          "correct_answer_text": "مضموم",
           "points": 2,
-          "source_pdf_page": 67,
-          "source_question_number": 27,
-          "answer_key_pdf_page": 69,
+          "source_pdf_page": 62,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 63,
           "answer_status": "transcribed_from_answer_key",
-          "explanation": "«واجب متصل» هو الصواب؛ لاجتماع حرف المد (الألف) والهمزة بعدها في كلمة واحدة ﴿وَجَاءَتْ﴾، وهو تعريف المد الواجب المتصل؛ أما بقية الخيارات («لازم كلمي»، «صلة كبرى»، «جائز منفصل») فليس فيها سكون لازم ولا هاء صلة ولا انفصال بين كلمتين. (من مقرر طبعة 2025م).",
+          "explanation": "«مضموم» هو الصواب؛ فشرط مدّ الواو أن تكون ساكنة وما قبلها مضموم مثل ﴿يَقُولُ﴾؛ فإن فُتح ما قبلها كانت حرف لين؛ أما بقية الخيارات («مفتوح»، «مكسور»، «مجرور») فلا تحقق شرط المد بالواو. (من مقرر طبعة 2025م).",
           "book_page_for_explanation": null,
           "review_status": "approved_for_app",
-          "source_model": "2025-M19"
+          "source_model": "2025-M17"
         },
         {
-          "id": "u3-m02-q33",
-          "number": 33,
+          "id": "u3-m02-q19",
+          "number": 19,
           "type": "multiple_choice",
           "text": "عدد حروف الإظهار الشفوي ... حرفًا.",
           "options": [
@@ -1050,78 +600,148 @@
           "source_model": "2025-M07"
         },
         {
-          "id": "u3-m02-q34",
-          "number": 34,
+          "id": "u3-m02-q20",
+          "number": 20,
           "type": "multiple_choice",
-          "text": "حكم الميم الساكنة في قوله تعالى: (لَهُمْ مَغْفِرَةٌ) ...",
+          "text": "تخفى الميم الساكنة إذا جاء بعدها حرف ...",
           "options": [
             {
               "number": 1,
-              "text": "إدغام بغنة"
+              "text": "الراء"
             },
             {
               "number": 2,
-              "text": "إدغام متماثلين"
+              "text": "الجيم"
             },
             {
               "number": 3,
-              "text": "إدغام بغير غنة"
+              "text": "الباء"
             },
             {
               "number": 4,
-              "text": "إظهار شفوي"
-            }
-          ],
-          "correct_option_number": 2,
-          "correct_answer_text": "إدغام متماثلين",
-          "points": 2,
-          "source_pdf_page": 46,
-          "source_question_number": 27,
-          "answer_key_pdf_page": 48,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": "«إدغام متماثلين» هو الصواب؛ لوقوع ميم متحركة بعد الميم الساكنة فيُسمّى إدغام متماثلين (شفويًا) بغنة؛ أما بقية الخيارات («إدغام بغنة»، «إدغام بغير غنة»، «إظهار شفوي») فالإخفاء الشفوي عند الباء والإظهار عند غيرهما وأحكام النون مختلفة. (من مقرر طبعة 2025م).",
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app",
-          "source_model": "2025-M13"
-        },
-        {
-          "id": "u3-m02-q35",
-          "number": 35,
-          "type": "multiple_choice",
-          "text": "ترقق الراء إذا كانت ... بعد كسر أصلي ولم يأتِ بعدها حرف استعلاء في نفس الكلمة.",
-          "options": [
-            {
-              "number": 1,
-              "text": "مضمومة"
-            },
-            {
-              "number": 2,
-              "text": "مفتوحة"
-            },
-            {
-              "number": 3,
-              "text": "ساكنة"
-            },
-            {
-              "number": 4,
-              "text": "منصوبة"
+              "text": "الواو"
             }
           ],
           "correct_option_number": 3,
-          "correct_answer_text": "ساكنة",
+          "correct_answer_text": "الباء",
           "points": 2,
-          "source_pdf_page": 6,
-          "source_question_number": 27,
-          "answer_key_pdf_page": 8,
+          "source_pdf_page": 40,
+          "source_question_number": 46,
+          "answer_key_pdf_page": 41,
           "answer_status": "transcribed_from_answer_key",
-          "explanation": "«ساكنة» هو الصواب؛ فتُرقّق الراء إذا كانت ساكنة بعد كسر أصلي ولم يأتِ بعدها حرف استعلاء مفتوح في نفس الكلمة؛ أما المفتوحة والمضمومة فمفخّمتان؛ أما بقية الخيارات («مضمومة»، «مفتوحة»، «منصوبة») فلا تستوفي شرط ترقيق الراء المذكور. (من مقرر طبعة 2025م).",
+          "explanation": "«الباء» هو الصواب؛ فللإخفاء الشفوي حرف واحد فقط هو الباء؛ أما الراء والجيم والواو فمن حروف الإظهار الشفوي؛ أما بقية الخيارات («الراء»، «الجيم»، «الواو») فهي من حروف الإظهار الشفوي. (من مقرر طبعة 2025م).",
           "book_page_for_explanation": null,
           "review_status": "approved_for_app",
-          "source_model": "2025-M02"
+          "source_model": "2025-M11"
         },
         {
-          "id": "u3-m02-q36",
-          "number": 36,
+          "id": "u3-m02-q21",
+          "number": 21,
+          "type": "multiple_choice",
+          "text": "حكم الميم الساكنة في قوله تعالى: (مِنْكُمْ لَا تَحْسَبُوهُ) ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "إدغام متماثلين"
+            },
+            {
+              "number": 2,
+              "text": "إخفاء شفوي"
+            },
+            {
+              "number": 3,
+              "text": "إظهار شفوي"
+            },
+            {
+              "number": 4,
+              "text": "إظهار حلقي"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "إظهار شفوي",
+          "points": 2,
+          "source_pdf_page": 50,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 51,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«إظهار شفوي» هو الصواب؛ لأن حرف اللام بعد الميم الساكنة من حروف الإظهار الشفوي الستة والعشرين (غير الباء والميم)؛ أما بقية الخيارات («إدغام متماثلين»، «إخفاء شفوي»، «إظهار حلقي») فالإدغام عند الميم والإخفاء عند الباء والحلقي خاص بالنون. (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app",
+          "source_model": "2025-M14"
+        },
+        {
+          "id": "u3-m02-q22",
+          "number": 22,
+          "type": "multiple_choice",
+          "text": "حكم الراء في أحد الأمثلة التالية (التفخيم)",
+          "options": [
+            {
+              "number": 1,
+              "text": "وَإِرْصَادًا"
+            },
+            {
+              "number": 2,
+              "text": "لِكُلِّ امْرِئٍ"
+            },
+            {
+              "number": 3,
+              "text": "فِرْعَوْنَ"
+            },
+            {
+              "number": 4,
+              "text": "وَلَا تُصَعِّرْ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "وَإِرْصَادًا",
+          "points": 2,
+          "source_pdf_page": 3,
+          "source_question_number": 27,
+          "answer_key_pdf_page": 5,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«وَإِرْصَادًا» هو الصواب؛ فالراء في «وَإِرْصَادًا» ساكنة بعد كسر أصلي لكن جاء بعدها حرف استعلاء مفتوح (الصاد) في الكلمة نفسها فتُفخَّم؛ أما «امْرِئٍ» (مكسورة) و«فِرْعَوْنَ» و«تُصَعِّرْ» (ساكنة بعد كسر دون استعلاء) فمرققة؛ أما بقية الخيارات («لِكُلِّ امْرِئٍ»، «فِرْعَوْنَ»، «وَلَا تُصَعِّرْ») فحكم الراء فيها الترقيق لا التفخيم. (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app",
+          "source_model": "2025-M01"
+        },
+        {
+          "id": "u3-m02-q23",
+          "number": 23,
+          "type": "multiple_choice",
+          "text": "من أحكام الراء ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "القلقلة والإخفاء"
+            },
+            {
+              "number": 2,
+              "text": "الإخفاء والإقلاب"
+            },
+            {
+              "number": 3,
+              "text": "التفخيم والترقيق"
+            },
+            {
+              "number": 4,
+              "text": "الإدغام بغنة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "التفخيم والترقيق",
+          "points": 2,
+          "source_pdf_page": 12,
+          "source_question_number": 27,
+          "answer_key_pdf_page": 14,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«التفخيم والترقيق» هو الصواب؛ فأحكام الراء تدور حول التفخيم والترقيق (وجواز الوجهين)؛ أما القلقلة والإخفاء والإقلاب والإدغام فلأبواب أخرى؛ أما بقية الخيارات («القلقلة والإخفاء»، «الإخفاء والإقلاب»، «الإدغام بغنة») فهي أحكام لأبواب تجويدية أخرى. (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app",
+          "source_model": "2025-M04"
+        },
+        {
+          "id": "u3-m02-q24",
+          "number": 24,
           "type": "multiple_choice",
           "text": "حكم الراء في قوله تعالى: (أَمِ ارْتَابُوا) ...",
           "options": [
@@ -1155,39 +775,74 @@
           "source_model": "2025-M08"
         },
         {
-          "id": "u3-m02-q37",
-          "number": 37,
+          "id": "u3-m02-q25",
+          "number": 25,
           "type": "multiple_choice",
-          "text": "تفخم الراء إذا كانت ساكنة ما قبلها ...",
+          "text": "حكم الراء في قوله تعالى: (السَّمَاءِ وَالْأَرْضِ) التفخيم لأنها ...",
           "options": [
             {
               "number": 1,
-              "text": "ياء"
+              "text": "ساكنة ما قبلها ساكن"
             },
             {
               "number": 2,
-              "text": "حرف استعلاء"
+              "text": "ساكنة ما قبلها مضموم"
             },
             {
               "number": 3,
-              "text": "فتح"
+              "text": "ساكنة ما قبلها مفتوح"
             },
             {
               "number": 4,
-              "text": "حرف مد"
+              "text": "مفتوحة"
             }
           ],
           "correct_option_number": 3,
-          "correct_answer_text": "فتح",
+          "correct_answer_text": "ساكنة ما قبلها مفتوح",
           "points": 2,
-          "source_pdf_page": 43,
+          "source_pdf_page": 36,
           "source_question_number": 27,
-          "answer_key_pdf_page": 45,
+          "answer_key_pdf_page": 38,
           "answer_status": "transcribed_from_answer_key",
-          "explanation": "«فتح» هو الصواب؛ فتُفخّم الراء الساكنة إذا سبقها فتح أو ضم؛ أما الكسر الأصلي (دون استعلاء) والياء الساكنة فسببان للترقيق؛ أما بقية الخيارات («ياء»، «حرف استعلاء»، «حرف مد») فلا توجب وحدها تفخيم الراء الساكنة. (من مقرر طبعة 2025م).",
+          "explanation": "«ساكنة ما قبلها مفتوح» هو الصواب؛ فالراء في ﴿الْأَرْضِ﴾ ساكنة وسبقتها همزة مفتوحة، فتُفخّم لهذا السبب؛ أما بقية الخيارات («ساكنة ما قبلها ساكن»، «ساكنة ما قبلها مضموم»، «مفتوحة») فلا تصف حركة الراء وحركة ما قبلها في الآية وصفًا صحيحًا. (من مقرر طبعة 2025م).",
           "book_page_for_explanation": null,
           "review_status": "approved_for_app",
-          "source_model": "2025-M12"
+          "source_model": "2025-M10"
+        },
+        {
+          "id": "u3-m02-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "حكم (الراء) الساكنة بعد همزة الوصل ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الترقيق"
+            },
+            {
+              "number": 2,
+              "text": "القلقلة"
+            },
+            {
+              "number": 3,
+              "text": "التفخيم"
+            },
+            {
+              "number": 4,
+              "text": "الإدغام"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "التفخيم",
+          "points": 2,
+          "source_pdf_page": 55,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 57,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«التفخيم» هو الصواب؛ فالراء الساكنة بعد همزة الوصل (كسر عارض) مثل ﴿أَمِ ارْتَابُوا﴾ حكمها التفخيم دائمًا؛ أما بقية الخيارات («الترقيق»، «القلقلة»، «الإدغام») فلا تنطبق على الراء الساكنة بعد كسر عارض. (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app",
+          "source_model": "2025-M15"
         }
       ]
     }
