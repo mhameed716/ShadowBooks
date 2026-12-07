@@ -1,0 +1,1609 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 9,
+  "title": "اختبار نصف العام — النموذج 06",
+  "year": 2025,
+  "section": "midterm",
+  "section_label": "اختبار نصف العام",
+  "models": [
+    {
+      "id": "midterm-model-06",
+      "title": "اختبار نصف العام — النموذج السادس",
+      "academic_year": "2025",
+      "academic_year_hijri": "1446هـ",
+      "academic_year_gregorian": "2024–2025م",
+      "section": "midterm",
+      "section_label": "اختبار نصف العام",
+      "exam_type": "اختبار نصف العام الشامل — الفصل الأول (الوحدات 1–3 فقط)",
+      "exam_code": "MT.M06",
+      "duration_seconds": null,
+      "question_count_from_source": 50,
+      "total_points": 78,
+      "auto_graded_points": 78,
+      "source_pdf": "نماذج_اختبارات_الكيمياء_ثالث_ثانوي_2025م.pdf",
+      "source_pdf_sha256": "25643a36c97590d252074155d41800065632fa8aef6c65a6a6a4775129e3a236",
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": "نموذج اختبار نصف العام الشامل للوحدات الثلاث الأولى فقط (1: العناصر الانتقالية، 2: الطاقة الحرارية، 3: الطاقة الكهربائية والأكسدة والاختزال)، مجمّع من النماذج الوزارية الرسمية 2025م مع تفسير ورقم صفحة الكتاب لكل سؤال.",
+      "questions": [
+        {
+          "id": "chem-mt-m06-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "أحد مكونات الخبث CaSiO₃.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 46,
+          "source_question_number": 19,
+          "answer_key_pdf_page": 49,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ يتكون الخبث (Slag) في الفرن اللافح من نواتج تفاعل الجير CaO مع الشوائب: CaSiO₃ وCa₃(PO₄)₂ وCa(AlO₂)₂ (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — تعدين الحديد، ص19).",
+          "book_page_for_explanation": 19,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — تعدين الحديد"
+        },
+        {
+          "id": "chem-mt-m06-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "الصيغة الكيميائية للصدأ Fe₂O₃.nH₂O",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 54,
+          "source_question_number": 19,
+          "answer_key_pdf_page": 57,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — الحديد",
+          "explanation": "عبارة صحيحة؛ صدأ الحديد هو أكسيد الحديد المائي وصيغته الكيميائية Fe₂O₃.nH₂O (تُذكر أيضًا في تآكل المعادن ص66) (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — الحديد، ص17).",
+          "book_page_for_explanation": 17,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "نسبة الحديد في خام الهيماتيت 45 - 50 %.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 78,
+          "source_question_number": 2,
+          "answer_key_pdf_page": 81,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — الحديد",
+          "explanation": "عبارة صحيحة؛ تتراوح نسبة الحديد في خام الهيماتيت (Fe₂O₃) بين 45 و50% (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — الحديد، ص17).",
+          "book_page_for_explanation": 17,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "الحجر الجيري أحد مكونات الشحنة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 2,
+          "answer_key_pdf_page": 41,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ تتكون الشحنة المضافة للفرن اللافح من الحجر الجيري (CaCO₃) وفحم الكوك (C) وخام الحديد (Fe₂O₃) (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — تعدين الحديد، ص17).",
+          "book_page_for_explanation": 17,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — تعدين الحديد"
+        },
+        {
+          "id": "chem-mt-m06-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "يدخل الخبث الناتج من الفرن اللافح في صناعة الإسمنت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 14,
+          "source_question_number": 3,
+          "answer_key_pdf_page": 17,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ يُستخدم الخبث الناتج من الفرن اللافح عند تعدين الحديد في صناعة الإسمنت (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — تعدين الحديد، ص19).",
+          "book_page_for_explanation": 19,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — تعدين الحديد"
+        },
+        {
+          "id": "chem-mt-m06-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "تتفق الفلزات الانتقالية والفلزات الرئيسة (A) في الخواص الفيزيائية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 58,
+          "source_question_number": 1,
+          "answer_key_pdf_page": 61,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — الخواص العامة",
+          "explanation": "عبارة صحيحة؛ تتشابه الفلزات الانتقالية مع الفلزات الرئيسة (A) في الخواص الفيزيائية العامة كالصلابة والبريق والتوصيل الحراري والكهربي (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — الخواص العامة، ص13).",
+          "book_page_for_explanation": 13,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "الحرارة النوعية للماء أكبر من الحرارة النوعية للزئبق.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 26,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 29,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ الحرارة النوعية للماء (4.18 جول/جم.°م) أكبر من الحرارة النوعية لمعظم المواد والمعادن (مثل الحديد 0.449، النحاس 0.387، الفضة، الزئبق 0.140، الرصاص 0.129) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية"
+        },
+        {
+          "id": "chem-mt-m06-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "الحرارة النوعية للماء أكبر من الحرارة النوعية للنحاس.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 94,
+          "source_question_number": 5,
+          "answer_key_pdf_page": 97,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية",
+          "explanation": "عبارة صحيحة؛ الحرارة النوعية للماء (4.18 جول/جم.°م) أكبر من الحرارة النوعية لمعظم المواد والمعادن (مثل الحديد 0.449، النحاس 0.387، الفضة، الزئبق 0.140، الرصاص 0.129) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "عندما تكون قيمة ΔH سالبة فإن التفاعل ماص للحرارة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 14,
+          "source_question_number": 20,
+          "answer_key_pdf_page": 17,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ إشارة ΔH موجبة في التفاعلات الماصة للحرارة وسالبة في التفاعلات الطاردة للحرارة (ص28 و30) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — التفاعلات الحرارية، ص28).",
+          "book_page_for_explanation": 28,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — التفاعلات الحرارية"
+        },
+        {
+          "id": "chem-mt-m06-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "حرارة التعادل تغير حراري كيميائي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 30,
+          "source_question_number": 5,
+          "answer_key_pdf_page": 33,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ حرارة التعادل والاحتراق والتكوين تُعد تغيرات حرارية كيميائية (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — أنواع التغيرات الحرارية، ص33).",
+          "book_page_for_explanation": 33,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — أنواع التغيرات الحرارية"
+        },
+        {
+          "id": "chem-mt-m06-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "قانون هس يستخدم في حساب حرارة التفاعلات المعقدة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 86,
+          "source_question_number": 5,
+          "answer_key_pdf_page": 89,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — قانون هس",
+          "explanation": "عبارة صحيحة؛ ينص قانون هس على أن حرارة التفاعل (ΔH) مقدار ثابت في الظروف القياسية سواء تم التفاعل في خطوة واحدة أو عدة خطوات، وهو نتيجة لقانون حفظ الطاقة ويُستخدم لحساب حرارة التفاعلات الخطرة أو المعقدة أو التي يصعب قياسها عمليًا (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — قانون هس، ص39).",
+          "book_page_for_explanation": 39,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "حرارة التكثيف تغير حراري كيميائي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 62,
+          "source_question_number": 3,
+          "answer_key_pdf_page": 65,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — أنواع التغيرات الحرارية",
+          "explanation": "عبارة خاطئة؛ حرارة الذوبان والتبخير والتكثيف تغيرات حرارية فيزيائية وليست كيميائية (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — أنواع التغيرات الحرارية، ص32).",
+          "book_page_for_explanation": 32,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "المحتوى الحراري للنواتج أكبر من المحتوى الحراري للمتفاعلات في التفاعل الطارد للحرارة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 26,
+          "source_question_number": 4,
+          "answer_key_pdf_page": 29,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ في التفاعل الماص للحرارة يكون ΣH(النواتج) > ΣH(المتفاعلات) وΔH موجبة، أما في الطارد فيكون ΣH(النواتج) < ΣH(المتفاعلات) وΔH سالبة (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — التفاعلات الحرارية، ص28).",
+          "book_page_for_explanation": 28,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — التفاعلات الحرارية"
+        },
+        {
+          "id": "chem-mt-m06-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "المهبط في الخلية الجلفانية هو القطب الموجب.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 54,
+          "source_question_number": 9,
+          "answer_key_pdf_page": 57,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — الخلايا الجلفانية",
+          "explanation": "عبارة صحيحة؛ في الخلية الجلفانية يكون المهبط (الكاثود) هو القطب الموجب (تحدث عنده عملية الاختزال)، والمصعد هو القطب السالب (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — الخلايا الجلفانية، ص48).",
+          "book_page_for_explanation": 48,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "المصعد في الخلية الجلفانية هو القطب السالب.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 50,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 53,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ في الخلية الجلفانية يكون المصعد (الأنود) هو القطب السالب (تحدث عنده الأكسدة)، والمهبط (الكاثود) هو القطب الموجب (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — الخلايا الجلفانية، ص48).",
+          "book_page_for_explanation": 48,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — الخلايا الجلفانية"
+        },
+        {
+          "id": "chem-mt-m06-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "الأيون ذو جهد الاختزال الأقل تحدث له عملية اختزال في خلية التحليل الكهربي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 46,
+          "source_question_number": 9,
+          "answer_key_pdf_page": 49,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ في التحليل الكهربي تحدث الأكسدة أولًا للنوع ذي جهد الاختزال الأقل، ويحدث الاختزال أولًا للنوع ذي جهد الاختزال الأعلى (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — التحليل الكهربي للمحاليل، ص60).",
+          "book_page_for_explanation": 60,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — التحليل الكهربي للمحاليل"
+        },
+        {
+          "id": "chem-mt-m06-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "المادة المراد طلاؤها في خلية التحليل الكهربي تمثل الكاثود.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 26,
+          "source_question_number": 13,
+          "answer_key_pdf_page": 29,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ في الطلاء الكهربي توصل المادة المراد طلاؤها بالقطب السالب للبطارية لتعمل مهبطًا (كاثودًا) يترسب عليها فلز الطلاء (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — الطلاء الكهربي، ص62).",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — الطلاء الكهربي"
+        },
+        {
+          "id": "chem-mt-m06-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "خلايا الوقود أحد تطبيقات الخلايا الجلفانية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 26,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 29,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ الخلايا الجافة والقاعدية وخلية الزئبق والمركم الرصاصي وخلية الوقود جميعها تطبيقات على الخلايا الجلفانية المنتجة للكهرباء (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — بعض الخلايا الجلفانية، ص57).",
+          "book_page_for_explanation": 57,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — بعض الخلايا الجلفانية"
+        },
+        {
+          "id": "chem-mt-m06-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "الكاثود في الخلية الجلفانية سالب الشحنة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 10,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 13,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ في الخلية الجلفانية يكون المهبط (الكاثود) هو القطب الموجب (تحدث عنده عملية الاختزال)، والمصعد هو القطب السالب (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — الخلايا الجلفانية، ص48).",
+          "book_page_for_explanation": 48,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — الخلايا الجلفانية"
+        },
+        {
+          "id": "chem-mt-m06-q20",
+          "number": 20,
+          "type": "true_false",
+          "text": "الأكسدة: عملية كيميائية يتم فيها اكتساب إلكترونات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 14,
+          "source_question_number": 8,
+          "answer_key_pdf_page": 17,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ الأكسدة عملية كيميائية يتم فيها فقد إلكترونات، بينما الاختزال عملية يتم فيها اكتساب إلكترونات (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — الأكسدة والاختزال، ص44).",
+          "book_page_for_explanation": 44,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — الأكسدة والاختزال"
+        },
+        {
+          "id": "chem-mt-m06-q21",
+          "number": 21,
+          "type": "true_false",
+          "text": "توصل المادة المراد طلاؤها بالقطب الموجب للبطارية في خلية التحليل الكهربي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 50,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 53,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ في الطلاء الكهربي توصل المادة المراد طلاؤها بالقطب السالب للبطارية لتعمل مهبطًا (كاثودًا) يترسب عليها فلز الطلاء (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — الطلاء الكهربي، ص62).",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — الطلاء الكهربي"
+        },
+        {
+          "id": "chem-mt-m06-q22",
+          "number": 22,
+          "type": "true_false",
+          "text": "خلية الزئبق أحد تطبيقات التحليل الكهربي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 18,
+          "source_question_number": 8,
+          "answer_key_pdf_page": 21,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ الخلايا الجافة والقاعدية وخلية الزئبق والمركم الرصاصي وخلية الوقود جميعها تطبيقات على الخلايا الجلفانية المنتجة للكهرباء (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — بعض الخلايا الجلفانية، ص55).",
+          "book_page_for_explanation": 55,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — بعض الخلايا الجلفانية"
+        },
+        {
+          "id": "chem-mt-m06-q23",
+          "number": 23,
+          "type": "multiple_choice",
+          "text": "يتفاعل الحديد مع الهواء الرطب مكونًا ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "FeO"
+            },
+            {
+              "number": 2,
+              "text": "Fe₂O₃"
+            },
+            {
+              "number": 3,
+              "text": "Fe₃O₄"
+            },
+            {
+              "number": 4,
+              "text": "Fe₂O₃.nH₂O"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "Fe₂O₃.nH₂O",
+          "points": 2,
+          "source_pdf_page": 79,
+          "source_question_number": 31,
+          "answer_key_pdf_page": 81,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — تفاعلات الحديد",
+          "explanation": "يتفاعل الحديد مع الهواء الرطب مكونًا طبقة من الصدأ (أكسيد الحديد المائي Fe₂O₃.nH₂O) (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — تفاعلات الحديد، ص20).",
+          "book_page_for_explanation": 20,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q24",
+          "number": 24,
+          "type": "multiple_choice",
+          "text": "Fe + H₂SO₄ (مخفف) → ...... + H₂",
+          "options": [
+            {
+              "number": 1,
+              "text": "FeS"
+            },
+            {
+              "number": 2,
+              "text": "Fe₂(SO₄)₃"
+            },
+            {
+              "number": 3,
+              "text": "FeSO₄"
+            },
+            {
+              "number": 4,
+              "text": "FeSO₃"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "FeSO₄",
+          "points": 2,
+          "source_pdf_page": 71,
+          "source_question_number": 31,
+          "answer_key_pdf_page": 73,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — تفاعلات الحديد",
+          "explanation": "يتفاعل الحديد مع حمض الكبريتيك المخفف مكونًا كبريتات الحديد II وغاز الهيدروجين: Fe + H₂SO₄ → FeSO₄ + H₂ (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — تفاعلات الحديد، ص20).",
+          "book_page_for_explanation": 20,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q25",
+          "number": 25,
+          "type": "multiple_choice",
+          "text": "التوزيع الإلكتروني لـ Sc²¹ ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "[Ar]3d¹ 4S²"
+            },
+            {
+              "number": 2,
+              "text": "[Ar]3d² 4S²"
+            },
+            {
+              "number": 3,
+              "text": "[Ar]3d³ 4S²"
+            },
+            {
+              "number": 4,
+              "text": "[Ar]3d⁵ 4S²"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "[Ar]3d¹ 4S²",
+          "points": 2,
+          "source_pdf_page": 47,
+          "source_question_number": 31,
+          "answer_key_pdf_page": 49,
+          "answer_status": "verified_from_source_key",
+          "explanation": "العدد الذري لعنصر السكانديوم (Sc) هو 21، وتوزيعه الإلكتروني [Ar]3d¹ 4S² لأن [Ar]=18 (جدول 1–1) (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — التركيب الإلكتروني، ص15).",
+          "book_page_for_explanation": 15,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — التركيب الإلكتروني"
+        },
+        {
+          "id": "chem-mt-m06-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "3Fe + 4H₂O(g) →(Δ) ...... + 4H₂",
+          "options": [
+            {
+              "number": 1,
+              "text": "FeO"
+            },
+            {
+              "number": 2,
+              "text": "Fe₂O₃"
+            },
+            {
+              "number": 3,
+              "text": "Fe₃O₄"
+            },
+            {
+              "number": 4,
+              "text": "Fe(OH)₂"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "Fe₃O₄",
+          "points": 2,
+          "source_pdf_page": 67,
+          "source_question_number": 32,
+          "answer_key_pdf_page": 69,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — تفاعلات الحديد",
+          "explanation": "عند تسخين الحديد لدرجة الاحمرار يتفاعل مع الأكسجين (3Fe + 2O₂ → Fe₃O₄) ومع بخار الماء (3Fe + 4H₂O → Fe₃O₄ + 4H₂) مكونًا أكسيد الحديد المغناطيسي (Fe₃O₄) (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — تفاعلات الحديد، ص20).",
+          "book_page_for_explanation": 20,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "3Fe + 2O₂ →(Δ) ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "Fe₂O₃"
+            },
+            {
+              "number": 2,
+              "text": "FeO"
+            },
+            {
+              "number": 3,
+              "text": "Fe₃O₄"
+            },
+            {
+              "number": 4,
+              "text": "Fe₂O₃.nH₂O"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "Fe₃O₄",
+          "points": 2,
+          "source_pdf_page": 55,
+          "source_question_number": 32,
+          "answer_key_pdf_page": 57,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — تفاعلات الحديد",
+          "explanation": "عند تسخين الحديد لدرجة الاحمرار يتفاعل مع الأكسجين (3Fe + 2O₂ → Fe₃O₄) ومع بخار الماء (3Fe + 4H₂O → Fe₃O₄ + 4H₂) مكونًا أكسيد الحديد المغناطيسي (Fe₃O₄) (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — تفاعلات الحديد، ص20).",
+          "book_page_for_explanation": 20,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "عناصر السلسلة الانتقالية الرئيسة الثانية يتم فيها ملء المستوى الفرعي ....",
+          "options": [
+            {
+              "number": 1,
+              "text": "3d"
+            },
+            {
+              "number": 2,
+              "text": "4d"
+            },
+            {
+              "number": 3,
+              "text": "5d"
+            },
+            {
+              "number": 4,
+              "text": "6d"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "4d",
+          "points": 2,
+          "source_pdf_page": 50,
+          "source_question_number": 21,
+          "answer_key_pdf_page": 53,
+          "answer_status": "verified_from_source_key",
+          "explanation": "تملأ السلسلة الانتقالية الرئيسة الثانية المستوى الفرعي 4d تدريجيًا (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — الخواص العامة، ص12).",
+          "book_page_for_explanation": 12,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — الخواص العامة"
+        },
+        {
+          "id": "chem-mt-m06-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "يتتابع في عناصر سلسلة الأكتنيدات امتلاء المستوى الفرعي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "4d"
+            },
+            {
+              "number": 2,
+              "text": "5d"
+            },
+            {
+              "number": 3,
+              "text": "4f"
+            },
+            {
+              "number": 4,
+              "text": "5f"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "5f",
+          "points": 2,
+          "source_pdf_page": 54,
+          "source_question_number": 21,
+          "answer_key_pdf_page": 57,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — التركيب الإلكتروني",
+          "explanation": "يتتابع في سلسلة الأكتنيدات (الدورة السابعة) امتلاء المستوى الفرعي 5f (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — التركيب الإلكتروني، ص15).",
+          "book_page_for_explanation": 15,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "التوزيع الإلكتروني لـ V23 ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "[Ar]3d² 4S²"
+            },
+            {
+              "number": 2,
+              "text": "[Ar]3d³ 4S²"
+            },
+            {
+              "number": 3,
+              "text": "[Ar]3d⁵ 4S¹"
+            },
+            {
+              "number": 4,
+              "text": "[Ar]3d⁶ 4S²"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "[Ar]3d³ 4S²",
+          "points": 2,
+          "source_pdf_page": 15,
+          "source_question_number": 31,
+          "answer_key_pdf_page": 17,
+          "answer_status": "verified_from_source_key",
+          "explanation": "العدد الذري لعنصر الفاناديوم (V) هو 23، وتوزيعه الإلكتروني [Ar]3d³ 4S² لأن [Ar]=18 (جدول 1–1) (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — التركيب الإلكتروني، ص15).",
+          "book_page_for_explanation": 15,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — التركيب الإلكتروني"
+        },
+        {
+          "id": "chem-mt-m06-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "رمز يمثل المحتوى الحراري ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "ΔH_N"
+            },
+            {
+              "number": 2,
+              "text": "ΔH_C"
+            },
+            {
+              "number": 3,
+              "text": "ΔH_f"
+            },
+            {
+              "number": 4,
+              "text": "H"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "H",
+          "points": 2,
+          "source_pdf_page": 79,
+          "source_question_number": 32,
+          "answer_key_pdf_page": 81,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — المحتوى الحراري",
+          "explanation": "يرمز الحرف (H) إلى المحتوى الحراري للمادة (بينما ΔH لحرارة التفاعل) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — المحتوى الحراري، ص27).",
+          "book_page_for_explanation": 27,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "يصاحب التغير حرارة H₂O(l) → H₂O(g) ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "التكوين"
+            },
+            {
+              "number": 2,
+              "text": "الاحتراق"
+            },
+            {
+              "number": 3,
+              "text": "التبخير"
+            },
+            {
+              "number": 4,
+              "text": "التكثيف"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "التبخير",
+          "points": 2,
+          "source_pdf_page": 11,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 13,
+          "answer_status": "verified_from_source_key",
+          "explanation": "تحول الماء من الحالة السائلة (l) إلى الحالة الغازية (g) يُصاحبه حرارة تبخير (ماصة للحرارة) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حرارة التبخير والتكثيف، ص32).",
+          "book_page_for_explanation": 32,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حرارة التبخير والتكثيف"
+        },
+        {
+          "id": "chem-mt-m06-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "المركب الأكثر ثباتًا حراريًا عند درجة حرارة الغرفة تكوينه ...... كيلوجول/مول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "− 635.1"
+            },
+            {
+              "number": 2,
+              "text": "− 426.8"
+            },
+            {
+              "number": 3,
+              "text": "− 393.5"
+            },
+            {
+              "number": 4,
+              "text": "+ 33.9"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "− 635.1",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 41,
+          "answer_status": "verified_from_source_key",
+          "explanation": "كلما كانت حرارة التكوين القياسية (ΔHf) أكثر سالبية كان المركب أكثر ثباتًا واستقرارًا حراريًا عند درجة حرارة الغرفة؛ وأصغر قيمة (الأكثر سالبية) هنا هي (− 635.1) كيلوجول/مول (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — ثبات المركبات، ص35).",
+          "book_page_for_explanation": 35,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — ثبات المركبات"
+        },
+        {
+          "id": "chem-mt-m06-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "من التفاعل: KClO₃ → KCl + 3/2 O₂ إذا علمت أن حرارة تكوين (KCl ، KClO₃) على الترتيب (−436 ، −1110) كيلوجول/مول؛ فإن حرارة التفاعل ...... كيلوجول/مول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "−674"
+            },
+            {
+              "number": 2,
+              "text": "+674"
+            },
+            {
+              "number": 3,
+              "text": "−1547"
+            },
+            {
+              "number": 4,
+              "text": "+1547"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "+674",
+          "points": 2,
+          "source_pdf_page": 31,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 33,
+          "answer_status": "verified_from_source_key",
+          "explanation": "من القانون ΔH° = ΣΔH°f(النواتج) − ΣΔH°f(المتفاعلات)، مع ملاحظة أن حرارة تكوين العنصر الحر = صفر: ΔH = [ΔHf(KCl) + 0] − ΔHf(KClO₃) = (−436) − (−1110) = +674 كيلوجول/مول (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حساب حرارة التفاعل، ص37).",
+          "book_page_for_explanation": 37,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حساب حرارة التفاعل"
+        },
+        {
+          "id": "chem-mt-m06-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "المتغيرات الفيزيائية التي يمكن ملاحظتها أو قياسها تسمى ...... النظام.",
+          "options": [
+            {
+              "number": 1,
+              "text": "مكونات"
+            },
+            {
+              "number": 2,
+              "text": "عناصر"
+            },
+            {
+              "number": 3,
+              "text": "حدود"
+            },
+            {
+              "number": 4,
+              "text": "خواص"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "خواص",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 41,
+          "answer_status": "verified_from_source_key",
+          "explanation": "تُسمى المتغيرات الفيزيائية للنظام التي يمكن ملاحظتها أو قياسها (مثل الحجم والضغط ودرجة الحرارة) خواص النظام، أما العامل الحفاز فليس من خواصه (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط، ص25).",
+          "book_page_for_explanation": 25,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط"
+        },
+        {
+          "id": "chem-mt-m06-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "المركب الأكثر ثباتًا حراريًا عند درجة حرارة الغرفة هو حرارة تكوينه ...... كيلوجول/مول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "−285"
+            },
+            {
+              "number": 2,
+              "text": "+33.9"
+            },
+            {
+              "number": 3,
+              "text": "−241.8"
+            },
+            {
+              "number": 4,
+              "text": "+90.37"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "−285",
+          "points": 2,
+          "source_pdf_page": 15,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 17,
+          "answer_status": "verified_from_source_key",
+          "explanation": "كلما كانت حرارة التكوين القياسية (ΔHf) أكثر سالبية كان المركب أكثر ثباتًا واستقرارًا حراريًا عند درجة حرارة الغرفة؛ وأصغر قيمة (الأكثر سالبية) هنا هي (−285) كيلوجول/مول (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — ثبات المركبات، ص35).",
+          "book_page_for_explanation": 35,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — ثبات المركبات"
+        },
+        {
+          "id": "chem-mt-m06-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "كل مما يلي من خواص النظام ما عدا ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "الضغط"
+            },
+            {
+              "number": 2,
+              "text": "درجة الحرارة"
+            },
+            {
+              "number": 3,
+              "text": "الحجم"
+            },
+            {
+              "number": 4,
+              "text": "العامل الحفاز"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "العامل الحفاز",
+          "points": 2,
+          "source_pdf_page": 54,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 57,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط",
+          "explanation": "تُسمى المتغيرات الفيزيائية للنظام التي يمكن ملاحظتها أو قياسها (مثل الحجم والضغط ودرجة الحرارة) خواص النظام، أما العامل الحفاز فليس من خواصه (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط، ص25).",
+          "book_page_for_explanation": 25,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "يرمز للحالة الغازية في المعادلة الكيميائية الحرارية بـ ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "S"
+            },
+            {
+              "number": 2,
+              "text": "L"
+            },
+            {
+              "number": 3,
+              "text": "g"
+            },
+            {
+              "number": 4,
+              "text": "aq"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "g",
+          "points": 2,
+          "source_pdf_page": 22,
+          "source_question_number": 23,
+          "answer_key_pdf_page": 25,
+          "answer_status": "verified_from_source_key",
+          "explanation": "تُكتب الحالات الفيزيائية في المعادلة الحرارية بالرموز: الصلبة (s)، السائلة (l)، الغازية (g)، والمحلول المائي (aq)؛ لذا الإجابة (g) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — المعادلة الكيميائية الحرارية، ص30).",
+          "book_page_for_explanation": 30,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — المعادلة الكيميائية الحرارية"
+        },
+        {
+          "id": "chem-mt-m06-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "الجزء المتبقي خارج حدود النظام ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "الوسط المحيط"
+            },
+            {
+              "number": 2,
+              "text": "عناصر النظام"
+            },
+            {
+              "number": 3,
+              "text": "خواص النظام"
+            },
+            {
+              "number": 4,
+              "text": "مكونات النظام"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "الوسط المحيط",
+          "points": 2,
+          "source_pdf_page": 10,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 13,
+          "answer_status": "verified_from_source_key",
+          "explanation": "يُعرَّف الوسط المحيط بأنه الجزء المتبقي خارج حدود النظام (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط، ص25).",
+          "book_page_for_explanation": 25,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط"
+        },
+        {
+          "id": "chem-mt-m06-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "عدد تأكسد الماغنسيوم في MgCl₂ يساوي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "+1"
+            },
+            {
+              "number": 2,
+              "text": "-1"
+            },
+            {
+              "number": 3,
+              "text": "+2"
+            },
+            {
+              "number": 4,
+              "text": "-2"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "+2",
+          "points": 2,
+          "source_pdf_page": 71,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 73,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — أعداد التأكسد",
+          "explanation": "في MgCl₂: الماغنسيوم من المجموعة IIA (والكلور −1)، إذن Mg + 2(−1) = 0 ⇒ Mg = +2 (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — أعداد التأكسد، ص45).",
+          "book_page_for_explanation": 45,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "من رمز الخلية الجلفانية Zn / Zn²⁺ // Cu²⁺ / Cu ؛ تفاعل الاختزال ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "Zn / Zn²⁺"
+            },
+            {
+              "number": 2,
+              "text": "Zn²⁺ / Zn"
+            },
+            {
+              "number": 3,
+              "text": "Cu²⁺ / Cu"
+            },
+            {
+              "number": 4,
+              "text": "Cu / Cu²⁺"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "Cu²⁺ / Cu",
+          "points": 2,
+          "source_pdf_page": 55,
+          "source_question_number": 42,
+          "answer_key_pdf_page": 57,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — رمز الخلية الجلفانية",
+          "explanation": "في رمز الخلية الجلفانية يُكتب نصف تفاعل الاختزال (المهبط: أيونات/فلز) على يمين القنطرة الملحية (//)، وهو هنا (Cu²⁺ / Cu) (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — رمز الخلية الجلفانية، ص50).",
+          "book_page_for_explanation": 50,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "الكتلة المترسبة من Al⁺³ (كتلته الذرية = 27) عند مرور كمية من الكهرباء مقدارها (2.5) فاراد تساوي ...... جم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "67.5"
+            },
+            {
+              "number": 2,
+              "text": "76.5"
+            },
+            {
+              "number": 3,
+              "text": "27"
+            },
+            {
+              "number": 4,
+              "text": "22.5"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "22.5",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 41,
+          "answer_key_pdf_page": 41,
+          "answer_status": "verified_from_source_key",
+          "explanation": "الكتلة المكافئة لـ Al = الكتلة الذرية ÷ التكافؤ = 27 ÷ 3 = 9 جم؛ الكتلة المترسبة = الكتلة المكافئة × عدد الفاراد = 9 × 2.5 = 22.5 جم (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — قانونا فاراداي، ص64).",
+          "book_page_for_explanation": 64,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — قانونا فاراداي"
+        },
+        {
+          "id": "chem-mt-m06-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "الكتلة المترسبة من Ca⁺² (كتلته الذرية = 40) عند مرور كمية من الكهرباء مقدارها (1.5) فاراد تساوي ...... جم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "20"
+            },
+            {
+              "number": 2,
+              "text": "30"
+            },
+            {
+              "number": 3,
+              "text": "40"
+            },
+            {
+              "number": 4,
+              "text": "80"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "30",
+          "points": 2,
+          "source_pdf_page": 79,
+          "source_question_number": 40,
+          "answer_key_pdf_page": 81,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — قانونا فاراداي",
+          "explanation": "الكتلة المكافئة لـ Ca = الكتلة الذرية ÷ التكافؤ = 40 ÷ 2 = 20 جم؛ الكتلة المترسبة = الكتلة المكافئة × عدد الفاراد = 20 × 1.5 = 30 جم (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — قانونا فاراداي، ص64).",
+          "book_page_for_explanation": 64,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "الكتلة المترسبة من Al⁺³ (كتلته الذرية = 27) عند مرور كمية من الكهرباء مقدارها (2) فاراد تساوي ...... جم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "9"
+            },
+            {
+              "number": 2,
+              "text": "18"
+            },
+            {
+              "number": 3,
+              "text": "27"
+            },
+            {
+              "number": 4,
+              "text": "36"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "18",
+          "points": 2,
+          "source_pdf_page": 95,
+          "source_question_number": 40,
+          "answer_key_pdf_page": 97,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — قانونا فاراداي",
+          "explanation": "الكتلة المكافئة لـ Al = الكتلة الذرية ÷ التكافؤ = 27 ÷ 3 = 9 جم؛ الكتلة المترسبة = الكتلة المكافئة × عدد الفاراد = 9 × 2 = 18 جم (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — قانونا فاراداي، ص64).",
+          "book_page_for_explanation": 64,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-mt-m06-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "عدد تأكسد الماغنسيوم في MgO يساوي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "−1"
+            },
+            {
+              "number": 2,
+              "text": "−2"
+            },
+            {
+              "number": 3,
+              "text": "+2"
+            },
+            {
+              "number": 4,
+              "text": "+1"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "+2",
+          "points": 2,
+          "source_pdf_page": 11,
+          "source_question_number": 40,
+          "answer_key_pdf_page": 13,
+          "answer_status": "verified_from_source_key",
+          "explanation": "في MgO: الأكسجين = −2، إذن Mg + (−2) = 0 ⇒ Mg = +2 (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — أعداد التأكسد، ص45).",
+          "book_page_for_explanation": 45,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — أعداد التأكسد"
+        },
+        {
+          "id": "chem-mt-m06-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "عدد تأكسد النيتروجين في NO₂ يساوي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "−1"
+            },
+            {
+              "number": 2,
+              "text": "−2"
+            },
+            {
+              "number": 3,
+              "text": "+2"
+            },
+            {
+              "number": 4,
+              "text": "+4"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "+4",
+          "points": 2,
+          "source_pdf_page": 7,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 9,
+          "answer_status": "verified_from_source_key",
+          "explanation": "في NO₂: الأكسجين = −2، إذن N + 2(−2) = 0 ⇒ N = +4 (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — أعداد التأكسد، ص45).",
+          "book_page_for_explanation": 45,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — أعداد التأكسد"
+        },
+        {
+          "id": "chem-mt-m06-q47",
+          "number": 47,
+          "type": "multiple_choice",
+          "text": "العامل المؤكسد من التالي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "FeSO₄"
+            },
+            {
+              "number": 2,
+              "text": "H₂S"
+            },
+            {
+              "number": 3,
+              "text": "Na₂S₂O₃"
+            },
+            {
+              "number": 4,
+              "text": "MnO₂"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "MnO₂",
+          "points": 2,
+          "source_pdf_page": 11,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 13,
+          "answer_status": "verified_from_source_key",
+          "explanation": "وفق جدول (3–1) للعوامل المؤكسدة والمختزلة الشائعة، يُعد (MnO₂) عاملًا مؤكسدًا (يميل لاكتساب الإلكترونات)، بينما باقي الخيارات عوامل مختزلة (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — العوامل المؤكسدة والمختزلة، ص44).",
+          "book_page_for_explanation": 44,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — العوامل المؤكسدة والمختزلة"
+        },
+        {
+          "id": "chem-mt-m06-q48",
+          "number": 48,
+          "type": "multiple_choice",
+          "text": "خلية جلفانية المهبط فيها MnO₂ ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "القاعدية"
+            },
+            {
+              "number": 2,
+              "text": "الزنك"
+            },
+            {
+              "number": 3,
+              "text": "الوقود"
+            },
+            {
+              "number": 4,
+              "text": "خارصين - كربون"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "القاعدية",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 41,
+          "answer_status": "verified_from_source_key",
+          "explanation": "في الخلية القاعدية: المصعد عجينة الخارصين وهيدروكسيد البوتاسيوم (Zn-KOH)، والمهبط (الكاثود) ثاني أكسيد المنجنيز (MnO₂)؛ لذا الإجابة (القاعدية) (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — الخلية القاعدية، ص55).",
+          "book_page_for_explanation": 55,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — الخلية القاعدية"
+        },
+        {
+          "id": "chem-mt-m06-q49",
+          "number": 49,
+          "type": "multiple_choice",
+          "text": "عدد تأكسد البوتاسيوم في KCl يساوي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "+1"
+            },
+            {
+              "number": 2,
+              "text": "−1"
+            },
+            {
+              "number": 3,
+              "text": "+2"
+            },
+            {
+              "number": 4,
+              "text": "−2"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "+1",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 40,
+          "answer_key_pdf_page": 41,
+          "answer_status": "verified_from_source_key",
+          "explanation": "في KCl: البوتاسيوم من فلزات المجموعة IA (والكلور −1)، إذن K = +1 (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — أعداد التأكسد، ص45).",
+          "book_page_for_explanation": 45,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — أعداد التأكسد"
+        },
+        {
+          "id": "chem-mt-m06-q50",
+          "number": 50,
+          "type": "multiple_choice",
+          "text": "الشكل المقابل رسم تخطيطي لخلية جلفانية، وظيفة الجزء المشار إليه بالسهم ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "نقل الإلكترونات"
+            },
+            {
+              "number": 2,
+              "text": "نقل الأيونات"
+            },
+            {
+              "number": 3,
+              "text": "قطب قياسي"
+            },
+            {
+              "number": 4,
+              "text": "قياس جهود الأقطاب"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "نقل الأيونات",
+          "points": 2,
+          "source_pdf_page": 8,
+          "source_question_number": 50,
+          "answer_key_pdf_page": 9,
+          "answer_status": "verified_from_source_key",
+          "explanation": "يشير السهم إلى القنطرة الملحية (الأنبوبة على شكل حرف U)، ووظيفتها نقل الأيونات بين نصفي الخلية لمعادلة الشحنات وإكمال الدائرة الكهربية (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — الخلايا الجلفانية، ص49).",
+          "book_page_for_explanation": 49,
+          "review_status": "approved_for_app",
+          "image_mime_type": "image/png",
+          "image_data_base64": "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",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — الخلايا الجلفانية"
+        }
+      ]
+    }
+  ]
+}
