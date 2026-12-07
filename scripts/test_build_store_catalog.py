@@ -147,8 +147,9 @@ class StoreCatalogContentTest(unittest.TestCase):
             source["dest"],
         )
         self.assertEqual(9, metadata["subjectNumber"])
-        self.assertEqual("نماذج الاختبار الآلي للكيمياء 2025", metadata["packTitle"])
+        self.assertEqual("نماذج الاختبار الآلي للكيمياء 2025 — النموذج 01", metadata["packTitle"])
         self.assertEqual(["النموذج الأول"], metadata["modelTitles"])
+        self.assertEqual("final_exam", metadata["section"])
 
         pack = json.loads(CHEMISTRY_MODEL_01.read_text(encoding="utf-8"))
         model = pack["models"][0]
@@ -183,8 +184,9 @@ class StoreCatalogContentTest(unittest.TestCase):
         )
         metadata = catalog_builder.parse_exam_model_pack(CHEMISTRY_MODEL_02, source["dest"])
         self.assertEqual(9, metadata["subjectNumber"])
-        self.assertEqual("نماذج الاختبار الآلي للكيمياء 2025", metadata["packTitle"])
+        self.assertEqual("نماذج الاختبار الآلي للكيمياء 2025 — النموذج 02", metadata["packTitle"])
         self.assertEqual(["النموذج الثاني"], metadata["modelTitles"])
+        self.assertEqual("final_exam", metadata["section"])
 
         pack = json.loads(CHEMISTRY_MODEL_02.read_text(encoding="utf-8"))
         model = pack["models"][0]
