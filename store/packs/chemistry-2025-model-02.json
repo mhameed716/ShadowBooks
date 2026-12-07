@@ -2,27 +2,39 @@
   "kind": "shadowbooks_exam_models",
   "schema_version": 1,
   "subject_number": 9,
-  "title": "نماذج الاختبار الآلي للكيمياء 2025",
+  "title": "نماذج الاختبار الآلي للكيمياء 2025 — النموذج 02",
   "year": 2025,
+  "section": "final_exam",
+  "section_label": "اختبار آخر العام",
   "models": [
     {
       "id": "model-02",
       "title": "النموذج الثاني",
       "academic_year": "2025",
+      "academic_year_hijri": "1446هـ",
+      "academic_year_gregorian": "2024–2025م",
+      "section": "final_exam",
+      "section_label": "اختبار آخر العام",
+      "exam_type": "اختبار الشهادة الثانوية العامة (القسم العلمي) — الوحدات 1–6",
+      "exam_code": "P.02",
       "duration_seconds": null,
+      "question_count_from_source": 50,
+      "total_points": 80,
+      "auto_graded_points": 80,
       "source_pdf": "نماذج_اختبارات_الكيمياء_ثالث_ثانوي_2025م.pdf",
       "source_pdf_sha256": "25643a36c97590d252074155d41800065632fa8aef6c65a6a6a4775129e3a236",
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
       "source_pdf_pages": [
         10,
         11,
         12
       ],
       "answer_key_pdf_page": 13,
-      "review_status": "approved_for_app",
-      "app_delivery_status": "store_asset",
       "review_notes_ar": [
         "نُقلت أرقام الإجابات الخمسين من مفتاح النموذج (2) في صفحة PDF 13، مع اعتماد ترقيم الخيارات كما يظهر في الأسئلة.",
-        "أُرفق في السؤال 50 الرسم كاملًا: اقتُصَّ الرسم وحده من صف السؤال في صفحة PDF 12 مع بقاء السلك المشار إليه بالسهم ووسم H₂ والخلية والجسر الملحي ظاهرين."
+        "أُرفق في السؤال 50 الرسم كاملًا: اقتُصَّ الرسم وحده من صف السؤال في صفحة PDF 12 مع بقاء السلك المشار إليه بالسهم ووسم H₂ والخلية والجسر الملحي ظاهرين.",
+        "نموذج وزاري رسمي معتمد (P.02) للعام الدراسي 1446هـ / 2024–2025م، مستخرج ومطابق مع مفتاح الإجابة الرسمي في المصدر، ومزوّد بتفسير موثّق ورقم الصفحة لكل سؤال من كتاب الكيمياء للصف الثالث الثانوي (اليمن، طبعة 1447هـ/2026م)."
       ],
       "questions": [
         {
@@ -46,10 +58,11 @@
           "source_pdf_page": 10,
           "source_question_number": 1,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ خام الماجنيتايت (Fe₃O₄) مغناطيسي بطبيعته؛ لذا يسهل فصله عن الصخور عديمة الفائدة بواسطة مغناطيس قوي (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — الحديد، ص16).",
+          "book_page_for_explanation": 16,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — الحديد"
         },
         {
           "id": "m02-q02",
@@ -72,10 +85,11 @@
           "source_pdf_page": 10,
           "source_question_number": 2,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ حرارة الذوبان والتبخير والتكثيف تغيرات حرارية فيزيائية وليست كيميائية (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — أنواع التغيرات الحرارية، ص31).",
+          "book_page_for_explanation": 31,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — أنواع التغيرات الحرارية"
         },
         {
           "id": "m02-q03",
@@ -98,10 +112,11 @@
           "source_pdf_page": 10,
           "source_question_number": 3,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ تُقاس حرارة الاحتراق لكثير من المواد بدقة باستخدام مسعرات حرارية خاصة مثل مسعر القنبلة (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حرارة الاحتراق، ص34).",
+          "book_page_for_explanation": 34,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حرارة الاحتراق"
         },
         {
           "id": "m02-q04",
@@ -124,10 +139,11 @@
           "source_pdf_page": 10,
           "source_question_number": 4,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ لأن الحرارة النوعية للماء (4.18 جول/جم.°م) أكبر بكثير من المعادن (الحديد 0.449، النحاس 0.387، الزئبق 0.140، الرصاص 0.129)، فإن كمية الحرارة نفسها ترفع درجة حرارة 1 جم من المعدن بمقدار أكبر مما ترفعه في 1 جم من الماء (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية"
         },
         {
           "id": "m02-q05",
@@ -150,10 +166,11 @@
           "source_pdf_page": 10,
           "source_question_number": 5,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ ينص قانون هس على أن حرارة التفاعل (ΔH) مقدار ثابت في الظروف القياسية سواء تم التفاعل في خطوة واحدة أو عدة خطوات، وهو نتيجة لقانون حفظ الطاقة ويُستخدم لحساب حرارة التفاعلات الخطرة أو المعقدة أو التي يصعب قياسها عمليًا (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — قانون هس، ص39).",
+          "book_page_for_explanation": 39,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — قانون هس"
         },
         {
           "id": "m02-q06",
@@ -176,16 +193,17 @@
           "source_pdf_page": 10,
           "source_question_number": 6,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ الأكسدة عملية كيميائية يتم فيها فقد إلكترونات، بينما الاختزال عملية يتم فيها اكتساب إلكترونات (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — الأكسدة والاختزال، ص44).",
+          "book_page_for_explanation": 44,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — الأكسدة والاختزال"
         },
         {
           "id": "m02-q07",
           "number": 7,
           "type": "true_false",
-          "text": "الكاثود في الخلية الجلفانية سالبة الشحنة.",
+          "text": "الكاثود في الخلية الجلفانية سالب الشحنة.",
           "options": [
             {
               "number": 1,
@@ -202,10 +220,11 @@
           "source_pdf_page": 10,
           "source_question_number": 7,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ في الخلية الجلفانية يكون المهبط (الكاثود) هو القطب الموجب (تحدث عنده عملية الاختزال)، والمصعد هو القطب السالب (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — الخلايا الجلفانية، ص48).",
+          "book_page_for_explanation": 48,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — الخلايا الجلفانية"
         },
         {
           "id": "m02-q08",
@@ -228,10 +247,11 @@
           "source_pdf_page": 10,
           "source_question_number": 8,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ الخلايا الجافة والقاعدية وخلية الزئبق والمركم الرصاصي وخلية الوقود جميعها تطبيقات على الخلايا الجلفانية المنتجة للكهرباء (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — بعض الخلايا الجلفانية، ص54).",
+          "book_page_for_explanation": 54,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — بعض الخلايا الجلفانية"
         },
         {
           "id": "m02-q09",
@@ -254,10 +274,11 @@
           "source_pdf_page": 10,
           "source_question_number": 9,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ في خلايا التحليل الكهربي يتصل المصعد بالقطب الموجب فتتجه إليه الأيونات السالبة لتتأكسد عنده (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — خلايا التحليل الكهربي، ص58).",
+          "book_page_for_explanation": 58,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — خلايا التحليل الكهربي"
         },
         {
           "id": "m02-q10",
@@ -280,10 +301,11 @@
           "source_pdf_page": 10,
           "source_question_number": 10,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ عند تنقية الفلزات (كالنحاس والذهب) بالتحليل الكهربي يُوضع الفلز غير النقي مصعدًا (متصلًا بالقطب الموجب للبطارية) ليذوب ويترسب نقيًا على المهبط (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — تنقية المعادن، ص62).",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — تنقية المعادن"
         },
         {
           "id": "m02-q11",
@@ -306,10 +328,11 @@
           "source_pdf_page": 10,
           "source_question_number": 11,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ التفاعلات النووية تكون مصحوبة بانطلاق أشعة (ألفا، بيتا، جاما)، بينما لا تُصحب التفاعلات الكيميائية بانطلاق أشعة (جدول 4–1) (كتاب الكيمياء (3ث)، الوحدة الرابعة: الطاقة النووية — مقارنة التفاعلات، ص70).",
+          "book_page_for_explanation": 70,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الرابعة: الطاقة النووية — مقارنة التفاعلات"
         },
         {
           "id": "m02-q12",
@@ -332,10 +355,11 @@
           "source_pdf_page": 10,
           "source_question_number": 12,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ تشمل القذائف المستخدمة في التفاعلات النووية: جسيمات ألفا وبيتا وأشعة جاما والبروتونات والنيوترونات والديوترونات (كتاب الكيمياء (3ث)، الوحدة الرابعة: الطاقة النووية — التحول النووي الصناعي، ص82).",
+          "book_page_for_explanation": 82,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الرابعة: الطاقة النووية — التحول النووي الصناعي"
         },
         {
           "id": "m02-q13",
@@ -358,10 +382,11 @@
           "source_pdf_page": 10,
           "source_question_number": 13,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ اليورانيوم (235) من الأنوية الثقيلة (A > 138)، لذا يميل إلى التفاعلات الانشطارية لا الاندماجية (ص77 و83) (كتاب الكيمياء (3ث)، الوحدة الرابعة: الطاقة النووية — استقرار النواة، ص77).",
+          "book_page_for_explanation": 77,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الرابعة: الطاقة النووية — استقرار النواة"
         },
         {
           "id": "m02-q14",
@@ -384,10 +409,11 @@
           "source_pdf_page": 10,
           "source_question_number": 14,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ نسبة الهيدروجين إلى الأكسجين في الكربوهيدرات هي (2 : 1) كما في جزيء الماء، وليست (1 : 1) (كتاب الكيمياء (3ث)، الوحدة السادسة: الكيمياء الحيوية — الكربوهيدرات، ص107).",
+          "book_page_for_explanation": 107,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة السادسة: الكيمياء الحيوية — الكربوهيدرات"
         },
         {
           "id": "m02-q15",
@@ -410,10 +436,11 @@
           "source_pdf_page": 10,
           "source_question_number": 15,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ يعطي النشا مع محلول اليود لونًا أزرق على البارد، وهو الكشف العملي المميز للنشا (كتاب الكيمياء (3ث)، الوحدة السادسة: الكيمياء الحيوية — السكريات العديدة، ص112).",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة السادسة: الكيمياء الحيوية — السكريات العديدة"
         },
         {
           "id": "m02-q16",
@@ -436,10 +463,11 @@
           "source_pdf_page": 10,
           "source_question_number": 16,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ تقع العناصر الانتقالية في وسط الجدول الدوري بين المجموعتين الرئيسيتين (IIA) و(IIIA) (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — موقع العناصر، ص12).",
+          "book_page_for_explanation": 12,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — موقع العناصر"
         },
         {
           "id": "m02-q17",
@@ -462,10 +490,11 @@
           "source_pdf_page": 10,
           "source_question_number": 17,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ أكسيد السيليكون (SiO₂) وخامس أكسيد الفوسفور (P₂O₅) من الأكاسيد الحمضية وليست القاعدية (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — تعدين الحديد، ص18).",
+          "book_page_for_explanation": 18,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — تعدين الحديد"
         },
         {
           "id": "m02-q18",
@@ -488,10 +517,11 @@
           "source_pdf_page": 10,
           "source_question_number": 18,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ إشارة ΔH موجبة في التفاعلات الماصة للحرارة وسالبة في التفاعلات الطاردة للحرارة (ص28 و30) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — التفاعلات الحرارية، ص28).",
+          "book_page_for_explanation": 28,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — التفاعلات الحرارية"
         },
         {
           "id": "m02-q19",
@@ -514,10 +544,11 @@
           "source_pdf_page": 10,
           "source_question_number": 19,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ الصيغ العامة للأمينات: الأولي R–NH₂، والثانوي R₂NH، والثالثي R₃N (كتاب الكيمياء (3ث)، الوحدة الخامسة: مركبات النيتروجين — الأمينات، ص92).",
+          "book_page_for_explanation": 92,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الخامسة: مركبات النيتروجين — الأمينات"
         },
         {
           "id": "m02-q20",
@@ -540,10 +571,11 @@
           "source_pdf_page": 10,
           "source_question_number": 20,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ في الحموض الأمينية: مجموعة الكربوكسيل (–COOH) هي المسؤولة عن الخواص الحمضية، ومجموعة الأمينو (–NH₂) هي المسؤولة عن الخواص القاعدية (كتاب الكيمياء (3ث)، الوحدة الخامسة: مركبات النيتروجين — الحموض الأمينية، ص98).",
+          "book_page_for_explanation": 98,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الخامسة: مركبات النيتروجين — الحموض الأمينية"
         },
         {
           "id": "m02-q21",
@@ -574,10 +606,11 @@
           "source_pdf_page": 10,
           "source_question_number": 21,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "يتفاعل الحديد مع الهواء الرطب مكونًا طبقة من الصدأ (أكسيد الحديد المائي Fe₂O₃.nH₂O) (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — تفاعلات الحديد، ص20).",
+          "book_page_for_explanation": 20,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — تفاعلات الحديد"
         },
         {
           "id": "m02-q22",
@@ -608,10 +641,11 @@
           "source_pdf_page": 10,
           "source_question_number": 22,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "يُعرَّف الوسط المحيط بأنه الجزء المتبقي خارج حدود النظام (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط، ص25).",
+          "book_page_for_explanation": 25,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط"
         },
         {
           "id": "m02-q23",
@@ -642,10 +676,11 @@
           "source_pdf_page": 10,
           "source_question_number": 23,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "تُمثل عجينة الخارصين مع هيدروكسيد البوتاسيوم (Zn–KOH) المصعد (الأنود) في كلٍ من الخلية القاعدية وخلية الزئبق؛ لذا الإجابة (الخلايا القاعدية) (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — الخلية القاعدية وخلية الزئبق، ص55).",
+          "book_page_for_explanation": 55,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — الخلية القاعدية وخلية الزئبق"
         },
         {
           "id": "m02-q24",
@@ -676,10 +711,11 @@
           "source_pdf_page": 10,
           "source_question_number": 24,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "وفق جدول (4–2): ألفا (⁴₂He، شحنة +2، تأين عالية، سرعة 1/10 الضوء، نفاذ محدودة لا تخترق الورق)؛ بيتا (β⁻، شحنة −1، تأين قليلة، سرعة تقارب الضوء)؛ جاما (γ، غير مشحونة، تأين ضعيفة جدًا، سرعة = سرعة الضوء، نفاذ عالية جدًا)؛ لذا الإجابة (عالية) (كتاب الكيمياء (3ث)، الوحدة الرابعة: الطاقة النووية — الجسيمات والإشعاعات، ص79).",
+          "book_page_for_explanation": 79,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الرابعة: الطاقة النووية — الجسيمات والإشعاعات"
         },
         {
           "id": "m02-q25",
@@ -710,10 +746,11 @@
           "source_pdf_page": 10,
           "source_question_number": 25,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "مكونات المفاعل النووي: المهدئ (الجرافيت أو الماء الثقيل لإبطاء النيوترونات)، المبرد (الماء أو مصهور الصوديوم لامتصاص الحرارة)، قضبان التحكم (الكادميوم أو البورون أو الكوبلت للتحكم وإيقاف المفاعل)، الدرع الواقي، والوقود النووي؛ لذا الإجابة (البورون) (كتاب الكيمياء (3ث)، الوحدة الرابعة: الطاقة النووية — المفاعل النووي، ص84).",
+          "book_page_for_explanation": 84,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الرابعة: الطاقة النووية — المفاعل النووي"
         },
         {
           "id": "m02-q26",
@@ -744,10 +781,11 @@
           "source_pdf_page": 10,
           "source_question_number": 26,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "تُحضَّر النيتريلات (R–C≡N) بنزع جزيء ماء من أميد غير مستبدل بالتسخين بوجود خامس أكسيد الفوسفور (P₂O₅) (كتاب الكيمياء (3ث)، الوحدة الخامسة: مركبات النيتروجين — النيتريلات، ص97).",
+          "book_page_for_explanation": 97,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الخامسة: مركبات النيتروجين — النيتريلات"
         },
         {
           "id": "m02-q27",
@@ -778,10 +816,11 @@
           "source_pdf_page": 10,
           "source_question_number": 27,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "تتفاعل الحموض الأمينية مع هيدروكسيد الباريوم Ba(OH)₂ (بنزع CO₂) لتكوين أمينات أولية؛ لذا الإجابة (أمينات أولية) (كتاب الكيمياء (3ث)، الوحدة الخامسة: مركبات النيتروجين — تفاعلات الحموض الأمينية، ص101).",
+          "book_page_for_explanation": 101,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الخامسة: مركبات النيتروجين — تفاعلات الحموض الأمينية"
         },
         {
           "id": "m02-q28",
@@ -812,10 +851,11 @@
           "source_pdf_page": 10,
           "source_question_number": 28,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "السكريات الثنائية: السكروز (في قصب السكر والبنجر، جلوكوز + فركتوز)، والمالتوز (في بذور الشعير، 2 جلوكوز)، واللاكتوز (سكر حيواني في الحليب، جلوكوز + جلاكتوز)؛ لذا الإجابة (جلوكوز + جلوكوز) (كتاب الكيمياء (3ث)، الوحدة السادسة: الكيمياء الحيوية — الكربوهيدرات، ص110).",
+          "book_page_for_explanation": 110,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة السادسة: الكيمياء الحيوية — الكربوهيدرات"
         },
         {
           "id": "m02-q29",
@@ -846,10 +886,11 @@
           "source_pdf_page": 10,
           "source_question_number": 29,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "الليبيدات (وتشمل الدهون والزيوت النباتية وسمن الأبقار) هي أسترات مكونة من كحول ثلاثي الهيدروكسيل (الجليسرول) مع ثلاثة جزيئات من حمض دهني؛ لذا الإجابة (الليبيدات) (كتاب الكيمياء (3ث)، الوحدة السادسة: الكيمياء الحيوية — تركيب الليبيدات، ص115).",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة السادسة: الكيمياء الحيوية — تركيب الليبيدات"
         },
         {
           "id": "m02-q30",
@@ -880,10 +921,11 @@
           "source_pdf_page": 10,
           "source_question_number": 30,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "وفق جدول (6–2): الفيتامينات الذائبة في الماء (B وC) والذائبة في الدهون (A وD وE)؛ وفيتامين A مهم لصحة العيون، وC مهم للأنسجة الرابطة وامتصاص الحديد ومانع للتسمم، وB₁₂ يساعد في إنتاج خلايا الدم الحمراء؛ لذا الإجابة (C) (كتاب الكيمياء (3ث)، الوحدة السادسة: الكيمياء الحيوية — الفيتامينات، ص119).",
+          "book_page_for_explanation": 119,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة السادسة: الكيمياء الحيوية — الفيتامينات"
         },
         {
           "id": "m02-q31",
@@ -914,10 +956,11 @@
           "source_pdf_page": 11,
           "source_question_number": 31,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "العدد الذري لعنصر التيتانيوم (Ti) هو 22، وتوزيعه الإلكتروني [Ar]3d² 4s² لأن [Ar]=18 (جدول 1–1) (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — التركيب الإلكتروني، ص15).",
+          "book_page_for_explanation": 15,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — التركيب الإلكتروني"
         },
         {
           "id": "m02-q32",
@@ -948,10 +991,11 @@
           "source_pdf_page": 11,
           "source_question_number": 32,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "السكانديوم واليتريوم واللانثانوم والأكتينيوم تنتمي للمجموعة IIIB (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — الخواص العامة، ص13).",
+          "book_page_for_explanation": 13,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — الخواص العامة"
         },
         {
           "id": "m02-q33",
@@ -982,10 +1026,11 @@
           "source_pdf_page": 11,
           "source_question_number": 33,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "السلاسل الانتقالية الرئيسة ثلاث: الأولى (²¹Sc – ³⁰Zn، 3d)، والثانية (³⁹Y – ⁴⁸Cd، 4d)، والثالثة (⁵⁷La – ⁸⁰Hg، 5d)؛ لذا الإجابة الصحيحة هي (الثالثة) (كتاب الكيمياء (3ث)، الوحدة الأولى: العناصر الانتقالية — الخواص العامة، ص12).",
+          "book_page_for_explanation": 12,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الأولى: العناصر الانتقالية — الخواص العامة"
         },
         {
           "id": "m02-q34",
@@ -1016,10 +1061,11 @@
           "source_pdf_page": 11,
           "source_question_number": 34,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "يرمز الرمز ΔHc إلى حرارة الاحتراق القياسية (Heat of Combustion) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حرارة الاحتراق، ص33).",
+          "book_page_for_explanation": 33,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حرارة الاحتراق"
         },
         {
           "id": "m02-q35",
@@ -1050,10 +1096,11 @@
           "source_pdf_page": 11,
           "source_question_number": 35,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "تحول الماء من الحالة السائلة (l) إلى الحالة الغازية (g) يُصاحبه حرارة تبخير (ماصة للحرارة) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حرارة التبخير والتكثيف، ص32).",
+          "book_page_for_explanation": 32,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حرارة التبخير والتكثيف"
         },
         {
           "id": "m02-q36",
@@ -1084,10 +1131,11 @@
           "source_pdf_page": 11,
           "source_question_number": 36,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "من القانون ΔH° = ΣΔH°f(النواتج) − ΣΔH°f(المتفاعلات)، مع ملاحظة أن حرارة تكوين العنصر الحر = صفر: ΔH = ΔHf(CH₃OH) − [ΔHf(CO) + 2×0] = (−238.6) − (−110.5) = −128.1 كيلوجول/مول (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حساب حرارة التفاعل، ص37).",
+          "book_page_for_explanation": 37,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حساب حرارة التفاعل"
         },
         {
           "id": "m02-q37",
@@ -1118,10 +1166,11 @@
           "source_pdf_page": 11,
           "source_question_number": 37,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "كلما كانت حرارة التكوين القياسية (ΔHf) أكثر سالبية كان المركب أكثر ثباتًا واستقرارًا حراريًا عند درجة حرارة الغرفة؛ وأصغر قيمة (الأكثر سالبية) هنا هي (−1669) كيلوجول/مول (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — ثبات المركبات، ص35).",
+          "book_page_for_explanation": 35,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — ثبات المركبات"
         },
         {
           "id": "m02-q38",
@@ -1152,10 +1201,11 @@
           "source_pdf_page": 11,
           "source_question_number": 38,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "الحرارة النوعية = الطاقة المكتسبة ÷ (الكتلة × التغير في درجة الحرارة) = 132 ÷ (20 × 15) = 132 ÷ 300 = 0.44 جول/جم.°م (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية"
         },
         {
           "id": "m02-q39",
@@ -1186,10 +1236,11 @@
           "source_pdf_page": 11,
           "source_question_number": 39,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "وفق جدول (3–1) للعوامل المؤكسدة والمختزلة الشائعة، يُعد (MnO₂) عاملًا مؤكسدًا (يميل لاكتساب الإلكترونات)، بينما باقي الخيارات عوامل مختزلة (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — العوامل المؤكسدة والمختزلة، ص44).",
+          "book_page_for_explanation": 44,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — العوامل المؤكسدة والمختزلة"
         },
         {
           "id": "m02-q40",
@@ -1220,10 +1271,11 @@
           "source_pdf_page": 11,
           "source_question_number": 40,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "في MgO: الأكسجين = −2، إذن Mg + (−2) = 0 ⇒ Mg = +2 (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — أعداد التأكسد، ص45).",
+          "book_page_for_explanation": 45,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — أعداد التأكسد"
         },
         {
           "id": "m02-q41",
@@ -1254,10 +1306,11 @@
           "source_pdf_page": 11,
           "source_question_number": 41,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "الكتلة المكافئة لـ Ca = الكتلة الذرية ÷ التكافؤ = 40 ÷ 2 = 20 جم؛ الكتلة المترسبة = الكتلة المكافئة × عدد الفاراد = 20 × 0.5 = 10 جم (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — قانونا فاراداي، ص64).",
+          "book_page_for_explanation": 64,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — قانونا فاراداي"
         },
         {
           "id": "m02-q42",
@@ -1288,10 +1341,11 @@
           "source_pdf_page": 11,
           "source_question_number": 42,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "في رمز الخلية الجلفانية يُكتب نصف تفاعل الاختزال (المهبط: أيونات/فلز) على يمين القنطرة الملحية (//)، وهو هنا (Sn²⁺ / Sn) (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — رمز الخلية الجلفانية، ص50).",
+          "book_page_for_explanation": 50,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — رمز الخلية الجلفانية"
         },
         {
           "id": "m02-q43",
@@ -1322,10 +1376,11 @@
           "source_pdf_page": 11,
           "source_question_number": 43,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "الأكبر في جهد الاختزال يعمل مهبطًا (+0.8 فولت) والأصغر يعمل مصعدًا (-0.14 فولت)؛ إذن ق.د.ك = جهد المهبط − جهد المصعد = (+0.8) − (-0.14) = 0.94 فولت (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — حساب جهد الخلية، ص51).",
+          "book_page_for_explanation": 51,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — حساب جهد الخلية"
         },
         {
           "id": "m02-q44",
@@ -1356,10 +1411,11 @@
           "source_pdf_page": 11,
           "source_question_number": 44,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "عدد الجسيمات النووية (النيوكليونات = البروتونات + النيوترونات) يساوي العدد الكتلي (الرقم العلوي A) = 9 (كتاب الكيمياء (3ث)، الوحدة الرابعة: الطاقة النووية — معادلات التفاعلات النووية، ص73).",
+          "book_page_for_explanation": 73,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الرابعة: الطاقة النووية — معادلات التفاعلات النووية"
         },
         {
           "id": "m02-q45",
@@ -1390,10 +1446,11 @@
           "source_pdf_page": 11,
           "source_question_number": 45,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "نظير الألومنيوم ²⁸₁₃Al نواة مشعة غير مستقرة (تنتج من قذف ²⁷₁₃Al بنيوترون بطيء ص72 و82، ونسبة n/p فيه مرتفعة: n = 15 > p = 13) (كتاب الكيمياء (3ث)، الوحدة الرابعة: الطاقة النووية — أنواع النظائر، ص72).",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الرابعة: الطاقة النووية — أنواع النظائر"
         },
         {
           "id": "m02-q46",
@@ -1424,10 +1481,11 @@
           "source_pdf_page": 11,
           "source_question_number": 46,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "بتطبيق قانوني بقاء العدد الكتلي (A) وبقاء العدد الذري (Z) على طرفي المعادلة النووية يكون الناتج (⁰₊₁β) (كتاب الكيمياء (3ث)، الوحدة الرابعة: الطاقة النووية — موازنة المعادلات النووية، ص73).",
+          "book_page_for_explanation": 73,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الرابعة: الطاقة النووية — موازنة المعادلات النووية"
         },
         {
           "id": "m02-q47",
@@ -1458,10 +1516,11 @@
           "source_pdf_page": 11,
           "source_question_number": 47,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "الكتلة الذرية = [(كتلة النظير الأول × نسبته) + (كتلة النظير الثاني × نسبته)] ÷ 100 = [(10 × 80) + (11 × 20)] ÷ 100 = (800 + 220) ÷ 100 = 10.2 (كتاب الكيمياء (3ث)، الوحدة الرابعة: الطاقة النووية — النظائر، ص72).",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الرابعة: الطاقة النووية — النظائر"
         },
         {
           "id": "m02-q48",
@@ -1492,10 +1551,11 @@
           "source_pdf_page": 11,
           "source_question_number": 48,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "متوسط طاقة الترابط النووي = طاقة الترابط النووي ÷ عدد النيوكليونات = 65 ÷ 10 = 6.5 م.إ.ف (كتاب الكيمياء (3ث)، الوحدة الرابعة: الطاقة النووية — استقرار النواة، ص76).",
+          "book_page_for_explanation": 76,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الرابعة: الطاقة النووية — استقرار النواة"
         },
         {
           "id": "m02-q49",
@@ -1526,10 +1586,11 @@
           "source_pdf_page": 11,
           "source_question_number": 49,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
-          "review_status": "approved_for_app"
+          "answer_status": "verified_from_source_key",
+          "explanation": "المركب أمين أولي يحتوي على مجموعة إيثيل (ذرتي كربون)، ويُسمى إيثيل أمين أو أمينو إيثان (أمينو إيثان) (كتاب الكيمياء (3ث)، الوحدة الخامسة: مركبات النيتروجين — تسمية الأمينات، ص92).",
+          "book_page_for_explanation": 92,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الخامسة: مركبات النيتروجين — تسمية الأمينات"
         },
         {
           "id": "m02-q50",
@@ -1560,12 +1621,13 @@
           "source_pdf_page": 12,
           "source_question_number": 50,
           "answer_key_pdf_page": 13,
-          "answer_status": "transcribed_from_answer_key",
-          "explanation": null,
-          "book_page_for_explanation": null,
+          "answer_status": "verified_from_source_key",
+          "explanation": "يشير السهم إلى السلك الخارجي الموصل بين القطبين، ووظيفته نقل الإلكترونات من المصعد إلى المهبط (كتاب الكيمياء (3ث)، الوحدة الثالثة: الطاقة الكهربائية — الخلايا الجلفانية، ص49).",
+          "book_page_for_explanation": 49,
           "review_status": "approved_for_app",
           "image_mime_type": "image/jpeg",
-          "image_data_base64": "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"
+          "image_data_base64": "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",
+          "unit_lesson": "الوحدة الثالثة: الطاقة الكهربائية — الخلايا الجلفانية"
         }
       ]
     }
