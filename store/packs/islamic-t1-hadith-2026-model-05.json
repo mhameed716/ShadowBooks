@@ -1,0 +1,1347 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 2,
+  "title": "الفصل الأول · الحديث — النموذج 5",
+  "year": 2026,
+  "section": "t1_hadith",
+  "section_label": "الحديث",
+  "models": [
+    {
+      "id": "t1-hadith-model-05",
+      "title": "الفصل الأول · الحديث — النموذج الخامس",
+      "academic_year": "2026",
+      "academic_year_hijri": "1447هـ",
+      "academic_year_gregorian": "2025–2026م",
+      "section": "t1_hadith",
+      "section_label": "الحديث",
+      "exam_type": "نماذج الحديث (الفصل الأول) — الحديث والتهذيب — الدروس 1–7 (العلم النافع ← العفاف، ص9–52)",
+      "exam_code": "T1H.M05",
+      "duration_seconds": null,
+      "question_count_from_source": 40,
+      "total_points": 64,
+      "auto_graded_points": 64,
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "نماذج الحديث (الفصل الأول) — الحديث والتهذيب — الدروس 1–7 (العلم النافع ← العفاف، ص9–52) (40 سؤالًا: 16 صح/خطأ + 24 اختيار من متعدد؛ مجموع الدرجات 64 للتصحيح الآلي).",
+        "مجمّع من بنك الأسئلة الوزاري الرسمي وسلسلة التميز لعام 1447هـ / 2026م (إصدار التوسعة — أسئلة جديدة 100% بلا أي تكرار مع النماذج السابقة)، ومُراجَع إملائيًا ومزوّد بتوضيح موثّق واسم الكتاب والدرس ورقم الصفحة لكل سؤال.",
+        "توزيع الدروس: الدرس الأول: العلم النافع (5)، الدرس الثالث: الصلاة على النبي ﷺ (7)، الدرس الثاني: حديث العرض على كتاب الله (5)، الدرس الخامس: عوامل الاستقامة وعوامل الانحراف (5)، الدرس الرابع: لتحذن حذو بني إسرائيل (8)، الدرس السابع: العفاف (5)، الدرس السادس: فضل الجهاد في سبيل الله (5)."
+      ],
+      "questions": [
+        {
+          "id": "t1-hadith-m05-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "كل علمٍ في الدنيا يُعدّ علمًا نافعًا حتى لو فُصل عن هدى الله وأُسيء استخدامه.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_model": "TAM-2026",
+          "source_pdf_page": 24,
+          "source_question_number": 2,
+          "answer_key_pdf_page": 24,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الأول: العلم النافع",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خطأ؛ العلم إذا فُصل عن هدى الله وضوابطه تحوّل إلى أداة إفساد وتدمير للبشرية. (كتاب الحديث والتهذيب (ج1) — الدرس الأول: العلم النافع)",
+          "book_page_for_explanation": 14,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "يرتبط الوجود الإنساني واستخلاف الإنسان في الأرض منذ بدايته بالهدى والعلم معًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 280,
+          "source_question_number": 4,
+          "answer_key_pdf_page": 280,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الأول: العلم النافع",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صح؛ واكب الله الإنسان منذ استخلافه بالهدى والعلم النافع ليقوم بعمارة الأرض على الوجه الصحيح. (كتاب الحديث والتهذيب (ج1) — الدرس الأول: العلم النافع)",
+          "book_page_for_explanation": 10,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "عرض الأحاديث والروايات على القرآن الكريم دليل على ضعف الإيمان بالسنة النبوية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_model": "TAM-2026",
+          "source_pdf_page": 26,
+          "source_question_number": 13,
+          "answer_key_pdf_page": 26,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الثاني: حديث العرض على كتاب الله",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خطأ؛ بل هو التزام بوصية النبي ﷺ نفسه وصيانة لسنته الصحيحة من الدسّ والكذب والوضع. (كتاب الحديث والتهذيب (ج1) — الدرس الثاني: حديث العرض على كتاب الله)",
+          "book_page_for_explanation": 19,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "القرآن الكريم هو الكلمة الجامعة بين المسلمين وله الحاكمية المطلقة على كل رواية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 280,
+          "source_question_number": 14,
+          "answer_key_pdf_page": 280,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الثاني: حديث العرض على كتاب الله",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صح؛ فهو كلام الله المحفوظ من التحريف والميزان الأعلى الذي تُحاكم إليه الروايات والأفكار. (كتاب الحديث والتهذيب (ج1) — الدرس الثاني: حديث العرض على كتاب الله)",
+          "book_page_for_explanation": 17,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "أمر الله تعالى المؤمنين بالصلاة على النبي ﷺ في سورة الأحزاب.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 44,
+          "source_question_number": 21,
+          "answer_key_pdf_page": 44,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صح؛ قال تعالى: ﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾ (الأحزاب: 56). (كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ)",
+          "book_page_for_explanation": 22,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "يُعدّ إدراج الصلاة على النبي ﷺ وآله ضمن أذكار الصلاة المفروضة دليلًا على عظيم أهميتها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 282,
+          "source_question_number": 23,
+          "answer_key_pdf_page": 282,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صح؛ إذ جعلها الشارع من أذكار أعظم العبادات (الصلاة المفروضة) ترسيخًا لارتباط المؤمن بنبيّه ﷺ. (كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ)",
+          "book_page_for_explanation": 23,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "تُشير الصلاة على النبي ﷺ إلى تأكيد ولاية النبي وتعظيم دوره الرسالي واستمرار هديه.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 44,
+          "source_question_number": 25,
+          "answer_key_pdf_page": 44,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صح؛ وهي تعبير صادق عن الارتباط والولاء للنبي ﷺ وآله الأطهار. (كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ)",
+          "book_page_for_explanation": 23,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "حذّر النبي ﷺ في الحديث من أن طائفةً من الأمة ستتبع سنن من كان قبلها خطوةً بخطوة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 47,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 47,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صح؛ لقوله ﷺ: «لتتبعنَّ سنن من كان قبلكم شبرًا بشبر وذراعًا بذراع...». (كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل)",
+          "book_page_for_explanation": 27,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "من أهم أسباب ضلال بني إسرائيل تحريفهم للدين والانحراف عن منهج الله.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 47,
+          "source_question_number": 38,
+          "answer_key_pdf_page": 47,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صح؛ فقد ساروا في مسارَي التحريف والإضلال والانحراف والإفساد. (كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل)",
+          "book_page_for_explanation": 29,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "الانحراف النفسي (اختلال المشاعر) قد يتطور ليؤدي إلى انحراف عملي وسلوكي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 47,
+          "source_question_number": 40,
+          "answer_key_pdf_page": 47,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صح؛ فإذا مال القلب إلى الباطل أو خاف من غير الله انعكس ذلك اعوجاجًا في المواقف والأعمال. (كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل)",
+          "book_page_for_explanation": 30,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "اختبار الله لعباده بالابتلاءات يعني إبعادهم عن طريق الاستقامة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 288,
+          "source_question_number": 52,
+          "answer_key_pdf_page": 288,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الخامس: عوامل الاستقامة وعوامل الانحراف",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خطأ؛ بل الابتلاء سنة إلهية ليميز الله الخبيث من الطيب ويمحّص صدق المؤمنين ويرفع درجاتهم. (كتاب الحديث والتهذيب (ج1) — الدرس الخامس: عوامل الاستقامة وعوامل الانحراف)",
+          "book_page_for_explanation": 35,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "عدم معالجة التباينات في وجهات النظر بين الإخوة يجعلها تتراكم وتتحول إلى عُقد شخصية وفرقة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 288,
+          "source_question_number": 54,
+          "answer_key_pdf_page": 288,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الخامس: عوامل الاستقامة وعوامل الانحراف",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صح؛ ولذلك حثّ الإسلام على إصلاح ذات البين والتواصي بالحق والحذر من التنازع. (كتاب الحديث والتهذيب (ج1) — الدرس الخامس: عوامل الاستقامة وعوامل الانحراف)",
+          "book_page_for_explanation": 37,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "الجهاد في سبيل الله عبادة مؤقتة انتهى وقتها بانتهاء عصر صدر الإسلام.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 55,
+          "source_question_number": 62,
+          "answer_key_pdf_page": 55,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج2) — الدرس السادس: فضل الجهاد في سبيل الله",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خطأ؛ بل الجهاد ماضٍ إلى يوم القيامة للدفاع عن الدين والأمة ونصرة المستضعفين وكبح الظالمين. (كتاب الحديث والتهذيب (ج2) — الدرس السادس: فضل الجهاد في سبيل الله)",
+          "book_page_for_explanation": 43,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "يؤدي ترك الجهاد والتخلف عنه إلى ضياع المقدسات وتسلط الأعداء وفساد القيم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 55,
+          "source_question_number": 63,
+          "answer_key_pdf_page": 55,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج2) — الدرس السادس: فضل الجهاد في سبيل الله",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صح؛ نصّ الدرس ص45 على أن من عواقب ترك الجهاد الذل والهوان وتسلط الأعداء واستحقاق العذاب. (كتاب الحديث والتهذيب (ج2) — الدرس السادس: فضل الجهاد في سبيل الله)",
+          "book_page_for_explanation": 45,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "معنى «ومن يستغنِ يُغنه الله» في الحديث: أن يطلب الإنسان الغنى الفاحش للتفاخر والجاه.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_model": "TAM-2026",
+          "source_pdf_page": 34,
+          "source_question_number": 72,
+          "answer_key_pdf_page": 34,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج2) — الدرس السابع: العفاف",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خطأ؛ معنى «يستغنِ» أي يقتنع ويكتفِ بما رزقه الله ويعفّ عن سؤال الناس والطمع فيما بأيديهم. (كتاب الحديث والتهذيب (ج2) — الدرس السابع: العفاف)",
+          "book_page_for_explanation": 47,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "عفة الجوارح تعني التظاهر بالأخلاق أمام الناس فقط حتى لو وقع الإنسان في الرذائل سرًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_model": "TAM-2026",
+          "source_pdf_page": 34,
+          "source_question_number": 73,
+          "answer_key_pdf_page": 34,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج2) — الدرس السابع: العفاف",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خطأ؛ العفاف الحقيقي يبدأ من تزكية النفس ومراقبة الله في السر والعلن جميعًا. (كتاب الحديث والتهذيب (ج2) — الدرس السابع: العفاف)",
+          "book_page_for_explanation": 48,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q17",
+          "number": 17,
+          "type": "multiple_choice",
+          "text": "في حديث العلم النافع: «فكانت منها طائفة ... أمسكت الماء فنفع الله بها الناس».",
+          "options": [
+            {
+              "number": 1,
+              "text": "سهول"
+            },
+            {
+              "number": 2,
+              "text": "قيعان"
+            },
+            {
+              "number": 3,
+              "text": "وديان"
+            },
+            {
+              "number": 4,
+              "text": "أجادب"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "أجادب",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 279,
+          "source_question_number": 5,
+          "answer_key_pdf_page": 279,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الأول: العلم النافع",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«الأجادب» هي الأرض الصلبة التي تحبس الماء فينتفع به الناس شربًا وسقيًا وزرعًا، وهو مثل من حفظ العلم ونقله. (كتاب الحديث والتهذيب (ج1) — الدرس الأول: العلم النافع)",
+          "book_page_for_explanation": 9,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q18",
+          "number": 18,
+          "type": "multiple_choice",
+          "text": "المقصود بلفظ «الكلأ» في حديث العلم النافع هو ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الحجارة الصلبة"
+            },
+            {
+              "number": 2,
+              "text": "الأمطار الغزيرة"
+            },
+            {
+              "number": 3,
+              "text": "النبات والعشب الذي يُرعى"
+            },
+            {
+              "number": 4,
+              "text": "الرمال الجافة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "النبات والعشب الذي يُرعى",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 280,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 280,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الأول: العلم النافع",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«الكلأ» هو النبات والعشب الأخضر واليابس الذي ترعاه الدواب، ويُضرب مثلًا لثمرة العلم النافع. (كتاب الحديث والتهذيب (ج1) — الدرس الأول: العلم النافع)",
+          "book_page_for_explanation": 9,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q19",
+          "number": 19,
+          "type": "multiple_choice",
+          "text": "صناعة السفن علمٌ عمليٌّ هدى الله تعالى إليه نبيَّه ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "عيسى عليه السلام"
+            },
+            {
+              "number": 2,
+              "text": "نوحًا عليه السلام"
+            },
+            {
+              "number": 3,
+              "text": "يعقوب عليه السلام"
+            },
+            {
+              "number": 4,
+              "text": "داود عليه السلام"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "نوحًا عليه السلام",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 282,
+          "source_question_number": 8,
+          "answer_key_pdf_page": 282,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الأول: العلم النافع",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "علّم الله نبيّه «نوحًا عليه السلام» صناعة السفينة: ﴿وَاصْنَعِ الْفُلْكَ بِأَعْيُنِنَا وَوَحْيِنَا﴾. (كتاب الحديث والتهذيب (ج1) — الدرس الأول: العلم النافع)",
+          "book_page_for_explanation": 12,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q20",
+          "number": 20,
+          "type": "multiple_choice",
+          "text": "في حديث العرض على كتاب الله: «سيُكذَبُ عليَّ كما كُذِبَ على ... من قبلي».",
+          "options": [
+            {
+              "number": 1,
+              "text": "التجار"
+            },
+            {
+              "number": 2,
+              "text": "الأمراء"
+            },
+            {
+              "number": 3,
+              "text": "الأنبياء"
+            },
+            {
+              "number": 4,
+              "text": "الشعراء"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الأنبياء",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 280,
+          "source_question_number": 15,
+          "answer_key_pdf_page": 280,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الثاني: حديث العرض على كتاب الله",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "نصّ الحديث ص17 يحذّر من وقوع الكذب على النبي ﷺ كما كُذِب على «الأنبياء» من قبله، ويجعل القرآن معيار التمييز. (كتاب الحديث والتهذيب (ج1) — الدرس الثاني: حديث العرض على كتاب الله)",
+          "book_page_for_explanation": 17,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q21",
+          "number": 21,
+          "type": "multiple_choice",
+          "text": "الرواية المكذوبة «اختلاف أمتي رحمة» تصادم صراحةً قوله تعالى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "﴿وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا﴾"
+            },
+            {
+              "number": 2,
+              "text": "﴿وَالضُّحَىٰ وَاللَّيْلِ إِذَا سَجَىٰ﴾"
+            },
+            {
+              "number": 3,
+              "text": "﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ﴾"
+            },
+            {
+              "number": 4,
+              "text": "﴿إِنَّهَا لَإِحْدَى الْكُبَرِ﴾"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "﴿وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا﴾",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 280,
+          "source_question_number": 17,
+          "answer_key_pdf_page": 280,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الثاني: حديث العرض على كتاب الله",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "القرآن يأمر بالاعتصام وينهى عن التفرق والنزاع ﴿وَلَا تَفَرَّقُوا﴾، مما يردّ نسبة دعوى «اختلاف أمتي رحمة». (كتاب الحديث والتهذيب (ج1) — الدرس الثاني: حديث العرض على كتاب الله)",
+          "book_page_for_explanation": 19,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q22",
+          "number": 22,
+          "type": "multiple_choice",
+          "text": "الأحاديث التي تمنّي العصاة بالشفاعة والمغفرة مع الإصرار دون توبة ... مقررات القرآن.",
+          "options": [
+            {
+              "number": 1,
+              "text": "توافق"
+            },
+            {
+              "number": 2,
+              "text": "تُثبت"
+            },
+            {
+              "number": 3,
+              "text": "تصادم"
+            },
+            {
+              "number": 4,
+              "text": "تُؤكّد"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "تصادم",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 281,
+          "source_question_number": 19,
+          "answer_key_pdf_page": 281,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الثاني: حديث العرض على كتاب الله",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الروايات التي تفتح باب الأماني الكاذبة بلا توبة ولا تقوى «تصادم» نصوص القرآن المحكمة في الجزاء. (كتاب الحديث والتهذيب (ج1) — الدرس الثاني: حديث العرض على كتاب الله)",
+          "book_page_for_explanation": 19,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q23",
+          "number": 23,
+          "type": "multiple_choice",
+          "text": "من المواطن التي يُستحب البدء فيها بالبسملة والحمدلة والصلاة على النبي ﷺ ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "عند الغضب فقط"
+            },
+            {
+              "number": 2,
+              "text": "عند النوم فقط"
+            },
+            {
+              "number": 3,
+              "text": "عند البيع فقط"
+            },
+            {
+              "number": 4,
+              "text": "عند الخطابة والكتابة"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "عند الخطابة والكتابة",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 282,
+          "source_question_number": 30,
+          "answer_key_pdf_page": 282,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "البدء بالبسملة والحمد والصلاة على النبي ﷺ عند «الخطابة والكتابة» وعند الدعاء بركة وفاتحة خير. (كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ)",
+          "book_page_for_explanation": 25,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q24",
+          "number": 24,
+          "type": "multiple_choice",
+          "text": "يُعدّ التأكيد على أن ارتباطنا بالنبي ﷺ ارتباط اقتداء واهتداء في كل عصر ضمن ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "أوقات النهي"
+            },
+            {
+              "number": 2,
+              "text": "شروط الوضوء"
+            },
+            {
+              "number": 3,
+              "text": "الحكمة من الصلاة على النبي ﷺ"
+            },
+            {
+              "number": 4,
+              "text": "مبطلات الصلاة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الحكمة من الصلاة على النبي ﷺ",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 282,
+          "source_question_number": 32,
+          "answer_key_pdf_page": 282,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "من أبرز «الحِكَم» من تشريع الصلاة على النبي ﷺ دوام استحضار قدوته وهدايته والارتباط به في كل عصر. (كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ)",
+          "book_page_for_explanation": 24,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q25",
+          "number": 25,
+          "type": "multiple_choice",
+          "text": "في الصلاة على النبي ﷺ إقرارٌ من المؤمن بـ ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "ترك سنته"
+            },
+            {
+              "number": 2,
+              "text": "انتهاء أثر رسالته"
+            },
+            {
+              "number": 3,
+              "text": "انقطاع الصلة به"
+            },
+            {
+              "number": 4,
+              "text": "استمرار دوره الرسالي وهدايته"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "استمرار دوره الرسالي وهدايته",
+          "points": 2,
+          "source_model": "TAM-2026",
+          "source_pdf_page": 29,
+          "source_question_number": 33,
+          "answer_key_pdf_page": 29,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "تُعبّر الصلاة على النبي ﷺ عن «استمرار دوره الرسالي» وكون رسالته خالدةً إلى يوم القيامة. (كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ)",
+          "book_page_for_explanation": 23,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "من أساليب الأعداء لفصل المسلمين عن الارتباط بالنبي ﷺ ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "تشويهه بالأكاذيب"
+            },
+            {
+              "number": 2,
+              "text": "الرسوم المسيئة"
+            },
+            {
+              "number": 3,
+              "text": "نشر الروايات المكذوبة عنه"
+            },
+            {
+              "number": 4,
+              "text": "جميع ما سبق"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "جميع ما سبق",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 282,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 282,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "يستخدم الأعداء الأكاذيب والرسوم المسيئة والروايات المكذوبة جميعًا للنيل من مكانة النبي ﷺ، فالصواب «جميع ما سبق». (كتاب الحديث والتهذيب (ج1) — الدرس الثالث: الصلاة على النبي ﷺ)",
+          "book_page_for_explanation": 25,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "المقصود بـ«القُذّة بالقُذّة» في الحديث الشريف ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "ريشة السهم تماثل أختها في القطع والتساوي"
+            },
+            {
+              "number": 2,
+              "text": "أوراق الشجر"
+            },
+            {
+              "number": 3,
+              "text": "أمواج البحر"
+            },
+            {
+              "number": 4,
+              "text": "حجر الجبل"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "ريشة السهم تماثل أختها في القطع والتساوي",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 286,
+          "source_question_number": 43,
+          "answer_key_pdf_page": 286,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "القُذّة هي ريشة السهم، والمعنى شدة المطابقة والتشابه الدقيق في التقليد والاتباع. (كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل)",
+          "book_page_for_explanation": 27,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "عندما سأل الصحابة النبي ﷺ: «يا رسول الله، اليهود والنصارى؟» أجاب بقوله ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "لا، غيرهم"
+            },
+            {
+              "number": 2,
+              "text": "لا أعلم"
+            },
+            {
+              "number": 3,
+              "text": "فَمَنْ؟ (أي هم المقصودون)"
+            },
+            {
+              "number": 4,
+              "text": "المجوس فقط"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "فَمَنْ؟ (أي هم المقصودون)",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 286,
+          "source_question_number": 44,
+          "answer_key_pdf_page": 286,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "أجاب ﷺ استفهامًا تقريريًا بقوله: «فَمَنْ؟» أي: فمن القوم المقصودون غير اليهود والنصارى! (كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل)",
+          "book_page_for_explanation": 27,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "التعبير النبوي «شبرًا بشبر وذراعًا بذراع» يُفيد ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "التباعد الكامل"
+            },
+            {
+              "number": 2,
+              "text": "بناء المساكن"
+            },
+            {
+              "number": 3,
+              "text": "قياس الأراضي"
+            },
+            {
+              "number": 4,
+              "text": "المتابعة والتقليد خطوةً بخطوة سواءً بسواء"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "المتابعة والتقليد خطوةً بخطوة سواءً بسواء",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 286,
+          "source_question_number": 46,
+          "answer_key_pdf_page": 286,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "يُكنّى به عن شدة التوافق والمتابعة الدقيقة لسنن الأمم السابقة المنحرفة. (كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل)",
+          "book_page_for_explanation": 27,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "التوجّه بمشاعر الحب والتعظيم والخوف والرغبة باتجاه خاطئ يُعدّ ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "وعيًا إيمانيًا"
+            },
+            {
+              "number": 2,
+              "text": "انحرافًا نفسيًا"
+            },
+            {
+              "number": 3,
+              "text": "ذكاءً اجتماعيًا"
+            },
+            {
+              "number": 4,
+              "text": "استقامةً قلبية"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "انحرافًا نفسيًا",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 284,
+          "source_question_number": 48,
+          "answer_key_pdf_page": 284,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "هذا هو تعريف «الانحراف النفسي» حين تصرف مشاعر القلب لغير من يستحقها وفق هدى الله. (كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل)",
+          "book_page_for_explanation": 30,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "تُعدّ مسؤولية الأب تجاه أبنائه ومسؤولية الزوجة تجاه بيتها ومسؤولية الجار تجاه جاره مسؤوليات ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "هامشية"
+            },
+            {
+              "number": 2,
+              "text": "اختيارية غير واجبة"
+            },
+            {
+              "number": 3,
+              "text": "ملغاة"
+            },
+            {
+              "number": 4,
+              "text": "خاصة"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "خاصة",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 286,
+          "source_question_number": 50,
+          "answer_key_pdf_page": 286,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "فرّق الدرس بين المسؤوليات «الخاصة» (كالأب والزوجة والجار والموظف) والمسؤوليات العامة الجماعية (كالأمر بالمعروف والنهي عن المنكر). (كتاب الحديث والتهذيب (ج1) — الدرس الرابع: لتحذن حذو بني إسرائيل)",
+          "book_page_for_explanation": 31,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "السورة التي أوجب الله قراءتها في كل صلاة وتُعدّ عنوانًا لكتاب الله وتتضمن طلب الهداية هي سورة ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الفاتحة"
+            },
+            {
+              "number": 2,
+              "text": "العصر"
+            },
+            {
+              "number": 3,
+              "text": "الكوثر"
+            },
+            {
+              "number": 4,
+              "text": "الإخلاص"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "الفاتحة",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 287,
+          "source_question_number": 55,
+          "answer_key_pdf_page": 287,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الخامس: عوامل الاستقامة وعوامل الانحراف",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "سورة «الفاتحة» تتضمن المطلب الأساسي لكل مؤمن: ﴿اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ﴾. (كتاب الحديث والتهذيب (ج1) — الدرس الخامس: عوامل الاستقامة وعوامل الانحراف)",
+          "book_page_for_explanation": 33,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "الدعاء القرآني ﴿رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا...﴾ هو دعاء ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "المنافقين"
+            },
+            {
+              "number": 2,
+              "text": "المستكبرين"
+            },
+            {
+              "number": 3,
+              "text": "الراسخين في العلم"
+            },
+            {
+              "number": 4,
+              "text": "الغافلين"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الراسخين في العلم",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 288,
+          "source_question_number": 57,
+          "answer_key_pdf_page": 288,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الخامس: عوامل الاستقامة وعوامل الانحراف",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في سورة آل عمران (آية 7–8) ينسب الله هذا الدعاء العظيم بالثبات إلى «الراسخين في العلم». (كتاب الحديث والتهذيب (ج1) — الدرس الخامس: عوامل الاستقامة وعوامل الانحراف)",
+          "book_page_for_explanation": 38,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "تتحقق الاستقامة ويُستعان على مقاومة الشهوات والإغراءات والرغبات بـ ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الانبهار بالنفس"
+            },
+            {
+              "number": 2,
+              "text": "الغفلة"
+            },
+            {
+              "number": 3,
+              "text": "الاستسلام للهوى"
+            },
+            {
+              "number": 4,
+              "text": "الصبر ومجاهدة النفس"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "الصبر ومجاهدة النفس",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 289,
+          "source_question_number": 58,
+          "answer_key_pdf_page": 289,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج1) — الدرس الخامس: عوامل الاستقامة وعوامل الانحراف",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«الصبر» وترسيخ العبودية لله والاستعانة به من أعظم مُعينات الاستقامة أمام الشهوات والإغراءات. (كتاب الحديث والتهذيب (ج1) — الدرس الخامس: عوامل الاستقامة وعوامل الانحراف)",
+          "book_page_for_explanation": 38,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "ورد في نص حديث الدرس (ص41) أن النَّوْمة في سبيل الله أفضل من عبادة ... سنة في أهلك.",
+          "options": [
+            {
+              "number": 1,
+              "text": "عشرين"
+            },
+            {
+              "number": 2,
+              "text": "عشر"
+            },
+            {
+              "number": 3,
+              "text": "ستين"
+            },
+            {
+              "number": 4,
+              "text": "ثلاثين"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "ستين",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 55,
+          "source_question_number": 65,
+          "answer_key_pdf_page": 55,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج2) — الدرس السادس: فضل الجهاد في سبيل الله",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "نصّ الحديث في الكتاب ص41: «النومة في سبيل الله أفضل من عبادة ستين سنة في أهلك تقوم ليلها وتصوم نهارها». (كتاب الحديث والتهذيب (ج2) — الدرس السادس: فضل الجهاد في سبيل الله)",
+          "book_page_for_explanation": 41,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "في الحديث النبوي: «رأس الأمر الإسلام، وعموده الصلاة، وذروة سنامه ...».",
+          "options": [
+            {
+              "number": 1,
+              "text": "النوم"
+            },
+            {
+              "number": 2,
+              "text": "التجارة"
+            },
+            {
+              "number": 3,
+              "text": "الجهاد في سبيل الله"
+            },
+            {
+              "number": 4,
+              "text": "السفر"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الجهاد في سبيل الله",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 56,
+          "source_question_number": 66,
+          "answer_key_pdf_page": 56,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج2) — الدرس السادس: فضل الجهاد في سبيل الله",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "وصف النبي ﷺ الجهاد بأنه «ذروة سنام الإسلام» أي أعلى مراتبه وأرفعها شأنًا. (كتاب الحديث والتهذيب (ج2) — الدرس السادس: فضل الجهاد في سبيل الله)",
+          "book_page_for_explanation": 42,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "كل ما يأتي من عواقب ترك الجهاد والقعود عنه (ص45) عدا ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "العزة والتمكين والنصر"
+            },
+            {
+              "number": 2,
+              "text": "استحقاق عقاب الله"
+            },
+            {
+              "number": 3,
+              "text": "سيطرة الأعداء على الأمة"
+            },
+            {
+              "number": 4,
+              "text": "الذل والهوان"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "العزة والتمكين والنصر",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 57,
+          "source_question_number": 70,
+          "answer_key_pdf_page": 57,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج2) — الدرس السادس: فضل الجهاد في سبيل الله",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«العزة والتمكين والنصر» من ثمار الجهاد لا من عواقب تركه، أما الذل وتسلط الأعداء فمن عواقب القعود. (كتاب الحديث والتهذيب (ج2) — الدرس السادس: فضل الجهاد في سبيل الله)",
+          "book_page_for_explanation": 45,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "تتحقق «عفة البصر» للمؤمن والمؤمنة بـ ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "غضّ البصر عما حرّم الله وتزكية النفس"
+            },
+            {
+              "number": 2,
+              "text": "متابعة الصور الفاضحة"
+            },
+            {
+              "number": 3,
+              "text": "التجسس على الناس"
+            },
+            {
+              "number": 4,
+              "text": "إطلاق البصر في المحرمات"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "غضّ البصر عما حرّم الله وتزكية النفس",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 60,
+          "source_question_number": 76,
+          "answer_key_pdf_page": 60,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج2) — الدرس السابع: العفاف",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "قال تعالى: ﴿قُلْ لِلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ﴾ فغضّ البصر أساس عفة البصر وطهارة القلب. (كتاب الحديث والتهذيب (ج2) — الدرس السابع: العفاف)",
+          "book_page_for_explanation": 48,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "المقصود بـ«عفة البطن» كما ورد في الدرس (ص49) هو ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الإسراف والتبذير"
+            },
+            {
+              "number": 2,
+              "text": "الإكثار من الطعام الحرام"
+            },
+            {
+              "number": 3,
+              "text": "تحرّي الحلال وتجنب أكل أموال الناس بالباطل"
+            },
+            {
+              "number": 4,
+              "text": "ترك الأكل تمامًا"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "تحرّي الحلال وتجنب أكل أموال الناس بالباطل",
+          "points": 2,
+          "source_model": "MIN-1447",
+          "source_pdf_page": 60,
+          "source_question_number": 77,
+          "answer_key_pdf_page": 60,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج2) — الدرس السابع: العفاف",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "عفة البطن تكون بأكل الطيب الحلال واجتناب الربا والرشوة والسرقة وأكل أموال الناس بالباطل. (كتاب الحديث والتهذيب (ج2) — الدرس السابع: العفاف)",
+          "book_page_for_explanation": 49,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "t1-hadith-m05-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "معنى قوله ﷺ: «ومن يتصبّر يُصبّره الله» هو أن الله يعين بالصبر من ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "يجاهد نفسه ويروّضها على الصبر والتحمل"
+            },
+            {
+              "number": 2,
+              "text": "يترك الطاعات"
+            },
+            {
+              "number": 3,
+              "text": "يتسخط عند كل مصيبة"
+            },
+            {
+              "number": 4,
+              "text": "يستسلم لشهواته"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "يجاهد نفسه ويروّضها على الصبر والتحمل",
+          "points": 2,
+          "source_model": "TAM-2026",
+          "source_pdf_page": 34,
+          "source_question_number": 80,
+          "answer_key_pdf_page": 34,
+          "unit_lesson": "كتاب الحديث والتهذيب (ج2) — الدرس السابع: العفاف",
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«يتصبّر» أي يتكلف الصبر ويروّض نفسه عليه طاعةً لله، فيمُدّه الله بالصبر والثبات والعون. (كتاب الحديث والتهذيب (ج2) — الدرس السابع: العفاف)",
+          "book_page_for_explanation": 47,
+          "review_status": "approved_for_app"
+        }
+      ]
+    }
+  ]
+}
