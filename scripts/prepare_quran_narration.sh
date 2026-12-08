@@ -27,3 +27,12 @@ if [[ ! -s "$TIMINGS" ]]; then
   echo "ERROR: $TIMINGS is missing and no source segments are available." >&2
   exit 1
 fi
+
+# The timings describe one specific audio file. If this run did not rebuild the
+# MP3, say so loudly: the store cannot offer the narration until the authored
+# file is uploaded by hand to the `store` release (see store/README.md).
+if [[ -f "$ROOT_DIR/build/quran-audio/quran-and-its-sciences-narration.mp3" ]]; then
+  echo "Narration audio rebuilt: build/quran-audio/quran-and-its-sciences-narration.mp3"
+else
+  echo "NOTE: narration MP3 not rebuilt in this run; the published copy on the store release is used."
+fi
