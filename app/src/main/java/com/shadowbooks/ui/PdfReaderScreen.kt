@@ -321,8 +321,8 @@ private fun OpenBook(
                                     modifier = Modifier.padding(end = 6.dp, bottom = 2.dp),
                                 ) else if (narrationOffer != null) {
                                     val progress = StoreContent.localFile(context, narrationOffer.dest).length()
-                                    val running = StoreDownloader.states[narrationOffer.dest]
-                                        is StoreDownloadState.Running
+                                    val running =
+                                        StoreDownloader.states[narrationOffer.dest] is StoreDownloadState.Running
                                     PageListenButton(
                                         listening = running,
                                         page = pageIndex,
@@ -355,10 +355,10 @@ private fun OpenBook(
                                     },
                                     onLine = { delta ->
                                         narrationSession.seekLine(delta)
-                                        narrationSession.page?.let(view::jump)
+                                        narrationSession.page?.let { page -> view.jump(page.index) }
                                     },
                                     onPage = { delta ->
-                                        narrationSession.seekPage(delta)?.let(view::jump)
+                                        narrationSession.seekPage(delta)?.let { index -> view.jump(index) }
                                     },
                                     onVoice = { index ->
                                         if (!narrationSession.selectVoice(index)) {
