@@ -49,6 +49,19 @@ jobs:
           ASSET_MODE: full
         run: bash scripts/download_books.sh
 
+      - name: Prepare the single-file Quran narration for the offline edition
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pymupdf miniaudio imageio-ffmpeg
+          bash scripts/prepare_quran_narration.sh
+          narration=build/quran-audio/quran-and-its-sciences-narration.mp3
+          if [[ -f "$narration" ]]; then
+            for bundle in app/src/main/assets app/build/generated/bundled-assets; do
+              mkdir -p "$bundle/audio/narration"
+              cp "$narration" "$bundle/audio/narration/"
+            done
+          fi
+
       - name: Decrypt the permanent signing key
         env:
           SHADOWBOOKS_SIGNING_PASSWORD: ${{ secrets.SHADOWBOOKS_SIGNING_PASSWORD }}

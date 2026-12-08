@@ -262,6 +262,17 @@ if [[ "$ASSET_MODE" == "light" ]]; then
     [[ -f "$ROOT_DIR/app/src/main/assets/reviewed/$f" ]] && cp "$ROOT_DIR/app/src/main/assets/reviewed/$f" "$BUNDLED/reviewed/"
   done
   cp "$BOOKS_DIR/quran-audio/"*.mp3 "$BUNDLED/books/quran-audio/"
+  # The single-file narration is NOT bundled in the light APK: it is ~34 MB of
+  # audio and ships through the store (audio/narration/) like every other big
+  # file, so the light download stays light. The full edition adds it itself
+  # (build-full.yml) after scripts/prepare_quran_narration.sh has produced it.
+  if [[ -n "${BUNDLE_NARRATION:-}" ]]; then
+    NARRATION="$BOOKS_DIR/quran-audio/quran-and-its-sciences-narration.mp3"
+    if [[ -f "$NARRATION" ]]; then
+      mkdir -p "$BUNDLED/audio/narration"
+      cp "$NARRATION" "$BUNDLED/audio/narration/"
+    fi
+  fi
   cp "$ROOT_DIR/app/src/main/assets/licenses/Noto-Naskh-OFL.txt" "$BUNDLED/licenses/"
   # The two advisory guides stay bundled by demand: a student must be able to
   # read how to use the ministry models before downloading anything at all.

@@ -38,7 +38,7 @@ object StoreCovers {
 
     suspend fun load(context: Context, entry: StoreEntry): Bitmap? =
         withContext(Dispatchers.IO) {
-            if (entry.isExamModel || entry.isAlarmSound) return@withContext null
+            if (entry.isExamModel || entry.isAlarmSound || entry.isBookNarration) return@withContext null
             memory.get(entry.dest)?.let { return@withContext it }
             val bitmap = decodeCached(context, entry)
                 ?: renderLocal(context, entry)

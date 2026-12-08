@@ -42,12 +42,34 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: bash scripts/download_books.sh
 
+      - name: Prepare the single-file Quran narration and its line timings
+        if: ${{ !inputs.packs_only }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pymupdf miniaudio imageio-ffmpeg
+          bash scripts/prepare_quran_narration.sh
+
+      - name: Stage the narration audio for the store release
+        if: ${{ !inputs.packs_only }}
+        run: |
+          set -euo pipefail
+          staging=app/build/store-content
+          audio=build/quran-audio/quran-and-its-sciences-narration.mp3
+          if [[ -f "$audio" ]]; then
+            mkdir -p "$staging/audio/narration"
+            cp "$audio" "$staging/audio/narration/"
+          else
+            # Already published and declared in manual-entries.json;
+            # publish_store.sh verifies it against the release.
+            echo "Narration audio not rebuilt in this run; using the published copy."
+          fi
+
       - name: Stage bundled textbooks and study PDFs
         if: ${{ !inputs.packs_only }}
         run: |
           set -euo pipefail
           staging=app/build/store-content
-          mkdir -p "$staging/books/study"
+          mkdir -p "$staging/books/study" "$staging/audio/narration"
           cp app/src/main/assets/books/*.pdf "$staging/books/"
           cp -r app/src/main/assets/books/study/. "$staging/books/study/"
           if [ -d app/build/generated/study-assets/books/study ]; then

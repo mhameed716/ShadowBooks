@@ -268,6 +268,140 @@ class StoreCatalogContentTest(unittest.TestCase):
             fake.write_bytes(b"<html>not audio</html>")
             self.assertFalse(catalog_builder.is_valid_alarm_sound(fake, "audio/alarms/fake.mp3"))
 
+
+    def test_book_narration_destination_and_metadata(self) -> None:
+        dest = "audio/narration/quran-and-its-sciences-narration.mp3"
+        self.assertTrue(catalog_builder.is_quran_audio_destination(dest))
+        self.assertTrue(catalog_builder.is_store_content(dest))
+        self.assertEqual(
+            "f-" + hashlib.sha256(dest.encode("utf-8")).hexdigest() + ".mp3",
+            catalog_builder.asset_name(dest),
+        )
+        # Never confused with the alarm-sound shelf or with traversal.
+        self.assertFalse(catalog_builder.is_alarm_sound_destination(dest))
+        self.assertFalse(catalog_builder.is_quran_audio_destination("audio/alarms/bell.mp3"))
+        self.assertFalse(catalog_builder.is_quran_audio_destination("audio/narration/../evil.mp3"))
+        self.assertFalse(catalog_builder.is_quran_audio_destination("audio/narration/nested/a.mp3"))
+        self.assertFalse(catalog_builder.is_quran_audio_destination("audio/narration/clip.ogg"))
+
+        metadata = catalog_builder.quran_audio_metadata(dest, "الكتاب كاملًا")
+        self.assertEqual("quran_audio", metadata["contentType"])
+        self.assertEqual("الكتاب كاملًا", metadata["audioTitle"])
+        self.assertEqual("books/quran-and-its-sciences.pdf", metadata["audioBook"])
+
+        catalog_builder._apply_quran_audio_overrides(
+            metadata,
+            {"audioBook": "books/other.pdf", "audioDurationMs": 8_406_460},
+        )
+        self.assertEqual("books/other.pdf", metadata["audioBook"])
+        self.assertEqual(8_406_460, metadata["audioDurationMs"])
+
+        # A PDF destination may never masquerade as narration audio.
+        self.assertFalse(catalog_builder.is_quran_audio_destination("books/quran-and-its-sciences.pdf"))
+
+    def test_narration_audio_validation_rejects_tiny_and_oversized_files(self) -> None:
+        dest = "audio/narration/quran-and-its-sciences-narration.mp3"
+        with tempfile.TemporaryDirectory() as directory:
+            good = Path(directory) / "narration.mp3"
+            good.write_bytes(b"ID3\x04\x00\x00\x00\x00\x00\x00" + b"\xff\xfb" * 2048)
+            self.assertTrue(catalog_builder.is_valid_quran_audio(good, dest))
+
+            tiny = Path(directory) / "tiny.mp3"
+            tiny.write_bytes(b"ID3\x04")
+            self.assertFalse(catalog_builder.is_valid_quran_audio(tiny, dest))
+
+            fake = Path(directory) / "fake.mp3"
+            fake.write_bytes(b"%PDF-1.7" + b"x" * 4096)
+            self.assertFalse(catalog_builder.is_valid_quran_audio(fake, dest))
+
+            self.assertFalse(catalog_builder.is_valid_quran_audio(good, "audio/alarms/clip.mp3"))
+
+    def test_manual_narration_entry_is_kept_in_the_catalog(self) -> None:
+        dest = "audio/narration/quran-and-its-sciences-narration.mp3"
+        size = 33_626_452
+        digest = "a" * 64
+        entry = {
+            "dest": dest,
+            "size": size,
+            "sha256": digest,
+            "rev": 1,
+            "audioTitle": "القرآن الكريم وعلومه — الكتاب كاملًا",
+            "audioBook": "books/quran-and-its-sciences.pdf",
+            "audioDurationMs": 8_406_460,
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            staging = Path(directory) / "store-content"
+            staging.mkdir()
+            (staging / "books").mkdir()
+            (staging / "books" / "quran-and-its-sciences.pdf").write_bytes(
+                b"%PDF-1.7\n" + b"x" * 2040,
+            )
+            sources = Path(directory) / "sources.json"
+            sources.write_text(json.dumps({"entries": []}), encoding="utf-8")
+            manual = Path(directory) / "manual-entries.json"
+            manual.write_text(json.dumps({"entries": [entry]}), encoding="utf-8")
+            with patch.object(catalog_builder, "STAGING", staging), \
+                    patch.object(catalog_builder, "SOURCES_PATH", sources), \
+                    patch.object(catalog_builder, "MANUAL_PATH", manual), \
+                    patch.object(catalog_builder, "QUIZ_SECTIONS_PATH", Path(directory) / "none.json"), \
+                    patch.object(catalog_builder, "fetch_previous_revisions", lambda: {}), \
+                    patch.object(catalog_builder, "download_sources", lambda: []), \
+                    patch.object(catalog_builder, "make_cover", lambda *a, **k: None), \
+                    redirect_stdout(io.StringIO()):
+                self.assertEqual(0, catalog_builder.main())
+            catalog = json.loads((staging / "catalog.json").read_text(encoding="utf-8"))
+        narration = next(item for item in catalog["entries"] if item["dest"] == dest)
+        self.assertEqual("quran_audio", narration["contentType"])
+        self.assertEqual("books/quran-and-its-sciences.pdf", narration["audioBook"])
+        self.assertEqual(8_406_460, narration["audioDurationMs"])
+        self.assertTrue(narration["asset"].endswith(".mp3"))
+
+    def test_staged_narration_is_not_duplicated_by_its_manual_declaration(self) -> None:
+        """A publish that carries the MP3 and its declaration lists the book once."""
+        dest = "audio/narration/quran-and-its-sciences-narration.mp3"
+        declared = {
+            "dest": dest,
+            "size": 33_626_452,
+            "sha256": "b" * 64,
+            "rev": 1,
+            "audioTitle": "القرآن الكريم وعلومه — الكتاب كاملًا",
+            "audioBook": "books/quran-and-its-sciences.pdf",
+            "audioDurationMs": 8_406_460,
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            staging = Path(directory) / "store-content"
+            (staging / "audio" / "narration").mkdir(parents=True)
+            (staging / "books").mkdir()
+            (staging / "books" / "quran-and-its-sciences.pdf").write_bytes(
+                b"%PDF-1.7\n" + b"x" * 2040,
+            )
+            audio = staging / dest
+            audio.write_bytes(b"ID3" + b"\0" * 4096)
+            sources = Path(directory) / "sources.json"
+            sources.write_text(json.dumps({"entries": []}), encoding="utf-8")
+            manual = Path(directory) / "manual-entries.json"
+            manual.write_text(json.dumps({"entries": [declared]}), encoding="utf-8")
+            previous = {dest: {"sha256": "c" * 64, "rev": 4, "added": "2026-11-01"}}
+            with patch.object(catalog_builder, "STAGING", staging), \
+                    patch.object(catalog_builder, "SOURCES_PATH", sources), \
+                    patch.object(catalog_builder, "MANUAL_PATH", manual), \
+                    patch.object(catalog_builder, "QUIZ_SECTIONS_PATH", Path(directory) / "none.json"), \
+                    patch.object(catalog_builder, "fetch_previous_revisions", lambda: previous), \
+                    patch.object(catalog_builder, "download_sources", lambda: []), \
+                    patch.object(catalog_builder, "make_cover", lambda *a, **k: None), \
+                    redirect_stdout(io.StringIO()):
+                self.assertEqual(0, catalog_builder.main())
+            catalog = json.loads((staging / "catalog.json").read_text(encoding="utf-8"))
+        matching = [item for item in catalog["entries"] if item["dest"] == dest]
+        self.assertEqual(1, len(matching))
+        narration = matching[0]
+        # The bytes on disk win over the declaration, and the change is a revision.
+        self.assertEqual(len(b"ID3" + b"\0" * 4096), narration["size"])
+        self.assertEqual(5, narration["rev"])
+        self.assertEqual("2026-11-01", narration["added"])
+        self.assertEqual("quran_audio", narration["contentType"])
+        self.assertEqual(8_406_460, narration["audioDurationMs"])
+
     def test_optional_quiz_sections_and_pack_section_metadata(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             sec_path = Path(directory) / "quiz_sections.json"

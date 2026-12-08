@@ -29,9 +29,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Pause
@@ -80,7 +84,6 @@ import com.shadowbooks.data.StudyMaterialFile
 import com.shadowbooks.data.StudyMaterialKind
 import com.shadowbooks.store.LibraryPack
 import com.shadowbooks.store.TrashBin
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.ui.window.Dialog
@@ -434,6 +437,14 @@ fun StoreScreen(
                             val rows = volumes.mapNotNull { volume ->
                                 entriesByDest["books/${volume.fileName}"]?.let { volume to it }
                             }
+                            // The whole-book narration is offered under its own book,
+                            // wearing the book's cover — one file for the whole book.
+                            val narration = entriesByDest.values.firstOrNull { entry ->
+                                entry.isBookNarration && (
+                                    entry.audioBook == "books/${book.fileName}" ||
+                                        entry.dest == StoreContent.narrationDestFor(book)
+                                    )
+                            }
                             // Once an up-to-date book is on the device it leaves the
                             // shop window (living in «الملفات المحمّلة»); it reappears
                             // automatically whenever a newer update is available.
@@ -447,6 +458,10 @@ fun StoreScreen(
                                     Favorites.isFavorite(it.second.dest)
                                 },
                             )
+                            // The narration card follows the book it belongs to: it
+                            // stays visible while the book is still in the shop, and
+                            // leaves with it once the book is installed.
+                            val narrationVisible = narration?.takeIf { visible.isNotEmpty() }
                             if (visible.isNotEmpty()) {
                                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     StoreHeader(book.title)
@@ -476,6 +491,14 @@ fun StoreScreen(
                                             }
                                             if (pair.size == 1) Spacer(Modifier.weight(1f))
                                         }
+                                    }
+                                    val card = narrationVisible
+                                    if (card != null) {
+                                        NarrationStoreRow(
+                                            entry = card,
+                                            book = book,
+                                            onDownload = { enqueue(card) },
+                                        )
                                     }
                                 }
                             }
@@ -1067,6 +1090,103 @@ private fun StoreEntryRow(
                     fontSize = 8.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+
+/**
+ * «الكتاب كاملًا بصوت واحد» — the single narration file of a book, shown under
+ * that book in the library section of the store. It borrows the book's own
+ * cover; downloading it makes «القراءة الآلية» work inside the reader.
+ */
+@Composable
+private fun NarrationStoreRow(
+    entry: StoreEntry,
+    book: Book,
+    onDownload: () -> Unit,
+) {
+    val context = LocalContext.current
+    val hasLocal = StoreContent.isNarrationAvailable(context, entry)
+    val running = StoreDownloader.states[entry.dest] as? StoreDownloadState.Running
+    val minutes = (entry.audioDurationMs / 60000L).toInt().takeIf { it > 0 }
+    val cover = painterResource(book.coverRes)
+    Row(
+        Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(StoreCard)
+            .padding(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(
+            Modifier.width(46.dp).aspectRatio(0.72f)
+                .clip(RoundedCornerShape(6.dp)).background(Color(0xFF1B2C47)),
+        ) {
+            Image(
+                painter = cover,
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Fit,
+            )
+            Box(
+                Modifier.align(Alignment.BottomEnd).padding(1.dp).size(15.dp)
+                    .clip(CircleShape).background(Color(0xE6071326)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    Icons.Filled.PlayArrow,
+                    contentDescription = null,
+                    tint = StoreCyan,
+                    modifier = Modifier.size(11.dp),
+                )
+            }
+        }
+        Column(Modifier.weight(1f)) {
+            Text(
+                entry.audioTitle.ifBlank { "${book.title} — الكتاب كاملًا بصوت واحد" },
+                color = Color.White,
+                fontFamily = StoreFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 11.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                buildString {
+                    append(if (hasLocal) "جاهز على هذا الهاتف" else "الكتاب كاملًا بصوت واحد")
+                    if (minutes != null) append(" · ${minutes} دقيقة")
+                    append(" · ${formatStoreSize(entry.size)}")
+                },
+                color = if (hasLocal) Color(0xFF91E6C2) else StoreMuted,
+                fontFamily = StoreFont,
+                fontSize = 9.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 2.dp),
+            )
+        }
+        when {
+            running != null -> Text(
+                "${(if (running.total > 0) running.done * 100 / running.total else 0)}٪",
+                color = StoreCyan,
+                fontFamily = StoreFont,
+                fontSize = 11.sp,
+            )
+            hasLocal -> Icon(
+                Icons.Filled.CheckCircle,
+                contentDescription = "منزّل",
+                tint = Color(0xFF91E6C2),
+                modifier = Modifier.size(20.dp),
+            )
+            else -> IconButton(onClick = onDownload, modifier = Modifier.size(32.dp)) {
+                Icon(
+                    Icons.Filled.Download,
+                    contentDescription = "تنزيل القراءة الآلية",
+                    tint = StoreCyan,
+                    modifier = Modifier.size(20.dp),
                 )
             }
         }

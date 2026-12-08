@@ -20,3 +20,13 @@ __pycache__/
 *.jks
 *.keystore
 !keystore/shadowbooks-release.p12.enc
+
+# Narration segments and the level/mp3 verification dumps: 76 MB of intermediate
+# audio. The finished single file lives on the store release; only the tiny
+# timing sidecar (app/src/shared/assets/reader/quran-narration.json) is committed.
+voice-previews/quran/shab/
+voice-previews/quran/fatat/
+voice-previews/*.mp3
+# The single-file narration is ~34 MB of authored audio: it lives on the store
+# release (audio/narration/) and is only assembled into a build directory.
+app/src/main/assets/audio/narration/

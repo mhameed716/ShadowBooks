@@ -37,10 +37,30 @@ trap 'rm -f "$REMOTE_FILE"' EXIT
 gh api "repos/$REPO/releases/tags/$TAG" \
   --jq '.assets[] | "\(.name) \(.size) \(.digest // "")"' > "$REMOTE_FILE" || true
 
-asset_name() { printf '%s' "$1" | sed 's|/|__|g'; }
+# Assets are named by the catalog ("asset": f-<sha256(dest)>.<ext>), never by
+# the destination path itself; this fallback matters only for an unbuilt entry.
+asset_name() {
+  local dest="$1" ext="${1##*.}"
+  printf 'f-%s.%s' "$(printf '%s' "$dest" | sha256sum | cut -d' ' -f1)" "$ext"
+}
 
 remote_field() { # name, column(2=size,3=digest)
   awk -v n="$1" -v c="$2" '$1 == n { print $c }' "$REMOTE_FILE" | tail -n 1
+}
+
+# Upload one file. Large assets (the two-hour narration is the first of them)
+# can die at the first dropped connection on a slow link, so every upload is
+# retried with a growing pause before it counts as a failure.
+release_upload() { # local path, asset name
+  local source="$1" name="$2" attempt
+  for attempt in 1 2 3; do
+    if gh release upload "$TAG" "$source" --clobber --repo "$REPO"; then
+      return 0
+    fi
+    echo "Upload attempt $attempt failed for $name; retrying ..." >&2
+    sleep $((attempt * 10))
+  done
+  return 1
 }
 
 added=0; updated=0; skipped=0; failed=0
@@ -79,7 +99,7 @@ while IFS= read -r entry; do
   staged_upload="$UPLOAD_DIR/$name"
   cp "$local_file" "$staged_upload"
   echo "Uploading $dest ($(numfmt --to=iec-size --suffix=B "$size" 2>/dev/null || echo "$size bytes")) ..."
-  if gh release upload "$TAG" "$staged_upload" --clobber --repo "$REPO"; then
+  if release_upload "$staged_upload" "$name"; then
     if [[ -n "$remote_size" ]]; then updated=$((updated + 1)); else added=$((added + 1)); fi
   else
     echo "ERROR: upload failed: $dest" >&2

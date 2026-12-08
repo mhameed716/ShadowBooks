@@ -27,6 +27,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -258,7 +259,7 @@ private fun DownloadedFileRow(
     val failed = downloadState as? StoreDownloadState.Failed
     var cover by remember(entry.dest) { mutableStateOf(StoreCovers.peek(entry.dest)) }
     LaunchedEffect(entry.dest) {
-        if (!entry.isExamModel && !entry.isAlarmSound && cover == null) {
+        if (!entry.isExamModel && !entry.isAlarmSound && !entry.isBookNarration && cover == null) {
             cover = StoreCovers.loadForDest(context, entry.dest)
         }
     }
@@ -266,6 +267,7 @@ private fun DownloadedFileRow(
     val sectionLabel = when {
         entry.isExamModel -> "الاختبار الآلي · " +
             entry.examSubjectNumber?.let(StudyMaterialCatalog::automaticQuizGroupTitle).orEmpty()
+        entry.isBookNarration -> "الكتاب كاملًا بصوت واحد"
         entry.isAlarmSound -> "صوت منبّه"
         entry.dest.startsWith("books/study/summaries/") -> "ملخصات"
         entry.dest.startsWith("books/study/exams/") -> "اختبارات"
@@ -279,6 +281,19 @@ private fun DownloadedFileRow(
                 if (entry.isExamModel) {
                     SettingsOpenRequest.pendingAutomaticQuizBookNumber = entry.examSubjectNumber
                     onOpen()
+                } else if (entry.isBookNarration) {
+                    // The narration belongs to its book: open that book and let
+                    // «القراءة الآلية» pick the audio up from here.
+                    val book = BookCatalog.books.firstOrNull { candidate ->
+                        entry.audioBook == "books/${candidate.fileName}"
+                    } ?: BookCatalog.books.firstOrNull { it.number == 1 }
+                    if (book != null) {
+                        SettingsOpenRequest.pending = SettingsOpenRequest.PendingDownloadedOpen(
+                            volume = BookVolume(book.title, book.fileName),
+                            fromResources = false,
+                        )
+                        onOpen()
+                    }
                 } else if (entry.isAlarmSound) {
                     StudySounds.togglePreview(context, StudySounds.storeKey(entry.dest))
                 } else {
@@ -315,6 +330,8 @@ private fun DownloadedFileRow(
                 val bitmap = cover
                 if (entry.isExamModel) {
                     Icon(Icons.Filled.Bolt, contentDescription = null, tint = ExtraGold, modifier = Modifier.size(24.dp))
+                } else if (entry.isBookNarration) {
+                    Icon(Icons.Filled.Headphones, contentDescription = null, tint = ExtraGold, modifier = Modifier.size(24.dp))
                 } else if (entry.isAlarmSound) {
                     Icon(Icons.Filled.MusicNote, contentDescription = null, tint = ExtraCyan, modifier = Modifier.size(24.dp))
                 } else if (bitmap != null) {
@@ -419,6 +436,7 @@ private fun DownloadedFileRow(
 
 private fun downloadedTitle(entry: StoreEntry): String {
     if (entry.isExamModel && entry.packTitle.isNotBlank()) return entry.packTitle
+    if (entry.isBookNarration && entry.audioTitle.isNotBlank()) return entry.audioTitle
     if (entry.isAlarmSound) {
         return entry.soundTitle.ifBlank { StoreContent.defaultAlarmSoundTitle(entry.dest) }
     }

@@ -22,6 +22,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -47,6 +48,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.shadowbooks.R
 import com.shadowbooks.calculator.CalculatorState
 import com.shadowbooks.data.BookVolume
+import com.shadowbooks.store.StoreContent
+import com.shadowbooks.store.StoreDownloadState
+import com.shadowbooks.store.StoreDownloader
 import com.shadowbooks.ui.reader.ReaderCalculator
 import com.shadowbooks.ui.reader.calculatorSaver
 import com.shadowbooks.ui.reader.ReaderBookmarks
@@ -54,6 +58,11 @@ import com.shadowbooks.ui.reader.ReaderDocument
 import com.shadowbooks.ui.reader.ReaderIcon
 import com.shadowbooks.ui.reader.ReaderMenu
 import com.shadowbooks.ui.reader.ReaderNavigation
+import com.shadowbooks.ui.reader.NarrationControls
+import com.shadowbooks.ui.reader.NarrationOverlay
+import com.shadowbooks.ui.reader.NarrationPack
+import com.shadowbooks.ui.reader.NarrationSession
+import com.shadowbooks.ui.reader.PageListenButton
 import com.shadowbooks.ui.reader.PageTranslationButton
 import com.shadowbooks.ui.reader.ReaderPages
 import com.shadowbooks.ui.reader.AN_NUR_AUDIO_ASSET
@@ -188,6 +197,30 @@ private fun OpenBook(
         volume.fileName == "quran-and-its-sciences.pdf" &&
             runCatching { context.assets.open(AN_NUR_AUDIO_ASSET).use { } }.isSuccess
     }
+    // «القراءة الآلية»: the whole book read aloud, page by page, with the
+    // pointing finger on the line being read. Only books that ship a narration
+    // show the button; the audio itself comes from the store.
+    // Subscribing to this snapshot state re-resolves the narration the moment
+    // its download finishes, without leaving the book.
+    val installedVersion = StoreContent.installedVersion
+    val narration = remember(context, volume.fileName, installedVersion) {
+        NarrationPack.resolve(context, volume.fileName)
+    }
+    val narrationSession = remember(narration, context) {
+        narration?.let { session -> NarrationSession(context, session).also { it.restorePosition(0) } }
+    }
+    DisposableEffect(narrationSession) {
+        onDispose {
+            narrationSession?.savePosition()
+            narrationSession?.release()
+        }
+    }
+    var narrationOn by rememberSaveable { mutableStateOf(false) }
+    // The narration is a store file: if it is not on the device yet, the button
+    // offers its download instead of staying silently absent.
+    val narrationOffer = remember(context, volume.fileName, installedVersion) {
+        if (narration != null) null else StoreContent.narrationOfferFor(context, volume.fileName)
+    }
     var focused by rememberSaveable { mutableStateOf(false) }
     var bookmarkPage by rememberSaveable { mutableStateOf<Int?>(null) }
     var lastZoom by remember { mutableFloatStateOf(view.zoom) }
@@ -198,6 +231,31 @@ private fun OpenBook(
             showZoom = true
             delay(850)
             showZoom = false
+        }
+    }
+    // The audio is the clock: poll it while it runs, turn the page when the
+    // narration moves to the next page, and put the right page on screen when
+    // the student skips with the arrows.
+    LaunchedEffect(narrationSession, narrationOn) {
+        val session = narrationSession ?: return@LaunchedEffect
+        if (!narrationOn) return@LaunchedEffect
+        var lastJump = 0L
+        while (true) {
+            session.poll()
+            val narrated = session.page
+            if (view.list.isScrollInProgress) {
+                // A finger on the page wins: a scroll we did not start means the
+                // student is browsing ahead, so the voice stops dragging the
+                // view with it (it keeps reading) until the next seek.
+                val ours = System.currentTimeMillis() - lastJump < 900
+                if (!ours && (narrated == null || view.currentIndex != narrated.index)) {
+                    session.suspendFollowing()
+                }
+            } else if (session.following && narrated != null && narrated.index != view.currentIndex) {
+                view.jump(narrated.index)
+                lastJump = System.currentTimeMillis()
+            }
+            delay(120)
         }
     }
     var calculatorOpen by rememberSaveable { mutableStateOf(false) }
@@ -217,13 +275,107 @@ private fun OpenBook(
                 // Keep the PDF and its LazyList in the same composition when folding/unfolding the tool.
                 Column(Modifier.fillMaxSize()) {
                     Box(Modifier.fillMaxWidth().weight(1f)) {
-                        ReaderPages(document, view, volume.title, night, focused, arabicPages, onReveal = { focused = false })
+                        ReaderPages(
+                            document, view, volume.title, night, focused, arabicPages,
+                            onReveal = { focused = false },
+                            narration = if (narrationSession != null && narrationOn) {
+                                // Roving focus: the next line (or the next page's first
+                                // line) while the voice finishes the current one.
+                                val activePage = narrationSession.activePage()
+                                val activeLine = activePage
+                                    ?.lines?.getOrNull(activePage.lineAt(narrationSession.positionMs))
+                                    ?: activePage?.lines?.firstOrNull()
+                                if (activePage != null && activeLine != null) {
+                                    NarrationOverlay(
+                                        pageIndex = activePage.index,
+                                        lineBox = activeLine.box,
+                                        progress = narrationSession.lineProgress(),
+                                        showFinger = narrationSession.showFinger,
+                                    )
+                                } else {
+                                    null
+                                }
+                            } else {
+                                null
+                            },
+                        )
                         if (!focused) {
                             Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), horizontalAlignment = Alignment.End) {
                                 if (hasArabic) PageTranslationButton(pageIndex in arabicPages, pageIndex, onClick = {
                                     arabicPages = document.toggleArabic(pageIndex, arabicPages)
                                 }, modifier = Modifier.padding(end = 6.dp, bottom = 2.dp))
+                                if (narrationSession != null) PageListenButton(
+                                    listening = narrationOn,
+                                    page = pageIndex,
+                                    onClick = {
+                                        if (narrationOn) {
+                                            narrationSession.stop(pageIndex)
+                                            narrationOn = false
+                                        } else {
+                                            // Resume where the student stopped, even on
+                                            // another page: the narration is one book.
+                                            narrationOn = true
+                                            narrationSession.playFromSaved(pageIndex)
+                                        }
+                                    },
+                                    modifier = Modifier.padding(end = 6.dp, bottom = 2.dp),
+                                ) else if (narrationOffer != null) {
+                                    val progress = StoreContent.localFile(context, narrationOffer.dest).length()
+                                    val running = StoreDownloader.states[narrationOffer.dest]
+                                        is StoreDownloadState.Running
+                                    PageListenButton(
+                                        listening = running,
+                                        page = pageIndex,
+                                        onClick = {
+                                            StoreDownloader.enqueue(context, narrationOffer)
+                                            Toast.makeText(
+                                                context,
+                                                if (progress > 0L) R.string.listen_resume else R.string.listen_download,
+                                                Toast.LENGTH_LONG,
+                                            ).show()
+                                        },
+                                        modifier = Modifier.padding(end = 6.dp, bottom = 2.dp),
+                                    )
+                                }
                                 if (!calculatorOpen) ReaderNavigation(view)
+                            }
+                            if (narrationSession != null && narrationOn) {
+                                NarrationControls(
+                                    session = narrationSession,
+                                    onPlayPause = {
+                                        if (narrationSession.playing) {
+                                            narrationSession.pause()
+                                        } else {
+                                            narrationSession.start(view.currentIndex)
+                                        }
+                                    },
+                                    onStop = {
+                                        narrationSession.stop(view.currentIndex)
+                                        narrationOn = false
+                                    },
+                                    onLine = { delta ->
+                                        narrationSession.seekLine(delta)
+                                        narrationSession.page?.let(view::jump)
+                                    },
+                                    onPage = { delta ->
+                                        narrationSession.seekPage(delta)?.let(view::jump)
+                                    },
+                                    onVoice = { index ->
+                                        if (!narrationSession.selectVoice(index)) {
+                                            if (index != narrationSession.voiceIndex) {
+                                                Toast.makeText(
+                                                    context,
+                                                    R.string.listen_voice_unavailable,
+                                                    Toast.LENGTH_SHORT,
+                                                ).show()
+                                            }
+                                        }
+                                    },
+                                    onSpeed = narrationSession::setSpeed,
+                                    onFinger = narrationSession::toggleFinger,
+                                    modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                                        .padding(horizontal = 10.dp).padding(bottom = 64.dp),
+                                )
                             }
                         }
                     }
