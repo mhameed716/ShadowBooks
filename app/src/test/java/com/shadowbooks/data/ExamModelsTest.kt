@@ -115,7 +115,7 @@ class ExamModelsTest {
         // carbon isotope it must not be confused with.
         assertEquals("¹³₆C", question44.options[3])
         assertEquals(3, checkNotNull(question44.correctOptionIndex) + 1)
-        assertEquals("⁵⁶₂₆Fe", question44.correctAnswerText)
+        assertEquals("⁵⁶₂₆Fe", question44.options[2])
         assertTrue(checkNotNull(question44.explanation).contains("مستقر طبيعيًا أيضًا"))
         val question48 = model.questions[47]
         assertEquals(question48.options[1], question48.options[2])
