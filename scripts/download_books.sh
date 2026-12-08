@@ -267,7 +267,7 @@ if [[ "$ASSET_MODE" == "light" ]]; then
   # file, so the light download stays light. The full edition adds it itself
   # (build-full.yml) after scripts/prepare_quran_narration.sh has produced it.
   if [[ -n "${BUNDLE_NARRATION:-}" ]]; then
-    NARRATION="$BOOKS_DIR/quran-audio/quran-and-its-sciences-narration.mp3"
+    NARRATION="$BOOKS_DIR/quran-and-its-sciences-narration.mp3"
     if [[ -f "$NARRATION" ]]; then
       mkdir -p "$BUNDLED/audio/narration"
       cp "$NARRATION" "$BUNDLED/audio/narration/"

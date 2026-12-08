@@ -44,9 +44,13 @@ jobs:
 
       - name: Prepare the single-file Quran narration and its line timings
         if: ${{ !inputs.packs_only }}
+        # Only needed when this checkout still has the narration segments; the
+        # timings sidecar is committed, so a normal publish skips the pip step.
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet pymupdf miniaudio imageio-ffmpeg
+          if [[ -f voice-previews/quran/manifest.json && -d voice-previews/quran/fatat ]]; then
+            python3 -m pip install --quiet pymupdf miniaudio imageio-ffmpeg
+          fi
           bash scripts/prepare_quran_narration.sh
 
       - name: Stage the narration audio for the store release
