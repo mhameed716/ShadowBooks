@@ -71,8 +71,10 @@ class ExamModelsTest {
         assertEquals("النموذج الثاني", model.title)
         assertEquals((1..47).toList(), model.questions.map(ExamQuestion::number))
         assertEquals(
+            // Q19 was corrected to «إِلَيْكُمْ» (النور 34) in the reviewed pack,
+            // so this key follows the content, not the older transcription.
             listOf(1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 2, 2, 1, 1, 2,
-                1, 2, 3, 3, 2, 4, 3, 1, 2, 4, 4, 1, 3, 3, 1, 3,
+                1, 2, 1, 3, 2, 4, 3, 1, 2, 4, 4, 1, 3, 3, 1, 3,
                 4, 1, 1, 2, 3, 3, 4, 1, 3, 2, 2, 4, 1, 4),
             model.questions.take(46).map { checkNotNull(it.correctOptionIndex) + 1 },
         )
@@ -90,7 +92,9 @@ class ExamModelsTest {
         )
 
         assertEquals(9, pack.subjectNumber)
-        assertEquals("نماذج الاختبار الآلي للكيمياء 2025", pack.title)
+        // The pack's declared title now names the model itself, since every
+        // chemistry model ships as its own store file.
+        assertEquals("نماذج الاختبار الآلي للكيمياء 2025 — النموذج 01", pack.title)
         val model = pack.models.single()
         assertEquals("model-01", model.id)
         assertEquals("النموذج الأول", model.title)
@@ -130,7 +134,7 @@ class ExamModelsTest {
         )
 
         assertEquals(9, pack.subjectNumber)
-        assertEquals("نماذج الاختبار الآلي للكيمياء 2025", pack.title)
+        assertEquals("نماذج الاختبار الآلي للكيمياء 2025 — النموذج 02", pack.title)
         val model = pack.models.single()
         assertEquals("model-02", model.id)
         assertEquals("النموذج الثاني", model.title)
