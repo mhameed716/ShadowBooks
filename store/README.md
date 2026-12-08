@@ -53,6 +53,13 @@ The declaration in `manual-entries.json` carries, besides `size`/`sha256`/`rev`:
 - `audioDurationMs` — the exact length, so the app can show whole minutes
   before downloading.
 
+If the checkout no longer holds the MP3 (it is deliberately not committed),
+publish it through the **Upload the whole-book narration audio** workflow with a
+download link — it converts a Google Drive link, checks the bytes against
+`manual-entries.json`, and uploads them under the expected asset name. Until
+that upload happens the publish keeps the narration *out* of `catalog.json`, so
+no phone is ever offered a download that cannot finish.
+
 The app then offers the file under its book in the store's library section,
 badges the shelf cover once it is on the phone, and the reader's
 «القراءة الآلية» button plays it with automatic page turns and the pointing
