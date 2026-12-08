@@ -111,9 +111,12 @@ class ExamModelsTest {
         assertEquals(80, model.questions.sumOf { it.points ?: 0 })
 
         val question44 = model.questions[43]
+        // The reviewed key is ⁵⁶₂₆Fe; the explanation still names the stable
+        // carbon isotope it must not be confused with.
         assertEquals("¹³₆C", question44.options[3])
         assertEquals(3, checkNotNull(question44.correctOptionIndex) + 1)
-        assertTrue(checkNotNull(question44.explanation).contains("نواة مستقرة أيضًا"))
+        assertEquals("⁵⁶₂₆Fe", question44.correctAnswerText)
+        assertTrue(checkNotNull(question44.explanation).contains("مستقر طبيعيًا أيضًا"))
         val question48 = model.questions[47]
         assertEquals(question48.options[1], question48.options[2])
 
