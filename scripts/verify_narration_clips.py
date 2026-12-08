@@ -42,6 +42,34 @@ DEFAULT_MIN_COVERAGE = 0.60
 ARABIC_DIACRITICS = re.compile(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
 
 
+# ---- Quranic verses: reference them, never recite them -------------------
+# The book's narration refers to verses by number and surah
+# («قَالَ تَعَالَى فِي الْآيَةِ الثَّالِثَةِ مِنْ سُورَةِ النُّورْ») and never reads
+# them aloud. This guard fails a part that starts quoting the Qur'an instead.
+VERSE_INTROS = (
+    "قَالَ تَعَالَى", "يَقُولُ تَعَالَى", "قَوْلُهُ تَعَالَى", "قَالَ اللهُ تَعَالَى",
+    "يَقُولُ اللهُ تَعَالَى", "قَالَ سُبْحَانَهُ",
+)
+VERSE_MARKERS = ("﴿", "﴾", "{", "}")
+REFERENCE_WORDS = ("الْآيَة", "الْآيَتَيْن", "الْآيَات", "سُورَة")
+
+
+def verse_problems(text: str) -> list[str]:
+    """Reasons this text would recite the Qur'an instead of pointing at it."""
+    problems: list[str] = []
+    if any(marker in text for marker in VERSE_MARKERS):
+        problems.append("QUOTED VERSE")
+    for intro in VERSE_INTROS:
+        start = text.find(intro)
+        while start >= 0:
+            window = text[start:start + 160]
+            if not any(word in window for word in REFERENCE_WORDS):
+                problems.append("VERSE WITHOUT A REFERENCE")
+                break
+            start = text.find(intro, start + 1)
+    return problems
+
+
 def normalise(text: str) -> list[str]:
     """Comparable Arabic words: no diacritics, unified letters, no punctuation."""
     text = ARABIC_DIACRITICS.sub("", text)
@@ -151,7 +179,7 @@ def main() -> int:
         page_words = normalise(text)
         cover = coverage(words, page_words) if page_words else None
 
-        problems: list[str] = []
+        problems: list[str] = list(verse_problems(segment["text"]))
         if ratio < MIN_RATIO:
             problems.append("TRUNCATED")
         elif ratio > MAX_RATIO:
