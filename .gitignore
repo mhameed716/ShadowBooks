@@ -25,8 +25,16 @@ __pycache__/
 # audio. The finished single file lives on the store release; only the tiny
 # timing sidecar (app/src/shared/assets/reader/quran-narration.json) is committed.
 voice-previews/quran/shab/
-voice-previews/quran/fatat/
+# The female narration is the book's shipped voice: its clips are authored
+# source, committed so a lost sandbox can never take them again.
+voice-previews/quran/text/
+voice-previews/quran/takes/
 voice-previews/*.mp3
 # The single-file narration is ~34 MB of authored audio: it lives on the store
 # release (audio/narration/) and is only assembled into a build directory.
 app/src/main/assets/audio/narration/
+# The exact audio a published timings file was built for (≈34 MB per voice):
+# archived on the store release so the app can fetch it and the repository
+# keeps only the per-clip source.
+voice-previews/quran/current/
+google_drive/
