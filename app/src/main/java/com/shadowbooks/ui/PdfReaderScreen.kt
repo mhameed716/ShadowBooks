@@ -371,7 +371,7 @@ private fun OpenBook(
                                             }
                                         }
                                     },
-                                    onSpeed = narrationSession::setSpeed,
+                                    onSpeed = narrationSession::changeSpeed,
                                     onFinger = narrationSession::toggleFinger,
                                     modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth()
                                         .padding(horizontal = 10.dp).padding(bottom = 64.dp),

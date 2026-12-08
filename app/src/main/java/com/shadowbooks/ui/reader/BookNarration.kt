@@ -329,7 +329,8 @@ internal class NarrationSession(
         following = false
     }
 
-    fun setSpeed(value: Float) {
+    /** `changeSpeed`, not `setSpeed`: a `speed` property cannot also carry that setter name. */
+    fun changeSpeed(value: Float) {
         speed = value
         player?.let(::applySpeed)
     }
