@@ -40,6 +40,9 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -273,9 +276,18 @@ private fun BoxScope.NarrationFinger(overlay: NarrationOverlay, view: ReaderView
                 .graphicsLayer {
                     alpha = 0.72f
                     scaleX = -1f
-                    // The emoji platform may substitute a bitmap, so tint as well:
-                    // colour set alone only reaches fonts that honour it.
-                    colorFilter = ColorFilter.tint(Color.White, BlendMode.SrcIn)
+                }
+                // The emoji platform often substitutes a colour bitmap that ignores
+                // the text colour, so the drawn glyph is tinted white too.
+                .drawWithContent {
+                    drawContext.canvas.saveLayer(
+                        Rect(0f, 0f, size.width, size.height),
+                        Paint().apply {
+                            colorFilter = ColorFilter.tint(Color.White, BlendMode.SrcIn)
+                        },
+                    )
+                    drawContent()
+                    drawContext.canvas.restore()
                 },
         )
     }
