@@ -69,6 +69,7 @@ import com.shadowbooks.data.StudyMaterialKind
 import com.shadowbooks.reminder.StudySounds
 import com.shadowbooks.store.LibraryPack
 import com.shadowbooks.store.StoreContent
+import com.shadowbooks.ui.reader.NarrationTimeline
 import com.shadowbooks.store.StoreCovers
 import com.shadowbooks.store.StoreDownloadState
 import com.shadowbooks.store.StoreEntry
@@ -255,9 +256,12 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
     }
 }
 
-/** True when the narration declares a book that this app actually has. */
-private fun hasOwningBook(entry: StoreEntry): Boolean =
-    BookCatalog.books.any { entry.audioBook == "books/${it.fileName}" }
+/**
+ * True when a narration can drive the pages (its timings are on the device).
+ * Without them the audio is a recording to listen to, not a reading to follow.
+ */
+private fun isPageSynced(context: Context): Boolean =
+    NarrationTimeline.load(context) != null
 
 @Composable
 private fun DownloadedFileRow(
@@ -300,7 +304,7 @@ private fun DownloadedFileRow(
                 if (entry.isExamModel) {
                     SettingsOpenRequest.pendingAutomaticQuizBookNumber = entry.examSubjectNumber
                     onOpen()
-                } else if (entry.isBookNarration && !hasOwningBook(entry)) {
+                } else if (entry.isBookNarration && !isPageSynced(context)) {
                     // A collection that belongs to no book (the reviewer's own
                     // recordings) has no pages to follow: it plays right here.
                     onPreview()
@@ -417,7 +421,7 @@ private fun DownloadedFileRow(
                 }
             } else {
                 Text(
-                    if (entry.isBookNarration && !hasOwningBook(entry)) {
+                    if (entry.isBookNarration && !isPageSynced(context)) {
                         if (previewing) "إخفاء" else "استماع"
                     } else {
                         "فتح"

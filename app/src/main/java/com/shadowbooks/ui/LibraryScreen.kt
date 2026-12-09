@@ -70,6 +70,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextStyle
 import com.shadowbooks.data.Favorites
 import com.shadowbooks.store.StoreContent
+import com.shadowbooks.ui.reader.NarrationTimeline
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -140,7 +141,7 @@ fun LibraryScreen(
                 val narration = StoreContent.narrationForBook(context, book) ?: return@filter false
                 // The badge means «this book can be heard while its pages turn», so
                 // it needs the timings too, not just the audio.
-                if (narration.audioBook != "books/${book.fileName}") return@filter false
+                if (NarrationTimeline.load(context) == null) return@filter false
                 StoreContent.isNarrationAvailable(context, narration)
             }
             .map { it.number }

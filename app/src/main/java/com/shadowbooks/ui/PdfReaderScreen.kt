@@ -218,8 +218,16 @@ private fun OpenBook(
     var narrationOn by rememberSaveable { mutableStateOf(false) }
     // The narration is a store file: if it is not on the device yet, the button
     // offers its download instead of staying silently absent.
-    val narrationOffer = remember(context, volume.fileName, installedVersion) {
-        if (narration != null) null else StoreContent.narrationOfferFor(context, volume.fileName)
+    // The collections are not a page-by-page reading: nothing in them knows which
+    // line it is on, and the timings sidecar is gone. So the reader only offers a
+    // narration it can actually follow — otherwise the button would promise a
+    // finger that has nowhere to point.
+    val pageSynced = remember(context, installedVersion) {
+        NarrationTimeline.load(context) != null
+    }
+    val narrationOffer = remember(context, volume.fileName, installedVersion, pageSynced) {
+        if (!pageSynced || narration != null) null
+        else StoreContent.narrationOfferFor(context, volume.fileName)
     }
     var focused by rememberSaveable { mutableStateOf(false) }
     var bookmarkPage by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -319,11 +327,7 @@ private fun OpenBook(
                                         }
                                     },
                                     modifier = Modifier.padding(end = 6.dp, bottom = 2.dp),
-                                ) else if (narrationOffer != null &&
-                                    narrationOffer.audioBook == "books/${volume.fileName}"
-                                ) {
-                                    // A collection with no timings is still offered by
-                                    // the downloaded-files shelf, not here.
+                                ) else if (narrationOffer != null) {
                                     val progress = StoreContent.localFile(context, narrationOffer.dest).length()
                                     val running =
                                         StoreDownloader.states[narrationOffer.dest] is StoreDownloadState.Running
