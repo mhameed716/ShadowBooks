@@ -432,6 +432,19 @@ fun StoreScreen(
             ) {
                 when (section) {
                     STORE_SECTION_LIBRARY -> {
+                        // Recordings with no book pages to follow (the reviewer's
+                        // collections) are shown once, on their own, not under a
+                        // book that would then seem to be narrated.
+                        val storeRecordings = remember(entriesByDest) {
+                            entriesByDest.values
+                                .filter { it.isBookNarration && it.audioBook.isBlank() }
+                                .sortedBy { it.audioTitle }
+                                .map { recording ->
+                                    recording to (BookCatalog.books.firstOrNull {
+                                        it.title.contains("القرآن") || it.fileName.contains("quran")
+                                    } ?: BookCatalog.books.first())
+                                }
+                        }
                         items(BookCatalog.books, key = Book::number) { book ->
                             val volumes = book.volumes.ifEmpty {
                                 listOf(BookVolume(book.title, book.fileName))
@@ -442,7 +455,7 @@ fun StoreScreen(
                             // The whole-book narration is offered under its own book,
                             // wearing the book's cover — one file for the whole book.
                             val narration = entriesByDest.values.firstOrNull { entry ->
-                                entry.isBookNarration && (
+                                entry.isBookNarration && entry.audioBook.isNotBlank() && (
                                     entry.audioBook == "books/${book.fileName}" ||
                                         entry.dest == StoreContent.narrationDestFor(book)
                                     )
@@ -508,6 +521,25 @@ fun StoreScreen(
                                             onStop = { playingNarration = null },
                                         )
                                     }
+                                }
+                            }
+                            // A recording that follows no book cannot sit under one:
+                            // it gets its own shelf in the store, which is where a
+                            // student looks for it.
+                            storeRecordings.forEach { (recording, recordingBook) ->
+                                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    StoreHeader(recording.audioTitle.ifBlank { "تسجيل صوتي" })
+                                    NarrationStoreRow(
+                                        entry = recording,
+                                        book = recordingBook,
+                                        playing = playingNarration == recording.dest,
+                                        onDownload = { enqueue(recording) },
+                                        onTogglePlay = {
+                                            playingNarration =
+                                                if (playingNarration == recording.dest) null else recording.dest
+                                        },
+                                        onStop = { playingNarration = null },
+                                    )
                                 }
                             }
                         }
