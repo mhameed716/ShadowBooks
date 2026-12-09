@@ -67,6 +67,12 @@ jobs:
             # publish_store.sh verifies it against the release.
             echo "Narration audio not rebuilt in this run; using the published copy."
           fi
+          # Recordings that live in the repo (the reviewer's own takes) are
+          # staged the same way, so CI uploads them to the store release.
+          if [[ -d voice-previews/quran/collection ]]; then
+            mkdir -p "$staging/audio/narration"
+            cp voice-previews/quran/collection/*.mp3 "$staging/audio/narration/"
+          fi
 
       - name: Stage bundled textbooks and study PDFs
         if: ${{ !inputs.packs_only }}
