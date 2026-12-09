@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
@@ -75,9 +76,12 @@ internal fun PageListenButton(
         contentPadding = PaddingValues(horizontal = 9.dp, vertical = 2.dp),
     ) {
         Icon(
-            if (listening) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+            // While the book is being read aloud this button is the way OUT of
+            // the listening mode (the bar's ■ also ends it): a pause icon made
+            // it look like it only stopped for a moment.
+            if (listening) Icons.Filled.Close else Icons.Filled.PlayArrow,
             null,
-            Modifier.size(20.dp),
+            Modifier.size(18.dp),
         )
         Spacer(Modifier.width(5.dp))
         Text(

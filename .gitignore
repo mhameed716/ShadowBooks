@@ -33,6 +33,10 @@ voice-previews/*.mp3
 # The reviewer's own page recording (the trial narration): keep it so the
 # published file can always be rebuilt byte-for-byte.
 !voice-previews/quran/pilot/*.mp3
+# build/ is ignored wholesale; the assembled trial narration is small and must
+# survive so the store copy can be rebuilt without the reviewer's upload.
+!build/quran-audio/
+!build/quran-audio/*.mp3
 # The single-file narration is ~34 MB of authored audio: it lives on the store
 # release (audio/narration/) and is only assembled into a build directory.
 app/src/main/assets/audio/narration/

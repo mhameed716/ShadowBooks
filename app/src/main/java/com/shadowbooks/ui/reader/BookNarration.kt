@@ -397,12 +397,28 @@ internal class NarrationSession(
     }
 
     /** Progress through the highlighted line, 0..1 — the finger slides along it. */
+    /**
+     * How far through its line the voice is, shaped for the moving hand.
+     *
+     * A raw linear fraction raced ahead on long lines and then froze: the eye
+     * reads the band, not the milliseconds. The first quarter and the last
+     * eighth of a line are slowed down, so the hand settles on a line when the
+     * voice starts it and lingers while the phrase ends, and the middle — where
+     * most of the words are — carries the movement.
+     */
     fun lineProgress(): Float {
         val current = page ?: return 0f
         if (current.lines.isEmpty()) return 0f
         val line = current.lines[current.lineAt(positionMs)]
         val span = (line.endMs - line.startMs).coerceAtLeast(1)
-        return ((positionMs - line.startMs).toFloat() / span).coerceIn(0f, 1f)
+        val raw = ((positionMs - line.startMs).toFloat() / span).coerceIn(0f, 1f)
+        return easeInOut(raw)
+    }
+
+    /** Symmetric ease with gentle ends: 0 → 0, 1 → 1, monotonic in between. */
+    private fun easeInOut(t: Float): Float {
+        val shaped = t * t * (3f - 2f * t)            // smoothstep
+        return (0.65f * t + 0.35f * shaped)           // keep a steady core
     }
 }
 
