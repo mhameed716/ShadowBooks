@@ -319,7 +319,11 @@ private fun OpenBook(
                                         }
                                     },
                                     modifier = Modifier.padding(end = 6.dp, bottom = 2.dp),
-                                ) else if (narrationOffer != null) {
+                                ) else if (narrationOffer != null &&
+                                    narrationOffer.audioBook == "books/${volume.fileName}"
+                                ) {
+                                    // A collection with no timings is still offered by
+                                    // the downloaded-files shelf, not here.
                                     val progress = StoreContent.localFile(context, narrationOffer.dest).length()
                                     val running =
                                         StoreDownloader.states[narrationOffer.dest] is StoreDownloadState.Running

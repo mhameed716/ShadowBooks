@@ -138,6 +138,9 @@ fun LibraryScreen(
         BookCatalog.books
             .filter { book ->
                 val narration = StoreContent.narrationForBook(context, book) ?: return@filter false
+                // The badge means «this book can be heard while its pages turn», so
+                // it needs the timings too, not just the audio.
+                if (narration.audioBook != "books/${book.fileName}") return@filter false
                 StoreContent.isNarrationAvailable(context, narration)
             }
             .map { it.number }

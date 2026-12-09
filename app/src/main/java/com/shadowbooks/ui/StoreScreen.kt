@@ -33,7 +33,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Download
@@ -140,6 +139,9 @@ fun StoreScreen(
     var trashTarget by remember { mutableStateOf<StoreEntry?>(null) }
     // «قراءة الملف»: the small reader that opens when a store file is tapped.
     var previewTarget by remember { mutableStateOf<FilePreviewTarget?>(null) }
+    // The reviewer's recordings belong to no book, so they cannot ride on a book
+    // card: they play where they sit, in the store's own little player.
+    var playingNarration by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { Favorites.load(context) }
 
     val notificationPermission = rememberLauncherForActivityResult(
@@ -497,7 +499,13 @@ fun StoreScreen(
                                         NarrationStoreRow(
                                             entry = card,
                                             book = book,
+                                            playing = playingNarration == card.dest,
                                             onDownload = { enqueue(card) },
+                                            onTogglePlay = {
+                                                playingNarration =
+                                                    if (playingNarration == card.dest) null else card.dest
+                                            },
+                                            onStop = { playingNarration = null },
                                         )
                                     }
                                 }
@@ -1106,13 +1114,17 @@ private fun StoreEntryRow(
 private fun NarrationStoreRow(
     entry: StoreEntry,
     book: Book,
+    playing: Boolean,
     onDownload: () -> Unit,
+    onTogglePlay: () -> Unit,
+    onStop: () -> Unit,
 ) {
     val context = LocalContext.current
     val hasLocal = StoreContent.isNarrationAvailable(context, entry)
     val running = StoreDownloader.states[entry.dest] as? StoreDownloadState.Running
     val minutes = (entry.audioDurationMs / 60000L).toInt().takeIf { it > 0 }
     val cover = painterResource(book.coverRes)
+    Column {
     Row(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
@@ -1175,18 +1187,33 @@ private fun NarrationStoreRow(
                 fontFamily = StoreFont,
                 fontSize = 11.sp,
             )
-            hasLocal -> Icon(
-                Icons.Filled.CheckCircle,
-                contentDescription = "منزّل",
-                tint = Color(0xFF91E6C2),
-                modifier = Modifier.size(20.dp),
-            )
+            hasLocal -> IconButton(onClick = onTogglePlay, modifier = Modifier.size(32.dp)) {
+                Icon(
+                    if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                    contentDescription = if (playing) "إيقاف مؤقت" else "استماع",
+                    tint = Color(0xFF91E6C2),
+                    modifier = Modifier.size(22.dp),
+                )
+            }
             else -> IconButton(onClick = onDownload, modifier = Modifier.size(32.dp)) {
                 Icon(
                     Icons.Filled.Download,
                     contentDescription = "تنزيل القراءة الآلية",
                     tint = StoreCyan,
                     modifier = Modifier.size(20.dp),
+                )
+            }
+        }
+    }
+        if (playing) {
+            val file = StoreContent.narrationFile(context, entry)
+            if (file != null) {
+                NarrationPlayBar(
+                    entry = entry,
+                    file = file,
+                    title = entry.audioTitle.ifBlank { book.title },
+                    onClose = onStop,
+                    modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp),
                 )
             }
         }

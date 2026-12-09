@@ -26,6 +26,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.MusicNote
@@ -130,8 +131,13 @@ fun openUnrestrictedDownload(context: Context) {
 @Composable
 fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
     val context = LocalContext.current
+    // Which narration is open in its little player right now (null = none).
+    var previewingNarration by remember { mutableStateOf<String?>(null) }
     DisposableEffect(Unit) {
-        onDispose { StudySounds.stopPreview() }
+        onDispose {
+            StudySounds.stopPreview()
+            previewingNarration = null
+        }
     }
     val installedVersion = StoreContent.installedVersion
     val trashVersion = TrashBin.version
@@ -217,6 +223,12 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
                             },
                             onDelete = { deleteTarget = entry },
                             onOpen = onOpenFile,
+                            previewing = previewingNarration == entry.dest,
+                            onPreview = {
+                                previewingNarration =
+                                    if (previewingNarration == entry.dest) null else entry.dest
+                            },
+                            onClosePreview = { previewingNarration = null },
                         )
                     }
                 }
@@ -243,6 +255,10 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
     }
 }
 
+/** True when the narration declares a book that this app actually has. */
+private fun hasOwningBook(entry: StoreEntry): Boolean =
+    BookCatalog.books.any { entry.audioBook == "books/${it.fileName}" }
+
 @Composable
 private fun DownloadedFileRow(
     entry: StoreEntry,
@@ -251,6 +267,9 @@ private fun DownloadedFileRow(
     onUpdate: () -> Unit,
     onDelete: () -> Unit,
     onOpen: () -> Unit,
+    previewing: Boolean,
+    onPreview: () -> Unit,
+    onClosePreview: () -> Unit,
 ) {
     val context = LocalContext.current
     val downloadState = StoreDownloader.states[entry.dest]
@@ -281,12 +300,16 @@ private fun DownloadedFileRow(
                 if (entry.isExamModel) {
                     SettingsOpenRequest.pendingAutomaticQuizBookNumber = entry.examSubjectNumber
                     onOpen()
+                } else if (entry.isBookNarration && !hasOwningBook(entry)) {
+                    // A collection that belongs to no book (the reviewer's own
+                    // recordings) has no pages to follow: it plays right here.
+                    onPreview()
                 } else if (entry.isBookNarration) {
-                    // The narration belongs to its book: open that book and let
+                    // A narration of a whole book opens that book and lets
                     // «القراءة الآلية» pick the audio up from here.
                     val book = BookCatalog.books.firstOrNull { candidate ->
                         entry.audioBook == "books/${candidate.fileName}"
-                    } ?: BookCatalog.books.firstOrNull { it.number == 1 }
+                    }
                     if (book != null) {
                         SettingsOpenRequest.pending = SettingsOpenRequest.PendingDownloadedOpen(
                             volume = BookVolume(book.title, book.fileName),
@@ -394,7 +417,11 @@ private fun DownloadedFileRow(
                 }
             } else {
                 Text(
-                    "فتح",
+                    if (entry.isBookNarration && !hasOwningBook(entry)) {
+                        if (previewing) "إخفاء" else "استماع"
+                    } else {
+                        "فتح"
+                    },
                     color = ExtraGold,
                     fontFamily = ExtraFont,
                     fontWeight = FontWeight.Bold,
@@ -430,6 +457,18 @@ private fun DownloadedFileRow(
                 fontFamily = ExtraFont,
                 fontSize = 10.sp,
             )
+        }
+        if (previewing) {
+            val file = StoreContent.narrationFile(context, entry)
+            if (file != null) {
+                NarrationPlayBar(
+                    entry = entry,
+                    file = file,
+                    title = title,
+                    onClose = onClosePreview,
+                    modifier = Modifier.padding(top = 6.dp),
+                )
+            }
         }
     }
 }
