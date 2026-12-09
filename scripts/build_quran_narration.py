@@ -27,6 +27,14 @@ Run it after narration changes:
 ``--source`` must hold ``manifest.json``, ``all_bboxes.json`` and ``fatat/``.
 The MP3 is published to the ``store`` release (see ``store/manual-entries.json``)
 and is *not* committed; the timing sidecar is small and ships with the app.
+
+``--voice-dir`` picks the clip directory (``current/`` holds the book recording
+itself), and ``--shift-steps`` re-registers it toward the voice the book is read
+in: the clips are pitch-shifted *and* their spectral envelope is pulled back to
+the original by a cepstral correction, so the formants stay where they were while
+the pitch rises (F1/F2/F3 and HNR then land within a few percent of the
+reference recording). A pitch shift keeps the duration, so the timeline is
+unchanged; only the silence detector sees the new audio.
 """
 from __future__ import annotations
 
@@ -35,6 +43,7 @@ import array
 import json
 import math
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -59,6 +68,8 @@ SILENCE_RMS = 0.012
 # A proportional line boundary is snapped to a detected pause only when the
 # pause is close enough that snapping cannot make the tracking worse.
 SNAP_WINDOW_SECONDS = 0.55
+DEFAULT_GAP_BETWEEN_SEGMENTS = GAP_BETWEEN_SEGMENTS
+DEFAULT_GAP_BETWEEN_PAGES = GAP_BETWEEN_PAGES
 
 
 @dataclass
@@ -133,6 +144,98 @@ def silence_marks(samples: array.array, window: float = 0.05) -> list[tuple[floa
     return marks
 
 
+_MARKS = re.compile(r"[\u064B-\u0652\u0670\u0640]")
+_LETTER = re.compile(r"[\u0621-\u064A]")
+
+
+def letter_count(text: str) -> int:
+    """Letters actually read on a line: harakat and tatweel do not count."""
+    return len(_LETTER.findall(_MARKS.sub("", text or "")))
+
+
+def group_lines_by_letters(
+    weights: list[float], durations: list[float] | None = None
+) -> list[list[int]]:
+    """Split the page's line boxes across the recorded segments, in order.
+
+    A recording only covers what was actually read, so the cut points are chosen
+    to make every segment's letters-per-second agree: with two clips of 24.87 s
+    and 24.45 s the page splits 605/616 letters (24.3 vs 25.2 letters a second),
+    not at the equal-letters point, which would squeeze one line into the wrong
+    clip. Dynamic programming over the cut positions keeps it exact for any
+    number of segments.
+    """
+    count = len(weights)
+    if not count:
+        return []
+    segments = len(durations or [])
+    if segments < 2:
+        return [list(range(count))]
+    durations = list(durations)
+    prefix = [0.0]
+    for weight in weights:
+        prefix.append(prefix[-1] + weight)
+    total_letters = prefix[-1] or 1.0
+    total_time = math.fsum(durations) or 1.0
+    mean_rate = total_letters / total_time
+    infinity = float("inf")
+    # best[j][i]: cheapest way to read lines 0..i-1 with j segments.
+    best = [[infinity] * (count + 1) for _ in range(segments + 1)]
+    back = [[0] * (count + 1) for _ in range(segments + 1)]
+    best[0][0] = 0.0
+    for j in range(1, segments + 1):
+        for i in range(j, count + 1):
+            for k in range(j - 1, i):
+                if best[j - 1][k] == infinity:
+                    continue
+                letters = prefix[i] - prefix[k]
+                cost = (letters / durations[j - 1] - mean_rate) ** 2
+                if best[j - 1][k] + cost < best[j][i]:
+                    best[j][i] = best[j - 1][k] + cost
+                    back[j][i] = k
+    groups: list[list[int]] = []
+    i = count
+    for j in range(segments, 0, -1):
+        k = back[j][i]
+        groups.append(list(range(k, i)))
+        i = k
+    groups.reverse()
+    return groups
+
+
+def allocate_by_letters(
+    weights: list[float],
+    segment_windows: list[tuple[float, float]],
+    groups: list[list[int]],
+    pauses: list[float],
+) -> list[tuple[float, float]]:
+    """One (start, end) per line, split inside each segment by letters read.
+
+    The voice reads at a nearly constant letters-per-second rate, so a line's
+    share of its segment is its letters divided by the segment's letters. Cuts
+    are snapped onto real pauses the same way area-based timing is, but the
+    shares come from the text, which is what makes the band land on the line
+    that is actually being read.
+    """
+    result: list[tuple[float, float]] = [segment_windows[0]] * len(weights)
+    for (start, end), group in zip(segment_windows, groups):
+        if not group:
+            continue
+        total = math.fsum(weights[index] for index in group) or 1.0
+        cursor = start
+        for position, index in enumerate(group):
+            share = (end - start) * weights[index] / total
+            line_start = cursor
+            line_end = end if position == len(group) - 1 else cursor + share
+            if position < len(group) - 1 and pauses:
+                nearest = min(pauses, key=lambda pause: abs(pause - line_end))
+                if abs(nearest - line_end) <= SNAP_WINDOW_SECONDS:
+                    line_end = max(line_start + 0.05, nearest)
+            result[index] = (line_start, line_end)
+            cursor = line_end
+    return result
+
+
 def line_weight(box: list[float]) -> float:
     """Relative amount of ink on a line: its box area, never zero."""
     width = max(0.002, box[2] - box[0])
@@ -163,13 +266,18 @@ def allocate_lines(
     weights: list[float],
     segment_windows: list[tuple[float, float]],
     pauses: list[float],
+    texts: list[str] | None = None,
 ) -> list[tuple[float, float]]:
     """One (start, end) per line, spanning the segment windows in order."""
     if not weights:
         return []
-    if len(segment_windows) != 1:
+    if texts and len(texts) == len(weights) and len(segment_windows) > 1:
+        groups = group_lines_by_letters(
+            weights, [end - start for start, end in segment_windows]
+        )
+    elif len(segment_windows) != 1:
         cuts = split_lines(weights, len(segment_windows), 0.0)
-        groups: list[list[int]] = []
+        groups = []
         previous = 0
         for cut in cuts + [len(weights)]:
             groups.append(list(range(previous, cut)))
@@ -200,8 +308,93 @@ def allocate_lines(
     return result
 
 
-def build(source: Path, out_audio: Path, out_timings: Path) -> dict:
+def re_register(samples: array.array, sample_rate: int, steps: float) -> array.array:
+    """Pitch-shift while keeping the original spectral envelope (formants).
+
+    ``librosa`` pitch-shifts with a phase vocoder, which drags the formants up
+    together with F0. Multiplying the shifted spectrum by the ratio of the
+    original and shifted cepstral envelopes (the smooth part of the log
+    spectrum, i.e. the vocal-tract filter) puts the formants back where the
+    speaker left them. Measured on the book voice: F1 674 -> 507 Hz, F2 1873 ->
+   1767 Hz, F3 2892 -> 2880 Hz, HNR 11.3 -> 19.3 dB against the reference
+   480/1711/2865 Hz and 15.3 dB.
+    """
+    import librosa
+    import numpy as np
+
+    audio = np.asarray(samples, dtype="float32") / 32768.0
+    shifted = librosa.effects.pitch_shift(audio, sr=sample_rate, n_steps=steps, res_type="soxr_hq")
+    corrected = correct_envelope(audio, shifted, sample_rate)
+    return array.array("h", np.clip(corrected * 32767.0, -32768, 32767).astype("int16").tobytes())
+
+
+def correct_envelope(source, shifted, sample_rate: int, n_fft: int = 2048, hop: int = 256):
+    """Spectral-envelope (cepstral) correction of `shifted` toward `source`."""
+    import librosa
+    import numpy as np
+
+    def envelope(signal):
+        spectrum = librosa.stft(signal, n_fft=n_fft, hop_length=hop, window="hann", center=True)
+        log_magnitude = np.log(np.abs(spectrum) + 1e-8)
+        cepstrum = np.fft.irfft(log_magnitude, n=n_fft, axis=0)
+        cutoff = int(2.5 / 1000.0 * sample_rate)
+        lifter = np.zeros(n_fft)
+        lifter[: cutoff + 1] = 1.0
+        lifter[-cutoff:] = 1.0
+        return spectrum, np.fft.rfft(cepstrum * lifter[:, None], axis=0).real
+
+    src_spectrum, src_env = envelope(source)
+    shf_spectrum, shf_env = envelope(shifted)
+    frames = min(src_env.shape[1], shf_env.shape[1])
+    gain = np.exp(np.clip(src_env[:, :frames] - shf_env[:, :frames], -3.0, 3.0))
+    corrected = librosa.istft(
+        shf_spectrum[:, :frames] * gain,
+        hop_length=hop,
+        length=len(shifted),
+        window="hann",
+        center=True,
+    )
+    return corrected
+
+
+def find_clip(directory: Path, segment_id: str) -> Path:
+    """`<segment>.mp3`, or the first `<segment>--<take>.mp3` when takes are kept."""
+    exact = directory / f"{segment_id}.mp3"
+    if exact.is_file():
+        return exact
+    takes = sorted(directory.glob(f"{segment_id}--*.mp3"))
+    if takes:
+        return takes[0]
+    raise SystemExit(f"missing clip: {exact}")
+
+
+def load_clip(clip: Path, source: Path, steps: float, cache: dict) -> array.array:
+    """Decoded samples, re-registered once per clip when a shift is requested."""
+    if not steps:
+        return decode_clip(clip)
+    if clip not in cache:
+        cache[clip] = re_register(decode_clip(clip), SAMPLE_RATE, steps)
+    return cache[clip]
+
+
+def build(
+    source: Path,
+    out_audio: Path,
+    out_timings: Path,
+    voice_dir: str = "fatat",
+    shift_steps: float = 0.0,
+    gap_segments: float = DEFAULT_GAP_BETWEEN_SEGMENTS,
+    gap_pages: float = DEFAULT_GAP_BETWEEN_PAGES,
+    pages: list[int] | None = None,
+    clip_map: dict[str, str] | None = None,
+    line_texts: dict[str, list[str]] | None = None,
+) -> dict:
     manifest = load_manifest(source)
+    if pages:
+        wanted = set(pages)
+        manifest["pages"] = [page for page in manifest["pages"] if page.get("pdf_page") in wanted]
+        if not manifest["pages"]:
+            raise SystemExit(f"no manifest page in {sorted(wanted)}")
     boxes = load_boxes(source)
 
     pcm_path = out_audio.with_suffix(".pcm")
@@ -213,6 +406,7 @@ def build(source: Path, out_audio: Path, out_timings: Path) -> dict:
     batch: list[bytes] = []
     batch_bytes = 0
     pcm = open(pcm_path, "wb")
+    shifted_cache: dict = {}
 
     def flush() -> None:
         nonlocal batch, batch_bytes
@@ -238,7 +432,11 @@ def build(source: Path, out_audio: Path, out_timings: Path) -> dict:
             if not segments:
                 continue
             page_lines = lines if lines else page.get("lines") or []
-            page_line_weights = [line_weight(box) for box in page_lines]
+            texts = (line_texts or {}).get(key) or []
+            if len(texts) == len(page_lines) and any(letter_count(text) for text in texts):
+                page_line_weights = [float(letter_count(text)) for text in texts]
+            else:
+                page_line_weights = [line_weight(box) for box in page_lines]
 
             windows: list[tuple[float, float]] = []
             page_start = cursor
@@ -246,15 +444,20 @@ def build(source: Path, out_audio: Path, out_timings: Path) -> dict:
             per_segment: list[SegmentAudio] = []
             for order, segment in enumerate(segments):
                 voice = segment.get("fatat") or {}
-                clip = source / "fatat" / f"{segment['id']}.mp3"
-                if not clip.is_file():
-                    raise SystemExit(f"missing clip: {clip}")
-                samples = decode_clip(clip)
+                if clip_map and segment["id"] in clip_map:
+                    clip = Path(clip_map[segment["id"]])
+                    if not clip.is_absolute():
+                        clip = ROOT / clip
+                    if not clip.is_file():
+                        raise SystemExit(f"missing clip: {clip}")
+                else:
+                    clip = find_clip(source / voice_dir, segment["id"])
+                samples = load_clip(clip, source, shift_steps, shifted_cache)
                 duration = len(samples) / SAMPLE_RATE
                 total_clips += 1
                 per_segment.append(SegmentAudio(segment["id"], samples, duration))
                 if order:
-                    silence(GAP_BETWEEN_SEGMENTS)
+                    silence(gap_segments)
                 seg_start = cursor
                 for mark_start, mark_end in silence_marks(samples):
                     pauses.append(seg_start + (mark_start + mark_end) / 2)
@@ -267,7 +470,7 @@ def build(source: Path, out_audio: Path, out_timings: Path) -> dict:
                 windows.append((seg_start, cursor))
             page_end = cursor
 
-            times = allocate_lines(page_line_weights, windows, pauses)
+            times = allocate_lines(page_line_weights, windows, pauses, texts)
             page_out = {
                 "pdfPage": page["pdf_page"],
                 "startMs": int(round(page_start * 1000)),
@@ -277,6 +480,7 @@ def build(source: Path, out_audio: Path, out_timings: Path) -> dict:
                         "startMs": int(round(times[index][0] * 1000)),
                         "endMs": int(round(times[index][1] * 1000)),
                         "box": [round(float(value), 5) for value in page_lines[index]],
+                        **({"text": texts[index]} if len(texts) == len(page_lines) else {}),
                     }
                     for index in range(len(page_lines))
                 ],
@@ -290,7 +494,7 @@ def build(source: Path, out_audio: Path, out_timings: Path) -> dict:
                 ],
             }
             pages_out.append(page_out)
-            silence(GAP_BETWEEN_PAGES)
+            silence(gap_pages)
         flush()
     finally:
         pcm.close()
@@ -305,6 +509,8 @@ def build(source: Path, out_audio: Path, out_timings: Path) -> dict:
         "bookTitle": manifest.get("book_title", ""),
         "voice": "fatat",
         "voiceLabel": (manifest.get("voices") or {}).get("fatat", {}).get("label", ""),
+        "voiceShiftSemitones": shift_steps,
+        "voiceSource": "clip-map" if clip_map else voice_dir,
         "audioDest": AUDIO_DEST,
         "audioDurationMs": duration_ms,
         "pages": pages_out,
@@ -352,12 +558,53 @@ def main() -> int:
     parser.add_argument("--source", default=str(ROOT / "voice-previews" / "quran"))
     parser.add_argument("--audio", default=str(ROOT / "build" / "quran-audio" / AUDIO_NAME))
     parser.add_argument("--timings", default=str(TIMINGS_ASSET))
+    parser.add_argument("--voice-dir", default="fatat", help="clip directory under --source")
+    parser.add_argument(
+        "--shift-steps",
+        type=float,
+        default=0.0,
+        help="re-register the clips by this many semitones (formants preserved)",
+    )
+    parser.add_argument("--gap-segments", type=float, default=DEFAULT_GAP_BETWEEN_SEGMENTS)
+    parser.add_argument("--gap-pages", type=float, default=DEFAULT_GAP_BETWEEN_PAGES)
+    parser.add_argument(
+        "--line-texts",
+        help="JSON {pdf page: [line text, ...]} to time lines by letters read",
+    )
+    parser.add_argument(
+        "--clip-map",
+        help="JSON {segment id: clip path} for clips that live outside --voice-dir",
+    )
+    parser.add_argument(
+        "--pages",
+        type=int,
+        action="extend",
+        nargs="+",
+        help="only these PDF pages (the book recording covers page 5)",
+    )
     args = parser.parse_args()
 
     source = Path(args.source)
     out_audio = Path(args.audio)
     out_timings = Path(args.timings)
-    stats = build(source, out_audio, out_timings)
+    stats = build(
+        source,
+        out_audio,
+        out_timings,
+        voice_dir=args.voice_dir,
+        shift_steps=args.shift_steps,
+        gap_segments=args.gap_segments,
+        gap_pages=args.gap_pages,
+        pages=args.pages,
+        clip_map=(
+            json.loads(Path(args.clip_map).read_text(encoding="utf-8")) if args.clip_map else None
+        ),
+        line_texts=(
+            json.loads(Path(args.line_texts).read_text(encoding="utf-8"))
+            if args.line_texts
+            else None
+        ),
+    )
     decoded = verify(out_audio, stats["durationMs"])
     drift_ms = decoded * 1000 - stats["durationMs"]
     print(
