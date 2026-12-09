@@ -346,6 +346,11 @@ jobs:
                 echo "::error::The current v1.0 release has no valid SBVERSIONS line; refusing to overwrite it."
                 exit 1
               fi
+              # SBVERSIONS is written with a single space on each build, but an
+              # older release may carry doubles; the arithmetic below treats that
+              # as a syntax error and would block every publish.
+              previous_app_version=$((10#${previous_app_version}))
+              previous_downloader_version=$((10#${previous_downloader_version}))
               if (( downloader_version < previous_downloader_version )); then
                 echo "::error::Downloader versionCode cannot move backwards from the published build (${previous_downloader_version})."
                 exit 1
