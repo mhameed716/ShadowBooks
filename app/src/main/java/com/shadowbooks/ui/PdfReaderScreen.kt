@@ -62,6 +62,7 @@ import com.shadowbooks.ui.reader.NarrationControls
 import com.shadowbooks.ui.reader.NarrationOverlay
 import com.shadowbooks.ui.reader.NarrationPack
 import com.shadowbooks.ui.reader.NarrationSession
+import com.shadowbooks.ui.reader.NarrationTimeline
 import com.shadowbooks.ui.reader.PageListenButton
 import com.shadowbooks.ui.reader.PageTranslationButton
 import com.shadowbooks.ui.reader.ReaderPages
