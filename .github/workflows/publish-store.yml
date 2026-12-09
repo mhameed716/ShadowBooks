@@ -42,33 +42,16 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: bash scripts/download_books.sh
 
-      - name: Prepare the single-file Quran narration and its line timings
-        if: ${{ !inputs.packs_only }}
-        # Only needed when this checkout still has the narration segments; the
-        # timings sidecar is committed, so a normal publish skips the pip step.
-        run: |
-          set -euo pipefail
-          if [[ -f voice-previews/quran/manifest.json && -d voice-previews/quran/fatat ]]; then
-            python3 -m pip install --quiet pymupdf miniaudio imageio-ffmpeg
-          fi
-          bash scripts/prepare_quran_narration.sh
 
       - name: Stage the narration audio for the store release
         if: ${{ !inputs.packs_only }}
         run: |
           set -euo pipefail
           staging=app/build/store-content
-          audio=build/quran-audio/quran-and-its-sciences-narration.mp3
-          if [[ -f "$audio" ]]; then
-            mkdir -p "$staging/audio/narration"
-            cp "$audio" "$staging/audio/narration/"
-          else
-            # Already published and declared in manual-entries.json;
-            # publish_store.sh verifies it against the release.
-            echo "Narration audio not rebuilt in this run; using the published copy."
-          fi
-          # Recordings that live in the repo (the reviewer's own takes) are
-          # staged the same way, so CI uploads them to the store release.
+          # The seven recordings are the whole narration: they are staged so CI
+          # uploads them, and nothing else goes under audio/narration/ — an
+          # entry that is not staged is skipped by publish_store.sh, so the
+          # catalog can never offer a stale file.
           if [[ -d voice-previews/quran/collection ]]; then
             mkdir -p "$staging/audio/narration"
             cp voice-previews/quran/collection/*.mp3 "$staging/audio/narration/"

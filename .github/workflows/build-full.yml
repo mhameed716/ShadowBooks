@@ -49,16 +49,15 @@ jobs:
           ASSET_MODE: full
         run: bash scripts/download_books.sh
 
-      - name: Prepare the single-file Quran narration for the offline edition
+      - name: Bundle the seven recorded narrations in the offline edition
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet pymupdf miniaudio imageio-ffmpeg
-          bash scripts/prepare_quran_narration.sh
-          narration=build/quran-audio/quran-and-its-sciences-narration.mp3
-          if [[ -f "$narration" ]]; then
+          # The narration is the reviewer's own recordings, byte for byte. There
+          # is no generated single file any more.
+          if [[ -d voice-previews/quran/collection ]]; then
             for bundle in app/src/main/assets app/build/generated/bundled-assets; do
               mkdir -p "$bundle/audio/narration"
-              cp "$narration" "$bundle/audio/narration/"
+              cp voice-previews/quran/collection/*.mp3 "$bundle/audio/narration/"
             done
           fi
 
