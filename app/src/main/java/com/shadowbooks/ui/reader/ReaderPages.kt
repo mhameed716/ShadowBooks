@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.CornerRadius
@@ -192,10 +193,11 @@ private fun PdfPage(document: ReaderDocument, view: ReaderViewport, title: Strin
 }
 
 /**
- * «الإصبع» — a translucent yellow band over the line being read, with a pointing
- * hand that glides along it. Coordinates come from the narration sidecar
- * (normalised 0..1 of the PDF page) and are mapped through the live page layout
- * on every frame, so zoom and pan keep it exactly on the text.
+ * «الإصبع» — a soft band over the line being read, with a translucent white hand
+ * that glides along it. Coordinates come from the narration sidecar (normalised
+ * 0..1 of the PDF page) and are mapped through the live page layout on every
+ * frame, so zoom and pan keep it exactly on the text. Arabic is read right to
+ * left, so the band fills from the right margin and the hand starts there.
  */
 @Composable
 private fun BoxScope.NarrationFinger(overlay: NarrationOverlay, view: ReaderViewport, night: Boolean) {
@@ -216,15 +218,28 @@ private fun BoxScope.NarrationFinger(overlay: NarrationOverlay, view: ReaderView
         // No band while the page bitmap is still being rasterised.
         if (right <= left || bottom <= top) return@Canvas
         if (left > size.width || right < 0f || top > size.height || bottom < 0f) return@Canvas
-        // A soft band over the whole line, plus a brighter head at the reading point.
+        // Arabic reads right to left: the head starts at the right margin and
+        // travels left, and the band fills behind it from the right.
+        val travel = (right - left) * overlay.progress.coerceIn(0f, 1f)
+        val headX = right - travel
+        // The whole line sits in a faint wash; the part already read is filled
+        // from the right edge up to the head, so the emphasis follows the voice
+        // instead of covering the line before it is spoken.
+        val pad = 2.dp.toPx()
         drawRoundRect(
-            color = band.copy(alpha = 0.34f),
-            topLeft = Offset(left - 2.dp.toPx(), top - 2.dp.toPx()),
-            size = Size(right - left + 4.dp.toPx(), bottom - top + 4.dp.toPx()),
+            color = band.copy(alpha = 0.14f),
+            topLeft = Offset(left - pad, top - pad),
+            size = Size(right - left + pad * 2, bottom - top + pad * 2),
             cornerRadius = CornerRadius(4.dp.toPx()),
         )
-        // Arabic reads right to left; the head travels the same way.
-        val headX = right - (right - left) * overlay.progress.coerceIn(0f, 1f)
+        if (travel > pad) {
+            drawRoundRect(
+                color = band.copy(alpha = 0.34f),
+                topLeft = Offset(headX, top - pad),
+                size = Size(right - headX + pad, bottom - top + pad * 2),
+                cornerRadius = CornerRadius(4.dp.toPx()),
+            )
+        }
         drawCircle(
             color = band.copy(alpha = 0.55f),
             radius = ((bottom - top) * 0.62f).coerceIn(6.dp.toPx(), 22.dp.toPx()),
@@ -233,7 +248,9 @@ private fun BoxScope.NarrationFinger(overlay: NarrationOverlay, view: ReaderView
     }
     if (overlay.showFinger) {
         // The hand sits just under the line and slides with the reading head,
-        // right to left, on the same coordinates as the band above.
+        // right to left, on the same coordinates as the band above. The emoji is
+        // drawn in white so it does not bring its own colour onto the page; it
+        // stays translucent so the word underneath is still readable.
         val headX = (pageLeft + layout.width *
             (overlay.lineBox[2] - (overlay.lineBox[2] - overlay.lineBox[0]) * overlay.progress.coerceIn(0f, 1f)))
             .coerceIn(0f, view.size.width.toFloat())
@@ -242,15 +259,24 @@ private fun BoxScope.NarrationFinger(overlay: NarrationOverlay, view: ReaderView
         val sizePx = with(LocalDensity.current) { fingerSize.toPx() }
         Text(
             text = "👆",
+            color = Color.White,
             fontSize = fingerSize,
             modifier = Modifier
                 .offset {
+                    // Mirror the hand so the index finger points the way the line
+                    // is read (leftwards) instead of back to the right margin.
                     IntOffset(
-                        (headX - sizePx / 3f).roundToInt(),
+                        (headX - sizePx / 2f).roundToInt(),
                         (headY - sizePx / 6f).roundToInt(),
                     )
                 }
-                .graphicsLayer { alpha = 0.94f },
+                .graphicsLayer {
+                    alpha = 0.72f
+                    scaleX = -1f
+                    // The emoji platform may substitute a bitmap, so tint as well:
+                    // colour set alone only reaches fonts that honour it.
+                    colorFilter = ColorFilter.tint(Color.White, BlendMode.SrcIn)
+                },
         )
     }
 }
