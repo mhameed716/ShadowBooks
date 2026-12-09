@@ -48,10 +48,18 @@ jobs:
         run: |
           set -euo pipefail
           staging=app/build/store-content
-          # The seven recordings are the whole narration: they are staged so CI
-          # uploads them, and nothing else goes under audio/narration/ — an
-          # entry that is not staged is skipped by publish_store.sh, so the
-          # catalog can never offer a stale file.
+          # Page five, read by the reviewer, is the book's narration: it is what
+          # the reader's listening mode plays, because the app only offers that
+          # button for `<book>-narration.mp3`. It is staged only when it exists,
+          # and it is never built here — it is his recording.
+          audio=build/quran-audio/quran-and-its-sciences-narration.mp3
+          if [[ -f "$audio" ]]; then
+            mkdir -p "$staging/audio/narration"
+            cp "$audio" "$staging/audio/narration/"
+          fi
+          # The seven recordings are separate pieces in the store, staged the
+          # same way so CI uploads them. Anything not staged is skipped by
+          # publish_store.sh, so the catalog can never offer a stale file.
           if [[ -d voice-previews/quran/collection ]]; then
             mkdir -p "$staging/audio/narration"
             cp voice-previews/quran/collection/*.mp3 "$staging/audio/narration/"
