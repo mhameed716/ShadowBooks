@@ -745,6 +745,36 @@ def main() -> int:
         # hashed, and the declaration is only a fallback for absent bytes.
         if dest in seen:
             continue
+        # A narration declared here is uploaded by hand (see publish_store.sh);
+        # keep its declared metadata instead of letting a bare entry fall back
+        # to a title and a book guessed from the file name.
+        if is_quran_audio_destination(dest) and (
+            not is_valid_quran_audio(Path(dest), dest)
+        ):
+            declared = dict(entry)
+            size = entry.get("size")
+            digest = str(entry.get("sha256", "")).strip().lower()
+            if (
+                type(size) is int
+                and size > 0
+                and len(digest) == 64
+                and all(character in "0123456789abcdef" for character in digest)
+            ):
+                metadata = dict(quran_audio_metadata(dest, declared.get("audioTitle")))
+                _apply_quran_audio_overrides(metadata, declared)
+                added = str(declared.get("added", "")) or datetime.now(timezone.utc).date().isoformat()
+                record = {
+                    "dest": dest,
+                    "size": size,
+                    "sha256": digest,
+                    "rev": int(declared.get("rev", 1)),
+                    "asset": asset_name(dest),
+                    **metadata,
+                    "added": added,
+                }
+                entries.append(record)
+                seen.add(dest)
+                continue
         if (
             not is_store_content(dest)
             or type(size) is not int
