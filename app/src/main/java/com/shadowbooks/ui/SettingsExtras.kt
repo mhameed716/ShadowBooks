@@ -1,6 +1,7 @@
 package com.shadowbooks.ui
 
 import android.content.Context
+import android.widget.Toast
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -263,6 +264,14 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
 private fun isPageSynced(context: Context): Boolean =
     NarrationTimeline.load(context) != null
 
+/** True when the recording's bytes are on the phone, so it can be played here. */
+private fun isPlayableInPlace(context: Context, entry: StoreEntry): Boolean =
+    narrationFile(context, entry) != null
+
+/** The recording's file, downloaded or unpacked from the APK. */
+private fun narrationFile(context: Context, entry: StoreEntry) =
+    StoreContent.narrationFile(context, entry)
+
 @Composable
 private fun DownloadedFileRow(
     entry: StoreEntry,
@@ -304,9 +313,14 @@ private fun DownloadedFileRow(
                 if (entry.isExamModel) {
                     SettingsOpenRequest.pendingAutomaticQuizBookNumber = entry.examSubjectNumber
                     onOpen()
+                } else if (entry.isBookNarration && !isPlayableInPlace(context, entry)) {
+                    // A timed reading of a book opens that book; anything else is
+                    // a recording, and a recording with no pages to follow is
+                    // nothing to open — say so instead of failing silently.
+                    Toast.makeText(context, "هذا التسجيل غير محمّل على الهاتف بعد", Toast.LENGTH_SHORT).show()
                 } else if (entry.isBookNarration && !isPageSynced(context)) {
-                    // A collection that belongs to no book (the reviewer's own
-                    // recordings) has no pages to follow: it plays right here.
+                    // A collection with no timings: no pages to follow, so it
+                    // plays right here, under its own row.
                     onPreview()
                 } else if (entry.isBookNarration) {
                     // A narration of a whole book opens that book and lets
@@ -422,7 +436,11 @@ private fun DownloadedFileRow(
             } else {
                 Text(
                     if (entry.isBookNarration && !isPageSynced(context)) {
-                        if (previewing) "إخفاء" else "استماع"
+                        when {
+                            previewing -> "إخفاء"
+                            !isPlayableInPlace(context, entry) -> "ناقص"
+                            else -> "استماع"
+                        }
                     } else {
                         "فتح"
                     },

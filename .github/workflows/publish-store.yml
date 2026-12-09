@@ -51,10 +51,12 @@ jobs:
           # The narration is one file: the reviewer's seven collections, joined
           # in order with a 0.4 s breath between them, silences over 1.5 s cut.
           # It is his recording and is never rebuilt here.
+          # The destination is named after the course, not the book file, so the
+          # catalog does not guess a book for it either (its entry declares none).
           take=voice-previews/quran/user-voices/المجموعات-السبع.mp3
           if [[ -f "$take" ]]; then
             mkdir -p "$staging/audio/narration"
-            cp "$take" "$staging/audio/narration/quran-and-its-sciences-narration.mp3"
+            cp "$take" "$staging/audio/narration/quran-collections-narration.mp3"
           fi
 
       - name: Stage bundled textbooks and study PDFs

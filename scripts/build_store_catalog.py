@@ -237,6 +237,10 @@ def _apply_quran_audio_overrides(entry: dict[str, object], declared: dict[str, o
     book = declared.get("audioBook")
     if isinstance(book, str) and is_pdf_destination(book.strip()):
         entry["audioBook"] = book.strip()
+    elif "audioBook" in declared and isinstance(book, str) and not book.strip():
+        # An explicit empty book is the truth for a recording that reads no
+        # pages (the reviewer's collections): do not let the file name invent one.
+        entry["audioBook"] = ""
     title = declared.get("audioTitle") or declared.get("title")
     if isinstance(title, str) and title.strip():
         entry["audioTitle"] = title.strip()

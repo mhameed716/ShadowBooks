@@ -434,5 +434,22 @@ class StoreCatalogContentTest(unittest.TestCase):
             self.assertEqual("الوحدة الأولى", meta["sectionLabel"])
 
 
+    def test_a_recording_that_reads_no_pages_declares_no_book(self) -> None:
+        """The reviewer's collections read no pages: an empty audioBook must survive."""
+        entry = {
+            "dest": "audio/narration/quran-and-its-sciences-narration.mp3",
+            "contentType": "quran_audio",
+            "audioTitle": "المجموعات السبع",
+            "audioBook": "books/" + "quran-and-its-sciences" + ".pdf",
+            "audioDurationMs": 0,
+        }
+        catalog_builder._apply_quran_audio_overrides(entry, {"audioBook": "", "audioDurationMs": 164620})
+        self.assertEqual("", entry["audioBook"])
+        self.assertEqual(164620, entry["audioDurationMs"])
+        # A named book is still honoured when it is a real PDF destination.
+        catalog_builder._apply_quran_audio_overrides(entry, {"audioBook": "books/x.pdf"})
+        self.assertEqual("books/x.pdf", entry["audioBook"])
+
+
 if __name__ == "__main__":
     unittest.main()
