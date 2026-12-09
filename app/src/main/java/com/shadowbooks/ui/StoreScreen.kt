@@ -249,6 +249,19 @@ fun StoreScreen(
             catalog.forEach { put(it.dest, it) }
         }
     }
+    // Recordings with no book pages to follow (the reviewer's collections) get
+    // their own shelf: under a book card they would claim a narration that book
+    // does not have.
+    val storeRecordings = remember(entriesByDest) {
+        entriesByDest.values
+            .filter { it.isBookNarration && it.audioBook.isBlank() }
+            .sortedBy { it.audioTitle }
+            .map { recording ->
+                recording to (BookCatalog.books.firstOrNull {
+                    it.title.contains("القرآن") || it.fileName.contains("quran")
+                } ?: BookCatalog.books.first())
+            }
+    }
     fun studyMaterials(kind: StudyMaterialKind): Map<Int, List<StudyMaterialFile>> {
         val prefix = "books/study/${kind.folder}/"
         val names = entriesByDest.keys
@@ -432,19 +445,6 @@ fun StoreScreen(
             ) {
                 when (section) {
                     STORE_SECTION_LIBRARY -> {
-                        // Recordings with no book pages to follow (the reviewer's
-                        // collections) are shown once, on their own, not under a
-                        // book that would then seem to be narrated.
-                        val storeRecordings = remember(entriesByDest) {
-                            entriesByDest.values
-                                .filter { it.isBookNarration && it.audioBook.isBlank() }
-                                .sortedBy { it.audioTitle }
-                                .map { recording ->
-                                    recording to (BookCatalog.books.firstOrNull {
-                                        it.title.contains("القرآن") || it.fileName.contains("quran")
-                                    } ?: BookCatalog.books.first())
-                                }
-                        }
                         items(BookCatalog.books, key = Book::number) { book ->
                             val volumes = book.volumes.ifEmpty {
                                 listOf(BookVolume(book.title, book.fileName))
@@ -523,10 +523,10 @@ fun StoreScreen(
                                     }
                                 }
                             }
-                            // A recording that follows no book cannot sit under one:
-                            // it gets its own shelf in the store, which is where a
-                            // student looks for it.
-                            storeRecordings.forEach { (recording, recordingBook) ->
+                        }
+                        // The recordings from the shelf above, each in its own row.
+                        storeRecordings.forEach { (recording, recordingBook) ->
+                            item(key = "recording-${recording.dest}") {
                                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     StoreHeader(recording.audioTitle.ifBlank { "تسجيل صوتي" })
                                     NarrationStoreRow(
