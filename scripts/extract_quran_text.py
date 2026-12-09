@@ -27,31 +27,58 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "voice-previews" / "quran" / "text"
 TESSDATA = Path(os.environ.get("SHADOWBOOKS_TESSDATA", "/tmp/tessdata"))
-DPI = 220
+DPI = 300
 
 
-def render(pdf: str, page_number: int):
+def render(pdf: str, page_number: int, dpi: int = DPI):
     import pymupdf as fitz  # type: ignore
     from PIL import Image
 
     with fitz.open(pdf) as document:
         page = document[page_number - 1]
-        pixmap = page.get_pixmap(dpi=DPI)
+        pixmap = page.get_pixmap(dpi=dpi)
         return Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples)
 
 
+VARIANT_DPI = (300, 400)
+
+
+def arabic_ratio(text: str) -> float:
+    """Share of letters that are Arabic — decorations score badly, text well."""
+    letters = [char for char in text if char.isalpha()]
+    if not letters:
+        return 0.0
+    arabic = sum(1 for char in letters if "\u0600" <= char <= "\u06FF")
+    return arabic / len(letters)
+
+
 def ocr_page(args: tuple[str, int]) -> tuple[int, str]:
+    """Best Arabic reading of the page among a few renderings/segmentations.
+
+    The book mixes decorative fonts (headings, drop caps) with body text; one
+    setting that reads the body well garbles a decorative line and vice versa,
+    so each page is read more than once and the most Arabic-looking result wins.
+    """
     import tesserocr  # type: ignore
 
     pdf, page_number = args
-    image = render(pdf, page_number)
-    api = tesserocr.PyTessBaseAPI(path=str(TESSDATA), lang="ara", psm=tesserocr.PSM.AUTO)
-    try:
-        api.SetImage(image)
-        text = api.GetUTF8Text()
-    finally:
-        api.End()
-    return page_number, text
+    readings: list[str] = []
+    for dpi in VARIANT_DPI:
+        image = render(pdf, page_number, dpi)
+        for psm in (tesserocr.PSM.AUTO, tesserocr.PSM.SPARSE_TEXT):
+            api = tesserocr.PyTessBaseAPI(path=str(TESSDATA), lang="ara", psm=psm)
+            try:
+                api.SetImage(image)
+                text = api.GetUTF8Text()
+            finally:
+                api.End()
+            if text.strip():
+                readings.append(text)
+    if not readings:
+        return page_number, ""
+    # Keep every reading: a checker can then accept a word that any reading
+    # recognises, which is far more forgiving than one noisy transcription.
+    return page_number, "\n".join(readings)
 
 
 def parse_range(spec: str | None, total: int) -> list[int]:

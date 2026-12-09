@@ -13,7 +13,22 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SOURCE_DIR="$ROOT_DIR/voice-previews/quran"
 TIMINGS="$ROOT_DIR/app/src/shared/assets/reader/quran-narration.json"
 
-if [[ -f "$SOURCE_DIR/manifest.json" && -d "$SOURCE_DIR/fatat" ]]; then
+# Only rebuild when the per-clip sources are complete: a partial clip folder
+# (a recording still in progress) must not replace the committed timings or the
+# published audio file.
+sources_complete() {
+  python3 - "$SOURCE_DIR" <<'PY'
+import json, sys
+from pathlib import Path
+src = Path(sys.argv[1])
+segments = [s for p in json.loads((src / "manifest.json").read_text())["pages"]
+            for s in (p.get("segments") or [])]
+missing = [s["id"] for s in segments if not (src / "fatat" / f'{s["id"]}.mp3').is_file()]
+sys.exit(0 if segments and not missing else 1)
+PY
+}
+
+if [[ -f "$SOURCE_DIR/manifest.json" && -d "$SOURCE_DIR/fatat" ]] && sources_complete; then
   echo "Rebuilding the Quran narration timings from $SOURCE_DIR ..."
   python3 "$ROOT_DIR/scripts/build_quran_narration.py" \
     --source "$SOURCE_DIR" \

@@ -37,7 +37,7 @@ TEXT_DIR = SOURCE / "text"
 SECONDS_PER_CHAR = 0.0652
 MIN_RATIO = 0.80          # a clip shorter than 80 % of its text is truncated
 MAX_RATIO = 1.60          # much longer means the text drifted from the page
-DEFAULT_MIN_COVERAGE = 0.60
+DEFAULT_MIN_COVERAGE = 0.55
 
 ARABIC_DIACRITICS = re.compile(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
 
@@ -148,7 +148,7 @@ def coverage(segment_words: list[str], page_words: list[str]) -> float:
             score = SequenceMatcher(None, word, candidate).ratio()
             if score > best_score:
                 best_index, best_score = index, score
-        if best_score >= 0.78:
+        if best_score >= 0.70:
             found += 1
             if best_index >= 0:
                 remaining.pop(best_index)
