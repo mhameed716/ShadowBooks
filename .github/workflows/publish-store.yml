@@ -50,12 +50,13 @@ jobs:
           staging=app/build/store-content
           # Page five, read by the reviewer, is the book's narration: it is what
           # the reader's listening mode plays, because the app only offers that
-          # button for `<book>-narration.mp3`. It is staged only when it exists,
-          # and it is never built here — it is his recording.
-          audio=build/quran-audio/quran-and-its-sciences-narration.mp3
-          if [[ -f "$audio" ]]; then
+          # button for `<book>-narration.mp3`. It comes from the tracked take,
+          # not from build/ (which git ignores, so CI never sees it), and it is
+          # never rebuilt here — it is his recording.
+          take=voice-previews/quran/user-voices/page5-your-voice.mp3
+          if [[ -f "$take" ]]; then
             mkdir -p "$staging/audio/narration"
-            cp "$audio" "$staging/audio/narration/"
+            cp "$take" "$staging/audio/narration/quran-and-its-sciences-narration.mp3"
           fi
           # The seven recordings are separate pieces in the store, staged the
           # same way so CI uploads them. Anything not staged is skipped by
