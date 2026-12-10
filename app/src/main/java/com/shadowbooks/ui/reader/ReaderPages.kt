@@ -223,11 +223,12 @@ private fun BoxScope.NarrationFinger(overlay: NarrationOverlay, view: ReaderView
         if (left > size.width || right < 0f || top > size.height || bottom < 0f) return@Canvas
         // Arabic reads right to left: the head starts at the right margin and
         // travels left, and the band fills behind it from the right.
-        val travel = (right - left) * overlay.progress.coerceIn(0f, 1f)
-        val headX = right - travel
+        val span = readingHead(left, right, overlay.progress)
+        val headX = span.head
+        val travel = span.travelled
         // The whole line sits in a faint wash; the part already read is filled
-        // from the right edge up to the head, so the emphasis follows the voice
-        // instead of covering the line before it is spoken.
+        // from the head back to the right margin, so the emphasis follows the
+        // voice instead of covering the line before it is spoken.
         val pad = 2.dp.toPx()
         drawRoundRect(
             color = band.copy(alpha = 0.14f),
@@ -254,9 +255,14 @@ private fun BoxScope.NarrationFinger(overlay: NarrationOverlay, view: ReaderView
         // right to left, on the same coordinates as the band above. The emoji is
         // drawn in white so it does not bring its own colour onto the page; it
         // stays translucent so the word underneath is still readable.
-        val headX = (pageLeft + layout.width *
-            (overlay.lineBox[2] - (overlay.lineBox[2] - overlay.lineBox[0]) * overlay.progress.coerceIn(0f, 1f)))
-            .coerceIn(0f, view.size.width.toFloat())
+        // Same arithmetic as the band, in screen pixels, so the hand can never
+        // drift from the fill it leads.
+        val fingerSpan = readingHead(
+            pageLeft + layout.width * overlay.lineBox[0],
+            pageLeft + layout.width * overlay.lineBox[2],
+            overlay.progress,
+        )
+        val headX = fingerSpan.head.coerceIn(0f, view.size.width.toFloat())
         val headY = (pageTop + layout.height * overlay.lineBox[3]).coerceIn(0f, view.size.height.toFloat())
         val fingerSize = 26.sp
         val sizePx = with(LocalDensity.current) { fingerSize.toPx() }
@@ -274,11 +280,15 @@ private fun BoxScope.NarrationFinger(overlay: NarrationOverlay, view: ReaderView
                     )
                 }
                 .graphicsLayer {
-                    alpha = 0.72f
+                    // Translucent, not transparent: the word under the hand stays
+                    // legible, while the white still carries.
+                    alpha = 0.80f
                     scaleX = -1f
                 }
                 // The emoji platform often substitutes a colour bitmap that ignores
-                // the text colour, so the drawn glyph is tinted white too.
+                // the text colour, so the drawn glyph is tinted white inside an
+                // isolated layer: every coloured pixel becomes white, and SrcIn
+                // keeps the emoji's own shape and anti-aliased edges.
                 .drawWithContent {
                     drawContext.canvas.saveLayer(
                         Rect(0f, 0f, size.width, size.height),
