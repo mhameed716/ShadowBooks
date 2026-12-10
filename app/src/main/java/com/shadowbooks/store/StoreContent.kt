@@ -269,7 +269,7 @@ object StoreContent {
                     !it.name.endsWith(".parts") && !it.name.endsWith(".importing")
             }
             .map { it.relativeTo(root).invariantSeparatorsPath }
-            .filter(::isSupportedDest)
+            .filter { isSupportedDest(it) && !isRetiredDest(it) }
             .sorted()
             .map { dest ->
                 val catalogEntry = catalogByDest[dest]
