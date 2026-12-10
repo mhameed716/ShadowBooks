@@ -133,7 +133,14 @@ jobs:
           SHADOWBOOKS_KEY_PASSWORD: ${{ secrets.SHADOWBOOKS_SIGNING_PASSWORD }}
         run: |
           set -o pipefail
-          bash ./gradlew --no-daemon :app:testReleaseUnitTest :app:assembleRelease --console=plain 2>&1 | tee /tmp/gradle-build.log
+          bash ./gradlew --no-daemon :app:testReleaseUnitTest :app:assembleRelease --console=plain 2>&1 | tee /tmp/gradle-build.log || {
+            echo "--- gradle tail ---"
+            tail -40 /tmp/gradle-build.log
+            echo "--- test reports ---"
+            find app/build/test-results -name "*.xml" -exec grep -l "<failure" {} \; 2>/dev/null | head -5
+            find app/build/test-results -name "*.xml" -exec grep -h -A6 "<failure" {} \; 2>/dev/null | head -40
+            exit 1
+          }
 
       - name: Report Gradle failure on the commit
         if: failure()
