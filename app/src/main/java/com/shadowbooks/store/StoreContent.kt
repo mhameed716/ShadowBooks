@@ -259,6 +259,13 @@ object StoreContent {
      * entries. Files imported before a catalog is available have a blank SHA
      * and fall back to the install registry for revision information.
      */
+    /**
+     * Files left on a phone by an older build that this build no longer knows.
+     * The narration audio was removed at the reviewer's request; a device that
+     * upgraded still has it in filesDir, and it is listed nowhere.
+     */
+    private fun isRetiredDest(dest: String): Boolean = dest.startsWith("audio/narration/")
+
     fun downloadedEntries(context: Context): List<StoreEntry> {
         val root = contentRoot(context)
         if (!root.isDirectory) return emptyList()
