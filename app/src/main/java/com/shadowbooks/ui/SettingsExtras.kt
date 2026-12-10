@@ -258,11 +258,14 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
 }
 
 /**
- * True when a narration can drive the pages (its timings are on the device).
- * Without them the audio is a recording to listen to, not a reading to follow.
+ * True when a narration can drive the pages of a book the app has: the timings
+ * are on the device, and the audio belongs to that book.
  */
-private fun isPageSynced(context: Context): Boolean =
-    NarrationTimeline.load(context) != null
+private fun isPageSynced(context: Context, entry: StoreEntry): Boolean {
+    if (NarrationTimeline.load(context) == null) return false
+    val book = BookCatalog.books.firstOrNull { entry.audioBook == "books/${it.fileName}" }
+    return book != null && StoreContent.narrationForBook(context, book)?.dest == entry.dest
+}
 
 /** True when the recording's bytes are on the phone, so it can be played here. */
 private fun isPlayableInPlace(context: Context, entry: StoreEntry): Boolean =
@@ -313,12 +316,12 @@ private fun DownloadedFileRow(
                 if (entry.isExamModel) {
                     SettingsOpenRequest.pendingAutomaticQuizBookNumber = entry.examSubjectNumber
                     onOpen()
-                } else if (entry.isBookNarration && !isPlayableInPlace(context, entry)) {
-                    // A timed reading of a book opens that book; anything else is
-                    // a recording, and a recording with no pages to follow is
-                    // nothing to open — say so instead of failing silently.
+                } else if (entry.isBookNarration && !isPageSynced(context, entry) &&
+                    !isPlayableInPlace(context, entry)
+                ) {
+                    // Nothing to open and nothing to play: say so, quietly.
                     Toast.makeText(context, "هذا التسجيل غير محمّل على الهاتف بعد", Toast.LENGTH_SHORT).show()
-                } else if (entry.isBookNarration && !isPageSynced(context)) {
+                } else if (entry.isBookNarration && !isPageSynced(context, entry)) {
                     // A collection with no timings: no pages to follow, so it
                     // plays right here, under its own row.
                     onPreview()
@@ -435,7 +438,7 @@ private fun DownloadedFileRow(
                 }
             } else {
                 Text(
-                    if (entry.isBookNarration && !isPageSynced(context)) {
+                    if (entry.isBookNarration && !isPageSynced(context, entry)) {
                         when {
                             previewing -> "إخفاء"
                             !isPlayableInPlace(context, entry) -> "ناقص"

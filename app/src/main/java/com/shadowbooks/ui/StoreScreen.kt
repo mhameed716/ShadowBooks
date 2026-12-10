@@ -455,7 +455,7 @@ fun StoreScreen(
                             // The whole-book narration is offered under its own book,
                             // wearing the book's cover — one file for the whole book.
                             val narration = entriesByDest.values.firstOrNull { entry ->
-                                entry.isBookNarration && entry.audioBook.isNotBlank() && (
+                                entry.isBookNarration && (
                                     entry.audioBook == "books/${book.fileName}" ||
                                         entry.dest == StoreContent.narrationDestFor(book)
                                     )
