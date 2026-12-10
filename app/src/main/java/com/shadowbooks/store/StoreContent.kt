@@ -467,6 +467,27 @@ object StoreContent {
                             sectionLabel = sectionLabel,
                         ),
                     )
+                } else if (isAlarmSoundDest(dest)) {
+                    if (size > MAX_ALARM_SOUND_BYTES) continue
+                    val contentType = item.opt("contentType")
+                    if (contentType != null && contentType != JSONObject.NULL && contentType != "alarm_sound") {
+                        continue
+                    }
+                    val soundTitle = (item.opt("soundTitle") as? String)?.trim()?.takeIf { it.isNotEmpty() }
+                        ?: (item.opt("title") as? String)?.trim()?.takeIf { it.isNotEmpty() }
+                        ?: defaultAlarmSoundTitle(dest)
+                    add(
+                        StoreEntry(
+                            dest = dest,
+                            size = size,
+                            sha256 = sha,
+                            rev = rev,
+                            asset = asset,
+                            added = added,
+                            cover = "",
+                            soundTitle = soundTitle,
+                        ),
+                    )
                 } else {
                     // Keep the existing PDF catalog contract unchanged.
                     add(StoreEntry(dest, size, sha, rev, asset, added, cover))
