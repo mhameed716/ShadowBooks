@@ -47,7 +47,10 @@ class ReadingHeadTest {
 
     @Test fun aRightToLeftPageAndALeftToRightOneDifferInDirectionNotLength() {
         val rtl = readingHead(left = 40f, right = 640f, progress = 0.25f)
+        // A quarter of the 600 px line read: the head has come 150 px leftwards
+        // from the right margin, and 450 px of the line are still unread.
         assertEquals(490f, rtl.head, 0.001f)
-        assertEquals(600f, rtl.travelled, 0.001f)
+        assertEquals(150f, rtl.travelled, 0.001f)
+        assertEquals(450f, rtl.head - rtl.left, 0.001f)
     }
 }
