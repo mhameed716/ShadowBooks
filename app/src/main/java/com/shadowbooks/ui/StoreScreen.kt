@@ -473,11 +473,17 @@ fun StoreScreen(
                                     Favorites.isFavorite(it.second.dest)
                                 },
                             )
-                            // The narration card follows the book it belongs to: it
-                            // stays visible while the book is still in the shop, and
-                            // leaves with it once the book is installed.
-                            val narrationVisible = narration?.takeIf { visible.isNotEmpty() }
-                            if (visible.isNotEmpty()) {
+                            // Once the audio is on the phone its card leaves the shop
+                            // (it lives in «الملفات المحمّلة») — but it must not vanish
+                            // mid-download, and it must come back when the store has a
+                            // newer recording than the one installed.
+                            val narrationVisible = narration?.takeIf { entry ->
+                                val onPhone = StoreContent.localFile(context, entry.dest).isFile
+                                val downloading = StoreDownloader.states[entry.dest] is StoreDownloadState.Running
+                                val update = onPhone && StoreContent.hasUpdate(context, entry)
+                                downloading || update || (!onPhone && visible.isNotEmpty())
+                            }
+                            if (visible.isNotEmpty() || narrationVisible != null) {
                                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     StoreHeader(book.title)
                                     visible.chunked(3).forEach { pair ->
@@ -1155,6 +1161,12 @@ private fun NarrationStoreRow(
     val hasLocal = StoreContent.isNarrationAvailable(context, entry)
     val running = StoreDownloader.states[entry.dest] as? StoreDownloadState.Running
     val minutes = (entry.audioDurationMs / 60000L).toInt().takeIf { it > 0 }
+    // A newer recording is offered as «تحديث», and only the student's click
+    // replaces the audio that is already on the phone.
+    val update = remember(entry.dest, entry.sha256, entry.rev, hasLocal) {
+        hasLocal && StoreContent.hasUpdate(context, entry)
+    }
+    var confirmingUpdate by remember(entry.dest) { mutableStateOf(false) }
     val cover = painterResource(book.coverRes)
     Column {
     Row(
@@ -1200,11 +1212,19 @@ private fun NarrationStoreRow(
             )
             Text(
                 buildString {
-                    append(if (hasLocal) "جاهز على هذا الهاتف" else "الكتاب كاملًا بصوت واحد")
+                    when {
+                        update -> append("يتوفر تحديث · ${formatStoreSize(entry.size)}")
+                        hasLocal -> append("جاهز على هذا الهاتف")
+                        else -> append("الكتاب كاملًا بصوت واحد")
+                    }
                     if (minutes != null) append(" · ${minutes} دقيقة")
-                    append(" · ${formatStoreSize(entry.size)}")
+                    if (!update) append(" · ${formatStoreSize(entry.size)}")
                 },
-                color = if (hasLocal) Color(0xFF91E6C2) else StoreMuted,
+                color = when {
+                    update -> Color(0xFFFFCA6B)
+                    hasLocal -> Color(0xFF91E6C2)
+                    else -> StoreMuted
+                },
                 fontFamily = StoreFont,
                 fontSize = 9.sp,
                 maxLines = 1,
@@ -1219,6 +1239,15 @@ private fun NarrationStoreRow(
                 fontFamily = StoreFont,
                 fontSize = 11.sp,
             )
+            update -> TextButton(onClick = { confirmingUpdate = true }) {
+                Text(
+                    "تحديث",
+                    color = Color(0xFFFFCA6B),
+                    fontFamily = StoreFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 11.sp,
+                )
+            }
             hasLocal -> IconButton(onClick = onTogglePlay, modifier = Modifier.size(32.dp)) {
                 Icon(
                     if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
@@ -1249,6 +1278,19 @@ private fun NarrationStoreRow(
                 )
             }
         }
+    }
+    if (confirmingUpdate) {
+        ConfirmTwiceDialog(
+            what = entry.audioTitle.ifBlank { book.title },
+            note = "سيُستبدل التسجيل الموجود على هذا الهاتف بالنسخة الجديدة من المتجر، " +
+                "وتُحفظ النسخة القديمة في سلة المحذوفات إن كان خيار الحفظ مفعّلًا.",
+            confirmLabel = "نعم، حدّث",
+            onDismiss = { confirmingUpdate = false },
+            onConfirmed = {
+                confirmingUpdate = false
+                onDownload()
+            },
+        )
     }
 }
 

@@ -139,6 +139,10 @@ object StoreDownloader {
     fun enqueue(context: Context, entry: StoreEntry) {
         if (!active.add(entry.dest)) return
         cancelled.remove(entry.dest)
+        // A partial belongs to the bytes it was cut from. When an update changes
+        // the file, resuming that partial would splice two recordings together,
+        // so a stale partial (different size or digest) is thrown away first.
+        dropStalePartial(context, entry)
         pauseFlags[entry.dest] = AtomicBoolean(false)
         states[entry.dest] = StoreDownloadState.Running(partialBytes(context, entry), entry.size)
         StoreDownloadService.start(context)
@@ -413,6 +417,28 @@ object StoreDownloader {
             // Losing the resume map only restarts this file's segments; the
             // download itself continues and the final SHA-256 still guards it.
         }
+    }
+
+    /**
+     * Delete a resumable partial that cannot belong to this catalog entry: it was
+     * recorded against another size, or against another SHA-256. Kept partials
+     * resume as before; this only guards a replaced file.
+     */
+    private fun dropStalePartial(context: Context, entry: StoreEntry) {
+        val file = progressFile(context, entry)
+        if (!file.isFile) return
+        val (recordedSize, recordedSha) = try {
+            val properties = Properties()
+            file.inputStream().use { properties.load(it) }
+            (properties.getProperty("size")?.toLongOrNull() ?: -1L) to
+                properties.getProperty("sha256").orEmpty()
+        } catch (e: Exception) {
+            -1L to ""
+        }
+        val stale = (entry.size > 0L && recordedSize != entry.size) ||
+            (recordedSha.isNotBlank() && entry.sha256.isNotBlank() &&
+                !recordedSha.equals(entry.sha256, ignoreCase = true))
+        if (stale) deletePartial(context, entry)
     }
 
     private fun deletePartial(context: Context, entry: StoreEntry) {
