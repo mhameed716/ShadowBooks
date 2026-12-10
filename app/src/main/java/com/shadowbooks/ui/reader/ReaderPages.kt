@@ -37,12 +37,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -75,14 +71,6 @@ private val nightMatrix = floatArrayOf(
 private val nightFilter = ColorFilter.colorMatrix(ColorMatrix(nightMatrix))
 
 /** What the automatic reader wants drawn above the pages, if anything. */
-internal data class NarrationOverlay(
-    val pageIndex: Int,
-    val lineBox: List<Float>,
-    /** 0..1 along the line (right to left for Arabic). */
-    val progress: Float,
-    val showFinger: Boolean,
-)
-
 @Composable
 internal fun ReaderPages(
     document: ReaderDocument,
@@ -92,7 +80,6 @@ internal fun ReaderPages(
     focus: Boolean,
     arabicPages: IntArray,
     onReveal: () -> Unit,
-    narration: NarrationOverlay? = null,
     modifier: Modifier = Modifier,
 ) {
     val reveal = if (focus) Modifier.clickable(
@@ -123,9 +110,6 @@ internal fun ReaderPages(
                 items(count = document.pageCount, key = { it }) { index ->
                     PdfPage(document, view, title, index, night, if (index in arabicPages) document.arabicText(index) else null)
                 }
-            }
-            if (narration != null) {
-                NarrationFinger(narration, view, night)
             }
             if (!focus && view.count > 1 && view.list.isScrollInProgress) {
                 val tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
@@ -192,113 +176,5 @@ private fun PdfPage(document: ReaderDocument, view: ReaderViewport, title: Strin
             }
             else -> CircularProgressIndicator(Modifier.size(26.dp), strokeWidth = 2.dp)
         }
-    }
-}
-
-/**
- * «الإصبع» — a soft band over the line being read, with a translucent white hand
- * that glides along it. Coordinates come from the narration sidecar (normalised
- * 0..1 of the PDF page) and are mapped through the live page layout on every
- * frame, so zoom and pan keep it exactly on the text. Arabic is read right to
- * left, so the band fills from the right margin and the hand starts there.
- */
-@Composable
-private fun BoxScope.NarrationFinger(overlay: NarrationOverlay, view: ReaderViewport, night: Boolean) {
-    if (overlay.lineBox.size < 4) return
-    val item = view.list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == overlay.pageIndex }
-        ?: return
-    val layout = view.layout(overlay.pageIndex)
-    if (layout.width <= 0f || layout.height <= 0f) return
-    val pageLeft = layout.left(view.size.width, view.panFraction)
-    val pageTop = item.offset + layout.top
-    val band = if (night) Color(0xFFF3D27A) else Color(0xFFFFE27A)
-
-    Canvas(Modifier.fillMaxSize()) {
-        val left = pageLeft + overlay.lineBox[0] * layout.width
-        val top = pageTop + overlay.lineBox[1] * layout.height
-        val right = pageLeft + overlay.lineBox[2] * layout.width
-        val bottom = pageTop + overlay.lineBox[3] * layout.height
-        // No band while the page bitmap is still being rasterised.
-        if (right <= left || bottom <= top) return@Canvas
-        if (left > size.width || right < 0f || top > size.height || bottom < 0f) return@Canvas
-        // Arabic reads right to left: the head starts at the right margin and
-        // travels left, and the band fills behind it from the right.
-        val span = readingHead(left, right, overlay.progress)
-        val headX = span.head
-        val travel = span.travelled
-        // The whole line sits in a faint wash; the part already read is filled
-        // from the head back to the right margin, so the emphasis follows the
-        // voice instead of covering the line before it is spoken.
-        val pad = 2.dp.toPx()
-        drawRoundRect(
-            color = band.copy(alpha = 0.14f),
-            topLeft = Offset(left - pad, top - pad),
-            size = Size(right - left + pad * 2, bottom - top + pad * 2),
-            cornerRadius = CornerRadius(4.dp.toPx()),
-        )
-        if (travel > pad) {
-            drawRoundRect(
-                color = band.copy(alpha = 0.34f),
-                topLeft = Offset(headX, top - pad),
-                size = Size(right - headX + pad, bottom - top + pad * 2),
-                cornerRadius = CornerRadius(4.dp.toPx()),
-            )
-        }
-        drawCircle(
-            color = band.copy(alpha = 0.55f),
-            radius = ((bottom - top) * 0.62f).coerceIn(6.dp.toPx(), 22.dp.toPx()),
-            center = Offset(headX, (top + bottom) / 2f),
-        )
-    }
-    if (overlay.showFinger) {
-        // The hand sits just under the line and slides with the reading head,
-        // right to left, on the same coordinates as the band above. The emoji is
-        // drawn in white so it does not bring its own colour onto the page; it
-        // stays translucent so the word underneath is still readable.
-        // Same arithmetic as the band, in screen pixels, so the hand can never
-        // drift from the fill it leads.
-        val fingerSpan = readingHead(
-            pageLeft + layout.width * overlay.lineBox[0],
-            pageLeft + layout.width * overlay.lineBox[2],
-            overlay.progress,
-        )
-        val headX = fingerSpan.head.coerceIn(0f, view.size.width.toFloat())
-        val headY = (pageTop + layout.height * overlay.lineBox[3]).coerceIn(0f, view.size.height.toFloat())
-        val fingerSize = 26.sp
-        val sizePx = with(LocalDensity.current) { fingerSize.toPx() }
-        Text(
-            text = "👆",
-            color = Color.White,
-            fontSize = fingerSize,
-            modifier = Modifier
-                .offset {
-                    // Mirror the hand so the index finger points the way the line
-                    // is read (leftwards) instead of back to the right margin.
-                    IntOffset(
-                        (headX - sizePx / 2f).roundToInt(),
-                        (headY - sizePx / 6f).roundToInt(),
-                    )
-                }
-                .graphicsLayer {
-                    // Translucent, not transparent: the word under the hand stays
-                    // legible, while the white still carries.
-                    alpha = 0.80f
-                    scaleX = -1f
-                }
-                // The emoji platform often substitutes a colour bitmap that ignores
-                // the text colour, so the drawn glyph is tinted white inside an
-                // isolated layer: every coloured pixel becomes white, and SrcIn
-                // keeps the emoji's own shape and anti-aliased edges.
-                .drawWithContent {
-                    drawContext.canvas.saveLayer(
-                        Rect(0f, 0f, size.width, size.height),
-                        Paint().apply {
-                            colorFilter = ColorFilter.tint(Color.White, BlendMode.SrcIn)
-                        },
-                    )
-                    drawContent()
-                    drawContext.canvas.restore()
-                },
-        )
     }
 }

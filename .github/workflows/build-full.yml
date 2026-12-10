@@ -49,19 +49,6 @@ jobs:
           ASSET_MODE: full
         run: bash scripts/download_books.sh
 
-      - name: Bundle the recorded narration in the offline edition
-        run: |
-          set -euo pipefail
-          # The narration is the reviewer's own recordings, joined in order into
-          # one file, byte for byte. There is no generated audio any more.
-          take=voice-previews/quran/user-voices/المجموعات-السبع.mp3
-          if [[ -f "$take" ]]; then
-            for bundle in app/src/main/assets app/build/generated/bundled-assets; do
-              mkdir -p "$bundle/audio/narration"
-              cp "$take" "$bundle/audio/narration/quran-and-its-sciences-narration.mp3"
-            done
-          fi
-
       - name: Decrypt the permanent signing key
         env:
           SHADOWBOOKS_SIGNING_PASSWORD: ${{ secrets.SHADOWBOOKS_SIGNING_PASSWORD }}

@@ -53,9 +53,8 @@ data class StoreEntry(
     /** Display label used only by downloadable alarm sounds (`audio/alarms/...`). */
     val soundTitle: String = "",
     /**
-     * The single narrated audio file of a whole book (`audio/narration/...`): its
-     * title, the book whose cover it borrows, and its exact length so the app
-     * can place it in the library and in the reader's listen control.
+     * Kept so an older catalog that still carries these keys parses cleanly. The
+     * narration itself was removed at the reviewer's request; nothing reads them.
      */
     val audioTitle: String = "",
     val audioBook: String = "",
@@ -64,7 +63,6 @@ data class StoreEntry(
     val fileName: String get() = dest.substringAfterLast('/')
     val isExamModel: Boolean get() = StoreContent.isExamModelDest(dest)
     val isAlarmSound: Boolean get() = StoreContent.isAlarmSoundDest(dest)
-    val isBookNarration: Boolean get() = StoreContent.isBookNarrationDest(dest)
     val isBook: Boolean get() = dest.startsWith("books/") &&
         dest.endsWith(".pdf", ignoreCase = true) && !dest.startsWith("books/study/")
     val isStudy: Boolean get() = dest.startsWith("books/study/") &&
@@ -76,9 +74,6 @@ object StoreContent {
     private val ALARM_SOUND_EXTENSIONS = setOf("mp3", "m4a", "ogg", "wav")
     const val MAX_ALARM_SOUND_BYTES = 25L * 1024L * 1024L
     /** A whole narrated book in one MP3: two hours of speech at 32 kbit/s. */
-    const val MAX_NARRATION_BYTES = 96L * 1024L * 1024L
-    /** Where whole-book narrations live; kept apart from the alarm picker. */
-    private const val NARRATION_DIR = "audio/narration/"
 
     const val CATALOG_URL =
         "https://github.com/mhameed716/ShadowBooks/releases/download/store/catalog.json"
@@ -98,18 +93,6 @@ object StoreContent {
         if (name.isBlank() || name.startsWith('.') || name == "." || name == "..") return false
         val ext = name.substringAfterLast('.', "").lowercase(Locale.US)
         return ext in ALARM_SOUND_EXTENSIONS
-    }
-
-    /** `audio/narration/<name>.mp3`: one downloadable narration of a whole book. */
-    fun isBookNarrationDest(dest: String): Boolean {
-        if (!dest.startsWith(NARRATION_DIR) || dest.startsWith('/') || dest.contains('\\') || dest.contains("..")) {
-            return false
-        }
-        val segments = dest.split('/')
-        if (segments.size != 3) return false
-        val name = segments[2]
-        if (name.isBlank() || name.startsWith('.') || name == "." || name == "..") return false
-        return name.substringAfterLast('.', "").lowercase(Locale.US) == "mp3"
     }
 
     fun defaultAlarmSoundTitle(dest: String): String =
@@ -134,7 +117,6 @@ object StoreContent {
         val subjectNumber = examModelSubjectNumber(dest)
         return (isExamModelDest(dest) && subjectNumber != null && subjectNumber in 1..13) ||
             isAlarmSoundDest(dest) ||
-            isBookNarrationDest(dest) ||
             (dest.startsWith("books/") && dest.endsWith(".pdf", ignoreCase = true))
     }
 
@@ -353,71 +335,6 @@ object StoreContent {
         }
     }
 
-    // ------------------------------------------------------------ narration
-
-    /**
-     * The conventional destination of a book's single-file narration:
-     * `books/quran-and-its-sciences.pdf` → `audio/narration/quran-and-its-sciences-narration.mp3`.
-     * A file that was authored under another name is still found by the
-     * book it declares in [StoreEntry.audioBook], not by this guess alone.
-     */
-    fun narrationDestFor(book: Book): String =
-        "audio/narration/" + book.fileName.removeSuffix(".pdf") + "-narration.mp3"
-
-    /**
-     * The narration entry belonging to [book]: the catalog entry that declares
-     * it (so a download button can be offered) or, failing that, a file that is
-     * already on the device. Null when this book has no narration at all.
-     */
-    fun narrationForBook(context: Context, book: Book): StoreEntry? {
-        val expected = narrationDestFor(book)
-        val catalog = cachedCatalog(context)
-        val declared = catalog.firstOrNull {
-            it.dest == expected || (it.isBookNarration && it.audioBook == "books/${book.fileName}")
-        }
-        if (declared != null) return declared
-        return downloadedEntries(context).firstOrNull {
-            it.dest == expected || (it.isBookNarration && it.audioBook == "books/${book.fileName}")
-        }
-    }
-
-    /** The catalog's narration entry for a book volume, even before it is downloaded. */
-    fun narrationOfferFor(context: Context, fileName: String): StoreEntry? {
-        val book = BookCatalog.books.firstOrNull {
-            it.fileName == fileName || it.volumes.any { volume -> volume.fileName == fileName }
-        } ?: return null
-        return cachedCatalog(context).firstOrNull {
-            it.isBookNarration && (it.dest == narrationDestFor(book) || it.audioBook == "books/${book.fileName}")
-        }
-    }
-
-    /**
-     * Locations the APK may embed the narration at: the catalog destination
-     * itself, and the encrypted offline bundle path (`books/quran-audio/`).
-     */
-    private fun narrationAssetPaths(entry: StoreEntry): List<String> =
-        listOf(entry.dest, "books/quran-audio/" + entry.fileName).distinct()
-
-    /** True when the narration's bytes are on this device (downloaded or bundled). */
-    fun isNarrationAvailable(context: Context, entry: StoreEntry): Boolean =
-        localFile(context, entry.dest).isFile || narrationAssetPaths(entry).any {
-            isBundled(context, it)
-        }
-
-    /** The narration's file on disk, once downloaded or unpacked from the APK. */
-    fun narrationFile(context: Context, entry: StoreEntry): File? {
-        localFile(context, entry.dest).takeIf { it.isFile && it.length() > 0L }?.let { return it }
-        val asset = narrationAssetPaths(entry).firstOrNull { isBundled(context, it) } ?: return null
-        val target = File(context.filesDir, entry.dest)
-        if (target.isFile && target.length() > 0L) return target
-        return runCatching {
-            target.parentFile?.mkdirs()
-            val temp = File(target.path + ".copying")
-            context.assets.open(asset).use { input -> temp.outputStream().use { input.copyTo(it) } }
-            if (!temp.renameTo(target)) throw java.io.IOException("Cannot unpack narration")
-            target
-        }.getOrNull()
-    }
 
     // ------------------------------------------------------------ catalog
 
@@ -541,63 +458,6 @@ object StoreContent {
                             modelTitles = modelTitles,
                             section = section,
                             sectionLabel = sectionLabel,
-                        ),
-                    )
-                } else if (isBookNarrationDest(dest)) {
-                    // One whole narrated book: it carries the book it belongs
-                    // to (for its cover and library placement) and its length.
-                    if (size > MAX_NARRATION_BYTES) continue
-                    val contentType = item.opt("contentType")
-                    if (contentType != null && contentType != JSONObject.NULL &&
-                        contentType != "quran_audio" && contentType != "book_audio"
-                    ) {
-                        continue
-                    }
-                    val book = (item.opt("audioBook") as? String)?.trim().orEmpty()
-                    if (book.isNotEmpty() && !book.startsWith("books/")) continue
-                    val title = (item.opt("audioTitle") as? String)?.trim().orEmpty()
-                    val duration = when (val value = item.opt("audioDurationMs")) {
-                        is Int -> value.toLong()
-                        is Long -> value
-                        is Double -> value.toLong()
-                        else -> 0L
-                    }
-                    add(
-                        StoreEntry(
-                            dest = dest,
-                            size = size,
-                            sha256 = sha,
-                            rev = rev,
-                            asset = asset,
-                            added = added,
-                            cover = cover,
-                            audioTitle = title.ifBlank {
-                                dest.substringAfterLast('/').substringBeforeLast('.')
-                                    .replace('-', ' ').replace('_', ' ')
-                            },
-                            audioBook = book,
-                            audioDurationMs = duration.coerceAtLeast(0L),
-                        ),
-                    )
-                } else if (isAlarmSoundDest(dest)) {
-                    if (size > MAX_ALARM_SOUND_BYTES) continue
-                    val contentType = item.opt("contentType")
-                    if (contentType != null && contentType != JSONObject.NULL && contentType != "alarm_sound") {
-                        continue
-                    }
-                    val soundTitle = (item.opt("soundTitle") as? String)?.trim()?.takeIf { it.isNotEmpty() }
-                        ?: (item.opt("title") as? String)?.trim()?.takeIf { it.isNotEmpty() }
-                        ?: defaultAlarmSoundTitle(dest)
-                    add(
-                        StoreEntry(
-                            dest = dest,
-                            size = size,
-                            sha256 = sha,
-                            rev = rev,
-                            asset = asset,
-                            added = added,
-                            cover = "",
-                            soundTitle = soundTitle,
                         ),
                     )
                 } else {

@@ -38,7 +38,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Close
@@ -1195,7 +1194,6 @@ private fun trashDisplayName(item: TrashItem): String =
 
 private fun trashCategory(dest: String): Pair<String, ImageVector> = when {
     StoreContent.isExamModelDest(dest) -> "اختبار آلي" to Icons.Filled.Bolt
-    StoreContent.isBookNarrationDest(dest) -> "الكتاب كاملًا بصوت واحد" to Icons.Filled.Headphones
     StoreContent.isAlarmSoundDest(dest) -> "صوت منبّه" to Icons.Filled.MusicNote
     dest.startsWith("books/study/summaries/") -> "ملخص" to Icons.Filled.Description
     dest.startsWith("books/study/exams/") -> "اختبار" to Icons.Filled.Description

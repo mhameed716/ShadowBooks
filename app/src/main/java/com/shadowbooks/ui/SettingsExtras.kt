@@ -1,7 +1,6 @@
 package com.shadowbooks.ui
 
 import android.content.Context
-import android.widget.Toast
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -27,9 +26,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -70,7 +67,6 @@ import com.shadowbooks.data.StudyMaterialKind
 import com.shadowbooks.reminder.StudySounds
 import com.shadowbooks.store.LibraryPack
 import com.shadowbooks.store.StoreContent
-import com.shadowbooks.ui.reader.NarrationTimeline
 import com.shadowbooks.store.StoreCovers
 import com.shadowbooks.store.StoreDownloadState
 import com.shadowbooks.store.StoreEntry
@@ -133,13 +129,8 @@ fun openUnrestrictedDownload(context: Context) {
 @Composable
 fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
     val context = LocalContext.current
-    // Which narration is open in its little player right now (null = none).
-    var previewingNarration by remember { mutableStateOf<String?>(null) }
     DisposableEffect(Unit) {
-        onDispose {
-            StudySounds.stopPreview()
-            previewingNarration = null
-        }
+        onDispose { StudySounds.stopPreview() }
     }
     val installedVersion = StoreContent.installedVersion
     val trashVersion = TrashBin.version
@@ -225,12 +216,6 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
                             },
                             onDelete = { deleteTarget = entry },
                             onOpen = onOpenFile,
-                            previewing = previewingNarration == entry.dest,
-                            onPreview = {
-                                previewingNarration =
-                                    if (previewingNarration == entry.dest) null else entry.dest
-                            },
-                            onClosePreview = { previewingNarration = null },
                         )
                     }
                 }
@@ -257,24 +242,6 @@ fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
     }
 }
 
-/**
- * True when a narration can drive the pages of a book the app has: the timings
- * are on the device, and the audio belongs to that book.
- */
-private fun isPageSynced(context: Context, entry: StoreEntry): Boolean {
-    if (NarrationTimeline.load(context) == null) return false
-    val book = BookCatalog.books.firstOrNull { entry.audioBook == "books/${it.fileName}" }
-    return book != null && StoreContent.narrationForBook(context, book)?.dest == entry.dest
-}
-
-/** True when the recording's bytes are on the phone, so it can be played here. */
-private fun isPlayableInPlace(context: Context, entry: StoreEntry): Boolean =
-    narrationFile(context, entry) != null
-
-/** The recording's file, downloaded or unpacked from the APK. */
-private fun narrationFile(context: Context, entry: StoreEntry) =
-    StoreContent.narrationFile(context, entry)
-
 @Composable
 private fun DownloadedFileRow(
     entry: StoreEntry,
@@ -283,9 +250,6 @@ private fun DownloadedFileRow(
     onUpdate: () -> Unit,
     onDelete: () -> Unit,
     onOpen: () -> Unit,
-    previewing: Boolean,
-    onPreview: () -> Unit,
-    onClosePreview: () -> Unit,
 ) {
     val context = LocalContext.current
     val downloadState = StoreDownloader.states[entry.dest]
@@ -294,7 +258,7 @@ private fun DownloadedFileRow(
     val failed = downloadState as? StoreDownloadState.Failed
     var cover by remember(entry.dest) { mutableStateOf(StoreCovers.peek(entry.dest)) }
     LaunchedEffect(entry.dest) {
-        if (!entry.isExamModel && !entry.isAlarmSound && !entry.isBookNarration && cover == null) {
+        if (!entry.isExamModel && !entry.isAlarmSound && cover == null) {
             cover = StoreCovers.loadForDest(context, entry.dest)
         }
     }
@@ -302,7 +266,6 @@ private fun DownloadedFileRow(
     val sectionLabel = when {
         entry.isExamModel -> "الاختبار الآلي · " +
             entry.examSubjectNumber?.let(StudyMaterialCatalog::automaticQuizGroupTitle).orEmpty()
-        entry.isBookNarration -> "الكتاب كاملًا بصوت واحد"
         entry.isAlarmSound -> "صوت منبّه"
         entry.dest.startsWith("books/study/summaries/") -> "ملخصات"
         entry.dest.startsWith("books/study/exams/") -> "اختبارات"
@@ -316,28 +279,6 @@ private fun DownloadedFileRow(
                 if (entry.isExamModel) {
                     SettingsOpenRequest.pendingAutomaticQuizBookNumber = entry.examSubjectNumber
                     onOpen()
-                } else if (entry.isBookNarration && !isPageSynced(context, entry) &&
-                    !isPlayableInPlace(context, entry)
-                ) {
-                    // Nothing to open and nothing to play: say so, quietly.
-                    Toast.makeText(context, "هذا التسجيل غير محمّل على الهاتف بعد", Toast.LENGTH_SHORT).show()
-                } else if (entry.isBookNarration && !isPageSynced(context, entry)) {
-                    // A collection with no timings: no pages to follow, so it
-                    // plays right here, under its own row.
-                    onPreview()
-                } else if (entry.isBookNarration) {
-                    // A narration of a whole book opens that book and lets
-                    // «القراءة الآلية» pick the audio up from here.
-                    val book = BookCatalog.books.firstOrNull { candidate ->
-                        entry.audioBook == "books/${candidate.fileName}"
-                    }
-                    if (book != null) {
-                        SettingsOpenRequest.pending = SettingsOpenRequest.PendingDownloadedOpen(
-                            volume = BookVolume(book.title, book.fileName),
-                            fromResources = false,
-                        )
-                        onOpen()
-                    }
                 } else if (entry.isAlarmSound) {
                     StudySounds.togglePreview(context, StudySounds.storeKey(entry.dest))
                 } else {
@@ -374,8 +315,6 @@ private fun DownloadedFileRow(
                 val bitmap = cover
                 if (entry.isExamModel) {
                     Icon(Icons.Filled.Bolt, contentDescription = null, tint = ExtraGold, modifier = Modifier.size(24.dp))
-                } else if (entry.isBookNarration) {
-                    Icon(Icons.Filled.Headphones, contentDescription = null, tint = ExtraGold, modifier = Modifier.size(24.dp))
                 } else if (entry.isAlarmSound) {
                     Icon(Icons.Filled.MusicNote, contentDescription = null, tint = ExtraCyan, modifier = Modifier.size(24.dp))
                 } else if (bitmap != null) {
@@ -438,15 +377,7 @@ private fun DownloadedFileRow(
                 }
             } else {
                 Text(
-                    if (entry.isBookNarration && !isPageSynced(context, entry)) {
-                        when {
-                            previewing -> "إخفاء"
-                            !isPlayableInPlace(context, entry) -> "ناقص"
-                            else -> "استماع"
-                        }
-                    } else {
-                        "فتح"
-                    },
+                    "فتح",
                     color = ExtraGold,
                     fontFamily = ExtraFont,
                     fontWeight = FontWeight.Bold,
@@ -483,24 +414,11 @@ private fun DownloadedFileRow(
                 fontSize = 10.sp,
             )
         }
-        if (previewing) {
-            val file = StoreContent.narrationFile(context, entry)
-            if (file != null) {
-                NarrationPlayBar(
-                    entry = entry,
-                    file = file,
-                    title = title,
-                    onClose = onClosePreview,
-                    modifier = Modifier.padding(top = 6.dp),
-                )
-            }
-        }
     }
 }
 
 private fun downloadedTitle(entry: StoreEntry): String {
     if (entry.isExamModel && entry.packTitle.isNotBlank()) return entry.packTitle
-    if (entry.isBookNarration && entry.audioTitle.isNotBlank()) return entry.audioTitle
     if (entry.isAlarmSound) {
         return entry.soundTitle.ifBlank { StoreContent.defaultAlarmSoundTitle(entry.dest) }
     }

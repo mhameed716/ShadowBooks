@@ -201,9 +201,7 @@ object LibraryPack {
                             (!StoreContent.isExamModelDest(dest) ||
                                 size <= ExamModelRepository.MAX_DOWNLOAD_PACK_BYTES.toLong()) &&
                             (!StoreContent.isAlarmSoundDest(dest) ||
-                                size <= StoreContent.MAX_ALARM_SOUND_BYTES) &&
-                            (!StoreContent.isBookNarrationDest(dest) ||
-                                size <= StoreContent.MAX_NARRATION_BYTES)
+                                size <= StoreContent.MAX_ALARM_SOUND_BYTES)
                         ) {
                             add(PackFile(dest, size, sha, item.optInt("rev", 1)))
                         }
@@ -253,9 +251,7 @@ object LibraryPack {
                                     (StoreContent.isExamModelDest(packFile.dest) &&
                                         nextSize > ExamModelRepository.MAX_DOWNLOAD_PACK_BYTES) ||
                                     (StoreContent.isAlarmSoundDest(packFile.dest) &&
-                                        nextSize > StoreContent.MAX_ALARM_SOUND_BYTES) ||
-                                    (StoreContent.isBookNarrationDest(packFile.dest) &&
-                                        nextSize > StoreContent.MAX_NARRATION_BYTES)
+                                        nextSize > StoreContent.MAX_ALARM_SOUND_BYTES)
                                 ) {
                                     break
                                 }

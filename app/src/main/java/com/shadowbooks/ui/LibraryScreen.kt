@@ -31,7 +31,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -131,18 +130,6 @@ fun LibraryScreen(
             .map { it.number }
             .toSet()
     }
-    // «الكتاب كاملًا بصوت واحد»: books whose narration is on the device wear a
-    // small headphone badge on the shelf, so the audio is discoverable where the
-    // student looks for the book, not only inside the reader.
-    val narrated = remember(context, installedVersion) {
-        BookCatalog.books
-            .filter { book ->
-                val narration = StoreContent.narrationForBook(context, book) ?: return@filter false
-                StoreContent.isNarrationAvailable(context, narration)
-            }
-            .map { it.number }
-            .toSet()
-    }
     val shelves = remember { BookCatalog.books.chunked(3) }
     val count = remember {
         NumberFormat.getIntegerInstance(Locale.forLanguageTag("ar-YE-u-nu-arab")).format(BookCatalog.books.size.toLong())
@@ -202,7 +189,7 @@ fun LibraryScreen(
                         }
                     } else {
                         itemsIndexed(shelves, key = { _, books -> books.first().number }) { index, books ->
-                            ShelfRow(unit, ShelfTextures[index % ShelfTextures.size], books, undownloaded, narrated, onSelectBook)
+                            ShelfRow(unit, ShelfTextures[index % ShelfTextures.size], books, undownloaded, onSelectBook)
                         }
                     }
                 }
@@ -344,7 +331,6 @@ private fun ShelfRow(
     @DrawableRes texture: Int,
     books: List<Book>,
     undownloaded: Set<Int>,
-    narrated: Set<Int>,
     onSelectBook: (Book) -> Unit,
 ) {
     val shelf = painterResource(texture)
@@ -375,20 +361,6 @@ private fun ShelfRow(
                                 Icons.Filled.Download,
                                 contentDescription = "غير منزّل",
                                 tint = Color(0xFF65D4FA),
-                                modifier = Modifier.size(14.dp),
-                            )
-                        }
-                    }
-                    if (book.number in narrated) {
-                        Box(
-                            modifier = Modifier.align(Alignment.TopEnd).padding(3.dp).size(22.dp)
-                                .clip(CircleShape).background(Color(0xCC0B1B2E)),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                Icons.Filled.Headphones,
-                                contentDescription = "الكتاب كاملًا بصوت واحد",
-                                tint = Color(0xFFFFD37A),
                                 modifier = Modifier.size(14.dp),
                             )
                         }

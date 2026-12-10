@@ -43,28 +43,12 @@ jobs:
         run: bash scripts/download_books.sh
 
 
-      - name: Stage the narration audio for the store release
-        if: ${{ !inputs.packs_only }}
-        run: |
-          set -euo pipefail
-          staging=app/build/store-content
-          # The narration is one file: the reviewer's seven collections, joined
-          # in order with a 0.4 s breath between them, silences over 1.5 s cut.
-          # It is his recording and is never rebuilt here.
-          # One file, at the book's conventional destination, because the reader
-          # offers «القراءة الآلية» only for a narration it can follow.
-          take=voice-previews/quran/user-voices/المجموعات-السبع.mp3
-          if [[ -f "$take" ]]; then
-            mkdir -p "$staging/audio/narration"
-            cp "$take" "$staging/audio/narration/quran-and-its-sciences-narration.mp3"
-          fi
-
       - name: Stage bundled textbooks and study PDFs
         if: ${{ !inputs.packs_only }}
         run: |
           set -euo pipefail
           staging=app/build/store-content
-          mkdir -p "$staging/books/study" "$staging/audio/narration"
+          mkdir -p "$staging/books/study"
           cp app/src/main/assets/books/*.pdf "$staging/books/"
           cp -r app/src/main/assets/books/study/. "$staging/books/study/"
           if [ -d app/build/generated/study-assets/books/study ]; then

@@ -29,15 +29,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.SystemUpdateAlt
 import androidx.compose.material3.AlertDialog
@@ -139,9 +136,6 @@ fun StoreScreen(
     var trashTarget by remember { mutableStateOf<StoreEntry?>(null) }
     // «قراءة الملف»: the small reader that opens when a store file is tapped.
     var previewTarget by remember { mutableStateOf<FilePreviewTarget?>(null) }
-    // The reviewer's recordings belong to no book, so they cannot ride on a book
-    // card: they play where they sit, in the store's own little player.
-    var playingNarration by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { Favorites.load(context) }
 
     val notificationPermission = rememberLauncherForActivityResult(
@@ -248,19 +242,6 @@ fun StoreScreen(
             diskEntries.forEach { put(it.dest, it) }
             catalog.forEach { put(it.dest, it) }
         }
-    }
-    // Recordings with no book pages to follow (the reviewer's collections) get
-    // their own shelf: under a book card they would claim a narration that book
-    // does not have.
-    val storeRecordings = remember(entriesByDest) {
-        entriesByDest.values
-            .filter { it.isBookNarration && it.audioBook.isBlank() }
-            .sortedBy { it.audioTitle }
-            .map { recording ->
-                recording to (BookCatalog.books.firstOrNull {
-                    it.title.contains("القرآن") || it.fileName.contains("quran")
-                } ?: BookCatalog.books.first())
-            }
     }
     fun studyMaterials(kind: StudyMaterialKind): Map<Int, List<StudyMaterialFile>> {
         val prefix = "books/study/${kind.folder}/"
@@ -452,14 +433,6 @@ fun StoreScreen(
                             val rows = volumes.mapNotNull { volume ->
                                 entriesByDest["books/${volume.fileName}"]?.let { volume to it }
                             }
-                            // The whole-book narration is offered under its own book,
-                            // wearing the book's cover — one file for the whole book.
-                            val narration = entriesByDest.values.firstOrNull { entry ->
-                                entry.isBookNarration && (
-                                    entry.audioBook == "books/${book.fileName}" ||
-                                        entry.dest == StoreContent.narrationDestFor(book)
-                                    )
-                            }
                             // Once an up-to-date book is on the device it leaves the
                             // shop window (living in «الملفات المحمّلة»); it reappears
                             // automatically whenever a newer update is available.
@@ -473,17 +446,7 @@ fun StoreScreen(
                                     Favorites.isFavorite(it.second.dest)
                                 },
                             )
-                            // Once the audio is on the phone its card leaves the shop
-                            // (it lives in «الملفات المحمّلة») — but it must not vanish
-                            // mid-download, and it must come back when the store has a
-                            // newer recording than the one installed.
-                            val narrationVisible = narration?.takeIf { entry ->
-                                val onPhone = StoreContent.localFile(context, entry.dest).isFile
-                                val downloading = StoreDownloader.states[entry.dest] is StoreDownloadState.Running
-                                val update = onPhone && StoreContent.hasUpdate(context, entry)
-                                downloading || update || (!onPhone && visible.isNotEmpty())
-                            }
-                            if (visible.isNotEmpty() || narrationVisible != null) {
+                            if (visible.isNotEmpty()) {
                                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     StoreHeader(book.title)
                                     visible.chunked(3).forEach { pair ->
@@ -513,39 +476,6 @@ fun StoreScreen(
                                             if (pair.size == 1) Spacer(Modifier.weight(1f))
                                         }
                                     }
-                                    val card = narrationVisible
-                                    if (card != null) {
-                                        NarrationStoreRow(
-                                            entry = card,
-                                            book = book,
-                                            playing = playingNarration == card.dest,
-                                            onDownload = { enqueue(card) },
-                                            onTogglePlay = {
-                                                playingNarration =
-                                                    if (playingNarration == card.dest) null else card.dest
-                                            },
-                                            onStop = { playingNarration = null },
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                        // The recordings from the shelf above, each in its own row.
-                        storeRecordings.forEach { (recording, recordingBook) ->
-                            item(key = "recording-${recording.dest}") {
-                                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    StoreHeader(recording.audioTitle.ifBlank { "تسجيل صوتي" })
-                                    NarrationStoreRow(
-                                        entry = recording,
-                                        book = recordingBook,
-                                        playing = playingNarration == recording.dest,
-                                        onDownload = { enqueue(recording) },
-                                        onTogglePlay = {
-                                            playingNarration =
-                                                if (playingNarration == recording.dest) null else recording.dest
-                                        },
-                                        onStop = { playingNarration = null },
-                                    )
                                 }
                             }
                         }
@@ -1142,157 +1072,6 @@ private fun StoreEntryRow(
     }
 }
 
-
-/**
- * «الكتاب كاملًا بصوت واحد» — the single narration file of a book, shown under
- * that book in the library section of the store. It borrows the book's own
- * cover; downloading it makes «القراءة الآلية» work inside the reader.
- */
-@Composable
-private fun NarrationStoreRow(
-    entry: StoreEntry,
-    book: Book,
-    playing: Boolean,
-    onDownload: () -> Unit,
-    onTogglePlay: () -> Unit,
-    onStop: () -> Unit,
-) {
-    val context = LocalContext.current
-    val hasLocal = StoreContent.isNarrationAvailable(context, entry)
-    val running = StoreDownloader.states[entry.dest] as? StoreDownloadState.Running
-    val minutes = (entry.audioDurationMs / 60000L).toInt().takeIf { it > 0 }
-    // A newer recording is offered as «تحديث», and only the student's click
-    // replaces the audio that is already on the phone.
-    val update = remember(entry.dest, entry.sha256, entry.rev, hasLocal) {
-        hasLocal && StoreContent.hasUpdate(context, entry)
-    }
-    var confirmingUpdate by remember(entry.dest) { mutableStateOf(false) }
-    val cover = painterResource(book.coverRes)
-    Column {
-    Row(
-        Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(StoreCard)
-            .padding(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Box(
-            Modifier.width(46.dp).aspectRatio(0.72f)
-                .clip(RoundedCornerShape(6.dp)).background(Color(0xFF1B2C47)),
-        ) {
-            Image(
-                painter = cover,
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Fit,
-            )
-            Box(
-                Modifier.align(Alignment.BottomEnd).padding(1.dp).size(15.dp)
-                    .clip(CircleShape).background(Color(0xE6071326)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    Icons.Filled.PlayArrow,
-                    contentDescription = null,
-                    tint = StoreCyan,
-                    modifier = Modifier.size(11.dp),
-                )
-            }
-        }
-        Column(Modifier.weight(1f)) {
-            Text(
-                entry.audioTitle.ifBlank { "${book.title} — الكتاب كاملًا بصوت واحد" },
-                color = Color.White,
-                fontFamily = StoreFont,
-                fontWeight = FontWeight.Bold,
-                fontSize = 11.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                buildString {
-                    when {
-                        update -> append("يتوفر تحديث · ${formatStoreSize(entry.size)}")
-                        hasLocal -> append("جاهز على هذا الهاتف")
-                        else -> append("الكتاب كاملًا بصوت واحد")
-                    }
-                    if (minutes != null) append(" · ${minutes} دقيقة")
-                    if (!update) append(" · ${formatStoreSize(entry.size)}")
-                },
-                color = when {
-                    update -> Color(0xFFFFCA6B)
-                    hasLocal -> Color(0xFF91E6C2)
-                    else -> StoreMuted
-                },
-                fontFamily = StoreFont,
-                fontSize = 9.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 2.dp),
-            )
-        }
-        when {
-            running != null -> Text(
-                "${(if (running.total > 0) running.done * 100 / running.total else 0)}٪",
-                color = StoreCyan,
-                fontFamily = StoreFont,
-                fontSize = 11.sp,
-            )
-            update -> TextButton(onClick = { confirmingUpdate = true }) {
-                Text(
-                    "تحديث",
-                    color = Color(0xFFFFCA6B),
-                    fontFamily = StoreFont,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 11.sp,
-                )
-            }
-            hasLocal -> IconButton(onClick = onTogglePlay, modifier = Modifier.size(32.dp)) {
-                Icon(
-                    if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                    contentDescription = if (playing) "إيقاف مؤقت" else "استماع",
-                    tint = Color(0xFF91E6C2),
-                    modifier = Modifier.size(22.dp),
-                )
-            }
-            else -> IconButton(onClick = onDownload, modifier = Modifier.size(32.dp)) {
-                Icon(
-                    Icons.Filled.Download,
-                    contentDescription = "تنزيل القراءة الآلية",
-                    tint = StoreCyan,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-        }
-    }
-        if (playing) {
-            val file = StoreContent.narrationFile(context, entry)
-            if (file != null) {
-                NarrationPlayBar(
-                    entry = entry,
-                    file = file,
-                    title = entry.audioTitle.ifBlank { book.title },
-                    onClose = onStop,
-                    modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp),
-                )
-            }
-        }
-    }
-    if (confirmingUpdate) {
-        ConfirmTwiceDialog(
-            what = entry.audioTitle.ifBlank { book.title },
-            note = "سيُستبدل التسجيل الموجود على هذا الهاتف بالنسخة الجديدة من المتجر، " +
-                "وتُحفظ النسخة القديمة في سلة المحذوفات إن كان خيار الحفظ مفعّلًا.",
-            confirmLabel = "نعم، حدّث",
-            onDismiss = { confirmingUpdate = false },
-            onConfirmed = {
-                confirmingUpdate = false
-                onDownload()
-            },
-        )
-    }
-}
 
 private fun formatEta(seconds: Long): String = when {
     seconds < 60L -> "أقل من دقيقة"

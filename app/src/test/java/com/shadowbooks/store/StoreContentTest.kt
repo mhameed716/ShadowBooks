@@ -121,62 +121,24 @@ class StoreContentTest {
 
 
     @Test
-    fun catalogAcceptsOneNarrationFileForAWholeBook() {
-        val dest = "audio/narration/quran-and-its-sciences-narration.mp3"
+    fun aCatalogThatStillListsANarrationIsNotOfferedAsContent() {
+        // The narration was removed at the reviewer's request. An older catalog
+        // may still list the file; the app must ignore it rather than offer a
+        // download the app can no longer play.
         val narration = JSONObject()
-            .put("dest", dest)
-            .put("size", 33_626_452)
+            .put("dest", "audio/narration/quran-and-its-sciences-narration.mp3")
+            .put("size", 1_976_588)
             .put("sha256", "9".repeat(64))
-            .put("rev", 1)
+            .put("rev", 9)
             .put("asset", "f-narration.mp3")
             .put("contentType", "quran_audio")
-            .put("audioTitle", "القرآن الكريم وعلومه — الكتاب كاملًا")
-            .put("audioBook", "books/quran-and-its-sciences.pdf")
-            .put("audioDurationMs", 8_406_460)
-        val oversized = JSONObject()
-            .put("dest", "audio/narration/too-big-narration.mp3")
-            .put("size", StoreContent.MAX_NARRATION_BYTES + 1L)
-            .put("sha256", "8".repeat(64))
-        val wrongType = JSONObject()
-            .put("dest", "audio/narration/wrong-type.mp3")
-            .put("size", 4096)
-            .put("sha256", "7".repeat(64))
-            .put("contentType", "alarm_sound")
-        val catalog = JSONObject().put(
-            "entries",
-            JSONArray().put(narration).put(oversized).put(wrongType),
-        )
+        val catalog = JSONObject().put("entries", JSONArray().put(narration))
 
-        val entries = StoreContent.parseCatalog(catalog.toString())
-
-        assertEquals(1, entries.size)
-        val parsed = entries.single()
-        assertEquals(dest, parsed.dest)
-        assertTrue(parsed.isBookNarration)
-        assertFalse(parsed.isAlarmSound)
-        assertFalse(parsed.isBook)
-        assertFalse(parsed.isStudy)
-        assertEquals("books/quran-and-its-sciences.pdf", parsed.audioBook)
-        assertEquals(8_406_460L, parsed.audioDurationMs)
-        assertEquals("القرآن الكريم وعلومه — الكتاب كاملًا", parsed.audioTitle)
-        assertEquals(
-            "audio/narration/quran-and-its-sciences-narration.mp3",
-            StoreContent.narrationDestFor(
-                com.shadowbooks.data.BookCatalog.books.first { it.number == 1 },
-            ),
-        )
-    }
-
-    @Test
-    fun narrationDestinationsAreStrictlySeparatedFromAlarmSoundsAndPdfs() {
-        assertTrue(StoreContent.isSupportedDest("audio/narration/book-narration.mp3"))
-        assertFalse(StoreContent.isBookNarrationDest("audio/alarms/bell.mp3"))
-        assertFalse(StoreContent.isAlarmSoundDest("audio/narration/book-narration.mp3"))
-        assertFalse(StoreContent.isBookNarrationDest("audio/narration/../evil.mp3"))
-        assertFalse(StoreContent.isBookNarrationDest("audio/narration/nested/a.mp3"))
-        assertFalse(StoreContent.isBookNarrationDest("audio/narration/clip.ogg"))
-        assertFalse(StoreContent.isSupportedDest("audio/narration/clip.ogg"))
-        assertFalse(StoreContent.isBookNarrationDest("books/quran-and-its-sciences.pdf"))
+        assertEquals(0, StoreContent.parseCatalog(catalog.toString()).size)
+        assertFalse(StoreContent.isSupportedDest("audio/narration/anything.mp3"))
+        assertFalse(StoreContent.isAlarmSoundDest("audio/narration/anything.mp3"))
+        // Alarm sounds stay exactly as they were.
+        assertTrue(StoreContent.isSupportedDest("audio/alarms/bell.mp3"))
     }
 
     @Test
