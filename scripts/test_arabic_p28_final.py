@@ -31,7 +31,7 @@ class ArabicP28FinalTest(unittest.TestCase):
         self.assertEqual([q["correct_option_number"] for q in self.questions], tf + mc + [None])
         for q in self.questions[:-1]:
             self.assertEqual(q["correct_answer_text"], q["options"][q["correct_option_number"] - 1]["text"])
-            self.assertTrue(q["explanation"])
+            self.assertTrue((q["explanation"] or ""))
 
     def test_correct_source_coordinates(self):
         self.assertEqual(self.model["source_pdf_pages"], [3, 4, 5])
@@ -39,19 +39,19 @@ class ArabicP28FinalTest(unittest.TestCase):
             n = q["number"]
             self.assertEqual(q["source_pdf_page"], 3 if n <= 27 else (4 if n <= 46 else 5))
             self.assertEqual(q["answer_key_pdf_page"], 6)
-            self.assertNotIn("صفحة النموذج 39", q["explanation"])
-            self.assertNotIn("2026.pdf", q["explanation"])
-            self.assertNotIn("موضع السؤال الأصلي", q["explanation"])
-            self.assertNotIn("مفتاح الإجابة ص", q["explanation"])
-            self.assertNotIn("ترقيم الكتاب المطبوع", q["explanation"])
+            self.assertNotIn("صفحة النموذج 39", (q["explanation"] or ""))
+            self.assertNotIn("2026.pdf", (q["explanation"] or ""))
+            self.assertNotIn("موضع السؤال الأصلي", (q["explanation"] or ""))
+            self.assertNotIn("مفتاح الإجابة ص", (q["explanation"] or ""))
+            self.assertNotIn("ترقيم الكتاب المطبوع", (q["explanation"] or ""))
             self.assertNotIn("book_page_for_explanation", q)
             if q.get("textbook"):
                 page = q["textbook"]["printed_page"]
                 self.assertTrue(page.isdigit())
-                self.assertEqual(q["explanation"].split("\n\n")[-1], f"المصدر: {q['textbook']['title']}، ص {page}.")
-                self.assertEqual(q["explanation"].count("المصدر:"), 1)
+                self.assertEqual((q["explanation"] or "").split("\n\n")[-1], f"المصدر: {q['textbook']['title']}، ص {page}.")
+                self.assertEqual((q["explanation"] or "").count("المصدر:"), 1)
             else:
-                self.assertNotIn("المصدر:", q["explanation"])
+                self.assertNotIn("المصدر:", (q["explanation"] or ""))
 
     def test_visually_audited_printed_folios(self):
         # Transcribed from visible folios, independent of the generator's lookup.
@@ -88,8 +88,11 @@ class ArabicP28FinalTest(unittest.TestCase):
         self.assertIsNone(q["correct_answer_text"])
         self.assertEqual(q["points"], 4)
         self.assertNotIn("image_data_base64", q)
-        self.assertIn("استرشادي", q["explanation"])
-        self.assertIn("ليس", q["explanation"])
+        self.assertIsNone(q["explanation"])
+        self.assertNotIn("model_answer_text", q)
+        self.assertEqual(q["essay_requirements"]["min_lines"], 8)
+        self.assertEqual(q["essay_requirements"]["review_mode"], "formal_requirements_only")
+        self.assertEqual(len(q["essay_requirements"]["topics"]), 2)
 
     def test_points_follow_paper_instructions(self):
         self.assertEqual([q["points"] for q in self.questions], [1] * 16 + [2] * 30 + [4])

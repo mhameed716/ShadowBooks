@@ -337,6 +337,18 @@ def _validate_exam_question(question: object, model_id: str) -> None:
             raise ValueError(f"Invalid model answer in {model_id}, question {number}")
     else:
         valid = False
+    if "essay_requirements" in question:
+        rubric = question["essay_requirements"]
+        if (
+            question_type != "written_response" or not isinstance(rubric, dict)
+            or type(rubric.get("min_lines")) is not int
+            or not 1 <= rubric["min_lines"] <= 100
+            or rubric.get("review_mode") != "formal_requirements_only"
+            or not isinstance(rubric.get("topics"), list) or len(rubric["topics"]) != 2
+            or not all(isinstance(t, str) and t.strip() for t in rubric["topics"])
+            or question.get("model_answer_text") is not None
+        ):
+            raise ValueError(f"Invalid essay requirements in {model_id}, question {number}")
     if not valid:
         raise ValueError(f"Invalid answer-key structure in {model_id}, question {number}")
 

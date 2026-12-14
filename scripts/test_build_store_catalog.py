@@ -35,6 +35,28 @@ class StoreCatalogContentTest(unittest.TestCase):
             "models": [model],
         }
 
+    def test_free_essay_rubric_requires_two_topics_and_no_reference_answer(self):
+        pack = self.quran_store_pack()
+        question = pack["models"][0]["questions"][-1]
+        question.pop("model_answer_text", None)
+        question["essay_requirements"] = {
+            "min_lines": 8, "topics": ["الموضوع الأول", "الموضوع الثاني"],
+            "review_mode": "formal_requirements_only",
+        }
+        catalog_builder._validate_exam_question(question, "essay-test")
+        invalid = [
+            {"min_lines": 0}, {"min_lines": True}, {"topics": ["واحد"]},
+            {"topics": ["", "ثان"]}, {"review_mode": "full_language_grade"},
+        ]
+        for mutation in invalid:
+            bad = copy.deepcopy(question)
+            bad["essay_requirements"].update(mutation)
+            with self.assertRaises(ValueError):
+                catalog_builder._validate_exam_question(bad, "essay-test")
+        question["model_answer_text"] = "لا ينبغي مطابقة التعبير مع نص جاهز"
+        with self.assertRaises(ValueError):
+            catalog_builder._validate_exam_question(question, "essay-test")
+
     def test_pdf_asset_names_and_validation_remain_unchanged(self) -> None:
         dest = "books/study/exams/01-test.pdf"
         expected = "f-" + hashlib.sha256(dest.encode("utf-8")).hexdigest() + ".pdf"

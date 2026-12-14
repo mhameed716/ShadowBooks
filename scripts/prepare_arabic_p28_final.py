@@ -79,7 +79,7 @@ PRINTED_FOLIOS = {int(n): ref["printed_page"] for n, ref in SOURCE_AUDIT["refere
 def compact_textbook_reference(question):
     """Keep source-file coordinates as metadata, never in the student text."""
     n = question["number"]
-    body = question["explanation"].split("\n\nالمصدر:")[0]
+    body = (question["explanation"] or "").split("\n\nالمصدر:")[0]
     # The app renders this legacy field as a second «المرجع: صفحة ...» line.
     # The single complete citation below makes that duplicate unnecessary.
     question.pop("book_page_for_explanation", None)
@@ -100,16 +100,8 @@ def compact_textbook_reference(question):
     else:
         # No unverified book page and no substitute exam/PDF page is displayed.
         question.pop("textbook", None)
-        question["explanation"] = body
+        question["explanation"] = body or None
 
-
-ESSAY_GUIDANCE = """سؤال التعبير له أكثر من إجابة مقبولة، وليس له اختيار صحيح واحد. اختر موضوعا واحدا واكتب ثمانية أسطر على الأقل، مع الالتزام بالموضوع وترابط الأفكار وحسن الخط وسلامة اللغة والإملاء. الدرجة المطبوعة للسؤال 4 درجات؛ لا توزعها ورقة الأسئلة تفصيليا.
-
-الموضوع الأول — توضيح استرشادي: عرّف بقضايا الأمة، ثم بيّن مظاهر تفاعل الشعب اليمني معها، واشرح صلة ذلك بالأصالة والشجاعة، وادعم أفكارك بأمثلة مناسبة، واختم بأهمية التضامن وتحمل المسؤولية.
-
-الموضوع الثاني — توضيح استرشادي: بيّن دور المعلم في نشر العلم والقيم، وتنمية التفكير والمهارات، وتربية الأجيال على العمل والإخلاص وخدمة الوطن، ووضح واجب الطالب والمجتمع تجاهه، واختم بأثر التعليم في نهضة الأوطان.
-
-هذا توجيه للكتابة، وليس إجابة وزارية حرفية ولا مفتاح تصحيح آلي."""
 
 
 def dump(path, data, indent=1):
@@ -142,10 +134,17 @@ def prepare():
         if "textbook" not in q:
             q["explanation_source"] = "ministry_exam_with_editorial_explanation"
         if n == 47:
-            q["explanation"] = ESSAY_GUIDANCE
-            q["model_answer_text"] = ESSAY_GUIDANCE
+            q["explanation"] = None
+            q.pop("model_answer_text", None)
+            q["essay_requirements"] = {
+                "min_lines": 8, "review_mode": "formal_requirements_only",
+                "topics": [
+                    "تفاعل الشعب اليمني مع قضايا الأمة دليل على الأصالة والشجاعة.",
+                    "دور المعلم في بناء الأجيال والأوطان.",
+                ],
+            }
             q["answer_status"] = "written_response_no_official_model_answer"
-            q["explanation_source"] = "ministry_exam_with_editorial_guidance"
+            q["explanation_source"] = "free_essay_formal_validation"
             q.pop("image_mime_type", None)
             q.pop("image_data_base64", None)
         compact_textbook_reference(q)
@@ -169,7 +168,7 @@ def prepare():
             "حفظ ترتيب المصدر وألفاظه حتى المواضع المطبوعة غير المعتادة مثل «حللا فواضلها»؛ لم تصحح صياغة الورقة من عندنا.",
             "المجموع وفق تعليمات ورقة الأسئلة 80 درجة: 76 موضوعية و4 للتعبير. جدول التصحيح الإلكتروني لا يحتسب التعبير ضمن مجموعه 76.",
             "التفسيرات توضيحات تعليمية وليست منقولة من مفتاح الإجابة؛ ترفق صفحات الكتب المتحقق منها، وإلا يذكر مصدر السؤال دون اختلاق صفحة كتاب.",
-            "التعبير منقول بموضوعيه؛ التوجيه استرشادي ولا يمثل إجابة وزارية أو تصحيحا آليا.",
+            "التعبير منقول بموضوعيه دون إجابة جاهزة؛ يتحقق التطبيق من اختيار الموضوع وثمانية أسطر، ولا يمنح درجة لغوية آلية.",
         ],
         "questions": questions,
     })

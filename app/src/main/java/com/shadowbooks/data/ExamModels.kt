@@ -30,6 +30,8 @@ data class ExamQuestion(
     val imageDataBase64: String? = null,
     /** Model answer for a written question; the student's text is checked against it. */
     val modelAnswerText: String? = null,
+    /** Free composition: no reference-answer matching and no automatic language grade. */
+    val essayRequirements: EssayRequirements? = null,
 )
 
 data class ExamModel(
@@ -438,6 +440,22 @@ object ExamModelRepository {
         require(modelAnswerText == null || type == ExamQuestionType.WrittenResponse) {
             "Model answer is only allowed for written questions (question $number)"
         }
+        val essayObject = question.optJSONObject("essay_requirements")
+        require(!question.has("essay_requirements") || essayObject != null) { "Invalid essay requirements" }
+        val essayRequirements = if (essayObject != null) {
+            require(type == ExamQuestionType.WrittenResponse) { "Essay requirements require a written question" }
+            val minLines = essayObject.requiredInt("min_lines")
+            val topics = essayObject.getJSONArray("topics")
+            require(minLines in 1..100 && topics.length() == 2) { "Invalid essay rubric" }
+            require(essayObject.optString("review_mode") == "formal_requirements_only") { "Unsupported essay review mode" }
+            EssayRequirements(minLines, (0 until topics.length()).map { index ->
+                val topic = topics.get(index)
+                require(topic is String && topic.isNotBlank()) { "Invalid essay topic" }
+                topic.trim()
+            })
+        } else if (type == ExamQuestionType.WrittenResponse) {
+            legacyArabicEssayRequirements(questionId, text)
+        } else null
         return ExamQuestion(
             id = questionId,
             number = number,
@@ -446,11 +464,12 @@ object ExamModelRepository {
             options = options,
             correctOptionIndex = correctOptionIndex,
             points = question.optionalInt("points"),
-            explanation = explanation,
+            explanation = if (essayRequirements == null) explanation else null,
             bookPageForExplanation = question.optionalInt("book_page_for_explanation"),
             imageMimeType = imageMimeType,
             imageDataBase64 = imageDataBase64,
-            modelAnswerText = modelAnswerText,
+            modelAnswerText = if (essayRequirements == null) modelAnswerText else null,
+            essayRequirements = essayRequirements,
         )
     }
 

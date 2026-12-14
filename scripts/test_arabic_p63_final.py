@@ -39,7 +39,7 @@ class ArabicP63FinalTest(unittest.TestCase):
             self.assertEqual([o["number"] for o in q["options"]], list(range(1, count + 1)))
             self.assertEqual(q["correct_answer_text"], q["options"][q["correct_option_number"] - 1]["text"])
             self.assertEqual(q["answer_status"], "transcribed_from_answer_key")
-            self.assertGreater(len(q["explanation"].split("\n\nالمصدر:")[0]), 60)
+            self.assertGreater(len((q["explanation"] or "").split("\n\nالمصدر:")[0]), 60)
 
     def test_source_pages_and_points(self):
         self.assertEqual(self.model["source_pdf_pages"], [7, 8])
@@ -80,13 +80,13 @@ class ArabicP63FinalTest(unittest.TestCase):
         for q in self.questions:
             self.assertNotIn("book_page_for_explanation", q)
             for forbidden in ["2026.pdf", "PDF", "مفتاح الإجابة ص", "موضع السؤال الأصلي", "ترقيم الكتاب المطبوع"]:
-                self.assertNotIn(forbidden, q["explanation"])
+                self.assertNotIn(forbidden, (q["explanation"] or ""))
             if q.get("textbook"):
                 t = q["textbook"]
-                self.assertEqual(q["explanation"].split("\n\n")[-1], f"المصدر: {t['title']}، ص {t['printed_page']}.")
-                self.assertEqual(q["explanation"].count("المصدر:"), 1)
+                self.assertEqual((q["explanation"] or "").split("\n\n")[-1], f"المصدر: {t['title']}، ص {t['printed_page']}.")
+                self.assertEqual((q["explanation"] or "").count("المصدر:"), 1)
             else:
-                self.assertNotIn("المصدر:", q["explanation"])
+                self.assertNotIn("المصدر:", (q["explanation"] or ""))
 
     def test_unusual_source_options_not_silently_rewritten(self):
         self.assertEqual([o["text"] for o in self.questions[21]["options"]], ["إلا", "ما عدا", "ما حاشا", "سوى"])
@@ -105,9 +105,11 @@ class ArabicP63FinalTest(unittest.TestCase):
         self.assertIsNone(q["correct_option_number"])
         self.assertIsNone(q["correct_answer_text"])
         self.assertEqual(q["points"], 4)
-        self.assertEqual(q["explanation"], q["model_answer_text"])
-        self.assertIn("استرشادي", q["explanation"])
-        self.assertIn("ليس إجابة وزارية", q["explanation"])
+        self.assertIsNone(q["explanation"])
+        self.assertNotIn("model_answer_text", q)
+        self.assertEqual(q["essay_requirements"]["min_lines"], 8)
+        self.assertEqual(q["essay_requirements"]["review_mode"], "formal_requirements_only")
+        self.assertEqual(len(q["essay_requirements"]["topics"]), 2)
         self.assertFalse(any("base64" in key for key in q))
 
     def test_pack_schema_catalog_registration_and_existing_final(self):

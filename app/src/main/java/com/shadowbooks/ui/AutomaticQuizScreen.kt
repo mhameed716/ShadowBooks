@@ -90,6 +90,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -130,6 +131,13 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.shadowbooks.R
+import com.shadowbooks.data.EssayNextStep
+import com.shadowbooks.data.essayNextStep
+import com.shadowbooks.data.EssayCheckState
+import com.shadowbooks.data.EssayRequirements
+import com.shadowbooks.data.essayLineCount
+import com.shadowbooks.data.isAccepted
+import com.shadowbooks.data.validateEssayAnswer
 import com.shadowbooks.data.Book
 import com.shadowbooks.data.CompletedQuizAttempt
 import com.shadowbooks.data.ExamModel
@@ -405,6 +413,9 @@ private fun ExamQuizContent(
             repeat(selectedModel.questions.size) { index -> add(savedProgress?.writtenResponses?.getOrNull(index).orEmpty()) }
         }
     }
+    val essayChecks = remember(selectedModel.id) {
+        mutableStateMapOf<String, EssayCheckState>().apply { putAll(savedProgress?.essayChecks.orEmpty()) }
+    }
     var attemptHistory by remember(quizGroupNumber, selectedModel.id) {
         mutableStateOf(QuizAttemptHistoryStore.completed(context, quizGroupNumber, selectedModel.id))
     }
@@ -441,6 +452,7 @@ private fun ExamQuizContent(
                     answers = answers.toList(),
                     writtenResponses = writtenResponses.toList(),
                     attemptId = attemptId,
+                    essayChecks = essayChecks.toMap(),
                 ),
             )
         }
@@ -450,6 +462,7 @@ private fun ExamQuizContent(
         if (onlyIndices == null) {
             answers.indices.forEach { answers[it] = null }
             writtenResponses.indices.forEach { writtenResponses[it] = "" }
+            essayChecks.clear()
             questionScopeCsv = ""
         } else {
             questionScopeCsv = onlyIndices.joinToString(",")
@@ -479,6 +492,7 @@ private fun ExamQuizContent(
                 elapsedSeconds = elapsedSeconds,
                 attemptNumber = attemptCount.coerceAtLeast(1),
                 completedAt = System.currentTimeMillis(),
+                essayChecks = essayChecks.toMap(),
             ),
         )
         attemptHistory = QuizAttemptHistoryStore.completed(context, quizGroupNumber, selectedModel.id)
@@ -577,7 +591,10 @@ private fun ExamQuizContent(
                     if (candidate.correctOptionIndex != null) {
                         answers.getOrNull(index) == null
                     } else {
-                        writtenResponses.getOrNull(index).orEmpty().isBlank()
+                        val text = writtenResponses.getOrNull(index).orEmpty()
+                        candidate.essayRequirements?.let { rubric ->
+                            essayChecks[candidate.id]?.isAccepted(text, rubric) != true
+                        } ?: text.isBlank()
                     }
                 }
                 QuestionPage(
@@ -592,6 +609,7 @@ private fun ExamQuizContent(
                     questionIndex = activePosition,
                     answerValues = answers,
                     writtenResponses = writtenResponses,
+                    essayChecks = essayChecks,
                     elapsedSeconds = elapsedSeconds,
                     secondsRemaining = selectedModel.durationSeconds?.let { secondsRemaining },
                     feedbackEnabled = instantFeedback,
@@ -607,7 +625,10 @@ private fun ExamQuizContent(
                     onWrittenResponseChange = { questionPosition, response ->
                         val sourceIndex = activeQuestionIndices[questionPosition]
                         writtenResponses[sourceIndex] = response
+                        val id = questions[sourceIndex].id
+                        essayChecks[id]?.let { essayChecks[id] = it.copy(acceptedText = null, acceptedTopicIndex = null) }
                     },
+                    onEssayCheckChange = { id, state -> essayChecks[id] = state },
                     onFinish = ::completeAttempt,
                 )
             }
@@ -622,6 +643,7 @@ private fun ExamQuizContent(
                     questions = questions,
                     answers = answers,
                     writtenResponses = writtenResponses,
+                    essayChecks = essayChecks,
                     correctCount = correctCount,
                     wrongCount = wrongCount,
                     unansweredCount = unansweredCount,
@@ -646,7 +668,10 @@ private fun ExamQuizContent(
                 if (q.correctOptionIndex != null) {
                     progress.answers.getOrNull(idx) != null
                 } else {
-                    progress.writtenResponses.getOrNull(idx).orEmpty().isNotBlank()
+                    val text = progress.writtenResponses.getOrNull(idx).orEmpty()
+                    q.essayRequirements?.let { rubric ->
+                        progress.essayChecks[q.id]?.isAccepted(text, rubric) == true
+                    } ?: text.isNotBlank()
                 }
             }
         } ?: 0
@@ -696,6 +721,7 @@ private fun ExamQuizContent(
                             QuizProgressStore.clearModel(context, quizGroupNumber, selectedModel.id)
                             answers.indices.forEach { answers[it] = null }
                             writtenResponses.indices.forEach { writtenResponses[it] = "" }
+                            essayChecks.clear()
                             questionScopeCsv = ""
                             questionIndex = 0
                             secondsRemaining = selectedModel.durationSeconds ?: 0
@@ -807,6 +833,7 @@ private fun ExamQuizContent(
                     questions = historicQuestions,
                     answers = attempt.answers,
                     writtenResponses = attempt.writtenResponses,
+                    essayChecks = attempt.essayChecks,
                     correctCount = historicCorrect,
                     wrongCount = historicWrong,
                     unansweredCount = historicAutoCount - historicCorrect - historicWrong,
@@ -1766,6 +1793,7 @@ private fun QuestionPage(
     questionIndex: Int,
     answerValues: List<Int?>,
     writtenResponses: List<String>,
+    essayChecks: Map<String, EssayCheckState>,
     elapsedSeconds: Int,
     secondsRemaining: Int?,
     feedbackEnabled: Boolean,
@@ -1774,10 +1802,41 @@ private fun QuestionPage(
     onNavigate: (Int) -> Unit,
     onSelectAnswer: (Int, Int) -> Unit,
     onWrittenResponseChange: (Int, String) -> Unit,
+    onEssayCheckChange: (String, EssayCheckState) -> Unit,
     onFinish: () -> Unit,
 ) {
     var showExplanation by rememberSaveable(model.id, question.id) { mutableStateOf(false) }
     var showSubmitConfirmation by rememberSaveable(model.id, question.id) { mutableStateOf(false) }
+    var essayValidationAttempted by rememberSaveable(model.id, question.id) { mutableStateOf(false) }
+    var showEssayRequiredNotice by rememberSaveable(model.id) { mutableStateOf(false) }
+    val essayText = writtenResponses.getOrNull(activeQuestionIndices[questionIndex]).orEmpty()
+    val essayState = essayChecks[question.id] ?: EssayCheckState()
+    fun pendingEssayPosition(): Int = activeQuestionIndices.indexOfFirst { index ->
+        val candidate = questions[index]
+        candidate.essayRequirements?.let { rubric ->
+            essayChecks[candidate.id]?.isAccepted(writtenResponses.getOrNull(index).orEmpty(), rubric) != true
+        } ?: false
+    }
+    fun requestSubmission() {
+        val pending = pendingEssayPosition()
+        if (pending >= 0) {
+            onNavigate(pending)
+            showEssayRequiredNotice = true
+        } else showSubmitConfirmation = true
+    }
+    fun checkEssayAndContinue() {
+        val rubric = question.essayRequirements ?: return
+        essayValidationAttempted = true
+        val next = essayNextStep(validateEssayAnswer(essayText, essayState.topicIndex, rubric),
+            isLastQuestion = questionIndex == activeQuestionIndices.lastIndex)
+        if (next != EssayNextStep.Revise) {
+            onEssayCheckChange(question.id, essayState.copy(
+                acceptedText = essayText, acceptedTopicIndex = essayState.topicIndex,
+            ))
+            if (next == EssayNextStep.NextQuestion) onNavigate(questionIndex + 1)
+            else showSubmitConfirmation = true
+        }
+    }
     val listState = rememberLazyListState()
     val selectedAnswer = answerValues.getOrNull(activeQuestionIndices[questionIndex])
     val answered = selectedAnswer != null
@@ -1820,7 +1879,10 @@ private fun QuestionPage(
                 val selected = position == questionIndex
                 val answer = answerValues.getOrNull(originalIndex)
                 val responseWritten = writtenResponses.getOrNull(originalIndex).orEmpty().isNotBlank()
-                val answeredNav = answer != null || (navQuestion.correctOptionIndex == null && responseWritten)
+                val essayAccepted = navQuestion.essayRequirements?.let { rubric ->
+                    essayChecks[navQuestion.id]?.isAccepted(writtenResponses.getOrNull(originalIndex).orEmpty(), rubric) == true
+                }
+                val answeredNav = answer != null || (navQuestion.correctOptionIndex == null && (essayAccepted ?: responseWritten))
                 val isCorrect = feedbackEnabled && navQuestion.correctOptionIndex != null && answer == navQuestion.correctOptionIndex
                 val isWrong = feedbackEnabled && navQuestion.correctOptionIndex != null && answer != null && answer != navQuestion.correctOptionIndex
                 val color = when {
@@ -1898,23 +1960,32 @@ private fun QuestionPage(
             )
             if (question.correctOptionIndex == null) {
                 val studentText = writtenResponses.getOrNull(activeQuestionIndices[questionIndex]).orEmpty()
-                if (question.modelAnswerText == null) {
-                    Text(
-                        "إجابة كتابية — لا يتضمن مفتاح النموذج إجابة نصية للتصحيح الآلي.",
-                        color = QuizMuted,
-                        fontFamily = QuizFont,
-                        fontSize = 14.sp,
-                        lineHeight = 22.sp,
+                val rubric = question.essayRequirements
+                if (rubric != null) {
+                    EssayAnswerEditor(
+                        studentText = studentText, requirements = rubric, state = essayState,
+                        showWarnings = essayValidationAttempted, questionFont = questionFont,
+                        onTopicChange = { topic ->
+                            essayValidationAttempted = false
+                            onEssayCheckChange(question.id, EssayCheckState(topicIndex = topic))
+                        },
+                        onTextChange = {
+                            essayValidationAttempted = false
+                            onWrittenResponseChange(questionIndex, it)
+                        },
+                        onCheck = ::checkEssayAndContinue,
+                    )
+                } else {
+                    if (question.modelAnswerText == null) {
+                        Text("إجابة كتابية — لا يتضمن مفتاح النموذج إجابة نصية للتصحيح الآلي.",
+                            color = QuizMuted, fontFamily = QuizFont, fontSize = 14.sp, lineHeight = 22.sp)
+                    }
+                    WrittenAnswerEditorAndChecker(
+                        questionKey = "${model.id}:${question.id}", studentText = studentText,
+                        modelAnswer = question.modelAnswerText, questionFont = questionFont,
+                        isQuran = isQuran, onValueChange = { onWrittenResponseChange(questionIndex, it) },
                     )
                 }
-                WrittenAnswerEditorAndChecker(
-                    questionKey = "${model.id}:${question.id}",
-                    studentText = studentText,
-                    modelAnswer = question.modelAnswerText,
-                    questionFont = questionFont,
-                    isQuran = isQuran,
-                    onValueChange = { onWrittenResponseChange(questionIndex, it) },
-                )
             } else {
                 question.options.forEachIndexed { optionIndex, option ->
                     val correctIndex = question.correctOptionIndex
@@ -1999,16 +2070,22 @@ private fun QuestionPage(
                     Text("السابق", color = if (questionIndex > 0) QuizBlue else QuizMuted, fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                 }
                 Button(
-                    onClick = { showSubmitConfirmation = true },
+                    onClick = {
+                        if (question.essayRequirements != null) checkEssayAndContinue()
+                        else requestSubmission()
+                    },
                     modifier = Modifier.weight(1.45f).height(50.dp),
                     shape = RoundedCornerShape(15.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = QuizBlue),
                     contentPadding = PaddingValues(horizontal = 8.dp),
                 ) {
-                    Text("تسليم الاختبار", fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
+                    Text(if (question.essayRequirements != null) "تصحيح" else "تسليم الاختبار", fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
                 }
                 TextButton(
-                    onClick = { onNavigate(questionIndex + 1) },
+                    onClick = {
+                        if (question.essayRequirements != null) checkEssayAndContinue()
+                        else onNavigate(questionIndex + 1)
+                    },
                     enabled = questionIndex < activeQuestionIndices.lastIndex,
                     modifier = Modifier.weight(1f),
                 ) {
@@ -2018,6 +2095,15 @@ private fun QuestionPage(
                 }
             }
         }
+    }
+
+    if (showEssayRequiredNotice) {
+        AlertDialog(
+            onDismissRequest = { showEssayRequiredNotice = false },
+            title = { Text("لم يتم قبول التعبير بعد", fontFamily = QuizFont) },
+            text = { Text("اختر أحد الموضوعين، واكتب عدد الأسطر المطلوبة ثم اضغط «تصحيح». لا يكفي حفظ المسودة لتسليم الإجابة.", fontFamily = QuizFont) },
+            confirmButton = { TextButton(onClick = { showEssayRequiredNotice = false }) { Text("العودة للتعبير", fontFamily = QuizFont) } },
+        )
     }
 
     if (showSubmitConfirmation) {
@@ -2030,7 +2116,9 @@ private fun QuestionPage(
             },
             text = {
                 Text(
-                    if (unansweredCount == 0) "هل تريد إنهاء الاختبار وعرض نتيجتك؟"
+                    if (question.essayRequirements != null && essayState.isAccepted(essayText, question.essayRequirements))
+                        "تم قبول التعبير لاستيفاء الشروط الشكلية، وليس تصحيحا لغويا أو منحا للدرجات الأربع. هذا آخر سؤال؛ هل تريد تسليم الاختبار وعرض النتيجة؟"
+                    else if (unansweredCount == 0) "هل تريد إنهاء الاختبار وعرض نتيجتك؟"
                     else "بقيت $unansweredCount إجابة دون تحديد. هل تريد تسليم الاختبار الآن؟",
                     color = QuizMuted,
                     fontFamily = QuizFont,
@@ -2040,7 +2128,7 @@ private fun QuestionPage(
             confirmButton = {
                 TextButton(onClick = {
                     showSubmitConfirmation = false
-                    onFinish()
+                    if (pendingEssayPosition() >= 0) requestSubmission() else onFinish()
                 }) {
                     Text("تسليم الاختبار", color = QuizBlue, fontFamily = QuizFont, fontWeight = FontWeight.Bold)
                 }
@@ -2380,6 +2468,85 @@ private fun buildCorrectedAnnotatedString(result: WrittenCorrectionResult): Anno
             withStyle(style) { append(segment.text) }
         }
     }
+
+/** Free composition is never compared against the former writing guidance. */
+@Composable
+private fun EssayAnswerEditor(
+    studentText: String,
+    requirements: EssayRequirements,
+    state: EssayCheckState,
+    showWarnings: Boolean,
+    questionFont: FontFamily,
+    onTopicChange: (Int) -> Unit,
+    onTextChange: (String) -> Unit,
+    onCheck: () -> Unit,
+) {
+    val validation = validateEssayAnswer(studentText, state.topicIndex, requirements)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("اختر موضوعا واحدا واكتب تعبيرك بنفسك", fontFamily = QuizFont, fontWeight = FontWeight.Bold, color = QuizInk)
+        requirements.topics.forEachIndexed { index, topic ->
+            OutlinedButton(
+                onClick = { onTopicChange(index) },
+                modifier = Modifier.fillMaxWidth(),
+                border = BorderStroke(if (state.topicIndex == index) 2.dp else 1.dp,
+                    if (state.topicIndex == index) QuizBlue else QuizLine),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = if (state.topicIndex == index) QuizBlueLight else QuizSurface,
+                ),
+            ) {
+                Text("${if (state.topicIndex == index) "✓ " else ""}${index + 1}. $topic",
+                    fontFamily = questionFont, color = QuizInk, textAlign = TextAlign.Start)
+            }
+        }
+        Text("اكتب ${requirements.minLines} أسطر على الأقل. افصل الأسطر بزر الإدخال؛ التفاف النص على الشاشة لا يزيد العدد. لا تحسب الأسطر الفارغة أو الرموز وحدها.",
+            color = QuizMuted, fontFamily = QuizFont, fontSize = 13.sp, lineHeight = 22.sp)
+        OutlinedTextField(
+            value = studentText, onValueChange = onTextChange,
+            modifier = Modifier.fillMaxWidth(), minLines = requirements.minLines, maxLines = 16,
+            label = { Text("اكتب تعبيرك هنا", fontFamily = QuizFont) },
+            isError = showWarnings && !validation.canAccept,
+            textStyle = TextStyle(fontFamily = questionFont, fontSize = 16.sp, lineHeight = 26.sp,
+                textDirection = TextDirection.ContentOrRtl, textAlign = TextAlign.Start, color = QuizInk),
+            shape = RoundedCornerShape(14.dp),
+        )
+        Text("الأسطر المكتوبة: ${validation.lineCount} / ${requirements.minLines}",
+            color = if (validation.lineCount >= requirements.minLines) QuizGreen else QuizMuted,
+            fontFamily = QuizFont, fontSize = 13.sp)
+        Text("يراجع الزر اختيار الموضوع وعدد الأسطر فقط؛ لا يتحقق من ارتباط الأفكار بالموضوع أو سلامة الإملاء والنحو، ولا يمنح الدرجة الأدبية. راجع الترابط واللغة بنفسك أو مع معلمك.",
+            fontFamily = QuizFont, color = QuizMuted, fontSize = 12.sp, lineHeight = 20.sp)
+        if (showWarnings) {
+            validation.warnings.forEach { warning ->
+                Text(warning, color = QuizRed, fontFamily = QuizFont, fontSize = 14.sp, lineHeight = 23.sp)
+            }
+        }
+        if (state.isAccepted(studentText, requirements)) {
+            Text("مقبول من حيث الشروط الشكلية؛ أي تعديل يستلزم التصحيح مجددا.", color = QuizGreen, fontFamily = QuizFont)
+        }
+        Button(onClick = onCheck, modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(containerColor = QuizBlue)) {
+            Text("تصحيح", fontFamily = QuizFont, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+private fun EssayAnswerReview(
+    studentText: String,
+    requirements: EssayRequirements,
+    state: EssayCheckState,
+    questionFont: FontFamily,
+) {
+    val accepted = state.isAccepted(studentText, requirements)
+    Text(if (accepted) "تم قبول التعبير لاستيفاء الشروط الشكلية" else "التعبير غير معتمد — لم يتم قبوله بزر التصحيح أو تغيرت الإجابة",
+        color = if (accepted) QuizGreen else QuizRed, fontFamily = QuizFont, fontSize = 13.sp)
+    state.topicIndex?.let { index -> requirements.topics.getOrNull(index)?.let { topic ->
+        Text("الموضوع المختار: $topic", fontFamily = questionFont, color = QuizInk)
+    } }
+    Text(studentText.ifBlank { "لم تكتب إجابة" }, fontFamily = questionFont, color = QuizInk,
+        fontSize = 15.sp, lineHeight = 26.sp)
+    Text("الأسطر المكتوبة: ${essayLineCount(studentText)} / ${requirements.minLines}. الفحص شكلي، وليس تقييما للأفكار أو النحو والإملاء؛ درجة التعبير لا تدخل في التصحيح الآلي.",
+        fontFamily = QuizFont, color = QuizMuted, fontSize = 12.sp, lineHeight = 20.sp)
+}
 
 @Composable
 private fun WrittenAnswerEditorAndChecker(
@@ -3007,6 +3174,7 @@ private fun ResultsPage(
     questions: List<ExamQuestion>,
     answers: List<Int?>,
     writtenResponses: List<String>,
+    essayChecks: Map<String, EssayCheckState>,
     correctCount: Int,
     wrongCount: Int,
     unansweredCount: Int,
@@ -3121,6 +3289,7 @@ private fun ResultsPage(
                     questionWeight = questionWeight,
                     selectedAnswer = answers.getOrNull(index),
                     writtenResponse = writtenResponses.getOrNull(index).orEmpty(),
+                    essayCheck = essayChecks[question.id],
                     referenceBookTitle = bookTitle,
                 )
             }
@@ -3184,6 +3353,7 @@ private fun ResultReviewCard(
     questionWeight: FontWeight,
     selectedAnswer: Int?,
     writtenResponse: String,
+    essayCheck: EssayCheckState?,
     referenceBookTitle: String,
 ) {
     Card(
@@ -3207,16 +3377,22 @@ private fun ResultReviewCard(
                 QuestionIllustration(imageData)
             }
             if (question.correctOptionIndex == null) {
-                if (question.modelAnswerText == null) {
-                    Text("سؤال كتابي — لا توجد إجابة نموذجية في مفتاح التصحيح.", color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp, lineHeight = 19.sp)
+                val rubric = question.essayRequirements
+                if (rubric != null) {
+                    EssayAnswerReview(studentText = writtenResponse, requirements = rubric,
+                        state = essayCheck ?: EssayCheckState(), questionFont = questionFont)
+                } else {
+                    if (question.modelAnswerText == null) {
+                        Text("سؤال كتابي — لا توجد إجابة نموذجية في مفتاح التصحيح.", color = QuizMuted, fontFamily = QuizFont, fontSize = 12.sp, lineHeight = 19.sp)
+                    }
+                    WrittenAnswerReviewSection(
+                        questionKey = question.id,
+                        studentText = writtenResponse,
+                        modelAnswer = question.modelAnswerText,
+                        questionFont = questionFont,
+                        isQuran = isQuran,
+                    )
                 }
-                WrittenAnswerReviewSection(
-                    questionKey = question.id,
-                    studentText = writtenResponse,
-                    modelAnswer = question.modelAnswerText,
-                    questionFont = questionFont,
-                    isQuran = isQuran,
-                )
             } else {
                 val correctIndex = checkNotNull(question.correctOptionIndex)
                 Text(

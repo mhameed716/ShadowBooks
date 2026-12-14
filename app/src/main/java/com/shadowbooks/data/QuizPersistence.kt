@@ -20,6 +20,7 @@ data class QuizProgressState(
     val answers: List<Int?>,
     val writtenResponses: List<String>,
     val attemptId: String,
+    val essayChecks: Map<String, EssayCheckState> = emptyMap(),
 )
 
 internal fun QuizProgressState?.hasUnfinishedAttempt(): Boolean =
@@ -36,6 +37,7 @@ data class CompletedQuizAttempt(
     val elapsedSeconds: Int,
     val attemptNumber: Int,
     val completedAt: Long,
+    val essayChecks: Map<String, EssayCheckState> = emptyMap(),
 )
 
 /** Persists a separate resumable draft for each model. */
@@ -94,6 +96,7 @@ internal object QuizProgressCodec {
         .put("answers", JSONArray().also { array -> progress.answers.forEach { array.put(it ?: JSONObject.NULL) } })
         .put("writtenResponses", JSONArray().also { array -> progress.writtenResponses.forEach { array.put(it) } })
         .put("attemptId", progress.attemptId)
+        .put("essayChecks", encodeEssayChecks(progress.essayChecks))
 
     fun decode(json: JSONObject): QuizProgressState = QuizProgressState(
         bookNumber = json.optInt("bookNumber", -1),
@@ -108,6 +111,7 @@ internal object QuizProgressCodec {
         answers = json.optJSONArray("answers").toNullableIntList(),
         writtenResponses = json.optJSONArray("writtenResponses").toStringList(),
         attemptId = json.optString("attemptId"),
+        essayChecks = decodeEssayChecks(json.optJSONObject("essayChecks")),
     )
 }
 
@@ -141,6 +145,7 @@ object QuizAttemptHistoryStore {
             .put("snapshot", snapshotKey)
             .put("answers", answerArray)
             .put("writtenResponses", writtenArray)
+            .put("essayChecks", encodeEssayChecks(attempt.essayChecks))
             .put("activeQuestionIndices", activeArray)
             .put("elapsedSeconds", attempt.elapsedSeconds.coerceAtLeast(0))
             .put("attemptNumber", attempt.attemptNumber.coerceAtLeast(1))
@@ -166,6 +171,7 @@ object QuizAttemptHistoryStore {
                     model = model,
                     answers = record.optJSONArray("answers").toNullableIntList(),
                     writtenResponses = record.optJSONArray("writtenResponses").toStringList(),
+                    essayChecks = decodeEssayChecks(record.optJSONObject("essayChecks")),
                     activeQuestionIndices = record.optJSONArray("activeQuestionIndices").toIntList(),
                     elapsedSeconds = record.optInt("elapsedSeconds", 0).coerceAtLeast(0),
                     attemptNumber = record.optInt("attemptNumber", 1).coerceAtLeast(1),
@@ -184,7 +190,7 @@ object QuizAttemptHistoryStore {
         }.getOrDefault(emptyList())
     }
 
-    private fun encodeModel(model: ExamModel) = JSONObject()
+    internal fun encodeModel(model: ExamModel) = JSONObject()
         .put("id", model.id)
         .put("title", model.title)
         .put("durationSeconds", model.durationSeconds ?: JSONObject.NULL)
@@ -203,8 +209,12 @@ object QuizAttemptHistoryStore {
         .put("bookPageForExplanation", question.bookPageForExplanation ?: JSONObject.NULL)
         .put("imageMimeType", question.imageMimeType ?: JSONObject.NULL)
         .put("imageDataBase64", question.imageDataBase64 ?: JSONObject.NULL)
+        .put("modelAnswerText", question.modelAnswerText ?: JSONObject.NULL)
+        .put("essayRequirements", question.essayRequirements?.let { rubric ->
+            JSONObject().put("minLines", rubric.minLines).put("topics", JSONArray(rubric.topics))
+        } ?: JSONObject.NULL)
 
-    private fun decodeModel(json: JSONObject): ExamModel {
+    internal fun decodeModel(json: JSONObject): ExamModel {
         val questions = json.optJSONArray("questions") ?: JSONArray()
         return ExamModel(
             id = json.optString("id"),
@@ -225,6 +235,10 @@ object QuizAttemptHistoryStore {
                                 bookPageForExplanation = question.optNullableInt("bookPageForExplanation"),
                                 imageMimeType = question.optNullableString("imageMimeType"),
                                 imageDataBase64 = question.optNullableString("imageDataBase64"),
+                                modelAnswerText = question.optNullableString("modelAnswerText"),
+                                essayRequirements = question.optJSONObject("essayRequirements")?.let { rubric ->
+                                    EssayRequirements(rubric.getInt("minLines"), rubric.getJSONArray("topics").toStringList())
+                                } ?: legacyArabicEssayRequirements(question.optString("id"), question.optString("text")),
                             ),
                         )
                     }
@@ -282,3 +296,25 @@ private fun sha256(value: String): String =
     MessageDigest.getInstance("SHA-256")
         .digest(value.toByteArray(Charsets.UTF_8))
         .joinToString("") { byte -> "%02x".format(byte.toInt() and 0xff) }
+
+/** Also used for result history: a saved draft alone must never count as accepted. */
+internal fun encodeEssayChecks(checks: Map<String, EssayCheckState>): JSONObject = JSONObject().also { root ->
+    checks.forEach { (id, state) ->
+        root.put(id, JSONObject()
+            .put("topicIndex", state.topicIndex ?: JSONObject.NULL)
+            .put("acceptedText", state.acceptedText ?: JSONObject.NULL)
+            .put("acceptedTopicIndex", state.acceptedTopicIndex ?: JSONObject.NULL))
+    }
+}
+
+internal fun decodeEssayChecks(json: JSONObject?): Map<String, EssayCheckState> = buildMap {
+    json?.let { root -> root.keys().forEach { id ->
+        root.optJSONObject(id)?.let { value ->
+            put(id, EssayCheckState(
+                topicIndex = value.optNullableInt("topicIndex"),
+                acceptedText = value.optNullableString("acceptedText"),
+                acceptedTopicIndex = value.optNullableInt("acceptedTopicIndex"),
+            ))
+        }
+    } }
+}
