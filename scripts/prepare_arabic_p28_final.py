@@ -100,6 +100,42 @@ READING_REFERENCES = {
     44: ("الأدب والنصوص والبلاغة", "المقالة الموضوعية", "125–126"),
 }
 
+# Single printed folios. Grammar OCR halves are stored in scan order: the
+# left/even folio first, then the right/odd folio. These target the actual rule
+# paragraph, not merely the first folio in the previously cited spread.
+PRINTED_FOLIOS = {
+    1: 136, 2: 81, 3: 89, 4: 100, 5: 50,
+    6: 93, 8: 81, 9: 32, 10: 64, 11: 73, 12: 108, 13: 117,
+    14: 33, 16: 15, 17: 127, 18: 40, 19: 26, 20: 122,
+    21: 30, 22: 79, 23: 60, 24: 137, 25: 67, 26: 155,
+    27: 11, 28: 21, 29: 57, 31: 31, 32: 15, 33: 101,
+    34: 42, 35: 73, 36: 117, 37: 54, 38: 14, 39: 20,
+    40: 54, 41: 48, 42: 41, 43: 119, 44: 125,
+}
+
+
+def compact_textbook_reference(question):
+    """Keep source-file coordinates as metadata, never in the student text."""
+    n = question["number"]
+    body = question["explanation"].split("\n\nالمصدر:")[0]
+    # The app renders this legacy field as a second «المرجع: صفحة ...» line.
+    # The single complete citation below makes that duplicate unnecessary.
+    question.pop("book_page_for_explanation", None)
+    if n in PRINTED_FOLIOS:
+        page = PRINTED_FOLIOS[n]
+        textbook = question["textbook"]
+        textbook["printed_page"] = str(page)
+        textbook["printed_page_start"] = textbook["printed_page_end"] = page
+        textbook.pop("additional_printed_pages", None)
+        if n == 1:
+            textbook["lesson"] = "البدل: تعريفه"
+            textbook["scan_page_index"] = 68
+        question["explanation"] = f"{body}\n\nالمصدر: {textbook['title']}، ص {page}."
+    else:
+        # No unverified book page and no substitute exam/PDF page is displayed.
+        question["explanation"] = body
+
+
 ESSAY_GUIDANCE = """سؤال التعبير له أكثر من إجابة مقبولة، وليس له اختيار صحيح واحد. اختر موضوعا واحدا واكتب ثمانية أسطر على الأقل، مع الالتزام بالموضوع وترابط الأفكار وحسن الخط وسلامة اللغة والإملاء. الدرجة المطبوعة للسؤال 4 درجات؛ لا توزعها ورقة الأسئلة تفصيليا.
 
 الموضوع الأول — توضيح استرشادي: عرّف بقضايا الأمة، ثم بيّن مظاهر تفاعل الشعب اليمني معها، واشرح صلة ذلك بالأصالة والشجاعة، وادعم أفكارك بأمثلة مناسبة، واختم بأهمية التضامن وتحمل المسؤولية.
@@ -138,21 +174,19 @@ def prepare():
             q["correct_answer_text"] = q["options"][q["correct_option_number"] - 1]["text"]
         if n in READING_REFERENCES:
             title, lesson, pages = READING_REFERENCES[n]
-            q["explanation"] += f"\n\nالمصدر: {title} — {lesson}، ص {pages} (ترقيم الكتاب المطبوع)."
             q["textbook"] = {"title": title, "lesson": lesson, "printed_page": pages}
             q["book_page_for_explanation"] = int(pages.split("–")[0])
             q["explanation_source"] = "ministry_textbook"
         elif "textbook" not in q:
-            q["explanation"] += f"\n\nالمصدر: نموذج الوزارة P.28، ملف 2026.pdf، ص {q['source_pdf_page']}، س {n}؛ مفتاح الإجابة ص 6. لم تثبت إحالة مباشرة إلى صفحة في الكتاب، فلا ينسب التوضيح إلى صفحة تخمينية."
             q["explanation_source"] = "ministry_exam_with_editorial_explanation"
         if n == 47:
-            q["explanation"] = ESSAY_GUIDANCE + "\n\nالمصدر: نموذج الوزارة P.28، ملف 2026.pdf، ص 5، س 47؛ درجة السؤال مطبوعة في نهاية ص 4."
+            q["explanation"] = ESSAY_GUIDANCE
             q["model_answer_text"] = ESSAY_GUIDANCE
             q["answer_status"] = "written_response_no_official_model_answer"
             q["explanation_source"] = "ministry_exam_with_editorial_guidance"
             q.pop("image_mime_type", None)
             q.pop("image_data_base64", None)
-        q["explanation"] += f"\nموضع السؤال الأصلي: 2026.pdf، ص {q['source_pdf_page']}، س {n}."
+        compact_textbook_reference(q)
 
     model = deepcopy(grammar["models"][0])
     model.update({

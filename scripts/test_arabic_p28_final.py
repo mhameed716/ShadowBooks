@@ -39,8 +39,19 @@ class ArabicP28FinalTest(unittest.TestCase):
             n = q["number"]
             self.assertEqual(q["source_pdf_page"], 3 if n <= 27 else (4 if n <= 46 else 5))
             self.assertEqual(q["answer_key_pdf_page"], 6)
-            self.assertIn("المصدر:", q["explanation"])
             self.assertNotIn("صفحة النموذج 39", q["explanation"])
+            self.assertNotIn("2026.pdf", q["explanation"])
+            self.assertNotIn("موضع السؤال الأصلي", q["explanation"])
+            self.assertNotIn("مفتاح الإجابة ص", q["explanation"])
+            self.assertNotIn("ترقيم الكتاب المطبوع", q["explanation"])
+            self.assertNotIn("book_page_for_explanation", q)
+            if q.get("textbook"):
+                page = q["textbook"]["printed_page"]
+                self.assertTrue(page.isdigit())
+                self.assertEqual(q["explanation"].split("\n\n")[-1], f"المصدر: {q['textbook']['title']}، ص {page}.")
+                self.assertEqual(q["explanation"].count("المصدر:"), 1)
+            else:
+                self.assertNotIn("المصدر:", q["explanation"])
 
     def test_written_question_is_complete_and_not_auto_keyed(self):
         q = self.questions[-1]
