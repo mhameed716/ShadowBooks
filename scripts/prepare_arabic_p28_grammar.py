@@ -67,7 +67,7 @@ def prepare():
         question["curriculum_half"] = 1 if last <= 98 else 2
 
     specs = [
-        (None, "final_exam", "الاختبار النهائي — النحو والصرف", None),
+        (None, "grammar_all", "النحو والصرف — شامل", None),
         ("half1", "t1_grammar", "النحو والصرف — النصف الأول", 1),
         ("half2", "t2_grammar", "النحو والصرف — النصف الثاني", 2),
         ("midterm", "midterm", "الاختبار النصفي — النحو والصرف", 1),

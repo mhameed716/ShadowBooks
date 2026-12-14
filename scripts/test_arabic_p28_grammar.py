@@ -32,7 +32,7 @@ class ArabicP28GrammarTest(unittest.TestCase):
         self.assertEqual(keys("-midterm"), keys("-half1"))
         self.assertEqual(len(keys("-half1")), 9)
         self.assertEqual(len(keys("-half2")), 6)
-        self.assertEqual(pack()["section"], "final_exam")
+        self.assertEqual(pack()["section"], "grammar_all")
         self.assertEqual(pack("-midterm")["section"], "midterm")
 
     def test_printed_page_boundary_and_references(self):
