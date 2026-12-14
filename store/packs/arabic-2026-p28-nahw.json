@@ -2,19 +2,19 @@
  "kind": "shadowbooks_exam_models",
  "schema_version": 1,
  "subject_number": 6,
- "title": "النموذج الأول — النحو والصرف",
+ "title": "النموذج الأول — الاختبار النهائي — النحو والصرف",
  "year": 2026,
- "section": "t1_grammar",
- "section_label": "النحو والصرف",
+ "section": "final_exam",
+ "section_label": "الاختبار النهائي — النحو والصرف",
  "models": [
   {
    "id": "arabic-2026-p28-nahw",
-   "title": "النموذج الأول",
+   "title": "النموذج الأول — الاختبار النهائي — النحو والصرف",
    "academic_year": "2026",
    "academic_year_hijri": "1447هـ",
    "academic_year_gregorian": "2025–2026م",
-   "section": "t1_grammar",
-   "section_label": "النحو والصرف",
+   "section": "final_exam",
+   "section_label": "الاختبار النهائي — النحو والصرف",
    "exam_type": "نماذج وزارة التربية والتعليم اليمنية — اللغة العربية (القسم العلمي)",
    "exam_code": "AR-2026-P28-NAHW",
    "duration_seconds": null,
@@ -31,9 +31,10 @@
    "review_status": "approved_for_app",
    "app_delivery_status": "store_asset",
    "review_notes_ar": [
-    "النحو والصرف: أسئلة النموذج 1–5 (صح/خطأ) و17–26 (اختيار من متعدد).",
-    "مفاتيح الإجابات مقروءة من ورقة الإجابة المرفقة بالنموذج.",
-    "لكل سؤال توضيح مبسط بأسلوب نماذج الاختبار الآلي: الحكم ثم السبب."
+    "أسئلة مستخرجة من قسم النحو والصرف للنموذج الوزاري P.28 دون تغيير نصوصها أو مفاتيحها.",
+    "النصف الأول حتى الصفحة المطبوعة 98 شاملة، والنصف الثاني من الصفحة 99 إلى نهاية الكتاب؛ التصنيف بحسب موضع القاعدة التي يختبرها السؤال.",
+    "الاختبار النصفي يضم أسئلة النصف الأول فقط، والنهائي يضم أسئلة النصفين.",
+    "تلي كل تفسير إحالة إلى الكتاب والدرس والصفحات المطبوعة؛ المدى يشير إلى صفحتي المسح المتقابلتين أو الصفحات التي تغطي القاعدة."
    ],
    "questions": [
     {
@@ -58,8 +59,21 @@
      "source_question_number": 1,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "العبارة خاطئة؛ فهذا تعريف البدل، أما النعت السببي فهو التابع الذي يدل على صفة في اسم بعده ويشتمل على ضمير يعود على الموصوف، نحو: «جاء الطالب الكريم خلقه».",
-     "review_status": "approved_for_app"
+     "explanation": "العبارة خاطئة؛ فهذا تعريف البدل، أما النعت السببي فهو التابع الذي يدل على صفة في اسم بعده ويشتمل على ضمير يعود على الموصوف، نحو: «جاء الطالب الكريم خلقه».\n\nالمصدر: النحو والصرف — النعت السببي؛ والبدل، ص 111–112 (ترقيم الكتاب المطبوع). ولتعريف البدل: ص 135–136.",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 111,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "النعت السببي؛ والبدل",
+      "printed_page": "111–112",
+      "printed_page_start": 111,
+      "printed_page_end": 112,
+      "scan_page_index": 56,
+      "additional_printed_pages": "135–136"
+     },
+     "curriculum_half": 2
     },
     {
      "id": "AR-2026-P28-nahw-q02",
@@ -83,8 +97,20 @@
      "source_question_number": 2,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "العبارة صحيحة؛ فالاستثناء المثبت هو ما لم يسبق بأداة نفي أو شبه نفي، نحو: «جاء الطلاب إلا محمدًا»، ويجب فيه نصب المستثنى.",
-     "review_status": "approved_for_app"
+     "explanation": "العبارة صحيحة؛ فالاستثناء المثبت هو ما لم يسبق بأداة نفي أو شبه نفي، نحو: «جاء الطلاب إلا محمدًا»، ويجب فيه نصب المستثنى.\n\nالمصدر: النحو والصرف — أسلوب الاستثناء: التام المثبت، ص 81–82 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 81,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "أسلوب الاستثناء: التام المثبت",
+      "printed_page": "81–82",
+      "printed_page_start": 81,
+      "printed_page_end": 82,
+      "scan_page_index": 41
+     },
+     "curriculum_half": 1
     },
     {
      "id": "AR-2026-P28-nahw-q03",
@@ -108,8 +134,20 @@
      "source_question_number": 3,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "العبارة خاطئة؛ فكلمة «أخت» في الآية منادى مضاف منصوب لأنه مضاف إلى «هارون»، والشبيه بالمضاف ما اتصل به شيء من تمام معناه، نحو: «يا طالبًا العلم».",
-     "review_status": "approved_for_app"
+     "explanation": "العبارة خاطئة؛ فكلمة «أخت» في الآية منادى مضاف منصوب لأنه مضاف إلى «هارون»، والشبيه بالمضاف ما اتصل به شيء من تمام معناه، نحو: «يا طالبًا العلم».\n\nالمصدر: النحو والصرف — أسلوب النداء: المنادى المضاف، ص 89–90 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 89,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "أسلوب النداء: المنادى المضاف",
+      "printed_page": "89–90",
+      "printed_page_start": 89,
+      "printed_page_end": 90,
+      "scan_page_index": 45
+     },
+     "curriculum_half": 1
     },
     {
      "id": "AR-2026-P28-nahw-q04",
@@ -133,8 +171,20 @@
      "source_question_number": 4,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "العبارة خاطئة؛ فحذف المخصوص بالمدح أو الذم جائز إذا عُلم من السياق، نحو: «نعم الرجل» أي: الصادق؛ وليس واجبًا.",
-     "review_status": "approved_for_app"
+     "explanation": "العبارة خاطئة؛ فحذف المخصوص بالمدح أو الذم جائز إذا عُلم من السياق، نحو: «نعم الرجل» أي: الصادق؛ وليس واجبًا.\n\nالمصدر: النحو والصرف — أسلوب المدح والذم: أحكام المخصوص، ص 99–100 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 99,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "أسلوب المدح والذم: أحكام المخصوص",
+      "printed_page": "99–100",
+      "printed_page_start": 99,
+      "printed_page_end": 100,
+      "scan_page_index": 50
+     },
+     "curriculum_half": 2
     },
     {
      "id": "AR-2026-P28-nahw-q05",
@@ -158,8 +208,20 @@
      "source_question_number": 5,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "العبارة صحيحة؛ فجملة «يترقب» في محل نصب حال ثانية من «موسى»، تبين هيئته عند خروجه، بعد الحال الأولى «خائفًا».",
-     "review_status": "approved_for_app"
+     "explanation": "العبارة صحيحة؛ فجملة «يترقب» في محل نصب حال ثانية من «موسى»، تبين هيئته عند خروجه، بعد الحال الأولى «خائفًا».\n\nالمصدر: النحو والصرف — الحال: الحال الجملة وتعدد الحال، ص 49–52 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 49,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "الحال: الحال الجملة وتعدد الحال",
+      "printed_page": "49–52",
+      "printed_page_start": 49,
+      "printed_page_end": 52,
+      "scan_page_index": 25
+     },
+     "curriculum_half": 1
     },
     {
      "id": "AR-2026-P28-nahw-q06",
@@ -191,8 +253,20 @@
      "source_question_number": 17,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "«توكيد لفظي» هو الصواب؛ لأن كلمة «القرآن» الثانية تكرار للأولى بلفظها نفسه، والتوكيد اللفظي يكون بتكرار اللفظ أو الجملة.",
-     "review_status": "approved_for_app"
+     "explanation": "«توكيد لفظي» هو الصواب؛ لأن كلمة «القرآن» الثانية تكرار للأولى بلفظها نفسه، والتوكيد اللفظي يكون بتكرار اللفظ أو الجملة.\n\nالمصدر: النحو والصرف — التوكيد اللفظي، ص 127–128 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 127,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "التوكيد اللفظي",
+      "printed_page": "127–128",
+      "printed_page_start": 127,
+      "printed_page_end": 128,
+      "scan_page_index": 64
+     },
+     "curriculum_half": 2
     },
     {
      "id": "AR-2026-P28-nahw-q07",
@@ -224,8 +298,20 @@
      "source_question_number": 18,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "«الواو لم تسبق بجملة تامة» هو الصواب؛ فواو المعية لا تكون إلا بعد جملة تامة، و«الطالب وكتابه» ليست جملة تامة، فالواو عاطفة وجوبًا.",
-     "review_status": "approved_for_app"
+     "explanation": "«الواو لم تسبق بجملة تامة» هو الصواب؛ فواو المعية لا تكون إلا بعد جملة تامة، و«الطالب وكتابه» ليست جملة تامة، فالواو عاطفة وجوبًا.\n\nالمصدر: النحو والصرف — المفعول معه: وجوب العطف وامتناع المعية، ص 39–40 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 39,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "المفعول معه: وجوب العطف وامتناع المعية",
+      "printed_page": "39–40",
+      "printed_page_start": 39,
+      "printed_page_end": 40,
+      "scan_page_index": 20
+     },
+     "curriculum_half": 1
     },
     {
      "id": "AR-2026-P28-nahw-q08",
@@ -257,8 +343,20 @@
      "source_question_number": 19,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "«لأجله» هو الصواب؛ فكلمة «التزامًا» مصدر منصوب يبين سبب الوقوف، والتقدير: وقف الأحرار مع الفلسطينيين لأجل الالتزام بالحق.",
-     "review_status": "approved_for_app"
+     "explanation": "«لأجله» هو الصواب؛ فكلمة «التزامًا» مصدر منصوب يبين سبب الوقوف، والتقدير: وقف الأحرار مع الفلسطينيين لأجل الالتزام بالحق.\n\nالمصدر: النحو والصرف — المفعول لأجله، ص 25–26 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 25,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "المفعول لأجله",
+      "printed_page": "25–26",
+      "printed_page_start": 25,
+      "printed_page_end": 26,
+      "scan_page_index": 13
+     },
+     "curriculum_half": 1
     },
     {
      "id": "AR-2026-P28-nahw-q09",
@@ -290,8 +388,20 @@
      "source_question_number": 20,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "«أو» هو الصواب؛ لأنها تفيد التخيير بين النصر والشهادة، وكلاهما هدف للمجاهد في سبيل الله.",
-     "review_status": "approved_for_app"
+     "explanation": "«أو» هو الصواب؛ لأنها تفيد التخيير بين النصر والشهادة، وكلاهما هدف للمجاهد في سبيل الله.\n\nالمصدر: النحو والصرف — عطف النسق: معاني حروف العطف، ص 121–124 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 121,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "عطف النسق: معاني حروف العطف",
+      "printed_page": "121–124",
+      "printed_page_start": 121,
+      "printed_page_end": 124,
+      "scan_page_index": 61
+     },
+     "curriculum_half": 2
     },
     {
      "id": "AR-2026-P28-nahw-q10",
@@ -323,8 +433,20 @@
      "source_question_number": 21,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "«يصوم المسلمون شهر رمضان» هو الصواب؛ فكلمة «شهر» فيها منصوبة على الظرفية الزمانية (مفعول فيه)، أي: يصومون في شهر رمضان.",
-     "review_status": "approved_for_app"
+     "explanation": "«يصوم المسلمون شهر رمضان» هو الصواب؛ فكلمة «شهر» فيها منصوبة على الظرفية الزمانية (مفعول فيه)، أي: يصومون في شهر رمضان.\n\nالمصدر: النحو والصرف — المفعول فيه: ظرف الزمان، ص 29–32 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 29,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "المفعول فيه: ظرف الزمان",
+      "printed_page": "29–32",
+      "printed_page_start": 29,
+      "printed_page_end": 32,
+      "scan_page_index": 15
+     },
+     "curriculum_half": 1
     },
     {
      "id": "AR-2026-P28-nahw-q11",
@@ -356,8 +478,20 @@
      "source_question_number": 22,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "«إلا» هو الصواب؛ فالمستثنى بعدها منصوب، فتأتي «أبناءه» بالفتحة: «لا ينهض بالوطن أحد إلا أبناءه».",
-     "review_status": "approved_for_app"
+     "explanation": "«إلا» هو الصواب؛ فالمستثنى بعدها منصوب، فتأتي «أبناءه» بالفتحة: «لا ينهض بالوطن أحد إلا أبناءه».\n\nالمصدر: النحو والصرف — أسلوب الاستثناء: إلا وغير وسوى، ص 79–82 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 79,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "أسلوب الاستثناء: إلا وغير وسوى",
+      "printed_page": "79–82",
+      "printed_page_start": 79,
+      "printed_page_end": 82,
+      "scan_page_index": 40
+     },
+     "curriculum_half": 1
     },
     {
      "id": "AR-2026-P28-nahw-q12",
@@ -389,8 +523,20 @@
      "source_question_number": 23,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "«نسبة ملحوظ» هو الصواب؛ فكلمة «حضارة» تمييز يبين الإبهام في نسبة «لا يضاهى» إلى تاريخ اليمن، وهو تمييز نسبة (ملحوظ) لا تمييز ذات (ملفوظ).",
-     "review_status": "approved_for_app"
+     "explanation": "«نسبة ملحوظ» هو الصواب؛ فكلمة «حضارة» تمييز يبين الإبهام في نسبة «لا يضاهى» إلى تاريخ اليمن، وهو تمييز نسبة (ملحوظ) لا تمييز ذات (ملفوظ).\n\nالمصدر: النحو والصرف — التمييز: تمييز النسبة الملحوظ، ص 59–60 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 59,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "التمييز: تمييز النسبة الملحوظ",
+      "printed_page": "59–60",
+      "printed_page_start": 59,
+      "printed_page_end": 60,
+      "scan_page_index": 30
+     },
+     "curriculum_half": 1
     },
     {
      "id": "AR-2026-P28-nahw-q13",
@@ -422,8 +568,20 @@
      "source_question_number": 24,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "«الأغراض الشعرية: المدح والرثاء والفخر» هو الصواب؛ فإن «المدح والرثاء والفخر» تفصيل لما أجملته «الأغراض الشعرية»، وهذا هو بدل التفصيل.",
-     "review_status": "approved_for_app"
+     "explanation": "«الأغراض الشعرية: المدح والرثاء والفخر» هو الصواب؛ فإن «المدح والرثاء والفخر» تفصيل لما أجملته «الأغراض الشعرية»، وهذا هو بدل التفصيل.\n\nالمصدر: النحو والصرف — البدل: بدل التفصيل، ص 137–138 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 137,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "البدل: بدل التفصيل",
+      "printed_page": "137–138",
+      "printed_page_start": 137,
+      "printed_page_end": 138,
+      "scan_page_index": 69
+     },
+     "curriculum_half": 2
     },
     {
      "id": "AR-2026-P28-nahw-q14",
@@ -455,8 +613,20 @@
      "source_question_number": 25,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "«تسعة عشر» هو الصواب؛ لأن المعدود «جزءًا» مذكر، فيؤنث الجزء الأول «تسعة» ويذكر الثاني «عشر»: حفظت تسعة عشر جزءًا.",
-     "review_status": "approved_for_app"
+     "explanation": "«تسعة عشر» هو الصواب؛ لأن المعدود «جزءًا» مذكر، فيؤنث الجزء الأول «تسعة» ويذكر الثاني «عشر»: حفظت تسعة عشر جزءًا.\n\nالمصدر: النحو والصرف — تمييز العدد: تذكير العدد وتأنيثه، ص 67–68 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 67,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "تمييز العدد: تذكير العدد وتأنيثه",
+      "printed_page": "67–68",
+      "printed_page_start": 67,
+      "printed_page_end": 68,
+      "scan_page_index": 34
+     },
+     "curriculum_half": 1
     },
     {
      "id": "AR-2026-P28-nahw-q15",
@@ -488,8 +658,20 @@
      "source_question_number": 26,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "«و س ن» هو الصواب؛ فكلمة «سنة» (النعاس) من «وسن يوسن»، فترد في المعاجم إلى مادتها الأصلية: و س ن.",
-     "review_status": "approved_for_app"
+     "explanation": "«و س ن» هو الصواب؛ فكلمة «سنة» (النعاس) من «وسن يوسن»، فترد في المعاجم إلى مادتها الأصلية: و س ن.\n\nالمصدر: النحو والصرف — الكشف في المعاجم: معرفة أصول الكلمات، ص 155–156 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 155,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "الكشف في المعاجم: معرفة أصول الكلمات",
+      "printed_page": "155–156",
+      "printed_page_start": 155,
+      "printed_page_end": 156,
+      "scan_page_index": 78
+     },
+     "curriculum_half": 2
     }
    ]
   }
