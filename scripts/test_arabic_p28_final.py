@@ -53,6 +53,31 @@ class ArabicP28FinalTest(unittest.TestCase):
             else:
                 self.assertNotIn("المصدر:", q["explanation"])
 
+    def test_visually_audited_printed_folios(self):
+        # Transcribed from visible folios, independent of the generator's lookup.
+        expected = {
+            1: 127, 2: 78, 3: 86, 4: 95, 5: 49, 6: 93, 8: 81,
+            9: 32, 10: 64, 11: 73, 12: 107, 13: 116, 14: 32,
+            16: 14, 17: 120, 18: 38, 19: 25, 20: 115, 21: 29,
+            22: 76, 23: 59, 24: 129, 25: 66, 26: 146, 27: 11,
+            28: 20, 29: 57, 30: 80, 31: 31, 32: 13, 33: 101,
+            34: 43, 35: 73, 36: 116, 37: 54, 38: 14, 39: 19,
+            40: 53, 41: 47, 42: 40, 43: 118, 44: 124,
+        }
+        actual = {q["number"]: int(q["textbook"]["printed_page"])
+                  for q in self.questions if q.get("textbook")}
+        self.assertEqual(actual, expected)
+        audit = json.loads((ROOT / "store/reviews/arabic-2026-p28-final-sources.json").read_text())
+        self.assertEqual(audit["method"], "visual_printed_folio_and_passage")
+        for q in self.questions:
+            if q["number"] not in expected:
+                self.assertIn(str(q["number"]), audit["without_verified_textbook_page"])
+                continue
+            ref = audit["references"][str(q["number"])]
+            self.assertEqual(q["textbook"]["scan_page_index"], ref["pdf_page"] - 1)
+            self.assertEqual(q["textbook"]["title"], audit["books"][ref["book"]]["title"])
+            self.assertTrue(ref["passage"])
+
     def test_written_question_is_complete_and_not_auto_keyed(self):
         q = self.questions[-1]
         self.assertIn("ثمانية أسطر", q["text"])

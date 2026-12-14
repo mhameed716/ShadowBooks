@@ -68,50 +68,12 @@ TEXT = {
     46: '(هل تأملت في قوله تعالى ... "وَاخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ مِنَ الرَّحْمَةِ" ... ما أعظم المعنى!، وما أجمل التصوير...). علامات الترقيم في الفراغات السابقة على الترتيب:',
     47: "سؤال التعبير:\nاكتب (خلف ورقة الأسئلة) ما لا يقل عن ثمانية أسطر في أحد الموضوعين الآتيين، مراعيا حسن الخط، وسلامة الكتابة من الأخطاء:\n1. تفاعل الشعب اليمني مع قضايا الأمة دليل على الأصالة والشجاعة.\n2. دور المعلم في بناء الأجيال والأوطان.",
 }
-# Only references whose actual passage was located are attached as textbook
-# citations. Remaining skills/questions cite the original paper and answer key;
-# no textbook page is guessed from a keyword match.
-READING_REFERENCES = {
-    6: ("الأدب والنصوص والبلاغة", "الشعر اليمني والقضية الفلسطينية", "93"),
-    8: ("الأدب والنصوص والبلاغة", "أدب الثورات العربية: آثاره ونتائجه", "81"),
-    9: ("الأدب والنصوص والبلاغة", "دمع وشوق", "32"),
-    10: ("الأدب والنصوص والبلاغة", "الأمل الجسور: العاطفة", "64"),
-    11: ("الأدب والنصوص والبلاغة", "كفر قاسم: الخصائص الفنية", "73"),
-    12: ("الأدب والنصوص والبلاغة", "النقد الأدبي: اللفظ والمعنى", "108"),
-    13: ("الأدب والنصوص والبلاغة", "عناصر التجربة الشعرية", "117"),
-    14: ("القراءة", "الأمن السيبراني درع العصر الرقمي", "33"),
-    16: ("القراءة", "إرشادات نبوية: نص الحديث", "15"),
-    27: ("الأدب والنصوص والبلاغة", "الأدب في العصر العثماني", "11"),
-    28: ("الأدب والنصوص والبلاغة", "إحياء التراث والمجامع العلمية", "20–21"),
-    29: ("الأدب والنصوص والبلاغة", "المدرسة الرومانسية: الخصائص الفنية", "57"),
-    31: ("الأدب والنصوص والبلاغة", "دمع وشوق: الاعتزاز بالقيم والمبادئ", "31–32"),
-    32: ("الأدب والنصوص والبلاغة", "وصف الربيع: النص ومعانيه", "14–15"),
-    33: ("الأدب والنصوص والبلاغة", "بشرى النبوة: الصور والأخيلة", "101"),
-    34: ("الأدب والنصوص والبلاغة", "الشهيد عمر المختار: التعريف بالشاعر", "41–42"),
-    35: ("الأدب والنصوص والبلاغة", "كفر قاسم: شرح النص", "72–74"),
-    36: ("الأدب والنصوص والبلاغة", "الموسيقى الخارجية: الوزن والقافية", "117"),
-    37: ("الأدب والنصوص والبلاغة", "فداء لمثواك: الأسلوب الخبري", "54"),
-    38: ("الأدب والنصوص والبلاغة", "وصف الربيع: مناسبة النص", "14"),
-    39: ("القراءة", "الثروة الحيوانية والسمكية: سياق المفردة", "20"),
-    40: ("القراءة", "المشروع القرآني: مشروع حضاري شامل", "54"),
-    41: ("القراءة", "الهجمة الصهيونية على أمتنا (2): سياق المفردة", "48"),
-    42: ("القراءة", "الهجمة الصهيونية على أمتنا (1): المجال الفكري والثقافي", "41"),
-    43: ("الأدب والنصوص والبلاغة", "القصة: لحظة التنوير", "119"),
-    44: ("الأدب والنصوص والبلاغة", "المقالة الموضوعية", "125–126"),
-}
-
-# Single printed folios. Grammar OCR halves are stored in scan order: the
-# left/even folio first, then the right/odd folio. These target the actual rule
-# paragraph, not merely the first folio in the previously cited spread.
-PRINTED_FOLIOS = {
-    1: 136, 2: 81, 3: 89, 4: 100, 5: 50,
-    6: 93, 8: 81, 9: 32, 10: 64, 11: 73, 12: 108, 13: 117,
-    14: 33, 16: 15, 17: 127, 18: 40, 19: 26, 20: 122,
-    21: 30, 22: 79, 23: 60, 24: 137, 25: 67, 26: 155,
-    27: 11, 28: 21, 29: 57, 31: 31, 32: 15, 33: 101,
-    34: 42, 35: 73, 36: 117, 37: 54, 38: 14, 39: 20,
-    40: 54, 41: 48, 42: 41, 43: 119, 44: 125,
-}
+# Audited against the visible printed folio AND passage in each original PDF.
+# PDF coordinates are audit metadata only; never derive printed pages from them.
+SOURCE_AUDIT = json.loads(
+    (ROOT / "store/reviews/arabic-2026-p28-final-sources.json").read_text(encoding="utf-8")
+)
+PRINTED_FOLIOS = {int(n): ref["printed_page"] for n, ref in SOURCE_AUDIT["references"].items()}
 
 
 def compact_textbook_reference(question):
@@ -123,16 +85,21 @@ def compact_textbook_reference(question):
     question.pop("book_page_for_explanation", None)
     if n in PRINTED_FOLIOS:
         page = PRINTED_FOLIOS[n]
-        textbook = question["textbook"]
-        textbook["printed_page"] = str(page)
-        textbook["printed_page_start"] = textbook["printed_page_end"] = page
+        ref = SOURCE_AUDIT["references"][str(n)]
+        book = SOURCE_AUDIT["books"][ref["book"]]
+        textbook = question.setdefault("textbook", {})
+        textbook.update({
+            "book": ref["book"], "title": book["title"],
+            "lesson": ref["passage"], "printed_page": str(page),
+            "printed_page_start": page, "printed_page_end": page,
+            "scan_page_index": ref["pdf_page"] - 1,
+        })
         textbook.pop("additional_printed_pages", None)
-        if n == 1:
-            textbook["lesson"] = "البدل: تعريفه"
-            textbook["scan_page_index"] = 68
+        question["explanation_source"] = "ministry_textbook"
         question["explanation"] = f"{body}\n\nالمصدر: {textbook['title']}، ص {page}."
     else:
         # No unverified book page and no substitute exam/PDF page is displayed.
+        question.pop("textbook", None)
         question["explanation"] = body
 
 
@@ -172,12 +139,7 @@ def prepare():
                     "شهر رمضان أفضل الشهور.", "يضاعف الأجر في شهر رمضان.",
                 ], 1)]
             q["correct_answer_text"] = q["options"][q["correct_option_number"] - 1]["text"]
-        if n in READING_REFERENCES:
-            title, lesson, pages = READING_REFERENCES[n]
-            q["textbook"] = {"title": title, "lesson": lesson, "printed_page": pages}
-            q["book_page_for_explanation"] = int(pages.split("–")[0])
-            q["explanation_source"] = "ministry_textbook"
-        elif "textbook" not in q:
+        if "textbook" not in q:
             q["explanation_source"] = "ministry_exam_with_editorial_explanation"
         if n == 47:
             q["explanation"] = ESSAY_GUIDANCE
