@@ -2,14 +2,14 @@
  "kind": "shadowbooks_exam_models",
  "schema_version": 1,
  "subject_number": 6,
- "title": "النحو والصرف · نماذج اللغة العربية 2025–2026م",
+ "title": "النموذج الأول — النحو والصرف",
  "year": 2026,
  "section": "t1_grammar",
  "section_label": "النحو والصرف",
  "models": [
   {
    "id": "arabic-2026-p28-nahw",
-   "title": "اللغة العربية — 2025–2026م · النموذج الثامن والعشرون (P.28) · النحو والصرف",
+   "title": "النموذج الأول",
    "academic_year": "2026",
    "academic_year_hijri": "1447هـ",
    "academic_year_gregorian": "2025–2026م",
@@ -32,9 +32,8 @@
    "app_delivery_status": "store_asset",
    "review_notes_ar": [
     "النحو والصرف: أسئلة النموذج 1–5 (صح/خطأ) و17–26 (اختيار من متعدد).",
-    "نموذج P.28 من نماذج اللغة العربية 2025–2026م، منقول كاملا: 16 سؤالا صح/خطأ (درجة لكل سؤال)، و30 سؤال اختيار من متعدد (درجتان لكل سؤال)، وسؤال التعبير (4 درجات).",
-    "مفاتيح الإجابات مقروءة من ورقة الإجابة المرفقة بالنموذج، ومقارنة بنماذج العام نفسه.",
-    "لكل سؤال شرح يبين القاعدة ويحدد مكان المعلومة: رقم السؤال وصفحة النموذج."
+    "مفاتيح الإجابات مقروءة من ورقة الإجابة المرفقة بالنموذج.",
+    "لكل سؤال توضيح مبسط بأسلوب نماذج الاختبار الآلي: الحكم ثم السبب."
    ],
    "questions": [
     {
@@ -59,16 +58,8 @@
      "source_question_number": 1,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "من كتاب النحو والصرف للصف الثالث الثانوي — النعت، ص 109–110:\n«ت الأ ألمتفو لت مُتقُوق قّ أبناؤها) نجد النعت»",
-     "book_page_for_explanation": 109,
-     "review_status": "approved_for_app",
-     "explanation_source": "ministry_textbook",
-     "textbook": {
-      "book": "nahw",
-      "title": "كتاب النحو والصرف للصف الثالث الثانوي",
-      "lesson": "النعت",
-      "printed_page": "109–110"
-     }
+     "explanation": "العبارة خاطئة؛ فهذا تعريف البدل، أما النعت السببي فهو التابع الذي يدل على صفة في اسم بعده ويشتمل على ضمير يعود على الموصوف، نحو: «جاء الطالب الكريم خلقه».",
+     "review_status": "approved_for_app"
     },
     {
      "id": "AR-2026-P28-nahw-q02",
@@ -92,22 +83,14 @@
      "source_question_number": 2,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "من كتاب النحو والصرف للصف الثالث الثانوي — أسلوب الاستثناء، ص 77–78:\n«وجاء إلا منفيًّاء أي مسبوقًا بنغى، أو شبه نفي كالنهي والاستفهام.»",
-     "book_page_for_explanation": 77,
-     "review_status": "approved_for_app",
-     "explanation_source": "ministry_textbook",
-     "textbook": {
-      "book": "nahw",
-      "title": "كتاب النحو والصرف للصف الثالث الثانوي",
-      "lesson": "أسلوب الاستثناء",
-      "printed_page": "77–78"
-     }
+     "explanation": "العبارة صحيحة؛ فالاستثناء المثبت هو ما لم يسبق بأداة نفي أو شبه نفي، نحو: «جاء الطلاب إلا محمدًا»، ويجب فيه نصب المستثنى.",
+     "review_status": "approved_for_app"
     },
     {
      "id": "AR-2026-P28-nahw-q03",
      "number": 3,
      "type": "true_false",
-     "text": "قال تعالى: (يا أخت هارون ما كان أبوك امرأ سو ء). المنادى في الآية الكريمة شبيه بالمضاف",
+     "text": "قال تعالى: (يا أخت هارون ما كان أبوك امرأ سوء). المنادى في الآية الكريمة شبيه بالمضاف",
      "options": [
       {
        "number": 1,
@@ -125,16 +108,8 @@
      "source_question_number": 3,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "من كتاب النحو والصرف للصف الثالث الثانوي — أسلوب النداء، ص 89–90:\n«فإذا كان المنادى نكرة مقصودة، فإنه يبنى على الضمة أو ما ينوب عنهاء ومثله قوله تعالى:»",
-     "book_page_for_explanation": 89,
-     "review_status": "approved_for_app",
-     "explanation_source": "ministry_textbook",
-     "textbook": {
-      "book": "nahw",
-      "title": "كتاب النحو والصرف للصف الثالث الثانوي",
-      "lesson": "أسلوب النداء",
-      "printed_page": "89–90"
-     }
+     "explanation": "العبارة خاطئة؛ فـ«أخت» في الآية منادى مضاف منصوب لأنه مضاف إلى «هارون»، والشبيه بالمضاف ما اتصل به شيء من تمام معناه، نحو: «يا طالبًا العلم».",
+     "review_status": "approved_for_app"
     },
     {
      "id": "AR-2026-P28-nahw-q04",
@@ -158,22 +133,14 @@
      "source_question_number": 4,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "من كتاب النحو والصرف للصف الثالث الثانوي — أسلوب المدح والذم، ص 99–100:\n«(تقديم المخصوص بالمدح أو الذم) لا يجوزان يعرب إلا مبتداً خبره الجملة الفعلية بعده، ولا يجوز إعرابه خبرًا لمبتداً محذوف.»",
-     "book_page_for_explanation": 99,
-     "review_status": "approved_for_app",
-     "explanation_source": "ministry_textbook",
-     "textbook": {
-      "book": "nahw",
-      "title": "كتاب النحو والصرف للصف الثالث الثانوي",
-      "lesson": "أسلوب المدح والذم",
-      "printed_page": "99–100"
-     }
+     "explanation": "العبارة خاطئة؛ فحذف المخصوص بالمدح أو الذم جائز إذا عُلم من السياق، نحو: «نعم الرجل» أي: الصادق؛ وليس واجبًا.",
+     "review_status": "approved_for_app"
     },
     {
      "id": "AR-2026-P28-nahw-q05",
      "number": 5,
      "type": "true_false",
-     "text": "قال تعالى: (فخرج منها خائفا يترقب). جملة (يترقب) في الآية الكريمة في محل نصب",
+     "text": "قال تعالى: (فخرج منها خائفًا يترقب). جملة (يترقب) في الآية الكريمة في محل نصب",
      "options": [
       {
        "number": 1,
@@ -191,16 +158,8 @@
      "source_question_number": 5,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "من كتاب النحو والصرف للصف الثالث الثانوي — عطف النسق، ص 117–118:\n«أ َزينَ كَفَرداً ود ‎١‏ عدب بِمَاكَازً نيه دون © [النحل قال تعالى:»",
-     "book_page_for_explanation": 117,
-     "review_status": "approved_for_app",
-     "explanation_source": "ministry_textbook",
-     "textbook": {
-      "book": "nahw",
-      "title": "كتاب النحو والصرف للصف الثالث الثانوي",
-      "lesson": "عطف النسق",
-      "printed_page": "117–118"
-     }
+     "explanation": "العبارة صحيحة؛ فجملة «يترقب» في محل نصب حال ثانية من «موسى»، تبين هيئته عند خروجه، بعد الحال الأولى «خائفًا».",
+     "review_status": "approved_for_app"
     },
     {
      "id": "AR-2026-P28-nahw-q06",
@@ -232,22 +191,14 @@
      "source_question_number": 17,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "من كتاب النحو والصرف للصف الثالث الثانوي — النسب، ص 139–140:\n«ب) كلمة (القرآن) في قوله تعالل:إنَّكَذَاثزهَانَيَقْدِى للتى هي أَوَرُ * تعرب:»",
-     "book_page_for_explanation": 139,
-     "review_status": "approved_for_app",
-     "explanation_source": "ministry_textbook",
-     "textbook": {
-      "book": "nahw",
-      "title": "كتاب النحو والصرف للصف الثالث الثانوي",
-      "lesson": "النسب",
-      "printed_page": "139–140"
-     }
+     "explanation": "«توكيد لفظي» هو الصواب؛ لأن كلمة «القرآن» الثانية تكرار للأولى بلفظها نفسه، والتوكيد اللفظي يكون بتكرار اللفظ أو الجملة.",
+     "review_status": "approved_for_app"
     },
     {
      "id": "AR-2026-P28-nahw-q07",
      "number": 7,
      "type": "multiple_choice",
-     "text": "(الطالب وكتابه). الواو في الجملة السابقة عاطفة وجوبا ، ولا تجوز المعية ؛ لأن",
+     "text": "(الطالب وكتابه). الواو في الجملة السابقة عاطفة وجوبًا، ولا تجوز المعية؛ لأن",
      "options": [
       {
        "number": 1,
@@ -273,22 +224,14 @@
      "source_question_number": 18,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "من كتاب النحو والصرف للصف الثالث الثانوي — المفعول معه، ص 39–40:\n«وبما أن (الواو) في المثال تحتمل الدلالة على العطف، والتلالة على المصاحبة (المعيّة كما رأيت، وأنَّ العطف لا يوجد فيه خلل في المعنى، وكذلك المعية؛»",
-     "book_page_for_explanation": 39,
-     "review_status": "approved_for_app",
-     "explanation_source": "ministry_textbook",
-     "textbook": {
-      "book": "nahw",
-      "title": "كتاب النحو والصرف للصف الثالث الثانوي",
-      "lesson": "المفعول معه",
-      "printed_page": "39–40"
-     }
+     "explanation": "«الواو لم تسبق بجملة تامة» هو الصواب؛ فواو المعية لا تكون إلا بعد جملة تامة، و«الطالب وكتابه» ليست جملة تامة، فالواو عاطفة وجوبًا.",
+     "review_status": "approved_for_app"
     },
     {
      "id": "AR-2026-P28-nahw-q08",
      "number": 8,
      "type": "multiple_choice",
-     "text": "(وقف الأحرار مع الفلسطينيين التزاما بالحق). في العبارة السابقة مفعول",
+     "text": "(وقف الأحرار مع الفلسطينيين التزامًا بالحق). في العبارة السابقة مفعول",
      "options": [
       {
        "number": 1,
@@ -314,22 +257,14 @@
      "source_question_number": 19,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "من كتاب النحو والصرف للصف الثالث الثانوي — المفعول لأجله، ص 25–26:\n«استخرج - مما سبق - كل مفعول لأجله مبيَنًا ما كان منها مجردًا من (آل)»",
-     "book_page_for_explanation": 25,
-     "review_status": "approved_for_app",
-     "explanation_source": "ministry_textbook",
-     "textbook": {
-      "book": "nahw",
-      "title": "كتاب النحو والصرف للصف الثالث الثانوي",
-      "lesson": "المفعول لأجله",
-      "printed_page": "25–26"
-     }
+     "explanation": "«لأجله» هو الصواب؛ فـ«التزامًا» مصدر منصوب يبين سبب الوقوف، والتقدير: وقف الأحرار مع الفلسطينيين لأجل الالتزام بالحق.",
+     "review_status": "approved_for_app"
     },
     {
      "id": "AR-2026-P28-nahw-q09",
      "number": 9,
      "type": "multiple_choice",
-     "text": "(هدف كل مجاهد في سبيل الله النصر......... الشهادة). حرف العطف المناسب في الفراغ",
+     "text": "(هدف كل مجاهد في سبيل الله النصر ......... الشهادة). حرف العطف المناسب في الفراغ",
      "options": [
       {
        "number": 1,
@@ -355,8 +290,7 @@
      "source_question_number": 20,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "الإجابة (ج) «أو». (حروف العطف) حروف العطف: (الواو) لمطلق الجمع، (الفاء) للترتيب مع التعقيب، (ثم) للترتيب مع التراخي، (أو) للتخيير أو الإباحة، (أم) للاستفهام، (بل، لكن) للاستدراك، (لا) لنفي الحكم عن المعطوف، (حتى) للغاية، ويتوقف معناها على السياق. وبتطبيق القاعدة على السؤال كما هو منقول في صفحة النموذج 39 (ورقة الأسئلة)، السؤال رقم 20، يظهر أن «أو» هو الموافق، وأن «لا»، و«أم»، و«لكن» مخالفة؛ لأنها لا تحقق شرط القاعدة في هذه الجملة بعينها.",
-     "book_page_for_explanation": 39,
+     "explanation": "«أو» هو الصواب؛ لأنها تفيد التخيير بين النصر والشهادة، وكلاهما هدف للمجاهد في سبيل الله.",
      "review_status": "approved_for_app"
     },
     {
@@ -367,7 +301,7 @@
      "options": [
       {
        "number": 1,
-       "text": "مر شهر رمضان سريعا"
+       "text": "مر شهر رمضان سريعًا"
       },
       {
        "number": 2,
@@ -389,22 +323,14 @@
      "source_question_number": 21,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "من كتاب النحو والصرف للصف الثالث الثانوي — المفعول فيه (ظرفا الزمان والمكان)، ص 31–32:\n«(وضعثُ الحقيبة مكانّ إقامتي) أن كلمة (مكان) قد جاءت منصوبة على الظرفية، لحن يمكن أن تكون كلمة (مكان) في جمل أخرى مبتداً أو فاعلًا أو غير ذلك، فإذا قلنا (المكان جميلٌّ)، نجد أن كلمة (المكان) هنا قد جاءت مرفوعة ٍ لأنها مبتدأًء وهذا يعني أن هذا الدوع من ظروف المكان لا يلازم القصب عل الظرفية فهي (ظروف مكان متصرفة).»",
-     "book_page_for_explanation": 31,
-     "review_status": "approved_for_app",
-     "explanation_source": "ministry_textbook",
-     "textbook": {
-      "book": "nahw",
-      "title": "كتاب النحو والصرف للصف الثالث الثانوي",
-      "lesson": "المفعول فيه (ظرفا الزمان والمكان)",
-      "printed_page": "31–32"
-     }
+     "explanation": "«يصوم المسلمون شهر رمضان» هو الصواب؛ فـ«شهر» فيها منصوب على الظرفية الزمانية (مفعول فيه)، أي: يصومون في شهر رمضان.",
+     "review_status": "approved_for_app"
     },
     {
      "id": "AR-2026-P28-nahw-q11",
      "number": 11,
      "type": "multiple_choice",
-     "text": "(لا ينهض بالوطن أحد ........... أبناءه). أداة الاستثناء التي تجعل الجملة السابقة صحيحة نحويا بفتح همزة (أبناء)",
+     "text": "(لا ينهض بالوطن أحد ........... أبناءه). أداة الاستثناء التي تجعل الجملة السابقة صحيحة نحويًا بفتح همزة (أبناء)",
      "options": [
       {
        "number": 1,
@@ -430,16 +356,8 @@
      "source_question_number": 22,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "من كتاب النحو والصرف للصف الثالث الثانوي — أسلوب الاستثناء، ص 77–78:\n«الب ا قبل أداة الاستثناء في الحكم فيا أو إثباثاء والركنان الرئيسان اللذان لا»",
-     "book_page_for_explanation": 77,
-     "review_status": "approved_for_app",
-     "explanation_source": "ministry_textbook",
-     "textbook": {
-      "book": "nahw",
-      "title": "كتاب النحو والصرف للصف الثالث الثانوي",
-      "lesson": "أسلوب الاستثناء",
-      "printed_page": "77–78"
-     }
+     "explanation": "«إلا» هو الصواب؛ فالمستثنى بعدها منصوب، فتأتي «أبناءه» بالفتحة: «لا ينهض بالوطن أحد إلا أبناءه».",
+     "review_status": "approved_for_app"
     },
     {
      "id": "AR-2026-P28-nahw-q12",
@@ -471,22 +389,14 @@
      "source_question_number": 23,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "من كتاب النحو والصرف للصف الثالث الثانوي — التمييز، ص 59–60:\n«ازداد همَةٌ أو ازداد ضعقًا أو غير ذلك، فجاء التمبيز (تفونًا) ليميّز مع نسبناء في الجملة قبل وبسى هذا التمييز (تمييز النسبة) أو (التمييز الممحوظ )؛»",
-     "book_page_for_explanation": 59,
-     "review_status": "approved_for_app",
-     "explanation_source": "ministry_textbook",
-     "textbook": {
-      "book": "nahw",
-      "title": "كتاب النحو والصرف للصف الثالث الثانوي",
-      "lesson": "التمييز",
-      "printed_page": "59–60"
-     }
+     "explanation": "«نسبة ملحوظ» هو الصواب؛ فـ«حضارة» تمييز يبين الإبهام في نسبة «لا يضاهى» إلى تاريخ اليمن، وهو تمييز نسبة (ملحوظ) لا تمييز ذات (ملفوظ).",
+     "review_status": "approved_for_app"
     },
     {
      "id": "AR-2026-P28-nahw-q13",
      "number": 13,
      "type": "multiple_choice",
-     "text": "إحدى الجمل الآتية تتضمن بدل (تفصيل): (قرأت عن)",
+     "text": "إحدى الجمل الآتية تتضمن بدل تفصيل: (قرأت عن)",
      "options": [
       {
        "number": 1,
@@ -512,15 +422,14 @@
      "source_question_number": 24,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "الإجابة (ج) «الأغراض الشعرية: المدح والرثاء والفخر». (البدل) البدل تابع يُقصد به الحكم دون متبوعه. أنواعه: مطابق (كل من كل)، وبعض من كل، واشتمال (بدل الغلط والنسيان ملحق به). ويعرف النوع بإحلال البدل محل المبدل منه. وبتطبيق القاعدة على السؤال كما هو منقول في صفحة النموذج 39 (ورقة الأسئلة)، السؤال رقم 24، يظهر أن «الأغراض الشعرية: المدح والرثاء والفخر» هو الموافق، وأن «الخنساء شعرها»، و«الخنساء تماضر بنت عمرو»، و«تلك الأغراض الشعرية» مخالفة؛ لأنها لا تحقق شرط القاعدة في هذه الجملة بعينها.",
-     "book_page_for_explanation": 39,
+     "explanation": "«الأغراض الشعرية: المدح والرثاء والفخر» هو الصواب؛ فـ«المدح والرثاء والفخر» تفصيل لما أجملته «الأغراض الشعرية»، وهذا هو بدل التفصيل.",
      "review_status": "approved_for_app"
     },
     {
      "id": "AR-2026-P28-nahw-q14",
      "number": 14,
      "type": "multiple_choice",
-     "text": "(حفظت: (19) جزءا من القرآن الكريم). يكتب العدد لفظا",
+     "text": "(حفظت: (19) جزءًا من القرآن الكريم). يكتب العدد لفظًا",
      "options": [
       {
        "number": 1,
@@ -546,22 +455,14 @@
      "source_question_number": 25,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "من كتاب النحو والصرف للصف الثالث الثانوي — تمييز العدد، ص 65–66:\n«فالأعداد من (©-10) تخالف المعدود في التذكير والتأنيث، فإذا كان المعدود مذكرًا فإن العدد يؤنث ب (تاء) التأنيث، تقول (ثلاثة طلاب ...عشرة طلاب) وإذا كان المعدود مؤنثا»",
-     "book_page_for_explanation": 65,
-     "review_status": "approved_for_app",
-     "explanation_source": "ministry_textbook",
-     "textbook": {
-      "book": "nahw",
-      "title": "كتاب النحو والصرف للصف الثالث الثانوي",
-      "lesson": "تمييز العدد",
-      "printed_page": "65–66"
-     }
+     "explanation": "«تسعة عشر» هو الصواب؛ لأن المعدود «جزءًا» مذكر، فيؤنث الجزء الأول «تسعة» ويذكر الثاني «عشر»: حفظت تسعة عشر جزءًا.",
+     "review_status": "approved_for_app"
     },
     {
      "id": "AR-2026-P28-nahw-q15",
      "number": 15,
      "type": "multiple_choice",
-     "text": "قال تعالى: (لا تأخذه سنة ولا نو م). المادة الأصلية للكشف في المعاجم عن معنى (سنة:)",
+     "text": "قال تعالى: (لا تأخذه سنة ولا نوم). المادة الأصلية للكشف في المعاجم عن معنى (سنة)",
      "options": [
       {
        "number": 1,
@@ -587,16 +488,8 @@
      "source_question_number": 26,
      "answer_key_pdf_page": 40,
      "answer_status": "transcribed_from_answer_key",
-     "explanation": "من كتاب النحو والصرف للصف الثالث الثانوي — الكشف في المعاجم، ص 155–156:\n«للكشف عن معاني الكلمات في المعاجم والبحث عنها نتبع الخطوات الآتية:»",
-     "book_page_for_explanation": 155,
-     "review_status": "approved_for_app",
-     "explanation_source": "ministry_textbook",
-     "textbook": {
-      "book": "nahw",
-      "title": "كتاب النحو والصرف للصف الثالث الثانوي",
-      "lesson": "الكشف في المعاجم",
-      "printed_page": "155–156"
-     }
+     "explanation": "«و س ن» هو الصواب؛ فـ«سنة» (النعاس) من «وسن يوسن»، فترد في المعاجم إلى مادتها الأصلية: و س ن.",
+     "review_status": "approved_for_app"
     }
    ]
   }
