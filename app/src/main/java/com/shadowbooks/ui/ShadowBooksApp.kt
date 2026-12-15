@@ -87,7 +87,6 @@ fun ShadowBooksApp(onExit: () -> Unit) {
     // «متابعة القراءة»: every opened volume is remembered with its page.
     LaunchedEffect(destination, volumeFile, readerContentUri) {
         if (destination == AppDestination.Reader && volumeFile.isNotBlank()) {
-            val previous = LastReadStore.load(context)
             val origin = when {
                 readerContentUri.isNotBlank() -> "device"
                 readerFromStore -> "store"
@@ -107,14 +106,14 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 context,
                 LastRead(
                     fileName = volumeFile,
-                    title = readerTitle.ifBlank {
+                    title = if (origin == "library" && catalogTitle != null) catalogTitle else readerTitle.ifBlank {
                         catalogTitle ?: volumeFile.removeSuffix(".pdf").replace('_', ' ')
                     },
                     description = readerDescription,
                     contentUri = readerContentUri,
                     origin = origin,
                     bookNumber = bookNumber,
-                    page = if (previous?.fileName == volumeFile) previous.page else 0,
+                    page = LastReadStore.pageFor(context, volumeFile, readerContentUri),
                 ),
             )
         }
@@ -522,13 +521,21 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     destination = AppDestination.Reader
                 },
             )
-            AppDestination.Reader -> PdfReaderScreen(
-                volume = checkNotNull(readerVolume),
-                initialPage = LastReadStore.peek(context)
-                    ?.takeIf { it.fileName == volumeFile }?.page ?: 0,
-                onPageChanged = { page -> LastReadStore.updatePage(context, page) },
-                onBack = back,
-            )
+            AppDestination.Reader -> {
+                val openedVolume = checkNotNull(readerVolume)
+                val openedFile = openedVolume.fileName
+                val openedUri = openedVolume.contentUri.orEmpty()
+                val savedPage = remember(openedFile, openedUri) {
+                    LastReadStore.pageFor(context, openedFile, openedUri)
+                }
+                PdfReaderScreen(
+                    volume = openedVolume,
+                    initialPage = savedPage,
+                    onPageChanged = { page -> LastReadStore.updatePage(context, openedFile, openedUri, page) },
+                    onReadingStopped = { LastReadStore.flush(context) },
+                    onBack = back,
+                )
+            }
         }
         // The small translucent explanation card rides above everything
         // except the welcome gate and the reader itself.

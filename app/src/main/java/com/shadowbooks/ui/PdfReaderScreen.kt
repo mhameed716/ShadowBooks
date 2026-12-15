@@ -20,6 +20,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -41,11 +44,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.shadowbooks.R
 import com.shadowbooks.calculator.CalculatorState
+import com.shadowbooks.data.clampReadingPage
+import com.shadowbooks.data.readingDocumentKey
 import com.shadowbooks.data.BookVolume
 import com.shadowbooks.ui.reader.ReaderCalculator
 import com.shadowbooks.ui.reader.calculatorSaver
@@ -67,6 +73,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
@@ -75,9 +84,11 @@ fun PdfReaderScreen(
     volume: BookVolume,
     initialPage: Int = 0,
     onPageChanged: (Int) -> Unit = {},
+    onReadingStopped: () -> Unit = {},
     onBack: () -> Unit,
 ) {
-    key(volume.fileName) {
+    val documentKey = readingDocumentKey(volume.fileName, volume.contentUri.orEmpty())
+    key(documentKey) {
         val context = LocalContext.current.applicationContext
         var night by rememberSaveable { mutableStateOf(false) }
         var retry by remember { mutableIntStateOf(0) }
@@ -85,7 +96,7 @@ fun PdfReaderScreen(
         var error by remember(retry) { mutableStateOf<Int?>(null) }
         val lifecycle = LocalLifecycleOwner.current.lifecycle
         val session = rememberSaveableStateHolder()
-        LaunchedEffect(lifecycle, volume.fileName, retry) {
+        LaunchedEffect(lifecycle, documentKey, retry) {
             // Do not keep rendering or holding the PDF cache after Home / screen off.
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 error = null
@@ -111,13 +122,14 @@ fun PdfReaderScreen(
             Box(Modifier.fillMaxSize().safeDrawingPadding()) {
                 val ready = document
                 if (ready != null) {
-                    session.SaveableStateProvider(volume.fileName) {
+                    session.SaveableStateProvider(documentKey) {
                         OpenBook(
                             ready, volume, night,
                             onNight = { night = !night },
                             onBack = onBack,
                             initialPage = initialPage,
                             onPageChanged = onPageChanged,
+                            onReadingStopped = onReadingStopped,
                         )
                     }
                 } else {
@@ -146,35 +158,50 @@ private fun OpenBook(
     onBack: () -> Unit,
     initialPage: Int = 0,
     onPageChanged: (Int) -> Unit = {},
+    onReadingStopped: () -> Unit = {},
 ) {
-    val list = rememberLazyListState()
     val count = document.pageCount
     val aspect = document.firstAspect
+    // Starting the LazyColumn AT the saved page avoids emitting page zero before a later jump.
+    // Its built-in saver preserves viewport/offset while the renderer closes in the background.
+    val list = rememberLazyListState(initialFirstVisibleItemIndex = clampReadingPage(initialPage, count))
     val saver = remember(list, count, aspect) { ReaderViewport.saver(list, count, aspect) }
-    // A fresh renderer on foregrounding the same volume is not a new reading session.
-    val view = rememberSaveable(volume.fileName, count, list, saver = saver) { ReaderViewport(list, count, aspect) }
-    // «متابعة القراءة»: land on the remembered page once per opened document.
-    // Page reports stay silent until this restoration has run, so the
-    // initial page-0 composition can never erase the remembered page when
-    // the student opens the book and leaves again right away. The target is
-    // clamped, so stopping on the very LAST page resumes there too.
-    var restored by rememberSaveable(volume.fileName) { mutableStateOf(false) }
-    LaunchedEffect(document) {
-        val target = initialPage.coerceIn(0, (count - 1).coerceAtLeast(0))
-        if (target > 0) {
-            try {
-                view.jump(target)
-            } catch (e: Exception) {
-                // A failed jump only means reading starts at the first page.
-            }
-        }
-        restored = true
+    val documentKey = readingDocumentKey(volume.fileName, volume.contentUri.orEmpty())
+    val view = rememberSaveable(documentKey, count, list, saver = saver) { ReaderViewport(list, count, aspect) }
+    val pageChanged by rememberUpdatedState(onPageChanged)
+    val readingStopped by rememberUpdatedState(onReadingStopped)
+    val progress = remember(view) { ReaderPageProgress(count) }
+    fun visiblePage(): Int? = if (view.size.width > 0 && view.size.height > 0 &&
+        list.layoutInfo.visibleItemsInfo.isNotEmpty()) view.currentIndex else null
+    fun saveVisiblePage() {
+        progress.observe(visiblePage())?.let { pageChanged(it) }
     }
-    LaunchedEffect(view.currentIndex) {
-        if (restored) onPageChanged(view.currentIndex)
+    fun saveAndStop() {
+        saveVisiblePage()
+        progress.lastVisiblePage?.let { pageChanged(it) }
+        readingStopped()
+    }
+    LaunchedEffect(view) {
+        snapshotFlow { visiblePage() }.filterNotNull().distinctUntilChanged().collect { page ->
+            progress.observe(page)?.let { pageChanged(it) }
+        }
+    }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(view, lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) saveAndStop()
+        }
+        lifecycle.addObserver(observer)
+        onDispose {
+            lifecycle.removeObserver(observer)
+            // LazyColumn may already be gone here. Flush its last REAL observed page only.
+            progress.lastVisiblePage?.let { pageChanged(it) }
+            readingStopped()
+        }
     }
     var arabicPages by rememberSaveable { mutableStateOf(intArrayOf()) }
     val pageIndex = view.currentIndex
+    val leaveReader = { saveAndStop(); onBack() }
     val hasArabic = document.arabicText(pageIndex) != null
     val readingView = LocalView.current
     LifecycleResumeEffect(readingView) {
@@ -206,6 +233,7 @@ private fun OpenBook(
     var calculator by rememberSaveable(stateSaver = calculatorSaver) { mutableStateOf(CalculatorState()) }
     val fold = { focusManager.clearFocus(); calculatorOpen = false; calculator = calculator.copy(menu = null) }
     BackHandler(enabled = focused || calculatorOpen) { if (calculatorOpen) fold() else focused = false }
+    BackHandler(enabled = !focused && !calculatorOpen) { leaveReader() }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val available = maxHeight
         val heightPx = with(LocalDensity.current) { available.toPx() }.coerceAtLeast(1f)
@@ -235,7 +263,7 @@ private fun OpenBook(
                 if (!focused) {
                     // In this RTL overlay Start is physical right, End is physical left.
                     ReaderIcon(Icons.AutoMirrored.Filled.ArrowBack, R.string.reader_back, Modifier.align(Alignment.TopStart),
-                        onClick = if (calculatorOpen) fold else onBack)
+                        onClick = if (calculatorOpen) fold else leaveReader)
                     ReaderMenu(
                         modifier = Modifier.align(Alignment.TopEnd), night = night, fit = view.fit,
                         calculatorOpen = calculatorOpen, onCalculator = { if (calculatorOpen) fold() else calculatorOpen = true },

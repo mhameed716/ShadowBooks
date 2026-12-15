@@ -11,6 +11,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.key
 import androidx.core.content.ContextCompat
+import com.shadowbooks.data.LastReadStore
 import com.shadowbooks.data.QuizProgressStore
 import com.shadowbooks.reminder.StudyReminder
 import com.shadowbooks.store.PackImportRequest
@@ -45,6 +46,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         QuizProgressStore.flush(this)
+        LastReadStore.flush(this)
         super.onStop()
     }
 
