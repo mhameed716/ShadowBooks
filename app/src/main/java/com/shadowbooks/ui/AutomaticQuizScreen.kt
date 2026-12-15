@@ -133,6 +133,8 @@ import androidx.compose.ui.window.DialogProperties
 import com.shadowbooks.R
 import com.shadowbooks.data.EssayNextStep
 import com.shadowbooks.data.essayNextStep
+import com.shadowbooks.data.OfflineEssayReview
+import com.shadowbooks.data.reviewArabicEssayOffline
 import com.shadowbooks.data.EssayCheckState
 import com.shadowbooks.data.EssayRequirements
 import com.shadowbooks.data.essayLineCount
@@ -1811,6 +1813,10 @@ private fun QuestionPage(
     var showEssayRequiredNotice by rememberSaveable(model.id) { mutableStateOf(false) }
     val essayText = writtenResponses.getOrNull(activeQuestionIndices[questionIndex]).orEmpty()
     val essayState = essayChecks[question.id] ?: EssayCheckState()
+    var essayReviewReady by rememberSaveable(model.id, question.id, essayText, essayState.topicIndex) {
+        mutableStateOf(false)
+    }
+
     fun pendingEssayPosition(): Int = activeQuestionIndices.indexOfFirst { index ->
         val candidate = questions[index]
         candidate.essayRequirements?.let { rubric ->
@@ -1829,6 +1835,11 @@ private fun QuestionPage(
         essayValidationAttempted = true
         val next = essayNextStep(validateEssayAnswer(essayText, essayState.topicIndex, rubric),
             isLastQuestion = questionIndex == activeQuestionIndices.lastIndex)
+        if (next != EssayNextStep.Revise && !essayReviewReady) {
+            // Show the optional local hints before any acceptance/navigation.
+            essayReviewReady = true
+            return
+        }
         if (next != EssayNextStep.Revise) {
             onEssayCheckChange(question.id, essayState.copy(
                 acceptedText = essayText, acceptedTopicIndex = essayState.topicIndex,
@@ -1964,7 +1975,8 @@ private fun QuestionPage(
                 if (rubric != null) {
                     EssayAnswerEditor(
                         studentText = studentText, requirements = rubric, state = essayState,
-                        showWarnings = essayValidationAttempted, questionFont = questionFont,
+                        showWarnings = essayValidationAttempted, showLocalReview = essayReviewReady,
+                        questionFont = questionFont,
                         onTopicChange = { topic ->
                             essayValidationAttempted = false
                             onEssayCheckChange(question.id, EssayCheckState(topicIndex = topic))
@@ -2079,7 +2091,9 @@ private fun QuestionPage(
                     colors = ButtonDefaults.buttonColors(containerColor = QuizBlue),
                     contentPadding = PaddingValues(horizontal = 8.dp),
                 ) {
-                    Text(if (question.essayRequirements != null) "تصحيح" else "تسليم الاختبار", fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
+                    Text(if (question.essayRequirements != null) {
+                        if (essayReviewReady) "اعتماد ومتابعة" else "تصحيح"
+                    } else "تسليم الاختبار", fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
                 }
                 TextButton(
                     onClick = {
@@ -2476,6 +2490,7 @@ private fun EssayAnswerEditor(
     requirements: EssayRequirements,
     state: EssayCheckState,
     showWarnings: Boolean,
+    showLocalReview: Boolean,
     questionFont: FontFamily,
     onTopicChange: (Int) -> Unit,
     onTextChange: (String) -> Unit,
@@ -2512,7 +2527,7 @@ private fun EssayAnswerEditor(
         Text("الأسطر المكتوبة: ${validation.lineCount} / ${requirements.minLines}",
             color = if (validation.lineCount >= requirements.minLines) QuizGreen else QuizMuted,
             fontFamily = QuizFont, fontSize = 13.sp)
-        Text("يراجع الزر اختيار الموضوع وعدد الأسطر فقط؛ لا يتحقق من ارتباط الأفكار بالموضوع أو سلامة الإملاء والنحو، ولا يمنح الدرجة الأدبية. راجع الترابط واللغة بنفسك أو مع معلمك.",
+        Text("يفحص الزر شروط التسليم ويعرض اقتراحات محلية للأخطاء الشائعة والتكرار والمسافات، دون إنترنت. لا يقيّم الأفكار أو النحو كاملا ولا يمنح الدرجة الأدبية.",
             fontFamily = QuizFont, color = QuizMuted, fontSize = 12.sp, lineHeight = 20.sp)
         if (showWarnings) {
             validation.warnings.forEach { warning ->
@@ -2522,9 +2537,45 @@ private fun EssayAnswerEditor(
         if (state.isAccepted(studentText, requirements)) {
             Text("مقبول من حيث الشروط الشكلية؛ أي تعديل يستلزم التصحيح مجددا.", color = QuizGreen, fontFamily = QuizFont)
         }
+        if (showLocalReview) {
+            val review = remember(studentText) { reviewArabicEssayOffline(studentText) }
+            OfflineEssayReviewPanel(review)
+            Text("عدّل ما تراه مناسبا ثم اضغط «تصحيح» مجددا، أو اختر «اعتماد ومتابعة» للاحتفاظ بنصك. الاقتراحات لا تمنع التسليم ولا تغير إجابتك تلقائيا.",
+                fontFamily = QuizFont, color = QuizMuted, fontSize = 13.sp, lineHeight = 22.sp)
+        }
         Button(onClick = onCheck, modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(containerColor = QuizBlue)) {
-            Text("تصحيح", fontFamily = QuizFont, fontWeight = FontWeight.Bold)
+            Text(if (showLocalReview) "اعتماد ومتابعة" else "تصحيح", fontFamily = QuizFont, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+private fun OfflineEssayReviewPanel(review: OfflineEssayReview) {
+    Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = QuizBlueLight)) {
+        Column(Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("مراجعة لغوية محلية محدودة", fontFamily = QuizFont, fontWeight = FontWeight.Bold, color = QuizInk)
+            Text(review.notice, fontFamily = QuizFont, fontSize = 12.sp, color = QuizMuted, lineHeight = 21.sp)
+            Text("عدد الكلمات${if (review.truncated) " في الجزء المفحوص" else ""}: ${review.wordCount}",
+                fontFamily = QuizFont, color = QuizInk, fontSize = 13.sp)
+            if (review.hints.isEmpty()) {
+                Text("لم يرصد الفحص المحدود ملاحظات. هذا لا يعني أن التعبير خال من الأخطاء أو مرتبط بالموضوع.",
+                    fontFamily = QuizFont, color = QuizInk, fontSize = 13.sp, lineHeight = 22.sp)
+            }
+            review.hints.forEach { hint ->
+                HorizontalDivider(color = QuizLine)
+                Text("المكتوب: «${hint.written.take(150)}»", fontFamily = QuizFont, color = QuizInk, fontSize = 14.sp)
+                hint.suggestion?.let { suggestion ->
+                    Text("اقتراح للمراجعة: «$suggestion»", fontFamily = QuizFont, color = QuizBlue, fontSize = 14.sp)
+                }
+                Text(hint.message, fontFamily = QuizFont, color = QuizMuted, fontSize = 12.sp, lineHeight = 21.sp)
+            }
+            if (review.truncated || review.hintsLimited) {
+                Text("للحفاظ على سرعة الجهاز، يفحص أول 20000 محرف ويعرض حتى 30 ملاحظة فقط. بقية النص محفوظة ولم تتغير.",
+                    fontFamily = QuizFont, color = QuizMuted, fontSize = 12.sp)
+            }
+            Text("راجع بنفسك: هل التزمت بالموضوع؟ هل رتبت الأفكار وربطت الجمل؟ هل كتبت مقدمة وخاتمة مناسبتين؟ هل تحققت من سلامة الشواهد؟",
+                fontFamily = QuizFont, color = QuizInk, fontSize = 13.sp, lineHeight = 22.sp)
         }
     }
 }
@@ -2546,6 +2597,10 @@ private fun EssayAnswerReview(
         fontSize = 15.sp, lineHeight = 26.sp)
     Text("الأسطر المكتوبة: ${essayLineCount(studentText)} / ${requirements.minLines}. الفحص شكلي، وليس تقييما للأفكار أو النحو والإملاء؛ درجة التعبير لا تدخل في التصحيح الآلي.",
         fontFamily = QuizFont, color = QuizMuted, fontSize = 12.sp, lineHeight = 20.sp)
+    if (studentText.isNotBlank()) {
+        val review = remember(studentText) { reviewArabicEssayOffline(studentText) }
+        OfflineEssayReviewPanel(review)
+    }
 }
 
 @Composable
