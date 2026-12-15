@@ -116,8 +116,8 @@ fun SettingsSheet(onDismiss: () -> Unit) {
     var showTrash by rememberSaveable { mutableStateOf(false) }
     var showReminder by rememberSaveable { mutableStateOf(false) }
     var showSupport by remember { mutableStateOf(false) }
-    var showDownloaded by remember { mutableStateOf(false) }
-    var showTransfer by remember { mutableStateOf(false) }
+    var showDownloaded by rememberSaveable { mutableStateOf(false) }
+    var showTransfer by rememberSaveable { mutableStateOf(false) }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -221,7 +221,7 @@ fun SettingsSheet(onDismiss: () -> Unit) {
     if (showReminder) StudyReminderScreen(onDismiss = { showReminder = false })
     if (showSupport) SupportDialog(onDismiss = { showSupport = false })
     if (showDownloaded) {
-        DownloadedFilesSheet(
+        DownloadedFilesScreen(
             onDismiss = { showDownloaded = false },
             onOpenFile = {
                 showDownloaded = false
@@ -229,7 +229,7 @@ fun SettingsSheet(onDismiss: () -> Unit) {
             },
         )
     }
-    if (showTransfer) FileTransferSheet(onDismiss = { showTransfer = false })
+    if (showTransfer) FileTransferScreen(onDismiss = { showTransfer = false })
 }
 
 @Composable

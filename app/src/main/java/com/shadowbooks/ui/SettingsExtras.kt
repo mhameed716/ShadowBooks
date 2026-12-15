@@ -4,62 +4,45 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.DisposableEffect
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
-import com.shadowbooks.R
 import com.shadowbooks.data.BookCatalog
 import com.shadowbooks.data.BookVolume
 import com.shadowbooks.data.StudyMaterialCatalog
@@ -74,18 +57,20 @@ import com.shadowbooks.store.StoreDownloader
 import com.shadowbooks.store.TrashBin
 import java.io.File
 import java.util.Locale
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
+private val ExtraBg = Color(0xFF071326)
 private val ExtraCard = Color(0xFF13233A)
 private val ExtraPanel = Color(0xFF101E32)
+private val ExtraLine = Color(0xFF233B5C)
 private val ExtraCyan = Color(0xFF65D4FA)
 private val ExtraGold = Color(0xFFFFC86B)
 private val ExtraMint = Color(0xFF91E6C2)
 private val ExtraMuted = Color(0xFF9DADC0)
-private val ExtraFont = FontFamily(
-    Font(R.font.tajawal_regular),
-    Font(R.font.tajawal_extrabold, FontWeight.ExtraBold),
-)
+private val ExtraDanger = Color(0xFFFF9D9D)
+private val ExtraFont = SettingsFont
 
 /** A downloaded file the student tapped inside the settings sheets; the app
  *  root watches this and routes it into the reader, from any screen. */
@@ -122,123 +107,181 @@ fun openUnrestrictedDownload(context: Context) {
     }
 }
 
-/**
- * The downloaded-files shelf that used to live behind the store's «المحمّلة»
- * tab — now a bright little room inside the settings, right below the trash.
- */
+/** Same edge-to-edge RTL room/navigation as TrashScreen; no nested compact sheet. */
 @Composable
-fun DownloadedFilesSheet(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
-    val context = LocalContext.current
-    DisposableEffect(Unit) {
-        onDispose { StudySounds.stopPreview() }
+private fun FilesSettingsRoom(
+    title: String,
+    onDismiss: () -> Unit,
+    canDismiss: Boolean = true,
+    actions: @Composable RowScope.() -> Unit = {},
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Dialog(
+        onDismissRequest = { if (canDismiss) onDismiss() },
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false,
+            dismissOnBackPress = canDismiss, dismissOnClickOutside = false),
+    ) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+            BackHandler { if (canDismiss) onDismiss() }
+            Column(Modifier.fillMaxSize().background(ExtraBg).safeDrawingPadding()) {
+                Row(Modifier.fillMaxWidth().background(ExtraCard).padding(horizontal = 10.dp, vertical = 9.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = onDismiss, enabled = canDismiss) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع",
+                            tint = if (canDismiss) ExtraCyan else ExtraMuted)
+                    }
+                    Text(title, modifier = Modifier.weight(1f), color = Color.White,
+                        fontFamily = ExtraFont, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
+                    actions()
+                }
+                content()
+            }
+        }
     }
+}
+
+@Composable
+private fun FileRoomStat(label: String, value: String, modifier: Modifier = Modifier, tint: Color = ExtraCyan) {
+    Column(modifier.clip(RoundedCornerShape(16.dp)).background(ExtraCard).padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        Text(value, color = tint, fontFamily = ExtraFont, fontWeight = FontWeight.ExtraBold,
+            fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, color = ExtraMuted, fontFamily = ExtraFont, fontSize = 12.sp)
+    }
+}
+
+@Composable
+private fun FileRoomEmpty(icon: ImageVector, title: String, modifier: Modifier = Modifier) {
+    Column(modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Box(Modifier.size(80.dp).clip(CircleShape).background(ExtraCard), contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = ExtraCyan, modifier = Modifier.size(34.dp))
+        }
+        Text(title, color = ExtraMuted, fontFamily = ExtraFont, fontSize = 16.sp)
+    }
+}
+
+@Composable
+fun DownloadedFilesScreen(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    DisposableEffect(Unit) { onDispose { StudySounds.stopPreview() } }
     val installedVersion = StoreContent.installedVersion
     val trashVersion = TrashBin.version
-    val entries = remember(installedVersion, trashVersion) {
-        StoreContent.downloadedEntries(context)
-    }
+    val entries = remember(installedVersion, trashVersion) { StoreContent.downloadedEntries(context) }
     var catalogEntries by remember { mutableStateOf(StoreContent.cachedCatalog(context)) }
-    LaunchedEffect(Unit) {
-        StoreContent.refreshCatalog(context).onSuccess { fresh ->
-            if (fresh.isNotEmpty()) catalogEntries = fresh
-        }
+    var refreshing by remember { mutableStateOf(false) }
+    var refreshFailed by remember { mutableStateOf(false) }
+    suspend fun refresh() {
+        if (refreshing) return
+        refreshing = true
+        refreshFailed = false
+        try {
+            StoreContent.refreshCatalog(context).onSuccess { fresh ->
+                if (fresh.isNotEmpty()) catalogEntries = fresh
+            }.onFailure { refreshFailed = true }
+        } finally { refreshing = false }
     }
+    LaunchedEffect(Unit) { refresh() }
     val catalogByDest = remember(catalogEntries) { catalogEntries.associateBy(StoreEntry::dest) }
-    val updateCount = remember(entries, catalogByDest, installedVersion) {
-        entries.count { entry ->
-            val cat = catalogByDest[entry.dest]
-            cat != null && StoreContent.hasUpdate(context, cat)
-        }
+    val updates = remember(entries, catalogByDest, installedVersion) {
+        entries.filter { entry -> catalogByDest[entry.dest]?.let { StoreContent.hasUpdate(context, it) } == true }
+            .map(StoreEntry::dest).toSet()
     }
+    val titles = remember(entries) { entries.associate { it.dest to downloadedTitle(it) } }
+    var query by rememberSaveable { mutableStateOf("") }
+    var filter by rememberSaveable { mutableStateOf(DownloadedFileFilter.All) }
+    var sort by rememberSaveable { mutableStateOf(DownloadedFileSort.Name) }
+    var showSort by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<StoreEntry?>(null) }
-
-    Dialog(onDismissRequest = onDismiss) {
-        Column(
-            Modifier.fillMaxWidth(0.92f)
-                .clip(RoundedCornerShape(20.dp))
-                .background(ExtraCard)
-                .padding(horizontal = 14.dp, vertical = 12.dp),
-        ) {
-            Box(
-                Modifier.fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(
-                        Brush.horizontalGradient(
-                            listOf(Color(0xFF0E5E78), Color(0xFF147B69), Color(0xFF765521)),
-                        ),
-                    )
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-            ) {
-                Column {
-                    Text(
-                        "الملفات المحمّلة",
-                        color = Color.White,
-                        fontFamily = ExtraFont,
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 17.sp,
-                    )
-                    Text(
-                        when {
-                            entries.isEmpty() -> "لا ملفات منزّلة بعد"
-                            updateCount > 0 -> "${entries.size} ملف على هذا الهاتف · تحديث متاح لـ $updateCount"
-                            else -> "${entries.size} ملف على هذا الهاتف"
-                        },
-                        color = Color(0xFFE8F6FF),
-                        fontFamily = ExtraFont,
-                        fontSize = 12.sp,
-                    )
+    val visible = remember(entries, titles, updates, query, filter, sort) {
+        visibleDownloadedFiles(entries, titles, updates, query, filter, sort)
+    }
+    FilesSettingsRoom(title = "الملفات المحمّلة", onDismiss = onDismiss, actions = {
+        IconButton(onClick = { scope.launch { refresh() } }, enabled = !refreshing) {
+            Icon(Icons.Filled.Refresh, contentDescription = "تحديث القائمة", tint = ExtraCyan)
+        }
+    }) {
+        if (refreshing) LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = ExtraCyan, trackColor = ExtraLine)
+        Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+            FileRoomStat("الملفات", "${entries.size}", Modifier.weight(1f))
+            FileRoomStat("المساحة", formatExtraSize(entries.sumOf { it.size }), Modifier.weight(1f), ExtraMint)
+            FileRoomStat("تحديثات", "${updates.size}", Modifier.weight(1f), ExtraGold)
+        }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            OutlinedTextField(value = query, onValueChange = { query = it }, singleLine = true,
+                modifier = Modifier.weight(1f), shape = RoundedCornerShape(16.dp),
+                textStyle = LocalTextStyle.current.copy(fontFamily = ExtraFont),
+                placeholder = { Text("بحث", fontFamily = ExtraFont) },
+                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
+                    Icon(Icons.Filled.Close, contentDescription = "مسح البحث")
+                } },
+                colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White, focusedBorderColor = ExtraCyan,
+                    unfocusedBorderColor = ExtraLine, cursorColor = ExtraCyan,
+                    focusedLeadingIconColor = ExtraCyan, unfocusedLeadingIconColor = ExtraMuted,
+                    focusedTrailingIconColor = ExtraCyan, unfocusedTrailingIconColor = ExtraMuted))
+            Box {
+                IconButton(onClick = { showSort = true }) {
+                    Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = "ترتيب الملفات", tint = ExtraCyan)
                 }
-            }
-            Spacer(Modifier.height(10.dp))
-            if (entries.isEmpty()) {
-                Text(
-                    "لا ملفات منزّلة بعد",
-                    color = ExtraMuted,
-                    fontFamily = ExtraFont,
-                    fontSize = 13.sp,
-                    modifier = Modifier.padding(vertical = 8.dp),
-                )
-            } else {
-                Column(
-                    Modifier.heightIn(max = 430.dp).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    entries.forEach { entry ->
-                        val catalogEntry = catalogByDest[entry.dest]
-                        DownloadedFileRow(
-                            entry = entry,
-                            catalogEntry = catalogEntry,
-                            hasUpdate = catalogEntry != null && StoreContent.hasUpdate(context, catalogEntry),
-                            onUpdate = {
-                                if (catalogEntry != null) {
-                                    StoreDownloader.enqueue(context, catalogEntry)
-                                }
-                            },
-                            onDelete = { deleteTarget = entry },
-                            onOpen = onOpenFile,
-                        )
+                DropdownMenu(expanded = showSort, onDismissRequest = { showSort = false }) {
+                    DownloadedFileSort.entries.forEach { option ->
+                        DropdownMenuItem(text = { Text(option.label, fontFamily = ExtraFont) },
+                            trailingIcon = { if (option == sort) Icon(Icons.Filled.Check, contentDescription = "محدد") },
+                            onClick = { sort = option; showSort = false })
                     }
                 }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onDismiss) {
-                    Text("إغلاق", color = ExtraCyan, fontFamily = ExtraFont, fontSize = 13.sp)
+        }
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            DownloadedFileFilter.entries.forEach { option ->
+                FilterChip(selected = filter == option, onClick = { filter = option },
+                    label = { Text(option.label, fontFamily = ExtraFont) },
+                    colors = FilterChipDefaults.filterChipColors(containerColor = ExtraPanel, labelColor = ExtraMuted,
+                        selectedContainerColor = ExtraCyan, selectedLabelColor = ExtraBg))
+            }
+        }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("${visible.size} ملف", modifier = Modifier.weight(1f), color = ExtraMuted, fontFamily = ExtraFont, fontSize = 12.sp)
+            if (updates.isNotEmpty()) TextButton(onClick = {
+                updates.forEach { dest -> catalogByDest[dest]?.let { StoreDownloader.enqueue(context, it) } }
+            }) { Text("تحديث الكل", color = ExtraCyan, fontFamily = ExtraFont) }
+        }
+        if (refreshFailed) Text("تعذّر تحديث القائمة", color = ExtraGold, fontFamily = ExtraFont,
+            fontSize = 12.sp, modifier = Modifier.padding(horizontal = 18.dp, vertical = 5.dp))
+        if (visible.isEmpty()) {
+            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                FileRoomEmpty(Icons.Filled.FolderOpen, if (entries.isEmpty()) "لا ملفات محمّلة" else "لا نتائج")
+            }
+        } else {
+            LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                items(visible, key = StoreEntry::dest) { entry ->
+                    val catalog = catalogByDest[entry.dest]
+                    DownloadedFileRow(entry = entry, catalogEntry = catalog, hasUpdate = entry.dest in updates,
+                        onUpdate = { if (catalog != null) StoreDownloader.enqueue(context, catalog) },
+                        onDelete = { deleteTarget = entry }, onOpen = onOpenFile)
                 }
             }
         }
     }
-
     deleteTarget?.let { entry ->
-        ConfirmTwiceDialog(
-            what = entry.fileName.substringBeforeLast('.').replace('_', ' ').replace('-', ' '),
-            note = "سينتقل إلى سلة المحذوفات في الإعدادات، ويمكنك استرجاعه منها خلال شهر.",
-            onDismiss = { deleteTarget = null },
-            onConfirmed = {
+        AlertDialog(onDismissRequest = { deleteTarget = null }, containerColor = ExtraCard,
+            title = { Text("نقل إلى السلة؟", color = Color.White, fontFamily = ExtraFont) },
+            text = { Text(downloadedTitle(entry), color = ExtraMuted, fontFamily = ExtraFont) },
+            confirmButton = { TextButton(onClick = {
                 deleteTarget = null
+                StudySounds.stopPreview()
                 StoreDownloader.cancel(entry.dest)
-                TrashBin.moveToTrash(context, entry)
-            },
-        )
+                if (!TrashBin.moveToTrash(context, entry)) {
+                    android.widget.Toast.makeText(context, "تعذّر النقل إلى السلة", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }) { Text("نقل إلى السلة", color = ExtraDanger, fontFamily = ExtraFont) } },
+            dismissButton = { TextButton(onClick = { deleteTarget = null }) { Text("إلغاء", color = ExtraCyan, fontFamily = ExtraFont) } })
     }
 }
 
@@ -275,7 +318,7 @@ private fun DownloadedFileRow(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
             .background(ExtraPanel)
-            .clickable {
+            .clickable(role = Role.Button) {
                 if (entry.isExamModel) {
                     SettingsOpenRequest.pendingAutomaticQuizBookNumber = entry.examSubjectNumber
                     onOpen()
@@ -347,7 +390,7 @@ private fun DownloadedFileRow(
                 )
                 if (hasUpdate && catalogEntry != null && running == null && failed == null) {
                     Text(
-                        "يتوفر تحديث (${formatExtraSize(catalogEntry.size)}) · تُحفظ النسخة القديمة بالسلة",
+                        "تحديث متاح · ${formatExtraSize(catalogEntry.size)}",
                         color = ExtraGold,
                         fontFamily = ExtraFont,
                         fontSize = 10.sp,
@@ -377,7 +420,9 @@ private fun DownloadedFileRow(
                 }
             } else {
                 Text(
-                    "فتح",
+                    if (entry.isAlarmSound) {
+                        if (StudySounds.previewingKey == StudySounds.storeKey(entry.dest)) "إيقاف" else "تشغيل"
+                    } else "فتح",
                     color = ExtraGold,
                     fontFamily = ExtraFont,
                     fontWeight = FontWeight.Bold,
@@ -430,195 +475,175 @@ private fun downloadedTitle(entry: StoreEntry): String {
     return entry.fileName.substringBeforeLast('.').replace('_', ' ').replace('-', ' ')
 }
 
-/**
- * «إرسال واستيراد الملفات» — its own settings room, separate from the
- * downloaded shelf: send your downloaded files to a friend, or import his.
- */
+/** Full-screen transfer workspace. Progress/results stay in the room rather than stacking dialogs. */
 @Composable
-fun FileTransferSheet(onDismiss: () -> Unit) {
+fun FileTransferScreen(onDismiss: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var busy by remember { mutableStateOf(false) }
+    val installedVersion = StoreContent.installedVersion
+    val entries = remember(installedVersion) { StoreContent.downloadedEntries(context) }
+    var operation by remember { mutableStateOf<String?>(null) }
+    val busy = operation != null
     var progress by remember { mutableFloatStateOf(0f) }
-    var result by remember { mutableStateOf<String?>(null) }
-    var exportedPack by remember { mutableStateOf<File?>(null) }
+    var sequence by remember { mutableIntStateOf(0) }
+    var imported by remember { mutableStateOf<LibraryPack.ImportResult?>(null) }
+    var exported by remember { mutableStateOf<LibraryPack.ExportResult?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
 
     fun sharePack(file: File) {
-        val uri = FileProvider.getUriForFile(
-            context,
-            "${context.packageName}.fileprovider",
-            file,
-        )
-        val intent = Intent(Intent.ACTION_SEND)
-            .setType("application/zip")
-            .putExtra(Intent.EXTRA_STREAM, uri)
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        context.startActivity(Intent.createChooser(intent, "إرسال ملفات ShadowBooks"))
+        try {
+            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+            val intent = Intent(Intent.ACTION_SEND).setType("application/zip")
+                .putExtra(Intent.EXTRA_STREAM, uri)
+                .apply { clipData = android.content.ClipData.newUri(context.contentResolver, file.name, uri) }
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            context.startActivity(Intent.createChooser(intent, "إرسال الحزمة"))
+        } catch (e: Exception) { error = "تعذّر فتح المشاركة" }
     }
 
     fun startImport(uri: Uri) {
-        if (busy) return
-        busy = true
+        if (operation != null) return
+        sequence += 1
+        val run = sequence
+        operation = "جارٍ الاستيراد"
         progress = 0f
+        error = null
+        imported = null
+        exported = null
         scope.launch {
             try {
-                val imported = LibraryPack.import(context, uri) { progress = it }
-                result = buildString {
-                    append("تم الاستيراد: ${imported.imported} ملف جديد")
-                    if (imported.skipped > 0) append("، و${imported.skipped} موجودة لديك أصلًا")
-                    if (imported.failed > 0) append("، وتعذّر استيراد ${imported.failed} ملف")
-                    append(". تجدها الآن في أماكنها بالمكتبة والملخصات والاختبارات.")
+                imported = LibraryPack.import(context, uri) { value ->
+                    scope.launch(Dispatchers.Main.immediate) {
+                        if (run == sequence && operation != null) progress = normalizedTransferProgress(value)
+                    }
                 }
+            } catch (e: CancellationException) { throw e
             } catch (e: Exception) {
-                result = e.message ?: "تعذّر استيراد الحزمة."
-            } finally {
-                busy = false
-            }
+                error = if (e is LibraryPack.PackException) e.message else "تعذّر استيراد الحزمة"
+            } finally { operation = null }
         }
     }
 
     fun startExport() {
-        if (busy) return
-        busy = true
+        if (operation != null || entries.isEmpty()) return
+        sequence += 1
+        val run = sequence
+        operation = "جارٍ تجهيز الحزمة"
         progress = 0f
+        error = null
+        imported = null
+        exported = null
         scope.launch {
             try {
-                val packed = LibraryPack.export(context) { progress = it }
-                exportedPack = packed.file
-                result = "تم تجهيز حزمة مكتبتك: ${packed.count} ملف " +
-                    "(${formatExtraSize(packed.bytes)})." +
-                    if (packed.savedToDownloads) {
-                        " حُفظت نسخة منها في مجلد التنزيلات باسم " +
-                            "${LibraryPack.PACK_FILE_NAME} لإعادة إرسالها في أي وقت."
-                    } else {
-                        ""
+                exported = LibraryPack.export(context) { value ->
+                    scope.launch(Dispatchers.Main.immediate) {
+                        if (run == sequence && operation != null) progress = normalizedTransferProgress(value)
                     }
+                }
+            } catch (e: CancellationException) { throw e
             } catch (e: Exception) {
-                result = e.message ?: "تعذّر تجهيز الحزمة."
-            } finally {
-                busy = false
-            }
+                error = if (e is LibraryPack.PackException) e.message else "تعذّر تجهيز الحزمة"
+            } finally { operation = null }
         }
     }
-
-    val importPicker = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument(),
-    ) { uri -> if (uri != null) startImport(uri) }
-
-    Dialog(onDismissRequest = onDismiss) {
-        Column(
-            Modifier.fillMaxWidth(0.92f)
-                .clip(RoundedCornerShape(20.dp))
-                .background(ExtraCard)
-                .padding(horizontal = 14.dp, vertical = 12.dp),
-        ) {
-            Text(
-                "إرسال واستيراد الملفات",
-                color = Color.White,
-                fontFamily = ExtraFont,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 17.sp,
-            )
-            Text(
-                "أرسل ملفاتك أو استورد ملفات زميل — بلا إنترنت",
-                color = ExtraMuted,
-                fontFamily = ExtraFont,
-                fontSize = 12.sp,
-            )
-            Spacer(Modifier.height(12.dp))
-            TransferAction(
-                title = "إرسال",
-                detail = "تجهيز ملفاتي المنزّلة في حزمة واحدة وإرسالها",
-                color = ExtraCyan,
-            ) { startExport() }
-            Spacer(Modifier.height(8.dp))
-            TransferAction(
-                title = "استيراد",
-                detail = "اختيار حزمة ملفات وصلتك وإضافتها إلى مكتبتي",
-                color = ExtraMint,
-            ) { importPicker.launch(arrayOf("*/*")) }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onDismiss) {
-                    Text("إغلاق", color = ExtraCyan, fontFamily = ExtraFont, fontSize = 13.sp)
+    val importPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) startImport(uri)
+    }
+    FilesSettingsRoom(title = "إرسال واستيراد الملفات", onDismiss = onDismiss, canDismiss = !busy) {
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                FileRoomStat("الملفات المحمّلة", "${entries.size}", Modifier.weight(1f))
+                FileRoomStat("المساحة", formatExtraSize(entries.sumOf { it.size }), Modifier.weight(1f), ExtraMint)
+            }
+            TransferAction(title = "إرسال", value = "${entries.size} ملف", icon = Icons.Filled.Share,
+                color = ExtraCyan, enabled = !busy && entries.isNotEmpty(), onClick = ::startExport)
+            TransferAction(title = "استيراد", value = "ZIP", icon = Icons.Filled.FileDownload,
+                color = ExtraMint, enabled = !busy, onClick = { importPicker.launch(arrayOf("*/*")) })
+            if (busy) {
+                TransferStatusCard {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        CircularProgressIndicator(Modifier.size(22.dp), color = ExtraCyan, strokeWidth = 2.dp)
+                        Text(operation.orEmpty(), color = Color.White, fontFamily = ExtraFont, fontWeight = FontWeight.Bold)
+                    }
+                    LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth(),
+                        color = ExtraCyan, trackColor = ExtraLine)
+                    Text("${(progress * 100).toInt()}٪", color = ExtraCyan, fontFamily = ExtraFont, fontSize = 14.sp)
                 }
             }
-        }
-    }
-
-    if (busy) {
-        AlertDialog(
-            onDismissRequest = {},
-            containerColor = ExtraCard,
-            title = {
-                Text("جارٍ العمل على الحزمة...", color = Color.White, fontFamily = ExtraFont, fontWeight = FontWeight.Bold)
-            },
-            text = {
-                Column {
-                    LinearProgressIndicator(
-                        progress = { progress },
-                        color = ExtraCyan,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    Text(
-                        "${(progress * 100).toInt()}٪",
-                        color = ExtraMuted,
-                        fontFamily = ExtraFont,
-                        fontSize = 13.sp,
-                        modifier = Modifier.padding(top = 8.dp),
-                    )
-                }
-            },
-            confirmButton = {},
-        )
-    }
-
-    result?.let { message ->
-        AlertDialog(
-            onDismissRequest = { result = null; exportedPack = null },
-            containerColor = ExtraCard,
-            title = {
-                Text("مكتبة ShadowBooks", color = Color.White, fontFamily = ExtraFont, fontWeight = FontWeight.Bold)
-            },
-            text = { Text(message, color = ExtraMuted, fontFamily = ExtraFont, fontSize = 14.sp) },
-            confirmButton = {
-                if (exportedPack != null) {
-                    TextButton(onClick = {
-                        val file = exportedPack
-                        result = null
-                        exportedPack = null
-                        if (file != null) sharePack(file)
-                    }) {
-                        Text("إرسال الآن", color = ExtraCyan, fontFamily = ExtraFont)
+            error?.let { message ->
+                TransferStatusCard {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(Icons.Filled.ErrorOutline, contentDescription = null, tint = ExtraDanger)
+                        Text(message, color = ExtraDanger, fontFamily = ExtraFont, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                        IconButton(onClick = { error = null }) { Icon(Icons.Filled.Close, contentDescription = "إغلاق التنبيه", tint = ExtraMuted) }
                     }
                 }
-                TextButton(onClick = { result = null; exportedPack = null }) {
-                    Text("حسنًا", color = ExtraCyan, fontFamily = ExtraFont)
+            }
+            imported?.let { result ->
+                TransferStatusCard {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(if (result.failed > 0) Icons.Filled.ErrorOutline else Icons.Filled.CheckCircle,
+                            contentDescription = null, tint = if (result.failed > 0) ExtraGold else ExtraMint)
+                        Text(if (result.failed > 0) "اكتمل جزئيًا" else "اكتمل الاستيراد", color = Color.White,
+                            fontFamily = ExtraFont, fontWeight = FontWeight.Bold)
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                        FileRoomStat("جديد", "${result.imported}", Modifier.weight(1f), ExtraMint)
+                        FileRoomStat("موجود", "${result.skipped}", Modifier.weight(1f), ExtraCyan)
+                        FileRoomStat("تعذّر", "${result.failed}", Modifier.weight(1f), if (result.failed > 0) ExtraDanger else ExtraMuted)
+                    }
                 }
-            },
-        )
+            }
+            exported?.let { result ->
+                TransferStatusCard {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(Icons.Filled.FolderZip, contentDescription = null, tint = ExtraCyan)
+                        Text("الحزمة جاهزة", color = Color.White, fontFamily = ExtraFont, fontWeight = FontWeight.Bold)
+                    }
+                    Text(LibraryPack.PACK_FILE_NAME, color = ExtraMuted, fontFamily = ExtraFont, fontSize = 13.sp)
+                    Text("${result.count} ملف · ${formatExtraSize(result.bytes)}", color = ExtraMint, fontFamily = ExtraFont, fontSize = 13.sp)
+                    if (result.savedToDownloads) Text("محفوظة في التنزيلات", color = ExtraMuted, fontFamily = ExtraFont, fontSize = 12.sp)
+                    Button(onClick = { sharePack(result.file) }, modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.buttonColors(containerColor = ExtraCyan, contentColor = ExtraBg),
+                        shape = RoundedCornerShape(13.dp)) {
+                        Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text("إرسال الحزمة", fontFamily = ExtraFont, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
     }
 }
 
 @Composable
-private fun TransferAction(title: String, detail: String, color: Color, onClick: () -> Unit) {
-    Column(
-        Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(ExtraPanel)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 14.dp),
-    ) {
-        Text(title, color = color, fontFamily = ExtraFont, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
-        Text(detail, color = ExtraMuted, fontFamily = ExtraFont, fontSize = 12.sp)
+private fun TransferAction(title: String, value: String, icon: ImageVector, color: Color, enabled: Boolean, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(ExtraCard)
+        .clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(20.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Box(Modifier.size(58.dp).clip(RoundedCornerShape(18.dp)).background(color.copy(alpha = if (enabled) 0.13f else 0.04f)),
+            contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = if (enabled) color else ExtraMuted, modifier = Modifier.size(27.dp))
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Text(title, color = if (enabled) Color.White else ExtraMuted, fontFamily = ExtraFont,
+                fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
+            Text(value, color = ExtraMuted, fontFamily = ExtraFont, fontSize = 13.sp)
+        }
+        Icon(Icons.Filled.ChevronLeft, contentDescription = null, tint = if (enabled) color else ExtraMuted)
     }
+}
+
+@Composable
+private fun TransferStatusCard(content: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(ExtraPanel).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(13.dp), content = content)
 }
 
 private fun formatExtraSize(bytes: Long): String {
     if (bytes < 1024L) return "$bytes بايت"
     val megabytes = bytes / 1_048_576.0
-    return if (megabytes < 1024.0) {
-        String.format(Locale.US, "%.1f ميجا", megabytes)
-    } else {
-        String.format(Locale.US, "%.2f جيجا", megabytes / 1024.0)
-    }
+    return if (megabytes < 1024.0) String.format(Locale.US, "%.1f ميجا", megabytes)
+    else String.format(Locale.US, "%.2f جيجا", megabytes / 1024.0)
 }
