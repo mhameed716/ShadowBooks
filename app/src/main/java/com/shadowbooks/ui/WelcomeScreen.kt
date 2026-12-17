@@ -149,28 +149,7 @@ fun WelcomeScreen(onEnter: () -> Unit) {
         modifier = Modifier.fillMaxSize().background(Navy).safeDrawingPadding(),
         contentAlignment = Alignment.TopCenter,
     ) {
-        if (BuildConfig.BUILD_TYPE == "trial") {
-            ReferenceTrialWelcome(phase, enter)
-        } else {
-            // Avoid a screen-sized illustration in short landscape or split-screen windows.
-            val panelWidth = minOf(maxWidth, 520.dp, (maxHeight * 0.7f).coerceAtLeast(340.dp))
-            val bodyMinHeight = (maxHeight - panelWidth / HeroAspect).coerceAtLeast(0.dp)
-            Column(
-                modifier = Modifier.width(panelWidth).fillMaxHeight().verticalScroll(rememberScrollState()),
-            ) {
-                Box(Modifier.fillMaxWidth().aspectRatio(HeroAspect)) {
-                    WelcomeBackdrop(WelcomePlane.Sky, phase, Modifier.matchParentSize())
-                    // Original emblem, wordmark and neon book: fixed above the moving blue sky.
-                    Image(
-                        painter = painterResource(R.drawable.welcome_hero),
-                        contentDescription = stringResource(R.string.welcome_identity),
-                        contentScale = ContentScale.FillBounds,
-                        modifier = Modifier.matchParentSize(),
-                    )
-                }
-                WelcomeDetails(panelWidth, bodyMinHeight, phase, enter)
-            }
-        }
+        ReferenceWelcome(phase, enter)
     }
     if (showGate) {
         ChannelGateDialog(
