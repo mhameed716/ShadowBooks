@@ -52,7 +52,7 @@ android {
         create("trial") {
             initWith(getByName("release"))
             applicationIdSuffix = ".trial"
-            versionNameSuffix = "-trial"
+            versionNameSuffix = "-trial-reference"
             manifestPlaceholders["appLabel"] = "ShadowBooks تجريبي"
             matchingFallbacks += "release"
             signingConfig = signingConfigs.getByName("debug")

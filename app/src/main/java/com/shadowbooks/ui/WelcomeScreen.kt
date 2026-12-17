@@ -4,17 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.annotation.StringRes
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.imageResource
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -69,7 +58,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -162,7 +150,7 @@ fun WelcomeScreen(onEnter: () -> Unit) {
         contentAlignment = Alignment.TopCenter,
     ) {
         if (BuildConfig.BUILD_TYPE == "trial") {
-            TrialWelcomeContent(maxWidth, maxHeight, phase, enter)
+            ReferenceTrialWelcome(phase, enter)
         } else {
             // Avoid a screen-sized illustration in short landscape or split-screen windows.
             val panelWidth = minOf(maxWidth, 520.dp, (maxHeight * 0.7f).coerceAtLeast(340.dp))
@@ -193,98 +181,6 @@ fun WelcomeScreen(onEnter: () -> Unit) {
                 onEnter()
             },
         )
-    }
-}
-
-/** The installed/public welcome stays unchanged. Only the trial opts into this composition. */
-@Composable
-private fun TrialWelcomeContent(width: Dp, height: Dp, phase: State<Float>, onEnter: () -> Unit) {
-    val geometry = remember(width, height) { welcomeTrialGeometry(width.value, height.value) }
-    val scale = (geometry.contentWidth / 390f).coerceIn(0.90f, 1.12f)
-    Box(Modifier.fillMaxSize()) {
-        // Retain the SAME moving night bands and blue rays, driven by the original lifecycle-aware clock.
-        WelcomeBackdrop(WelcomePlane.Night, phase, Modifier.matchParentSize())
-        Column(
-            modifier = Modifier.align(Alignment.TopCenter).width(geometry.contentWidth.dp)
-                .fillMaxHeight().verticalScroll(rememberScrollState())
-                .padding(horizontal = geometry.horizontalInset.dp)
-                .padding(top = geometry.topInset.dp, bottom = geometry.bottomInset.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Box(Modifier.fillMaxWidth().aspectRatio(3.17f)) {
-                WelcomeBackdrop(WelcomePlane.Sky, phase, Modifier.matchParentSize())
-                // Both untouched logos share a single original crop: no redrawing or text replacement.
-                WelcomeArtworkRegion(0, 0, 745, 235, Modifier.matchParentSize(),
-                    stringResource(R.string.welcome_identity))
-            }
-            Spacer(Modifier.height(12.dp))
-            Box(Modifier.width(geometry.iconWidth.dp).aspectRatio(550f / 452f), contentAlignment = Alignment.Center) {
-                Canvas(Modifier.matchParentSize()) {
-                    val breathe = (1f - kotlin.math.cos(phase.value * 2f * kotlin.math.PI.toFloat())) / 2f
-                    drawCircle(Brush.radialGradient(listOf(Cyan.copy(alpha = 0.14f + 0.04f * breathe),
-                        Cyan.copy(alpha = 0.035f), Color.Transparent), center = center,
-                        radius = size.minDimension * 0.6f), radius = size.minDimension * 0.6f)
-                }
-                WelcomeArtworkRegion(205, 220, 550, 452, Modifier.matchParentSize(), null)
-            }
-            Spacer(Modifier.height(10.dp))
-            WelcomeLabel(R.string.welcome_title, (28 * scale).sp, Color.White, FontWeight.ExtraBold,
-                modifier = Modifier.semantics { heading() })
-            Spacer(Modifier.height(4.dp))
-            WelcomeLabel(R.string.welcome_subtitle, (21 * scale).sp, SeaGlass)
-            Spacer(Modifier.height(geometry.sectionGap.dp))
-            RuledLine(Modifier.fillMaxWidth(), labelMaxWidth = geometry.contentWidth.dp * 0.72f) {
-                WelcomeLabel(R.string.welcome_project, (19 * scale).sp, Gold, FontWeight.ExtraBold)
-            }
-            Spacer(Modifier.height(10.dp))
-            RuledLine(Modifier.fillMaxWidth(0.88f), labelMaxWidth = geometry.contentWidth.dp * 0.58f, diamonds = true) {
-                WelcomeLabel(R.string.welcome_year, (16 * scale).sp, Color(0xFFCDDFEE), style = FontStyle.Italic)
-            }
-            Spacer(Modifier.height(geometry.sectionGap.dp))
-            WelcomeLabel(R.string.welcome_wish, (18 * scale).sp, Color.White, FontWeight.ExtraBold)
-            Spacer(Modifier.height(24.dp))
-            TrialEnterButton(scale, phase, onEnter)
-            Spacer(Modifier.height(18.dp))
-            WelcomeLabel(R.string.welcome_credit, (15 * scale).sp, Color(0xFFB7CADB))
-        }
-    }
-}
-
-/** Draw the existing lossless source region at its original aspect ratio; never regenerate a logo. */
-@Composable
-private fun WelcomeArtworkRegion(x: Int, y: Int, width: Int, height: Int, modifier: Modifier, description: String?) {
-    val artwork = ImageBitmap.imageResource(R.drawable.welcome_hero)
-    Canvas(modifier.then(if (description != null) Modifier.semantics {
-        contentDescription = description
-    } else Modifier)) {
-        drawImage(artwork, srcOffset = IntOffset(x, y), srcSize = IntSize(width, height),
-            dstSize = IntSize(size.width.toInt().coerceAtLeast(1), size.height.toInt().coerceAtLeast(1)))
-    }
-}
-
-@Composable
-private fun TrialEnterButton(scale: Float, phase: State<Float>, onEnter: () -> Unit) {
-    val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val pressScale by animateFloatAsState(if (pressed) 0.975f else 1f, tween(140), label = "Welcome press")
-    Button(
-        onClick = onEnter, interactionSource = interaction,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp)
-            .graphicsLayer { scaleX = pressScale; scaleY = pressScale }
-            .drawBehind {
-                val breathe = (1f - kotlin.math.cos(phase.value * 2f * kotlin.math.PI.toFloat())) / 2f
-                for (layer in 16 downTo 1) {
-                    val spread = 17.dp.toPx() * layer / 16f
-                    drawRoundRect(Cyan.copy(alpha = (0.008f + (16 - layer) * 0.001f) * (0.85f + breathe * 0.15f)),
-                        topLeft = Offset(-spread, -spread), size = Size(size.width + spread * 2, size.height + spread * 2),
-                        cornerRadius = CornerRadius(size.height / 2 + spread))
-                }
-            }.background(EnterBrush, CircleShape),
-        shape = CircleShape, border = BorderStroke(1.dp, Color(0xFF48EAFF)),
-        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = Navy),
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
-    ) {
-        WelcomeLabel(R.string.welcome_enter, (25 * scale).sp, Navy, FontWeight.ExtraBold)
     }
 }
 
