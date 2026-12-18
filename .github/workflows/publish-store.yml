@@ -209,12 +209,18 @@ jobs:
                       if old_asset:
                           removed_assets.append(old_asset)
 
-              if added == 0 and updated == 0 and not removed_assets:
+              video_subjects = b.load_video_subjects()
+              if video_subjects is None:
+                  video_subjects = catalog.get("videoSubjects", [])
+              video_changed = video_subjects != catalog.get("videoSubjects", [])
+              if added == 0 and updated == 0 and not removed_assets and not video_changed:
                   print(f"All {skipped} local exam packs already match live catalog; nothing uploaded.")
                   sys.exit(0)
 
               out_entries = sorted(entries_by_dest.values(), key=lambda e: str(e["dest"]))
               out_catalog = {"version": 1, "entries": out_entries}
+              if video_subjects:
+                  out_catalog["videoSubjects"] = video_subjects
               quiz_sections = b.load_quiz_sections()
               if quiz_sections:
                   out_catalog["quizSections"] = quiz_sections

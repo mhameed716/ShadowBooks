@@ -38,6 +38,7 @@ object VideoLibrary {
         val file = StoreContent.localFile(context, dest(video))
         val backup = File(file.path + ".previous")
         if (!file.exists() && backup.isFile) backup.renameTo(file)
+        if (file.isFile && backup.isFile) backup.delete()
         return file.takeIf { it.isFile && it.length() > 0 }
     }
     fun quality(context: Context, video: LessonVideo): String? = prefs(context).getString("quality_${video.id}", null)
@@ -81,7 +82,15 @@ data class VideoDownloadState(val done: Long, val total: Long, val running: Bool
 object VideoDownloads {
     val states = mutableStateMapOf<String, VideoDownloadState>()
     internal val active = ConcurrentHashMap<String, AtomicBoolean>()
+    private val cancelled = ConcurrentHashMap.newKeySet<String>()
     private val executor = Executors.newFixedThreadPool(2)
+    fun cancel(context: Context, video: LessonVideo) {
+        if (active.containsKey(video.id)) { cancelled.add(video.id); pause(video.id) }
+        else {
+            video.qualities.forEach { part(context, video, it).delete() }
+            states.remove(video.id)
+        }
+    }
     fun pause(id: String) { active[id]?.set(true) }
     fun part(context: Context, video: LessonVideo, q: VideoQuality): File = File(context.filesDir, "video-parts/${video.id}-${q.sha256}.part")
     fun hasPart(context: Context, video: LessonVideo, q: VideoQuality) = part(context, video, q).length() > 0
@@ -89,6 +98,7 @@ object VideoDownloads {
         if (!validVideoUrl(q.url, com.shadowbooks.BuildConfig.BUILD_TYPE == "trial")) return
         val stop = AtomicBoolean(false)
         if (active.putIfAbsent(video.id, stop) != null) return
+        cancelled.remove(video.id)
         val app = context.applicationContext
         states[video.id] = VideoDownloadState(part(app, video, q).length(), q.bytes, true)
         try { ContextCompat.startForegroundService(app, Intent(app, VideoDownloadService::class.java)) }
@@ -144,9 +154,12 @@ object VideoDownloads {
                 }
             } catch (_: Exception) { failure = "تعذّر التنزيل أو التحقق. النسخة السابقة محفوظة؛ أعد المحاولة." }
             finally {
+                val wasCancelled = cancelled.remove(video.id)
+                if (wasCancelled) partial.delete()
                 val error = failure
                 android.os.Handler(android.os.Looper.getMainLooper()).post {
                     states[video.id] = VideoDownloadState(if (VideoLibrary.quality(app, video) == q.id && VideoLibrary.local(app, video) != null) q.bytes else partial.length(), q.bytes, false, error)
+                    if (wasCancelled) states.remove(video.id)
                     active.remove(video.id)
                     if (active.isEmpty()) app.stopService(Intent(app, VideoDownloadService::class.java))
                 }

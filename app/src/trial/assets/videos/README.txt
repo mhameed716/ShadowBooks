@@ -1,0 +1,3 @@
+Trial player samples, not curriculum lessons.
+The three bundled MP4 resolutions were generated for ShadowBooks to exercise quality selection, replacement downloads and seeking. Two lesson rows intentionally reference the same 20-second silent arithmetic sample for next/previous testing.
+The separate ONLINE test references Big Buck Bunny (Blender Foundation), via the public mediaelement/mediaelement-files sample repository at commit4d21a042353022326071acb0251ab75cd6bae114. The online clip is not bundled in this APK. Its original media/sample licensing applies; do not relabel it as a mathematics lesson.

@@ -99,10 +99,13 @@ fun VideoLessonsScreen(subjectNumber: Int, onBack: () -> Unit, onChoose: ((Lesso
             }
         }
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            if (downloadsOnly && allVideos.none { VideoLibrary.local(context, it) != null || VideoDownloads.states.containsKey(it.id) || it.qualities.any { q -> VideoDownloads.hasPart(context, it, q) } }) item {
+                Text("لا فيديوهات محمّلة بعد", color = VInk, fontFamily = SettingsFont)
+            }
             if (subjects.isEmpty()) item { Text("لا فيديوهات متاحة لهذه المادة حاليًا", color = VInk, fontFamily = SettingsFont) }
             subjects.forEach { subject -> subject.units.filter { selectedUnit == "all" || selectedUnit == it.id }.forEach unitLoop@{ unit ->
                 val visible = unit.videos.filter { video ->
-                    video.title.contains(query.trim(), true) && (!downloadsOnly || VideoLibrary.local(context, video) != null || VideoDownloads.states.containsKey(video.id)) &&
+                    video.title.contains(query.trim(), true) && (!downloadsOnly || VideoLibrary.local(context, video) != null || VideoDownloads.states.containsKey(video.id) || video.qualities.any { VideoDownloads.hasPart(context, video, it) }) &&
                         (watchFilter == "الكل" || VideoLibrary.watch(context, video.id).label == watchFilter)
                 }.let { if (descending) it.reversed() else it }
                 if (downloadsOnly && visible.isEmpty()) return@unitLoop
@@ -174,6 +177,8 @@ fun VideoLessonRow(video: LessonVideo, onPlay: () -> Unit) {
                     IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, "خيارات الفيديو", tint = Color.White) }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(text = { Text(if (watch.completed) "تعليم كغير مشاهد" else "تعليم كمشاهد", fontFamily = SettingsFont) }, onClick = { menu = false; VideoLibrary.mark(context, video, !watch.completed) })
+                        if (download != null || video.qualities.any { VideoDownloads.hasPart(context, video, it) })
+                            DropdownMenuItem(text = { Text("إلغاء التنزيل الجزئي", fontFamily = SettingsFont) }, onClick = { menu = false; VideoDownloads.cancel(context, video) })
                         if (local != null) DropdownMenuItem(text = { Text("نقل إلى السلة", fontFamily = SettingsFont) }, onClick = { menu = false; delete = true })
                     }
                 }
@@ -195,7 +200,8 @@ fun VideoLessonRow(video: LessonVideo, onPlay: () -> Unit) {
         text = { Column { video.qualities.forEach { q ->
             TextButton(onClick = {
                 qualityMenu = false
-                if (local != null && VideoLibrary.quality(context, video) != q.id) replace = q else VideoDownloads.enqueue(context, video, q)
+                if (local != null && VideoLibrary.quality(context, video) != q.id) replace = q
+                else if (local == null) VideoDownloads.enqueue(context, video, q)
             }) { Text("${q.label} · ${"%.1f".format(q.bytes/1048576.0)} MB" + if (VideoDownloads.hasPart(context, video, q)) " · استئناف" else "", fontFamily = SettingsFont) }
         } } }, confirmButton = {})
     replace?.let { q -> AlertDialog(onDismissRequest = { replace = null }, title = { Text("استبدال النسخة المحمّلة؟", fontFamily = SettingsFont) },

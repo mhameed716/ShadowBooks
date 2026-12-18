@@ -26,7 +26,8 @@ fun validVideoUrl(value: String, allowAssets: Boolean): Boolean = runCatching {
 /** Store-controlled names/order. No hard-coded curriculum-unit labels in the UI. */
 fun parseVideoSubjects(text: String, allowAssets: Boolean = false): List<VideoSubject> {
     val root = JSONObject(text)
-    val subjects = root.optJSONArray("videoSubjects") ?: return emptyList()
+    if (!root.has("videoSubjects")) return emptyList()
+    val subjects = root.getJSONArray("videoSubjects")
     require(subjects.length() <= 8)
     val videoIds = mutableSetOf<String>()
     val subjectIds = mutableSetOf<Int>()
@@ -59,7 +60,8 @@ fun parseVideoSubjects(text: String, allowAssets: Boolean = false): List<VideoSu
                         require(safeId.matches(qid) && qualityIds.add(qid) && validVideoUrl(url, allowAssets))
                         require(URI(url).path.orEmpty().endsWith(".mp4", true))
                         require(bytes in 1..8L*1024*1024*1024 && hash.matches(Regex("[0-9a-f]{64}")))
-                        VideoQuality(qid, q.getString("label"), url, bytes, hash)
+                        val label = q.getString("label"); require(label.isNotBlank() && label.length <= 40)
+                        VideoQuality(qid, label, url, bytes, hash)
                     }, stream)
             })
         }.sortedBy { it.order })
@@ -81,7 +83,7 @@ object VideoCatalog {
         val bytes = connection.getInputStream().use { it.readNBytesCompat(4 * 1024 * 1024) }
         val text = bytes.toString(Charsets.UTF_8)
         val parsed = parseVideoSubjects(text)
-        if (parsed.isNotEmpty()) {
+        if (parsed.isNotEmpty() || JSONObject(text).has("videoSubjects")) {
             val file = cache(context); val temp = java.io.File(file.path + ".tmp")
             temp.writeText(text); check(temp.renameTo(file))
         }

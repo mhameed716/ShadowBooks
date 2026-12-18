@@ -34,6 +34,7 @@ import sys
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from video_catalog import load_video_subjects
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGING = ROOT / "app" / "build" / "store-content"
@@ -860,6 +861,9 @@ def main() -> int:
     quiz_sections = load_quiz_sections()
     if quiz_sections:
         catalog["quizSections"] = quiz_sections
+    video_subjects = load_video_subjects()
+    if video_subjects:
+        catalog["videoSubjects"] = video_subjects
     catalog_path = STAGING / "catalog.json"
     catalog_path.write_text(
         json.dumps(catalog, ensure_ascii=False, indent=1), encoding="utf-8"
