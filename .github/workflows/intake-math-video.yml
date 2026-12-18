@@ -1,0 +1,42 @@
+name: Intake authorized mathematics video
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the current branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up Node for public video extraction
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install public-video tooling and media encoder
+        run: |
+          python -m pip install 'yt-dlp[default]'
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Download and verify the authorized public source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/intake_math_video.py
+      - name: Keep intake result for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: authorized-math-video-intake-result
+          path: |
+            build/video-intake/result.json
+            build/video-intake/download.log
+          if-no-files-found: warn
+          retention-days: 3
