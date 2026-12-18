@@ -69,6 +69,7 @@ object StudyReminder {
     private const val KEY_ALARMS_JSON = "alarms_json"
     private const val KEY_NEXT_ID = "next_alarm_id"
     private const val KEY_SCHEDULED_IDS = "scheduled_alarm_ids"
+    private const val KEY_SCHEDULED_OCCURRENCES = "scheduled_occurrences_v1"
     private const val KEY_SILENT_AFTER = "silent_after_minutes"
     private const val KEY_CRESCENDO_SEC = "crescendo_seconds"
     private const val KEY_SNOOZE_MIN = "snooze_minutes"
@@ -654,7 +655,7 @@ object StudyReminder {
 
     /** Reconciles every enabled alarm with Android's [AlarmManager] and cancels stale request codes. */
     @Synchronized
-    fun scheduleAll(context: Context) {
+    fun scheduleAll(context: Context, resetTimeRules: Boolean = false) {
         val manager = alarmManager(context)
         val p = prefs(context)
         // Always cancel the legacy single-alarm request code so old builds never double-fire.
@@ -682,8 +683,15 @@ object StudyReminder {
         }
 
         val now = System.currentTimeMillis()
+        val saved = if (resetTimeRules) emptyMap() else
+            decodeStudyOccurrences(p.getString(KEY_SCHEDULED_OCCURRENCES, null))
+        // Remove disabled/deleted occurrences before rearming. This never edits the user's alarms.
+        p.edit().putString(KEY_SCHEDULED_OCCURRENCES,
+            encodeStudyOccurrences(saved.filterKeys { it.toString() in enabledIds })).commit()
+        val zone = TimeZone.getDefault()
         for (alarm in enabledAlarms) {
-            scheduleSingleAlarm(context, alarm, nowMillis = now, minLeadMillis = 0L)
+            val retained = retainedStudyAlarmTrigger(alarm, saved[alarm.id], now, zone)
+            scheduleSingleAlarm(context, alarm, nowMillis = now, minLeadMillis = 0L, retainedTrigger = retained)
         }
         p.edit().putStringSet(KEY_SCHEDULED_IDS, enabledIds).apply()
     }
@@ -693,8 +701,9 @@ object StudyReminder {
         alarm: StudyAlarmItem,
         nowMillis: Long,
         minLeadMillis: Long,
+        retainedTrigger: Long? = null,
     ) {
-        val triggerAt = computeNextTriggerMillisForDays(
+        val triggerAt = retainedTrigger ?: computeNextTriggerMillisForDays(
             hour = alarm.hour,
             minute = alarm.minute,
             daysOfWeek = alarm.daysOfWeek,
@@ -707,7 +716,7 @@ object StudyReminder {
         } else {
             StudySounds.ringtoneUri(context)?.toString()
         }
-        scheduleExact(
+        val scheduled = scheduleExact(
             context = context,
             triggerAtMillis = triggerAt,
             operation = alarmPendingIntent(
@@ -722,6 +731,15 @@ object StudyReminder {
                 vibrate = alarm.vibrate,
             ),
         )
+        val p = prefs(context)
+        val occurrences = decodeStudyOccurrences(p.getString(KEY_SCHEDULED_OCCURRENCES, null)).toMutableMap()
+        if (scheduled) {
+            occurrences[alarm.id] = ScheduledStudyOccurrence(triggerAt, studyAlarmTimeRule(alarm, TimeZone.getDefault()))
+        } else {
+            occurrences.remove(alarm.id)
+        }
+        // Receiver may exit immediately: persist the occurrence before its process can be reclaimed.
+        p.edit().putString(KEY_SCHEDULED_OCCURRENCES, encodeStudyOccurrences(occurrences)).commit()
     }
 
     /** Stops the currently ringing alarm and schedules a one-shot snooze alarm with the same sound. */
@@ -796,7 +814,7 @@ object StudyReminder {
         } catch (_: Exception) {
             // Already cancelled.
         }
-        p.edit().remove(KEY_SCHEDULED_IDS).apply()
+        p.edit().remove(KEY_SCHEDULED_IDS).remove(KEY_SCHEDULED_OCCURRENCES).commit()
         stopRinging(context)
     }
 
@@ -919,7 +937,7 @@ object StudyReminder {
         context: Context,
         triggerAtMillis: Long,
         operation: PendingIntent,
-    ) {
+    ): Boolean {
         val manager = alarmManager(context)
         val showIntent = PendingIntent.getActivity(
             context,
@@ -933,7 +951,7 @@ object StudyReminder {
                 // setAlarmClock wakes out of deep Doze at the exact instant and grants
                 // Android 12–15 exemption to start StudyAlarmService from the background.
                 manager.setAlarmClock(AlarmManager.AlarmClockInfo(triggerAtMillis, showIntent), operation)
-                return
+                return true
             } catch (_: SecurityException) {
                 // Fall through to exact/inexact below.
             } catch (_: Exception) {
@@ -941,15 +959,17 @@ object StudyReminder {
             }
             try {
                 manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, operation)
-                return
+                return true
             } catch (_: Exception) {
                 // Fall through.
             }
         }
         try {
             manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, operation)
-        } catch (_: Exception) {
-            // A refused alarm only silences the reminder; nothing else breaks.
+            return true
+        } catch (error: Exception) {
+            android.util.Log.w("StudyReminder", "Android refused to schedule the study alarm", error)
+            return false
         }
     }
 
@@ -1305,7 +1325,8 @@ class ReminderBootReceiver : BroadcastReceiver() {
             (Build.VERSION.SDK_INT >= 31 && action == AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED)
         if (shouldReschedule) {
             try {
-                StudyReminder.scheduleAll(context)
+                StudyReminder.scheduleAll(context, resetTimeRules =
+                    action == Intent.ACTION_TIME_CHANGED || action == Intent.ACTION_TIMEZONE_CHANGED)
             } catch (_: Exception) {
                 // Storage not yet unlocked or alarm refused; MainActivity also re-arms on launch.
             }

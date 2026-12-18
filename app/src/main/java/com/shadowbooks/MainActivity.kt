@@ -44,6 +44,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Permission/battery settings can change while this Activity remains alive.
+        // Reconcile retained occurrences rather than silently postponing a due alarm.
+        runCatching { StudyReminder.scheduleAll(this) }
+    }
+
     override fun onStop() {
         QuizProgressStore.flush(this)
         LastReadStore.flush(this)

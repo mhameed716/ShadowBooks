@@ -306,6 +306,7 @@ fun StudyReminderScreen(onDismiss: () -> Unit) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 permissionTick++
+                StudyReminder.scheduleAll(context)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
