@@ -223,6 +223,7 @@ fun AutomaticQuizScreen(
             }
             .sortedWith(
                 compareByDescending<StoreEntry> { quizYearFromSource(it.dest)?.toIntOrNull() ?: Int.MIN_VALUE }
+                    .thenBy { quizModelSequence(it.modelTitles.singleOrNull() ?: it.packTitle, it.dest) ?: Int.MAX_VALUE }
                     .thenBy(StoreEntry::packTitle),
             )
     }
@@ -1186,27 +1187,17 @@ private fun ModelPicker(
                                 modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
                                 verticalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
-                                folder.models.forEach { (index, model) ->
-                                    ModelCard(
-                                        model = model,
-                                        selected = index == selectedModelIndex,
-                                        hasUnfinished = model.id in unfinishedModelIds,
-                                        onClick = { onModelSelect(index) },
-                                    )
-                                }
-                                if (folder.packs.isNotEmpty()) {
-                                    if (folder.models.isNotEmpty()) {
-                                        Text(
-                                            "نماذج قابلة للتنزيل",
-                                            color = QuizMuted,
-                                            fontFamily = QuizFont,
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 13.sp,
-                                            modifier = Modifier.padding(top = 4.dp, start = 4.dp),
+                                orderedQuizItems(folder.models, folder.packs).forEach { item ->
+                                    item.model?.let { (index, model) ->
+                                        ModelCard(
+                                            model = model,
+                                            selected = index == selectedModelIndex,
+                                            hasUnfinished = model.id in unfinishedModelIds,
+                                            onClick = { onModelSelect(index) },
                                         )
                                     }
-                                    folder.packs.forEach { entry ->
-                                        QuizPackDownloadCard(entry)
+                                    item.pack?.let { entry ->
+                                        QuizPackDownloadCard(entry, showIdentity = item.model == null)
                                     }
                                 }
                             }
@@ -1507,7 +1498,7 @@ private fun ModelCard(
 }
 
 @Composable
-private fun QuizPackDownloadCard(entry: StoreEntry) {
+private fun QuizPackDownloadCard(entry: StoreEntry, showIdentity: Boolean = true) {
     val context = LocalContext.current
     val notificationPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -1542,16 +1533,20 @@ private fun QuizPackDownloadCard(entry: StoreEntry) {
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(packTitle, color = QuizInk, fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                    Text(
-                        buildString {
-                            if (year != null) append("عام $year · ")
-                            append("${entry.modelTitles.size} نموذج")
-                        },
-                        color = QuizMuted,
-                        fontFamily = QuizFont,
-                        fontSize = 13.sp,
-                    )
+                    if (showIdentity) {
+                        Text(packTitle, color = QuizInk, fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                        Text(
+                            buildString {
+                                if (year != null) append("عام $year · ")
+                                append("${entry.modelTitles.size} نموذج")
+                            },
+                            color = QuizMuted,
+                            fontFamily = QuizFont,
+                            fontSize = 13.sp,
+                        )
+                    } else {
+                        Text("تحديث متاح", color = QuizMuted, fontFamily = QuizFont, fontSize = 13.sp)
+                    }
                 }
                 TextButton(
                     onClick = {
@@ -1579,7 +1574,7 @@ private fun QuizPackDownloadCard(entry: StoreEntry) {
                     )
                 }
             }
-            if (entry.modelTitles.isNotEmpty()) {
+            if (showIdentity && entry.modelTitles.isNotEmpty()) {
                 Text(
                     entry.modelTitles.joinToString("، "),
                     color = QuizMuted,
