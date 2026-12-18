@@ -29,7 +29,7 @@ import com.shadowbooks.store.StoreContent
 import com.shadowbooks.store.StoreDownloader
 import com.shadowbooks.store.TrashBin
 
-private enum class AppDestination { Welcome, Library, BookDetails, AutomaticQuiz, Timetable, StudyResources, DevicePdfs, VolumeChooser, Reader, Store }
+private enum class AppDestination { VideoLessons, Welcome, Library, BookDetails, AutomaticQuiz, Timetable, StudyResources, DevicePdfs, VolumeChooser, Reader, Store }
 
 private fun Book.availableVolumes() = volumes.ifEmpty { listOf(BookVolume(title, fileName)) }
 
@@ -225,6 +225,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 destination = storeReturnDestination
                 storeReturnDestination = AppDestination.Library
             }
+            AppDestination.VideoLessons -> destination = AppDestination.BookDetails
             AppDestination.AutomaticQuiz -> destination = automaticQuizReturnDestination
             AppDestination.BookDetails -> destination = AppDestination.Library
             AppDestination.Library -> destination = AppDestination.Welcome
@@ -283,7 +284,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
         // Keep the PDF reader excluded so its existing pinch-to-zoom stays unchanged.
         Box(
             Modifier.fillMaxSize().resumeLastReadOnTwoFingerTap(
-                enabled = hasLastRead && screen != AppDestination.Welcome && screen != AppDestination.Reader && screen != AppDestination.AutomaticQuiz,
+                enabled = hasLastRead && screen != AppDestination.Welcome && screen != AppDestination.Reader && screen != AppDestination.AutomaticQuiz && screen != AppDestination.VideoLessons,
                 onResume = continueReading,
             ),
         ) {
@@ -334,6 +335,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     destination = AppDestination.Reader
                 },
             )
+            AppDestination.VideoLessons -> com.shadowbooks.video.VideoLessonsScreen(bookNumber, onBack = back)
             AppDestination.AutomaticQuiz -> AutomaticQuizScreen(
                 book = checkNotNull(book),
                 onBack = { destination = automaticQuizReturnDestination },
@@ -377,6 +379,7 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                     storeReturnDestination = AppDestination.Library
                     destination = AppDestination.StudyResources
                 },
+                onVideos = { destination = AppDestination.VideoLessons },
                 onAutomaticTest = {
                     automaticQuizReturnDestination = AppDestination.BookDetails
                     destination = AppDestination.AutomaticQuiz
@@ -531,6 +534,8 @@ fun ShadowBooksApp(onExit: () -> Unit) {
                 PdfReaderScreen(
                     volume = openedVolume,
                     initialPage = savedPage,
+                    videoSubjectNumber = if (openedUri.isBlank()) bookNumber.takeIf { it in 6..13 } else null,
+                    allowVideoSplit = com.shadowbooks.BuildConfig.BUILD_TYPE == "trial" && (openedUri.isNotBlank() || bookNumber in 6..13),
                     onPageChanged = { page -> LastReadStore.updatePage(context, openedFile, openedUri, page) },
                     onReadingStopped = { LastReadStore.flush(context) },
                     onBack = back,

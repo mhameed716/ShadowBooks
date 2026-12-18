@@ -37,6 +37,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.CleaningServices
@@ -1193,6 +1194,7 @@ private fun trashDisplayName(item: TrashItem): String =
         .ifBlank { item.fileName }
 
 private fun trashCategory(dest: String): Pair<String, ImageVector> = when {
+    StoreContent.isVideoDest(dest) -> "فيديو" to Icons.Filled.VideoLibrary
     StoreContent.isExamModelDest(dest) -> "اختبار آلي" to Icons.Filled.Bolt
     StoreContent.isAlarmSoundDest(dest) -> "صوت منبّه" to Icons.Filled.MusicNote
     dest.startsWith("books/study/summaries/") -> "ملخص" to Icons.Filled.Description

@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.VerticalSplit
+import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Check
@@ -47,6 +50,9 @@ internal fun ReaderMenu(
     fit: PageFit,
     calculatorOpen: Boolean,
     onCalculator: () -> Unit,
+    onVideo: (() -> Unit)? = null,
+    videoOpen: Boolean = false,
+    onCloseSplit: () -> Unit = onCalculator,
     onNight: () -> Unit,
     onFit: (PageFit) -> Unit,
     onBookmarks: () -> Unit,
@@ -54,11 +60,13 @@ internal fun ReaderMenu(
     onOpen: () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
+    var splitChoices by remember { mutableStateOf(false) }
     var fitChoices by remember { mutableStateOf(false) }
     Box(modifier) {
         ReaderIcon(Icons.Filled.MoreVert, R.string.reader_features, onClick = {
             onOpen()
             fitChoices = false
+            splitChoices = false
             expanded = true
         })
         DropdownMenu(
@@ -70,7 +78,14 @@ internal fun ReaderMenu(
             tonalElevation = 0.dp,
             border = BorderStroke(1.dp, readerCyan.copy(alpha = 0.32f)),
         ) {
-            if (fitChoices) {
+            if (splitChoices) {
+                DropdownMenuItem(text = { Text("الحاسبة") }, leadingIcon = { Icon(ImageVector.vectorResource(R.drawable.reader_calculator), null) },
+                    onClick = { expanded = false; onCalculator() })
+                if (onVideo != null) DropdownMenuItem(text = { Text("الشرح عبر الفيديو") }, leadingIcon = { Icon(Icons.Filled.PlayCircle, null) },
+                    onClick = { expanded = false; onVideo() })
+                if (calculatorOpen || videoOpen) DropdownMenuItem(text = { Text("إغلاق التقسيم") }, leadingIcon = { Icon(Icons.Filled.Close, null) },
+                    onClick = { expanded = false; onCloseSplit() })
+            } else if (fitChoices) {
                 PageFit.entries.forEach { mode ->
                     DropdownMenuItem(
                         text = { Text(stringResource(mode.label())) },
@@ -81,7 +96,9 @@ internal fun ReaderMenu(
             } else {
                 Feature(R.string.reader_night, Icons.Filled.NightsStay, checked = night, onClick = { onNight(); expanded = false })
                 HorizontalDivider()
-                Feature(R.string.calc_name, ImageVector.vectorResource(R.drawable.reader_calculator), detail = stringResource(R.string.calc_detail),
+                if (onVideo != null) DropdownMenuItem(text = { Text("تقسيم الشاشة") }, leadingIcon = { Icon(Icons.Filled.VerticalSplit, null) },
+                    trailingIcon = { Icon(Icons.Filled.ChevronLeft, null) }, onClick = { splitChoices = true })
+                else Feature(R.string.calc_name, ImageVector.vectorResource(R.drawable.reader_calculator), detail = stringResource(R.string.calc_detail),
                     active = calculatorOpen, onClick = { expanded = false; onCalculator() })
                 HorizontalDivider()
                 Feature(R.string.reader_page_view, Icons.Filled.AspectRatio, detail = stringResource(fit.label()), onClick = { fitChoices = true })

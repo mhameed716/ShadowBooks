@@ -62,6 +62,7 @@ data class StoreEntry(
 ) {
     val fileName: String get() = dest.substringAfterLast('/')
     val isExamModel: Boolean get() = StoreContent.isExamModelDest(dest)
+    val isVideo: Boolean get() = StoreContent.isVideoDest(dest)
     val isAlarmSound: Boolean get() = StoreContent.isAlarmSoundDest(dest)
     val isBook: Boolean get() = dest.startsWith("books/") &&
         dest.endsWith(".pdf", ignoreCase = true) && !dest.startsWith("books/study/")
@@ -107,6 +108,8 @@ object StoreContent {
     fun examModelSubjectNumber(dest: String): Int? =
         EXAM_MODEL_DEST.matchEntire(dest)?.groupValues?.getOrNull(1)?.toIntOrNull()
 
+    fun isVideoDest(dest: String): Boolean = Regex("^videos/(0?[6-9]|1[0-3])/[A-Za-z0-9][A-Za-z0-9_-]{0,79}\\.mp4$").matches(dest)
+
     /** Strict allow-list shared by the catalog, downloaded shelf, trash, and library packs. */
     fun isSupportedDest(dest: String): Boolean {
         if (dest.isBlank() || dest.startsWith('/') || dest.contains('\\') || dest.contains("..")) {
@@ -116,7 +119,7 @@ object StoreContent {
         if (segments.any { it.isBlank() || it == "." || it == ".." }) return false
         val subjectNumber = examModelSubjectNumber(dest)
         return (isExamModelDest(dest) && subjectNumber != null && subjectNumber in 1..13) ||
-            isAlarmSoundDest(dest) ||
+            isAlarmSoundDest(dest) || isVideoDest(dest) ||
             (dest.startsWith("books/") && dest.endsWith(".pdf", ignoreCase = true))
     }
 

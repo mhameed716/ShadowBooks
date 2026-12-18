@@ -1,0 +1,97 @@
+{
+  "videoSubjects": [
+    {
+      "subjectNumber": 12,
+      "year": "2026",
+      "units": [
+        {
+          "id": "demo-equations",
+          "title": "وحدة تجريبية — المعادلات",
+          "order": 1,
+          "videos": [
+            {
+              "id": "math-demo-1",
+              "title": "عينة لاختبار المشغّل — حل معادلة بسيطة",
+              "durationMs": 20000,
+              "thumbnail": "asset:///videos/demo/thumb.png",
+              "qualities": [
+                {
+                  "id": "360",
+                  "label": "360p",
+                  "url": "asset:///videos/demo/360.mp4",
+                  "bytes": 25618,
+                  "sha256": "363e3a99a11cf45a9358ec759261f4ccf8fee8c2a877c299d3f0f6779ff611d1"
+                },
+                {
+                  "id": "480",
+                  "label": "480p",
+                  "url": "asset:///videos/demo/480.mp4",
+                  "bytes": 29934,
+                  "sha256": "45f7b8a30736f178d8e21517ee76571a17bc931d51c8eef5903ff92a9796d065"
+                },
+                {
+                  "id": "720",
+                  "label": "720p",
+                  "url": "asset:///videos/demo/720.mp4",
+                  "bytes": 44974,
+                  "sha256": "194bdeb5d9b1287d24ba64dab783270cff86ea6bcc9f9a64d7b1e48ef8bea070"
+                }
+              ]
+            },
+            {
+              "id": "math-demo-2",
+              "title": "عينة ثانية لاختبار السابق والتالي",
+              "durationMs": 20000,
+              "thumbnail": "asset:///videos/demo/thumb.png",
+              "qualities": [
+                {
+                  "id": "360",
+                  "label": "360p",
+                  "url": "asset:///videos/demo/360.mp4",
+                  "bytes": 25618,
+                  "sha256": "363e3a99a11cf45a9358ec759261f4ccf8fee8c2a877c299d3f0f6779ff611d1"
+                },
+                {
+                  "id": "480",
+                  "label": "480p",
+                  "url": "asset:///videos/demo/480.mp4",
+                  "bytes": 29934,
+                  "sha256": "45f7b8a30736f178d8e21517ee76571a17bc931d51c8eef5903ff92a9796d065"
+                },
+                {
+                  "id": "720",
+                  "label": "720p",
+                  "url": "asset:///videos/demo/720.mp4",
+                  "bytes": 44974,
+                  "sha256": "194bdeb5d9b1287d24ba64dab783270cff86ea6bcc9f9a64d7b1e48ef8bea070"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "demo-online",
+          "title": "تجربة التشغيل المباشر",
+          "order": 2,
+          "videos": [
+            {
+              "id": "online-demo",
+              "title": "Big Buck Bunny — عينة عامة لاختبار الإنترنت وليست درسًا",
+              "durationMs": 60000,
+              "thumbnail": "asset:///videos/demo/thumb.png",
+              "qualities": [
+                {
+                  "id": "source",
+                  "label": "جودة المصدر",
+                  "url": "https://github.com/mediaelement/mediaelement-files/raw/refs/heads/master/big_buck_bunny.mp4",
+                  "bytes": 5510872,
+                  "sha256": "543a4ad9fef4c9e0004ec9482cb7225c2574b0f889291e8270b1c4d61dbc1ab8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,13 @@ package com.shadowbooks.ui
 
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.clickable
+import com.shadowbooks.video.VideoCatalog
+import com.shadowbooks.video.LessonVideoPlayer
+import com.shadowbooks.video.VideoLessonPicker
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -85,6 +92,8 @@ fun PdfReaderScreen(
     initialPage: Int = 0,
     onPageChanged: (Int) -> Unit = {},
     onReadingStopped: () -> Unit = {},
+    videoSubjectNumber: Int? = null,
+    allowVideoSplit: Boolean = false,
     onBack: () -> Unit,
 ) {
     val documentKey = readingDocumentKey(volume.fileName, volume.contentUri.orEmpty())
@@ -130,6 +139,7 @@ fun PdfReaderScreen(
                             initialPage = initialPage,
                             onPageChanged = onPageChanged,
                             onReadingStopped = onReadingStopped,
+                            videoSubjectNumber = videoSubjectNumber, allowVideoSplit = allowVideoSplit,
                         )
                     }
                 } else {
@@ -159,6 +169,8 @@ private fun OpenBook(
     initialPage: Int = 0,
     onPageChanged: (Int) -> Unit = {},
     onReadingStopped: () -> Unit = {},
+    videoSubjectNumber: Int? = null,
+    allowVideoSplit: Boolean = false,
 ) {
     val count = document.pageCount
     val aspect = document.firstAspect
@@ -231,9 +243,14 @@ private fun OpenBook(
     var calculatorShare by rememberSaveable { mutableFloatStateOf(.45f) }
     val clipboard = LocalClipboardManager.current
     var calculator by rememberSaveable(stateSaver = calculatorSaver) { mutableStateOf(CalculatorState()) }
-    val fold = { focusManager.clearFocus(); calculatorOpen = false; calculator = calculator.copy(menu = null) }
-    BackHandler(enabled = focused || calculatorOpen) { if (calculatorOpen) fold() else focused = false }
-    BackHandler(enabled = !focused && !calculatorOpen) { leaveReader() }
+    var playingVideoId by rememberSaveable(volume.fileName) { mutableStateOf<String?>(null) }
+    var showVideoPicker by remember { mutableStateOf(false) }
+    val lessonVideos = remember(playingVideoId) { VideoCatalog.videos(context) }
+    val playingVideo = lessonVideos.firstOrNull { it.id == playingVideoId }
+    val paneOpen = calculatorOpen || playingVideo != null
+    val fold = { focusManager.clearFocus(); calculatorOpen = false; playingVideoId = null; calculator = calculator.copy(menu = null) }
+    BackHandler(enabled = focused || paneOpen) { if (paneOpen) fold() else focused = false }
+    BackHandler(enabled = !focused && !paneOpen) { leaveReader() }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val available = maxHeight
         val heightPx = with(LocalDensity.current) { available.toPx() }.coerceAtLeast(1f)
@@ -258,15 +275,19 @@ private fun OpenBook(
                             }
                         }
                     }
-                    if (calculatorOpen && !focused) ReaderNavigation(view, Modifier.background(MaterialTheme.colorScheme.surface))
+                    if (paneOpen && !focused) ReaderNavigation(view, Modifier.background(MaterialTheme.colorScheme.surface))
                 }
                 if (!focused) {
                     // In this RTL overlay Start is physical right, End is physical left.
                     ReaderIcon(Icons.AutoMirrored.Filled.ArrowBack, R.string.reader_back, Modifier.align(Alignment.TopStart),
-                        onClick = if (calculatorOpen) fold else leaveReader)
+                        onClick = if (paneOpen) fold else leaveReader)
                     ReaderMenu(
                         modifier = Modifier.align(Alignment.TopEnd), night = night, fit = view.fit,
-                        calculatorOpen = calculatorOpen, onCalculator = { if (calculatorOpen) fold() else calculatorOpen = true },
+                        calculatorOpen = calculatorOpen,
+                        videoOpen = playingVideo != null,
+                        onCalculator = { if (calculatorOpen) fold() else { playingVideoId = null; calculatorOpen = true } },
+                        onCloseSplit = fold,
+                        onVideo = if (allowVideoSplit) ({ calculatorOpen = false; showVideoPicker = true }) else null,
                         onNight = onNight, onFit = view::setPageFit,
                         onBookmarks = { bookmarkPage = view.currentIndex + 1 },
                         onFocus = {
@@ -288,6 +309,16 @@ private fun OpenBook(
                     }
                 }
             }
+            if (playingVideo != null) {
+                Column(Modifier.fillMaxWidth().height(paneHeight)) {
+                    androidx.compose.material3.Text("↕   الشرح عبر الفيديو   ×", modifier = Modifier.fillMaxWidth()
+                        .background(androidx.compose.ui.graphics.Color(0xFF13233A))
+                        .draggable(rememberDraggableState { resize(-it / heightPx) }, Orientation.Vertical)
+                        .clickable { playingVideoId = null }.padding(6.dp),
+                        color = androidx.compose.ui.graphics.Color.White, style = MaterialTheme.typography.labelMedium)
+                    key(playingVideo.id) { LessonVideoPlayer(playingVideo, Modifier.weight(1f).fillMaxWidth(), onClose = { playingVideoId = null }) }
+                }
+            }
             if (calculatorOpen) ReaderCalculator(
                 calculator, onKey = { key ->
                     calculator = calculator.press(key, readClipboard = { clipboard.getText()?.text },
@@ -298,6 +329,9 @@ private fun OpenBook(
                 modifier = Modifier.fillMaxWidth().height(paneHeight),
             )
         }
+        if (showVideoPicker) VideoLessonPicker(videoSubjectNumber ?: 0, onChoose = {
+            calculatorOpen = false; playingVideoId = it.id; showVideoPicker = false
+        }, onDismiss = { showVideoPicker = false })
         bookmarkPage?.let { page ->
             ReaderBookmarks(volume.fileName, page, document.pageCount, onJump = view::jump, onDismiss = { bookmarkPage = null })
         }

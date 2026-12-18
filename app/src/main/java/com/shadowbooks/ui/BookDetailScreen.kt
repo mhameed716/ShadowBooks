@@ -22,6 +22,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AssignmentTurnedIn
+import androidx.compose.material.icons.filled.PlayCircle
+import com.shadowbooks.BuildConfig
+import com.shadowbooks.video.supportsVideoLessons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material3.Icon
@@ -63,6 +66,7 @@ fun BookDetailScreen(
     onSummaries: () -> Unit,
     onExams: () -> Unit,
     onAutomaticTest: () -> Unit,
+    onVideos: () -> Unit = {},
     onLibrary: () -> Unit,
     onTimetable: () -> Unit,
     onDevicePdfs: () -> Unit,
@@ -149,6 +153,11 @@ fun BookDetailScreen(
                     enabled = true,
                     onClick = onAutomaticTest,
                 )
+                if (BuildConfig.BUILD_TYPE == "trial" && supportsVideoLessons(book.number)) {
+                    Spacer(Modifier.height(12.dp))
+                    BookDetailActionCard(title = "الشرح عبر الفيديو", icon = Icons.Filled.PlayCircle,
+                        accent = BookDetailCyan, modifier = Modifier.fillMaxWidth(), onClick = onVideos)
+                }
                 Spacer(Modifier.height(16.dp))
             }
         }

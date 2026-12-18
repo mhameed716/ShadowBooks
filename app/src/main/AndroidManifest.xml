@@ -84,6 +84,7 @@
 
         <!-- Foreground alarm playback service: loops the study reminder audio on USAGE_ALARM
              under a partial wake lock while the phone sleeps or after exiting the app. -->
+        <service android:name=".video.VideoDownloadService" android:exported="false" android:foregroundServiceType="dataSync" />
         <service
             android:name=".reminder.StudyAlarmService"
             android:exported="false"

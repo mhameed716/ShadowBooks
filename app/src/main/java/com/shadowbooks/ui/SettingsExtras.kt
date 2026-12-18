@@ -168,7 +168,8 @@ fun DownloadedFilesScreen(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
     DisposableEffect(Unit) { onDispose { StudySounds.stopPreview() } }
     val installedVersion = StoreContent.installedVersion
     val trashVersion = TrashBin.version
-    val entries = remember(installedVersion, trashVersion) { StoreContent.downloadedEntries(context) }
+    val entries = remember(installedVersion, trashVersion) { StoreContent.downloadedEntries(context).filterNot { it.isVideo } }
+    var showVideos by rememberSaveable { mutableStateOf(false) }
     var catalogEntries by remember { mutableStateOf(StoreContent.cachedCatalog(context)) }
     var refreshing by remember { mutableStateOf(false) }
     var refreshFailed by remember { mutableStateOf(false) }
@@ -238,6 +239,9 @@ fun DownloadedFilesScreen(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
         }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            if (com.shadowbooks.BuildConfig.BUILD_TYPE == "trial") FilterChip(selected = false, onClick = { showVideos = true },
+                label = { Text("الفيديوهات", fontFamily = ExtraFont) },
+                colors = FilterChipDefaults.filterChipColors(containerColor = ExtraPanel, labelColor = ExtraCyan))
             DownloadedFileFilter.entries.forEach { option ->
                 FilterChip(selected = filter == option, onClick = { filter = option },
                     label = { Text(option.label, fontFamily = ExtraFont) },
@@ -268,6 +272,9 @@ fun DownloadedFilesScreen(onDismiss: () -> Unit, onOpenFile: () -> Unit) {
                 }
             }
         }
+    }
+    if (showVideos) Dialog(onDismissRequest = { showVideos = false }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        com.shadowbooks.video.VideoLessonsScreen(0, onBack = { showVideos = false }, downloadsOnly = true)
     }
     deleteTarget?.let { entry ->
         AlertDialog(onDismissRequest = { deleteTarget = null }, containerColor = ExtraCard,
