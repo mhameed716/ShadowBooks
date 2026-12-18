@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import hashlib
+import time
 from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
@@ -72,7 +73,13 @@ def run():
                 last_error = None
                 break
             except Exception as error:
-                last_error = type(error).__name__
+                reason = getattr(error, "reason", error)
+                detail = str(reason).replace(direct, "[private video URL]")
+                if parts.path:
+                    detail = detail.replace(parts.path, "[private video path]")
+                last_error = type(error).__name__ + ": " + detail[:350]
+                if attempt < 2:
+                    time.sleep(5)
         if last_error:
             raise ValueError("Unable to transfer owner-provided video: " + last_error)
         # Exact title independently verified from the original YouTube page. Do not use the filename's quality suffix.
