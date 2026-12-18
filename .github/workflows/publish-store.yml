@@ -7,6 +7,11 @@ name: Publish Store Content
 on:
   workflow_dispatch:
     inputs:
+      video_source_url:
+        description: "Optional owner-provided HTTPS MP4 URL; only used in video-intake mode"
+        type: string
+        required: false
+        default: ""
       video_intake_only:
         description: "Intake the owner-authorized mathematics video only; do not publish a catalog or build an APK"
         type: boolean
@@ -260,17 +265,23 @@ jobs:
         with:
           python-version: '3.12'
       - name: Set up Node for public video extraction
+        if: ${{ inputs.video_source_url == '' }}
         uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Install public-video tooling and media encoder
+        env:
+          DIRECT_VIDEO_URL: ${{ inputs.video_source_url }}
         run: |
-          python -m pip install 'yt-dlp[default]'
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
+          if [ -z "$DIRECT_VIDEO_URL" ]; then python -m pip install 'yt-dlp[default]'; fi
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
       - name: Download and verify the authorized public source
         env:
           GH_TOKEN: ${{ github.token }}
+          DIRECT_VIDEO_URL: ${{ inputs.video_source_url }}
         run: python scripts/intake_math_video.py
       - name: Keep intake result for review
         if: always()

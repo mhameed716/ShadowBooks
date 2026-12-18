@@ -11,7 +11,8 @@ import re
 import subprocess
 import sys
 import hashlib
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
+from urllib.request import Request, urlopen
 
 VIDEO_ID = "mR1TcSrNZic"
 URL = f"https://www.youtube.com/watch?v={VIDEO_ID}"
@@ -35,17 +36,63 @@ def report(data):
 
 def run():
     OUT.mkdir(parents=True, exist_ok=True)
-    cmd = [sys.executable, "-m", "yt_dlp", "--ignore-config", "--no-cookies", "--no-playlist",
-           "--no-cache-dir", "--no-progress", "--retries", "2", "--fragment-retries", "2",
-           "--socket-timeout", "30", "--max-filesize", "512M", "--js-runtimes", "node",
-           "--write-info-json", "--merge-output-format", "mp4",
-           "-f", "bv*[ext=mp4][height<=720]+ba[ext=m4a]/b[ext=mp4][height<=720]",
-           "-o", str(OUT / "source.%(ext)s"), URL]
-    download = subprocess.run(cmd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900)
-    (OUT / "download.log").write_text(download.stdout, encoding="utf-8")
-    if download.returncode != 0:
-        report({"status": "download_failed", "source": URL, "error": download.stdout[-4500:]})
-        return 1
+    direct = os.environ.get("DIRECT_VIDEO_URL", "").strip()
+    if direct:
+        parts = urlsplit(direct)
+        if parts.scheme != "https" or not parts.hostname or parts.username or parts.password:
+            raise ValueError("Direct source must be HTTPS without credentials")
+        if os.environ.get("GITHUB_ACTIONS"):
+            print("::add-mask::" + direct, flush=True)
+        source = OUT / "source.mp4"
+        last_error = None
+        for attempt in range(3):
+            offset = source.stat().st_size if source.exists() else 0
+            request = Request(direct, headers={"User-Agent": "ShadowBooks-Authorized-Video-Intake/1.0", "Accept-Encoding": "identity"})
+            if offset:
+                request.add_header("Range", f"bytes={offset}-")
+            try:
+                with urlopen(request, timeout=45) as response:
+                    append = offset > 0 and response.status == 206
+                    if append and not response.headers.get("Content-Range", "").startswith(f"bytes {offset}-"):
+                        raise ValueError("Unexpected partial source response")
+                    expected = int(response.headers.get("Content-Length", "0"))
+                    total = expected + (offset if append else 0)
+                    if expected <= 0 or total > 512 * 1024 * 1024:
+                        raise ValueError("Missing/oversized direct-video Content-Length")
+                    with source.open("ab" if append else "wb") as output:
+                        while True:
+                            chunk = response.read(256 * 1024)
+                            if not chunk:
+                                break
+                            if output.tell() + len(chunk) > total:
+                                raise ValueError("Direct video exceeds its declared length")
+                            output.write(chunk)
+                    if source.stat().st_size != total:
+                        raise ValueError("Incomplete transfer; source must remain online")
+                last_error = None
+                break
+            except Exception as error:
+                last_error = type(error).__name__
+        if last_error:
+            raise ValueError("Unable to transfer owner-provided video: " + last_error)
+        # Exact title independently verified from the original YouTube page. Do not use the filename's quality suffix.
+        (OUT / "source.info.json").write_text(json.dumps({
+            "id": VIDEO_ID, "title": "الأعداد المركبة الدرس ( 1  )  تمهيد",
+            "uploader": "صديق الطالب. أ / محمد الدوكري",
+        }, ensure_ascii=False), encoding="utf-8")
+        (OUT / "download.log").write_text("Transferred owner-provided direct file; private source URL omitted.\n", encoding="utf-8")
+    else:
+        cmd = [sys.executable, "-m", "yt_dlp", "--ignore-config", "--no-cookies", "--no-playlist",
+               "--no-cache-dir", "--no-progress", "--retries", "2", "--fragment-retries", "2",
+               "--socket-timeout", "30", "--max-filesize", "512M", "--js-runtimes", "node",
+               "--write-info-json", "--merge-output-format", "mp4",
+               "-f", "bv*[ext=mp4][height<=720]+ba[ext=m4a]/b[ext=mp4][height<=720]",
+               "-o", str(OUT / "source.%(ext)s"), URL]
+        download = subprocess.run(cmd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900)
+        (OUT / "download.log").write_text(download.stdout, encoding="utf-8")
+        if download.returncode != 0:
+            report({"status": "download_failed", "source": URL, "error": download.stdout[-4500:]})
+            return 1
     info = json.loads((OUT / "source.info.json").read_text(encoding="utf-8"))
     if info.get("id") != VIDEO_ID or not isinstance(info.get("title"), str) or not info["title"].strip():
         raise ValueError("Unexpected source identity/title")
@@ -58,6 +105,8 @@ def run():
     duration = float(probe["format"]["duration"])
     if not 0 < duration <= 3600:
         raise ValueError("Unexpected duration")
+    if direct and not 660 <= duration <= 700:
+        raise ValueError("Direct file duration does not match the requested lesson")
     heights = [h for h in [360, 480, 720] if h <= source_height]
     if not heights:
         heights = [source_height - source_height % 2]
@@ -65,13 +114,20 @@ def run():
     for height in heights:
         name = f"math-{VIDEO_ID}-{height}p.mp4"
         file = OUT / name
+        audio = [s for s in probe["streams"] if s.get("codec_type") == "audio"]
+        if direct and height == source_height and stream.get("codec_name") == "h264" and all(s.get("codec_name") == "aac" for s in audio):
+            # Re-index for progressive playback without quality loss or generating an artificial higher resolution.
+            encode = ["-c", "copy"]
+        else:
+            encode = ["-vf", f"scale=-2:{height}", "-c:v", "libx264", "-preset", "fast", "-crf", "23",
+                      "-c:a", "aac", "-b:a", "96k", "-pix_fmt", "yuv420p"]
         subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", str(source), "-map", "0:v:0", "-map", "0:a:0?",
-                        "-vf", f"scale=-2:{height}", "-c:v", "libx264", "-preset", "fast", "-crf", "23",
-                        "-c:a", "aac", "-b:a", "96k", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(file)], check=True, timeout=1800)
+                        *encode, "-movflags", "+faststart", str(file)], check=True, timeout=1800)
         size = file.stat().st_size
         if not 0 < size <= 1024**3:
             raise ValueError("Invalid encoded media size")
-        digest = hashlib.file_digest(file.open("rb"), "sha256").hexdigest()
+        with file.open("rb") as encoded:
+            digest = hashlib.file_digest(encoded, "sha256").hexdigest()
         subprocess.run(["gh", "release", "upload", "store", str(file), "--repo", REPO, "--clobber"], check=True)
         qualities.append({"id": str(height), "label": f"{height}p", "url": f"https://github.com/{REPO}/releases/download/store/{quote(name)}",
                           "bytes": size, "sha256": digest})
