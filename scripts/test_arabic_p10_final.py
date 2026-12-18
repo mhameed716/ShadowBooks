@@ -132,7 +132,7 @@ class ArabicP10FinalTest(unittest.TestCase):
                 if pack["section"] == "final_exam":
                     self.assertEqual(len(pack["models"][0]["questions"]), 47)
                     labels.append(pack["models"][0]["source_model_label"])
-        self.assertEqual(labels, ["P.28", "P.63", "P.10"])
+        self.assertEqual(labels, ["P.28", "P.63", "P.10", "P.2"])
 
     def test_generator_reproduces_reviewed_pack(self):
         self.assertEqual(generator.build_pack(), self.pack)

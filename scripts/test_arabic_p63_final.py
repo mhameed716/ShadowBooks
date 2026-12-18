@@ -125,7 +125,7 @@ class ArabicP63FinalTest(unittest.TestCase):
                 pack = json.loads((ROOT / "store/packs" / Path(e["dest"]).name).read_text(encoding="utf-8"))
                 if pack["section"] == "final_exam":
                     finals.append(pack["models"][0]["source_model_label"])
-        self.assertEqual(finals, ["P.28", "P.63", "P.10"])
+        self.assertEqual(finals, ["P.28", "P.63", "P.10", "P.2"])
 
     def test_generator_reproduces_reviewed_pack(self):
         self.assertEqual(generator.build_pack(), self.pack)
