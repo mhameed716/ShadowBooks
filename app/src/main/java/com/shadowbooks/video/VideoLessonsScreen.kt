@@ -41,7 +41,7 @@ private val VInk = Color(0xFF202335)
 private val VCard = Color.White
 private val VCyan = Color(0xFF1553D1)
 
-/** Used both by the material card and the reader's split-screen chooser. */
+/** A quiet fixed toolbar; subject-scoped folder identity and real filtering/sorting. */
 @Composable
 fun VideoLessonsScreen(subjectNumber: Int, onBack: () -> Unit, onChoose: ((LessonVideo) -> Unit)? = null,
                        downloadsOnly: Boolean = false, modifier: Modifier = Modifier) {
@@ -51,26 +51,66 @@ fun VideoLessonsScreen(subjectNumber: Int, onBack: () -> Unit, onChoose: ((Lesso
     val version = VideoLibrary.version
     var catalog by remember { mutableStateOf(VideoCatalog.load(context)) }
     var selectedUnit by rememberSaveable(subjectNumber) { mutableStateOf("all") }
-    var expanded by rememberSaveable(subjectNumber) { mutableStateOf("") }
+    var selectedYear by rememberSaveable(subjectNumber) { mutableStateOf("") }
+    var expandedCsv by rememberSaveable(subjectNumber) { mutableStateOf("") }
     var query by rememberSaveable { mutableStateOf("") }
-    var watchFilter by rememberSaveable { mutableStateOf("الكل") }
+    var showSearch by rememberSaveable { mutableStateOf(false) }
+    var sort by rememberSaveable { mutableStateOf(VideoSort.Curriculum) }
+    var watchFilter by rememberSaveable { mutableStateOf(VideoWatchFilter.All) }
+    var sortMenu by remember { mutableStateOf(false) }
+    var watchMenu by remember { mutableStateOf(false) }
+    var yearMenu by remember { mutableStateOf(false) }
     var playingId by rememberSaveable(subjectNumber) { mutableStateOf<String?>(null) }
-    var descending by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) { VideoCatalog.refresh(context).onSuccess { catalog = it } }
+    var playlistCsv by rememberSaveable(subjectNumber) { mutableStateOf("") }
+    var refreshFailed by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { VideoCatalog.refresh(context).onSuccess { catalog = it }.onFailure { refreshFailed = true } }
     val subjects = catalog.filter { supportsVideoLessons(it.number) && (subjectNumber == 0 || it.number == subjectNumber) }
+    val years = subjects.map { it.year }.distinct().sortedDescending()
+    LaunchedEffect(years) { if (selectedYear.isNotBlank() && selectedYear !in years) selectedYear = "" }
+    val expanded = expandedCsv.split('|').filter(String::isNotBlank).toSet()
+    val folders = subjects.filter { selectedYear.isBlank() || it.year == selectedYear }.flatMap { subject ->
+        subject.units.map { unit -> Triple(subject, unit, videoFolderKey(subject.number, unit.id)) }
+    }
+    LaunchedEffect(folders.map { it.third }) {
+        if (selectedUnit != "all" && folders.none { it.third == selectedUnit }) selectedUnit = "all"
+    }
     val allVideos = subjects.flatMap { it.units }.flatMap { it.videos }
     val playing = allVideos.firstOrNull { it.id == playingId }
     val bookTitle = BookCatalog.books.firstOrNull { it.number == subjectNumber }?.title.orEmpty()
-    BackHandler { if (playingId != null) playingId = null else onBack() }
+    val shownFolders = folders.filter { selectedUnit == "all" || it.third == selectedUnit }.map { (subject, unit, key) ->
+        val visible = unit.videos.filter { video ->
+            videoMatchesSearch(video.title, query) &&
+                (!downloadsOnly || VideoLibrary.local(context, video) != null || VideoDownloads.states.containsKey(video.id) || video.qualities.any { VideoDownloads.hasPart(context, video, it) }) &&
+                matchesVideoWatch(VideoLibrary.watch(context, video.id), watchFilter)
+        }
+        Triple(subject, unit.copy(videos = sortedVideoLessons(visible, sort) { VideoLibrary.watch(context, it) }), key)
+    }.filter { it.second.videos.isNotEmpty() }
+    val shownCount = shownFolders.sumOf { it.second.videos.size }
+    BackHandler { if (playingId != null) playingId = null else if (showSearch) { showSearch = false; query = "" } else onBack() }
     Column(modifier.fillMaxSize().background(VBg).safeDrawingPadding()) {
-        Row(Modifier.fillMaxWidth().background(VCard).padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().background(VCard).padding(horizontal = 4.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { if (playingId != null) playingId = null else onBack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "رجوع", tint = VCyan) }
-            Text(if (downloadsOnly) "الفيديوهات المحمّلة" else "الشرح عبر الفيديو · $bookTitle", color = VInk,
-                fontFamily = SettingsFont, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f), fontSize = 17.sp)
-            IconButton(onClick = { descending = !descending }) { Icon(Icons.Filled.SortByAlpha, "عكس ترتيب الدروس", tint = VCyan) }
+            Column(Modifier.weight(1f)) {
+                Text(if (downloadsOnly) "الفيديوهات المحمّلة" else if (onChoose != null) "اختيار فيديو" else "الشرح عبر الفيديو",
+                    color = VInk, fontFamily = SettingsFont, fontWeight = FontWeight.Bold, fontSize = 18.sp, maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                if (bookTitle.isNotBlank()) Text(bookTitle, color = Color(0xFF77798B), fontFamily = SettingsFont, fontSize = 12.sp)
+            }
+            IconButton(onClick = { showSearch = !showSearch; if (!showSearch) query = "" }) {
+                Icon(if (showSearch) Icons.Filled.Close else Icons.Filled.Search, if (showSearch) "إغلاق البحث" else "بحث", tint = VCyan)
+            }
+            Box {
+                IconButton(onClick = { sortMenu = true }) { Icon(Icons.Filled.Sort, "ترتيب الدروس", tint = VCyan) }
+                DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
+                    VideoSort.entries.forEach { option -> DropdownMenuItem(text = { Text(option.title, fontFamily = SettingsFont) },
+                        trailingIcon = { if (option == sort) Icon(Icons.Filled.Check, "محدد", tint = VCyan) },
+                        onClick = { sort = option; sortMenu = false }) }
+                }
+            }
         }
         if (playing != null && onChoose == null) {
-            val list = allVideos.filter { it.unitId == playing.unitId && it.subject == playing.subject }
+            val ids = playlistCsv.split('|')
+            val list = ids.mapNotNull { id -> allVideos.firstOrNull { it.id == id } }
             val index = list.indexOfFirst { it.id == playing.id }
             key(playing.id) {
                 LessonVideoPlayer(playing, Modifier.fillMaxWidth().aspectRatio(16f/9f), onClose = { playingId = null },
@@ -78,54 +118,94 @@ fun VideoLessonsScreen(subjectNumber: Int, onBack: () -> Unit, onChoose: ((Lesso
                     onNext = list.getOrNull(index + 1)?.let { { playingId = it.id } })
             }
         }
-        if (BuildConfig.BUILD_TYPE == "trial") Text("عينات تجربة للمشغّل وليست محتوى المنهج النهائي", color = Color(0xFFFFC86B),
-            fontFamily = SettingsFont, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+        if (showSearch) OutlinedTextField(value = query, onValueChange = { query = it }, singleLine = true,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+            label = { Text("بحث عن درس", fontFamily = SettingsFont) }, shape = RoundedCornerShape(14.dp),
+            textStyle = LocalTextStyle.current.copy(color = VInk, fontFamily = SettingsFont),
+            trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Close, "مسح البحث") } })
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             FilterChip(selected = selectedUnit == "all", onClick = { selectedUnit = "all" }, label = { Text("الكل", fontFamily = SettingsFont) })
-            subjects.flatMap { it.units }.distinctBy { it.id }.forEach { unit ->
-                FilterChip(selected = selectedUnit == unit.id, onClick = { selectedUnit = unit.id; expanded = unit.id }, label = { Text(unit.title, fontFamily = SettingsFont) })
+            folders.forEach { (subject, unit, key) ->
+                FilterChip(selected = selectedUnit == key, onClick = {
+                    selectedUnit = key
+                    expandedCsv = (expanded + key).joinToString("|")
+                }, label = { Text((if (subjectNumber == 0) BookCatalog.books.firstOrNull { it.number == subject.number }?.title.orEmpty() + " · " else "") + unit.title,
+                    fontFamily = SettingsFont) })
             }
         }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedTextField(value = query, onValueChange = { query = it }, singleLine = true,
-                modifier = Modifier.weight(1f), label = { Text("بحث عن درس", fontFamily = SettingsFont) },
-                textStyle = LocalTextStyle.current.copy(color = VInk, fontFamily = SettingsFont))
-            if (subjects.isNotEmpty()) FilterChip(selected = true, onClick = {}, modifier = Modifier.padding(start = 8.dp),
-                label = { Text(subjects.first().year, fontFamily = SettingsFont) })
-        }
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf("الكل", "غير مُشاهد", "قيد المشاهدة", "مكتمل").forEach { label ->
-                FilterChip(selected = watchFilter == label, onClick = { watchFilter = label }, label = { Text(label, fontFamily = SettingsFont) })
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box {
+                TextButton(onClick = { watchMenu = true }) {
+                    Icon(Icons.Filled.FilterList, null, modifier = Modifier.size(17.dp)); Spacer(Modifier.width(5.dp))
+                    Text(watchFilter.title, fontFamily = SettingsFont)
+                }
+                DropdownMenu(expanded = watchMenu, onDismissRequest = { watchMenu = false }) {
+                    VideoWatchFilter.entries.forEach { option -> DropdownMenuItem(text = { Text(option.title, fontFamily = SettingsFont) },
+                        trailingIcon = { if (option == watchFilter) Icon(Icons.Filled.Check, "محدد") },
+                        onClick = { watchFilter = option; watchMenu = false }) }
+                }
             }
+            Spacer(Modifier.weight(1f))
+            Text("$shownCount فيديو", color = Color(0xFF77798B), fontFamily = SettingsFont, fontSize = 12.sp)
+            if (years.size > 1) Box {
+                TextButton(onClick = { yearMenu = true }) { Text(selectedYear.ifBlank { "كل الأعوام" }, fontFamily = SettingsFont) }
+                DropdownMenu(expanded = yearMenu, onDismissRequest = { yearMenu = false }) {
+                    DropdownMenuItem(text = { Text("كل الأعوام", fontFamily = SettingsFont) }, onClick = { selectedYear = ""; yearMenu = false })
+                    years.forEach { year -> DropdownMenuItem(text = { Text(year) }, onClick = { selectedYear = year; yearMenu = false }) }
+                }
+            } else years.firstOrNull()?.let { Text(it, color = VCyan, fontFamily = SettingsFont, fontSize = 12.sp, modifier = Modifier.padding(start = 12.dp)) }
         }
-        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            if (downloadsOnly && allVideos.none { VideoLibrary.local(context, it) != null || VideoDownloads.states.containsKey(it.id) || it.qualities.any { q -> VideoDownloads.hasPart(context, it, q) } }) item {
-                Text("لا فيديوهات محمّلة بعد", color = VInk, fontFamily = SettingsFont)
+        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (BuildConfig.BUILD_TYPE == "trial") item(key = "demo-note") {
+                Text("نسخة تجريبية · عينات للمشغّل", color = Color(0xFF796423), fontFamily = SettingsFont, fontSize = 11.sp,
+                    modifier = Modifier.padding(horizontal = 3.dp, vertical = 2.dp))
             }
-            if (subjects.isEmpty()) item { Text("لا فيديوهات متاحة لهذه المادة حاليًا", color = VInk, fontFamily = SettingsFont) }
-            subjects.forEach { subject -> subject.units.filter { selectedUnit == "all" || selectedUnit == it.id }.forEach unitLoop@{ unit ->
-                val visible = unit.videos.filter { video ->
-                    video.title.contains(query.trim(), true) && (!downloadsOnly || VideoLibrary.local(context, video) != null || VideoDownloads.states.containsKey(video.id) || video.qualities.any { VideoDownloads.hasPart(context, video, it) }) &&
-                        (watchFilter == "الكل" || VideoLibrary.watch(context, video.id).label == watchFilter)
-                }.let { if (descending) it.reversed() else it }
-                if (downloadsOnly && visible.isEmpty()) return@unitLoop
-                item(key = "folder:${subject.number}:${unit.id}") {
-                    Card(colors = CardDefaults.cardColors(containerColor = VCard), modifier = Modifier.fillMaxWidth().clickable { expanded = if (expanded == unit.id) "" else unit.id }) {
-                        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Filled.Folder, null, tint = VCyan); Spacer(Modifier.width(10.dp))
-                            Text((if (subjectNumber == 0) BookCatalog.books.firstOrNull { it.number == subject.number }?.title.orEmpty() + " · " else "") + unit.title,
-                                modifier = Modifier.weight(1f), color = VInk, fontFamily = SettingsFont)
-                            Text("${visible.size}", color = VCyan)
+            if (refreshFailed && subjects.isNotEmpty()) item(key = "offline-note") {
+                Text("تعذّر تحديث القائمة؛ المحتوى المحفوظ متاح", color = Color(0xFF77798B), fontFamily = SettingsFont, fontSize = 11.sp)
+            }
+            if (shownCount == 0) item(key = "empty") {
+                Column(Modifier.fillMaxWidth().padding(vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Icon(if (downloadsOnly) Icons.Filled.VideoLibrary else Icons.Filled.SearchOff, null, tint = Color(0xFF8FA4C5), modifier = Modifier.size(42.dp))
+                    Text(when {
+                        subjects.isEmpty() -> "لا فيديوهات متاحة لهذه المادة حاليًا"
+                        downloadsOnly && query.isBlank() && watchFilter == VideoWatchFilter.All -> "لا فيديوهات محمّلة بعد"
+                        else -> "لا نتائج مطابقة"
+                    }, fontFamily = SettingsFont, color = VInk)
+                    if (query.isNotBlank() || watchFilter != VideoWatchFilter.All || selectedUnit != "all")
+                        TextButton(onClick = { query = ""; watchFilter = VideoWatchFilter.All; selectedUnit = "all" }) { Text("إزالة الفلاتر", fontFamily = SettingsFont) }
+                }
+            }
+            shownFolders.forEach { (subject, unit, key) ->
+                val open = key in expanded
+                item(key = "folder:$key") {
+                    Card(colors = CardDefaults.cardColors(containerColor = VCard),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFDEE5F0)),
+                        shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().clickable {
+                            expandedCsv = toggleVideoFolder(expanded, key).joinToString("|")
+                        }) {
+                        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(if (open) Icons.Filled.FolderOpen else Icons.Filled.Folder, null, tint = VCyan)
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(unit.title, color = VInk, fontFamily = SettingsFont, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                if (subjectNumber == 0) Text(BookCatalog.books.firstOrNull { it.number == subject.number }?.title.orEmpty(),
+                                    color = Color(0xFF77798B), fontFamily = SettingsFont, fontSize = 11.sp)
+                            }
+                            Text("${unit.videos.size}", color = VCyan, fontSize = 13.sp)
+                            Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, if (open) "طي المجلد" else "فتح المجلد", tint = VCyan)
                         }
                     }
                 }
-                if (expanded == unit.id || query.isNotBlank() || selectedUnit == unit.id) {
-                    if (visible.isEmpty()) item { Text("لا نتائج", color = Color.Gray, fontFamily = SettingsFont) }
-                    items(visible, key = { "video:${it.id}" }) { video ->
-                        VideoLessonRow(video, onPlay = { if (onChoose != null) onChoose(video) else playingId = video.id })
-                    }
+                if (open) items(unit.videos, key = { "video:${it.id}" }) { video ->
+                    VideoLessonRow(video, onPlay = {
+                        if (onChoose != null) onChoose(video) else {
+                            playlistCsv = unit.videos.joinToString("|") { it.id }
+                            playingId = video.id
+                        }
+                    })
                 }
-            } }
+            }
         }
     }
 }
@@ -160,7 +240,9 @@ fun VideoLessonRow(video: LessonVideo, onPlay: () -> Unit) {
             } else null
         }.getOrNull() }
     }
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = VCard)) {
+    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp),
+        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE3E8F1)),
+        colors = CardDefaults.cardColors(containerColor = VCard)) {
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(112.dp, 68.dp).clip(RoundedCornerShape(10.dp)).background(Color.Black).clickable(onClick = onPlay)) {
@@ -169,12 +251,13 @@ fun VideoLessonRow(video: LessonVideo, onPlay: () -> Unit) {
                     Text(videoTime(video.durationMs), color = Color.White, fontSize = 10.sp, modifier = Modifier.align(Alignment.BottomEnd).background(Color.Black.copy(alpha = .7f)).padding(3.dp))
                 }
                 Column(Modifier.weight(1f).padding(horizontal = 9.dp).clickable(onClick = onPlay)) {
-                    Text(video.title, color = VInk, fontFamily = SettingsFont, fontSize = 14.sp)
-                    Text(watch.label + if (local != null) " · محمّل · ${VideoLibrary.quality(context, video).orEmpty()}" else "", color = VCyan, fontFamily = SettingsFont, fontSize = 11.sp)
-                    if (local != null) Text("${"%.1f".format(local.length()/1048576.0)} MB", color = Color.Gray, fontSize = 10.sp)
+                    Text(video.title, color = VInk, fontFamily = SettingsFont, fontSize = 14.sp, maxLines = 2,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    Text(watch.label + if (local != null) " · محمّل · ${video.qualities.firstOrNull { it.id == VideoLibrary.quality(context, video) }?.label.orEmpty()}" else "", color = VCyan, fontFamily = SettingsFont, fontSize = 11.sp)
+                    if (local != null) Text(videoBytes(local.length()), color = Color.Gray, fontSize = 10.sp)
                 }
                 Box {
-                    IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, "خيارات الفيديو", tint = Color.White) }
+                    IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, "خيارات الفيديو", tint = VInk) }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(text = { Text(if (watch.completed) "تعليم كغير مشاهد" else "تعليم كمشاهد", fontFamily = SettingsFont) }, onClick = { menu = false; VideoLibrary.mark(context, video, !watch.completed) })
                         if (download != null || video.qualities.any { VideoDownloads.hasPart(context, video, it) })
@@ -188,10 +271,19 @@ fun VideoLessonRow(video: LessonVideo, onPlay: () -> Unit) {
                 TextButton(onClick = onPlay) { Text(if (watch.positionMs > 0 && !watch.completed) "استكمال" else "تشغيل", fontFamily = SettingsFont, color = VCyan) }
                 Spacer(Modifier.weight(1f))
                 if (download?.running == true) TextButton(onClick = { VideoDownloads.pause(video.id) }) { Text("إيقاف مؤقت", fontFamily = SettingsFont, color = VCyan) }
-                else TextButton(onClick = { qualityMenu = true }) { Text(if (local == null) "تحميل / استئناف" else "تغيير دقة التنزيل", fontFamily = SettingsFont, color = VCyan) }
+                else TextButton(onClick = { qualityMenu = true }) { Text(when {
+                    download?.error != null -> "إعادة المحاولة"
+                    local != null -> "دقة التنزيل"
+                    video.qualities.any { VideoDownloads.hasPart(context, video, it) } -> "استئناف التنزيل"
+                    else -> "تحميل"
+                }, fontFamily = SettingsFont, color = VCyan) }
             }
             if (download != null) {
-                if (download.running || download.done < download.total) LinearProgressIndicator(progress = { if (download.total > 0) (download.done.toFloat()/download.total).coerceIn(0f, 1f) else 0f }, modifier = Modifier.fillMaxWidth(), color = VCyan)
+                if (download.running || download.done < download.total) {
+                    LinearProgressIndicator(progress = { videoDownloadProgress(download.done, download.total) }, modifier = Modifier.fillMaxWidth(), color = VCyan)
+                    Text("${if (download.running) "جارٍ التنزيل" else if (download.error == null) "متوقف مؤقتًا" else "لم يكتمل التنزيل"} · ${videoBytes(download.done)} / ${videoBytes(download.total)}",
+                        color = Color(0xFF77798B), fontFamily = SettingsFont, fontSize = 11.sp)
+                }
                 download.error?.let { Text(it, color = Color(0xFFFF9D9D), fontFamily = SettingsFont, fontSize = 12.sp) }
             }
         }
@@ -200,12 +292,16 @@ fun VideoLessonRow(video: LessonVideo, onPlay: () -> Unit) {
         text = { Column { video.qualities.forEach { q ->
             TextButton(onClick = {
                 qualityMenu = false
-                if (local != null && VideoLibrary.quality(context, video) != q.id) replace = q
+                if (local != null && !VideoLibrary.matchesQuality(context, video, q)) replace = q
                 else if (local == null) VideoDownloads.enqueue(context, video, q)
-            }) { Text("${q.label} · ${"%.1f".format(q.bytes/1048576.0)} MB" + if (VideoDownloads.hasPart(context, video, q)) " · استئناف" else "", fontFamily = SettingsFont) }
+            }) { Text("${q.label} · ${videoBytes(q.bytes)}" + when {
+                local != null && VideoLibrary.matchesQuality(context, video, q) -> " · محمّلة"
+                VideoDownloads.hasPart(context, video, q) -> " · استئناف"
+                else -> ""
+            }, fontFamily = SettingsFont) }
         } } }, confirmButton = {})
     replace?.let { q -> AlertDialog(onDismissRequest = { replace = null }, title = { Text("استبدال النسخة المحمّلة؟", fontFamily = SettingsFont) },
-        text = { Text("${q.label} · ${"%.1f".format(q.bytes/1048576.0)} MB", fontFamily = SettingsFont) },
+        text = { Text("${q.label} · ${videoBytes(q.bytes)}", fontFamily = SettingsFont) },
         confirmButton = { TextButton(onClick = { replace = null; VideoDownloads.enqueue(context, video, q) }) { Text("استبدال", fontFamily = SettingsFont) } },
         dismissButton = { TextButton(onClick = { replace = null }) { Text("إلغاء", fontFamily = SettingsFont) } }) }
     if (delete) AlertDialog(onDismissRequest = { delete = false }, title = { Text("نقل إلى السلة؟", fontFamily = SettingsFont) },

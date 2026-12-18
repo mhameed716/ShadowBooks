@@ -13,13 +13,20 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.CircularProgressIndicator
@@ -49,6 +56,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -271,7 +279,7 @@ private fun OpenBook(
                                 if (hasArabic) PageTranslationButton(pageIndex in arabicPages, pageIndex, onClick = {
                                     arabicPages = document.toggleArabic(pageIndex, arabicPages)
                                 }, modifier = Modifier.padding(end = 6.dp, bottom = 2.dp))
-                                if (!calculatorOpen) ReaderNavigation(view)
+                                if (!paneOpen) ReaderNavigation(view)
                             }
                         }
                     }
@@ -311,11 +319,22 @@ private fun OpenBook(
             }
             if (playingVideo != null) {
                 Column(Modifier.fillMaxWidth().height(paneHeight)) {
-                    androidx.compose.material3.Text("↕   الشرح عبر الفيديو   ×", modifier = Modifier.fillMaxWidth()
-                        .background(androidx.compose.ui.graphics.Color(0xFF13233A))
-                        .draggable(rememberDraggableState { resize(-it / heightPx) }, Orientation.Vertical)
-                        .clickable { playingVideoId = null }.padding(6.dp),
-                        color = androidx.compose.ui.graphics.Color.White, style = MaterialTheme.typography.labelMedium)
+                    Row(Modifier.fillMaxWidth().height(48.dp).background(androidx.compose.ui.graphics.Color(0xFF13233A)),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.weight(1f).fillMaxHeight()
+                            .draggable(rememberDraggableState { resize(-it / heightPx) }, Orientation.Vertical)
+                            .padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.DragHandle,
+                                "اسحب لتغيير مساحة الفيديو", tint = androidx.compose.ui.graphics.Color(0xFF65D4FA))
+                            Text("الشرح عبر الفيديو", fontFamily = SettingsFont, fontSize = 12.sp,
+                                color = androidx.compose.ui.graphics.Color.White)
+                        }
+                        androidx.compose.material3.IconButton(onClick = { playingVideoId = null }, modifier = Modifier.size(48.dp)) {
+                            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Close,
+                                "إغلاق الفيديو والعودة للقراءة", tint = androidx.compose.ui.graphics.Color.White)
+                        }
+                    }
                     key(playingVideo.id) { LessonVideoPlayer(playingVideo, Modifier.weight(1f).fillMaxWidth(), onClose = { playingVideoId = null }) }
                 }
             }

@@ -41,6 +41,9 @@ object VideoLibrary {
         if (file.isFile && backup.isFile) backup.delete()
         return file.takeIf { it.isFile && it.length() > 0 }
     }
+    fun matchesQuality(context: Context, video: LessonVideo, q: VideoQuality): Boolean =
+        quality(context, video) == q.id && local(context, video)?.length() == q.bytes &&
+            StoreContent.installedSha256(context, dest(video)) == q.sha256
     fun quality(context: Context, video: LessonVideo): String? = prefs(context).getString("quality_${video.id}", null)
     fun watch(context: Context, id: String): VideoWatch = runCatching {
         val p = prefs(context)
