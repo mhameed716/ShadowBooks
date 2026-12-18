@@ -45,6 +45,14 @@ private val VCyan = Color(0xFF1553D1)
 @Composable
 fun VideoLessonsScreen(subjectNumber: Int, onBack: () -> Unit, onChoose: ((LessonVideo) -> Unit)? = null,
                        downloadsOnly: Boolean = false, modifier: Modifier = Modifier) {
+    VideoLessonsTheme {
+        VideoLessonsContent(subjectNumber, onBack, onChoose, downloadsOnly, modifier)
+    }
+}
+
+@Composable
+private fun VideoLessonsContent(subjectNumber: Int, onBack: () -> Unit, onChoose: ((LessonVideo) -> Unit)?,
+                                downloadsOnly: Boolean, modifier: Modifier) {
     val context = LocalContext.current
     val installedVersion = StoreContent.installedVersion
     val trashVersion = TrashBin.version
@@ -284,7 +292,7 @@ fun VideoLessonRow(video: LessonVideo, onPlay: () -> Unit) {
                     Text("${if (download.running) "جارٍ التنزيل" else if (download.error == null) "متوقف مؤقتًا" else "لم يكتمل التنزيل"} · ${videoBytes(download.done)} / ${videoBytes(download.total)}",
                         color = Color(0xFF77798B), fontFamily = SettingsFont, fontSize = 11.sp)
                 }
-                download.error?.let { Text(it, color = Color(0xFFFF9D9D), fontFamily = SettingsFont, fontSize = 12.sp) }
+                download.error?.let { Text(it, color = Color(0xFFB3261E), fontFamily = SettingsFont, fontSize = 12.sp) }
             }
         }
     }
