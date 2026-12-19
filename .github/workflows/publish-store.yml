@@ -1,11 +1,20 @@
 name: Publish Store Content
 
-# One-command publishing for the in-app store. Collects textbooks, summary
-# and exam PDFs from their existing sources, validates optional automatic-exam
-# JSON packs, generates the store catalog, uploads new or changed files to the
-# fixed "store" release, and publishes the catalog last.
+# Full sync is the default. The selected-series catalog-only mode reuses its
+# already-published PDF and only repairs the catalog path so the released app
+# lists it; it never builds or publishes an APK. A full manual sync is also
+# disabled on the active repair branch as a safety rail.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Choose a full content sync or only reindex the selected-series chemistry PDF in the existing store catalog.'
+        type: choice
+        options:
+          - full
+          - selected-series-catalog-only
+        default: full
+        required: true
   push:
     branches: [main]
     paths:
@@ -32,12 +41,26 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Reindex the selected-series PDF against the existing release assets
+        if: ${{ inputs.mode == 'selected-series-catalog-only' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/reindex_selected_series_store_entry.py
+
+      - name: Publish only the corrected store catalog
+        if: ${{ inputs.mode == 'selected-series-catalog-only' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload store app/build/store-content/catalog.json --clobber --repo mhameed716/ShadowBooks
+
       - name: Collect textbooks, study PDFs, and Quran audio from their sources
+        if: ${{ github.event_name != 'workflow_dispatch' || (inputs.mode == 'full' && github.ref != 'refs/heads/arena/b3245af1-shadowbooks') }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: bash scripts/download_books.sh
 
       - name: Stage bundled textbooks and study PDFs
+        if: ${{ github.event_name != 'workflow_dispatch' || (inputs.mode == 'full' && github.ref != 'refs/heads/arena/b3245af1-shadowbooks') }}
         run: |
           set -euo pipefail
           staging=app/build/store-content
@@ -50,15 +73,19 @@ jobs:
           find "$staging" -type f | sort
 
       - name: Install the pinned PDF renderer
+        if: ${{ github.event_name != 'workflow_dispatch' || (inputs.mode == 'full' && github.ref != 'refs/heads/arena/b3245af1-shadowbooks') }}
         run: pip install PyMuPDF==2.3
 
       - name: Build confirmed selected-series chemistry summary
+        if: ${{ github.event_name != 'workflow_dispatch' || (inputs.mode == 'full' && github.ref != 'refs/heads/arena/b3245af1-shadowbooks') }}
         run: python3 scripts/build_selected_series_pdf.py
 
       - name: Build the store catalog
+        if: ${{ github.event_name != 'workflow_dispatch' || (inputs.mode == 'full' && github.ref != 'refs/heads/arena/b3245af1-shadowbooks') }}
         run: python3 scripts/build_store_catalog.py
 
       - name: Publish to the store release
+        if: ${{ github.event_name != 'workflow_dispatch' || (inputs.mode == 'full' && github.ref != 'refs/heads/arena/b3245af1-shadowbooks') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/publish_store.sh

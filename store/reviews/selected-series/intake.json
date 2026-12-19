@@ -3,7 +3,7 @@
   "schema_version": 1,
   "series_id": "selected-series",
   "title": "السلسلة المختارة",
-  "status": "ready_for_store_publish",
+  "status": "published_to_store",
   "publishable": true,
   "subject_number": 9,
   "material_kind": "summary",
@@ -239,14 +239,14 @@
   ],
   "pending_decisions": [],
   "subject_title": "الكيمياء",
-  "target_folder": "books/study/summaries/09-السلسلة_المختارة",
+  "target_folder": "books/study/summaries",
   "combined_document": {
     "title": "السلسلة المختارة في الكيمياء — الوحدتان الأولى والثانية",
     "unit_numbers": [
       1,
       2
     ],
-    "status": "ready_for_store_publish",
+    "status": "published_to_store",
     "include_approved_cover": true,
     "received_printed_folios": [
       1,
@@ -374,7 +374,7 @@
     ],
     "expected_pdf_page_count_including_cover_and_periodic_table": 44,
     "final_pdf": {
-      "dest": "books/study/summaries/09-السلسلة_المختارة/الوحدتان_الأولى_والثانية.pdf",
+      "dest": "books/study/summaries/09-الوحدتان_الأولى_والثانية.pdf",
       "local_review_copy": "deliverables/selected-series-units-1-2-review.pdf",
       "pdf_page_count": 44,
       "printed_folios_included": [
@@ -437,7 +437,10 @@
       },
       "builder": "scripts/build_selected_series_pdf.py",
       "pymupdf_version": "2.3",
-      "deterministic_build": true
+      "deterministic_build": true,
+      "published": true,
+      "release_sha256": "a2c9bc388c26cb1a9e82c8b745852bda94fc2409bdaf9ab7756f54b45c4310f5",
+      "release_size": 57696950
     }
   },
   "scope_notes": [
@@ -449,5 +452,18 @@
     "date": "2026-12-19",
     "scope": "user confirmed completion of images for units 1 and 2 and authorized publishing the current PDF as-is",
     "quality_note": "User reviewed the remaining red marks and stated they are clear to the eye; pages 7, 21, and 37 retain red overlays. Original images were not altered."
+  },
+  "store_publication": {
+    "status": "published",
+    "release_tag": "store",
+    "release_asset": "f-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.pdf",
+    "browser_download_url": "https://github.com/mhameed716/ShadowBooks/releases/download/store/f-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.pdf",
+    "size": 57696950,
+    "sha256": "a2c9bc388c26cb1a9e82c8b745852bda94fc2409bdaf9ab7756f54b45c4310f5",
+    "catalog_asset": "catalog.json",
+    "catalog_updated_at": "2026-12-19T17:38:37Z",
+    "workflow_run_id": 50518125852,
+    "workflow_run_url": "https://github.com/mhameed716/ShadowBooks/actions/runs/50518125852",
+    "workflow_conclusion": "success"
   }
 }
