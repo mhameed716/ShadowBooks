@@ -3,8 +3,8 @@
   "schema_version": 1,
   "series_id": "selected-series",
   "title": "السلسلة المختارة",
-  "status": "collecting_unit_1_and_2_page_batches",
-  "publishable": false,
+  "status": "ready_for_store_publish",
+  "publishable": true,
   "subject_number": 9,
   "material_kind": "summary",
   "organization": "combined_unit_1_and_2_pdf",
@@ -18,7 +18,22 @@
     "approval": "user_supplied_as_cover",
     "processing": "original_unchanged"
   },
-  "units": [],
+  "units": [
+    {
+      "unit_number": 1,
+      "title": "العناصر الانتقالية",
+      "first_printed_folio": 1,
+      "last_printed_folio": 14,
+      "boundary_status": "confirmed_by_printed_heading_on_folio_15"
+    },
+    {
+      "unit_number": 2,
+      "title": "الطاقة الحرارية المصاحبة لتغيرات المادة (الكيمياء الحرارية)",
+      "first_printed_folio": 15,
+      "last_printed_folio": 42,
+      "boundary_status": "confirmed_by_printed_heading_on_folios_15_and_43"
+    }
+  ],
   "received_page_batches": [
     {
       "batch_number": 1,
@@ -35,12 +50,194 @@
         1
       ],
       "unnumbered_pages": 1
+    },
+    {
+      "batch_number": 2,
+      "manifest_path": "editorial/chemistry/selected-series/batches/002/manifest.json",
+      "image_count": 11,
+      "user_reported_image_count": 10,
+      "verified_printed_folios": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "unit_numbers": [
+        1,
+        2
+      ],
+      "unassigned_printed_folios": [],
+      "unnumbered_pages": 0,
+      "missing_folios_within_received_range": [],
+      "confirmed_unit_assignments": [
+        {
+          "unit_number": 1,
+          "unit_title": "العناصر الانتقالية",
+          "printed_folios": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "unit_number": 2,
+          "unit_title": "الطاقة الحرارية المصاحبة لتغيرات المادة (الكيمياء الحرارية)",
+          "printed_folios": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "gaps_at_batch_002_receipt": [
+        12,
+        13,
+        14,
+        15,
+        26,
+        27
+      ],
+      "gaps_resolved_by_batch_003": [
+        12,
+        13,
+        14,
+        15,
+        26,
+        27
+      ],
+      "unit_boundary_status": "confirmed_by_batch_003_printed_headings"
+    },
+    {
+      "batch_number": 3,
+      "manifest_path": "editorial/chemistry/selected-series/batches/003/manifest.json",
+      "image_count": 8,
+      "verified_printed_folios": [
+        12,
+        13,
+        14,
+        15,
+        26,
+        27,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "unit_numbers": [
+        1,
+        2,
+        3
+      ],
+      "confirmed_unit_assignments": [
+        {
+          "unit_number": 1,
+          "unit_title": "العناصر الانتقالية",
+          "printed_folios": [
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "unit_number": 2,
+          "unit_title": "الطاقة الحرارية المصاحبة لتغيرات المادة (الكيمياء الحرارية)",
+          "printed_folios": [
+            15,
+            26,
+            27,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42
+          ]
+        },
+        {
+          "unit_number": 3,
+          "unit_title": "الطاقة الكهربائية الناتجة عن تفاعلات الأكسدة والاختزال (الكيمياء الكهربائية)",
+          "printed_folios": [
+            43
+          ],
+          "included_in_combined_document": false
+        }
+      ],
+      "included_in_combined_units_1_and_2": [
+        12,
+        13,
+        14,
+        15,
+        26,
+        27,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "excluded_from_combined_units_1_and_2": [
+        43
+      ],
+      "resolved_folios_from_previous_gaps": [
+        12,
+        13,
+        14,
+        15,
+        26,
+        27
+      ],
+      "unnumbered_pages": 0,
+      "missing_folios_within_received_range": []
     }
   ],
-  "pending_decisions": [
-    "استلام بقية صور الوحدتين الأولى والثانية مع تحديد بداية الوحدة الثانية",
-    "انتظار تأكيد المستخدم «انتهت الصور» قبل اعتماد اكتمال الملف أو نشره"
-  ],
+  "pending_decisions": [],
   "subject_title": "الكيمياء",
   "target_folder": "books/study/summaries/09-السلسلة_المختارة",
   "combined_document": {
@@ -49,18 +246,208 @@
       1,
       2
     ],
-    "status": "collecting_images",
+    "status": "ready_for_store_publish",
     "include_approved_cover": true,
     "received_printed_folios": [
       1,
       2,
       3,
       4,
-      5
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
     ],
     "include_unnumbered_periodic_table": true,
-    "completion_requires_user_confirmation": true,
+    "completion_requires_user_confirmation": false,
     "resample": false,
-    "jpeg_recompression": false
+    "jpeg_recompression": false,
+    "missing_printed_folios_within_received_span": [],
+    "received_page_image_count": 22,
+    "unit_boundary_status": "confirmed_by_printed_headings",
+    "target_file_count": 1,
+    "included_printed_folios": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "excluded_printed_folios": [
+      43
+    ],
+    "page_order": "approved cover; unnumbered periodic table; printed folios 1–42 ascending",
+    "split_spreads_into_single_page_views": true,
+    "split_method": "PDF viewport/crop per individual printed page from unchanged source JPEG; one folio per PDF page, ordered by printed folio.",
+    "rotation_method": "PDF placement transforms selected after visual verification against printed folios; no raster rotation or JPEG recompression.",
+    "unit_boundaries": [
+      {
+        "unit_number": 1,
+        "title": "العناصر الانتقالية",
+        "first_printed_folio": 1,
+        "last_printed_folio": 14
+      },
+      {
+        "unit_number": 2,
+        "title": "الطاقة الحرارية المصاحبة لتغيرات المادة (الكيمياء الحرارية)",
+        "first_printed_folio": 15,
+        "last_printed_folio": 42
+      },
+      {
+        "unit_number": 3,
+        "title": "الطاقة الكهربائية الناتجة عن تفاعلات الأكسدة والاختزال (الكيمياء الكهربائية)",
+        "starts_at_printed_folio": 43,
+        "included_in_combined_document": false
+      }
+    ],
+    "expected_pdf_page_count_including_cover_and_periodic_table": 44,
+    "final_pdf": {
+      "dest": "books/study/summaries/09-السلسلة_المختارة/الوحدتان_الأولى_والثانية.pdf",
+      "local_review_copy": "deliverables/selected-series-units-1-2-review.pdf",
+      "pdf_page_count": 44,
+      "printed_folios_included": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "printed_folio_43_excluded": true,
+      "size": 57696950,
+      "sha256": "a2c9bc388c26cb1a9e82c8b745852bda94fc2409bdaf9ab7756f54b45c4310f5",
+      "release_asset": "f-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.pdf",
+      "source_image_policy": "unchanged source JPEG bytes; PDF viewport clips and placement transforms only",
+      "visual_review": {
+        "status": "user_authorized_as_is",
+        "notable_red_overlays_on_printed_folios": [
+          7,
+          21,
+          37
+        ],
+        "note": "The overlays reduce legibility over central text/equations; retained as received and disclosed to the user."
+      },
+      "builder": "scripts/build_selected_series_pdf.py",
+      "pymupdf_version": "2.3",
+      "deterministic_build": true
+    }
+  },
+  "scope_notes": [
+    "المطلوب ملف PDF واحد للوحدتين الأولى والثانية؛ تُفصل كل صورة لصفحتين إلى صفحتين منفردتين بالقص/العرض داخل PDF.",
+    "الفوليوهات 1–14 للوحدة الأولى، و15–42 للوحدة الثانية؛ الفوليو 43 وما بعده خارج النطاق المطلوب."
+  ],
+  "user_completion_confirmation": {
+    "received": true,
+    "date": "2026-12-19",
+    "scope": "user confirmed completion of images for units 1 and 2 and authorized publishing the current PDF as-is",
+    "quality_note": "User reviewed the remaining red marks and stated they are clear to the eye; pages 7, 21, and 37 retain red overlays. Original images were not altered."
   }
 }

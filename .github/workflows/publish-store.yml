@@ -14,7 +14,9 @@ on:
       - 'scripts/publish_store.sh'
       - 'scripts/download_books.sh'
       - 'scripts/download_study_assets.py'
+      - 'scripts/build_selected_series_pdf.py'
       - 'scripts/study-assets-manifest.json'
+      - 'editorial/chemistry/selected-series/**'
 
 permissions:
   contents: write
@@ -47,8 +49,11 @@ jobs:
           fi
           find "$staging" -type f | sort
 
-      - name: Install the cover renderer
-        run: pip install PyMuPDF
+      - name: Install the pinned PDF renderer
+        run: pip install PyMuPDF==2.3
+
+      - name: Build confirmed selected-series chemistry summary
+        run: python3 scripts/build_selected_series_pdf.py
 
       - name: Build the store catalog
         run: python3 scripts/build_store_catalog.py
