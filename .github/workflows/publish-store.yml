@@ -2,20 +2,21 @@ name: Publish Store Content
 
 # Full sync is the default. The selected-series catalog-only mode reuses its
 # already-published PDF and only repairs the catalog path so the released app
-# lists it. The dedicated selected-series-unit-3 mode builds and publishes only
-# the standalone unit 3 store PDF/catalog entry; it never builds or publishes
-# an APK or changes unrelated store assets. A full manual sync is disabled on
-# the active repair branch as a safety rail.
+# lists it. The dedicated selected-series modes publish only their authorized
+# PDFs, related covers when needed, and catalog updates; they never build or
+# publish an APK or change unrelated store assets. A full manual sync is disabled
+# on the active repair branch as a safety rail.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Choose a full content sync, a catalog-only repair, or publish only selected-series chemistry unit 3.'
+        description: 'Choose a full sync, a catalog-only repair, unit 3 only, or the selected-series full-photo PDF update.'
         type: choice
         options:
           - full
           - selected-series-catalog-only
           - selected-series-unit-3
+          - selected-series-full-photo-pdfs
         default: full
         required: true
   push:
@@ -28,7 +29,9 @@ on:
       - 'scripts/download_study_assets.py'
       - 'scripts/build_selected_series_pdf.py'
       - 'scripts/build_selected_series_unit3_pdf.py'
+      - 'scripts/selected_series_pdf_utils.py'
       - 'scripts/publish_selected_series_unit3.py'
+      - 'scripts/publish_selected_series_full_photo_pdfs.py'
       - 'scripts/study-assets-manifest.json'
       - 'editorial/chemistry/selected-series/**'
 
@@ -71,6 +74,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/publish_selected_series_unit3.py
+
+      - name: Install the pinned PDF renderer for full-photo selected-series PDFs
+        if: ${{ inputs.mode == 'selected-series-full-photo-pdfs' }}
+        run: pip install PyMuPDF==2.3
+
+      - name: Build full-photo selected-series units 1–2 PDF
+        if: ${{ inputs.mode == 'selected-series-full-photo-pdfs' }}
+        run: python3 scripts/build_selected_series_pdf.py
+
+      - name: Build full-photo selected-series unit 3 PDF
+        if: ${{ inputs.mode == 'selected-series-full-photo-pdfs' }}
+        run: python3 scripts/build_selected_series_unit3_pdf.py
+
+      - name: Publish only the two full-photo selected-series PDFs and their catalog entries
+        if: ${{ inputs.mode == 'selected-series-full-photo-pdfs' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish_selected_series_full_photo_pdfs.py
 
       - name: Collect textbooks, study PDFs, and Quran audio from their sources
         if: ${{ github.event_name != 'workflow_dispatch' || (inputs.mode == 'full' && github.ref != 'refs/heads/arena/b3245af1-shadowbooks') }}

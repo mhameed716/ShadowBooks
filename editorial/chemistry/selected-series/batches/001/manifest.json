@@ -14,7 +14,7 @@
     "jpeg_recompression": false,
     "enhancement": false,
     "rotation_method": "PDF placement transform; no raster recompression",
-    "split_method": "PDF view clips of the same original JPEG stream, preserving complete printed text and folios"
+    "split_method": "Each complete original photographed spread is placed as one PDF page; no source cropping, resampling, or JPEG recompression."
   },
   "images": [
     {
@@ -110,9 +110,17 @@
   "known_duplicate_images": [],
   "final_delivery": "not_complete_waiting_for_more_images_and_user_confirmation",
   "pdf_embedding_check": {
-    "sample_source_filename": "1000282676.jpg",
-    "result": "passed",
-    "check": "raw_compressed_jpeg_stream_sha256_equals_original_sha256_after_pdf_placement_rotation",
-    "source_pixels_unchanged": true
+    "result": "passed_original_jpeg_streams_and_full_photo_geometry_validation",
+    "source_pixels_unchanged": true,
+    "source_images_in_this_batch_verified": 3,
+    "embedded_original_jpeg_streams_from_this_batch_verified": 3,
+    "full_photo_pages_from_this_batch": 3,
+    "combined_pdf_page_count_including_cover": 23,
+    "combined_pdf_path": "app/build/store-content/books/study/summaries/09-الوحدتان_الأولى_والثانية.pdf",
+    "combined_pdf_size": 57686203,
+    "combined_pdf_sha256": "a02304e6d2d177e2f4bb33ab26479c0ef82f86722b9559b739e73d454fa0b72f",
+    "full_source_photo_per_page": true,
+    "no_source_cropping": true,
+    "store_publication_pending": true
   }
 }

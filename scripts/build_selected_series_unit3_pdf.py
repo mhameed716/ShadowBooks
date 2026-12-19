@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Build standalone chemistry unit 3 from original, unchanged spread JPEGs.
+"""Build standalone chemistry unit 3 from complete, unchanged spread JPEGs.
 
-Every output page is a PDF viewport over an original JPEG stream. The printed
-folio and each image's display_rotation_ccw/display_side in the intake
-manifests determine the crop and PDF-only rotation; source pixels are never
-rotated, resized, enhanced, or recompressed.
+Each unique source photograph becomes one complete PDF page, ordered by its
+unit 3 folios. Manifest display rotations are PDF placement transforms only;
+no source pixels are cropped, rotated, resized, enhanced, or recompressed.
 """
 from __future__ import annotations
 
@@ -19,6 +18,8 @@ try:
 except ImportError:  # Compatibility with PyMuPDF installations exposing only fitz.
     import fitz  # type: ignore[no-redef]
 
+from selected_series_pdf_utils import add_full_source_page, displayed_dimensions
+
 ROOT = Path(__file__).resolve().parents[1]
 BATCH_003 = ROOT / "editorial/chemistry/selected-series/batches/003/manifest.json"
 BATCH_004 = ROOT / "editorial/chemistry/selected-series/batches/004/manifest.json"
@@ -26,7 +27,6 @@ STAGING = ROOT / "app/build/store-content"
 DEST = "books/study/summaries/09-الوحدة_الثالثة.pdf"
 TARGET = STAGING.joinpath(*PurePosixPath(DEST).parts)
 SOURCE_SCALE = 0.24  # points per source pixel; only defines a PDF source page
-PAGE_WIDTH, PAGE_HEIGHT = 504.0, 756.0  # custom 7 x 10.5 in portrait page
 EXPECTED_FOLIOS = list(range(43, 83))
 UNIT_TITLE = "الطاقة الكهربائية الناتجة عن تفاعلات الأكسدة والاختزال (الكيمياء الكهربائية)"
 
@@ -119,48 +119,6 @@ def collect_unit3_pages() -> list[tuple[int, dict, dict]]:
     if any(folio == 83 for folio, _, _ in pages):
         raise ValueError("Printed folio 83 is outside unit 3 and must not be included")
     return pages
-
-
-def source_clip_for_side(
-    width: int,
-    height: int,
-    display_side: str,
-    display_rotation_ccw: int,
-):
-    """Map the displayed left/right page half back to raw-image coordinates.
-
-    Rotation uses the manifest's counter-clockwise convention (the same
-    direction PyMuPDF's ``show_pdf_page(..., rotate=...)`` applies). A quarter
-    turn swaps the raw vertical halves into displayed left/right halves; a
-    half turn swaps the raw left/right halves.
-    """
-    if display_side not in {"left", "right"}:
-        raise ValueError(f"Unknown spread side: {display_side!r}")
-    if type(display_rotation_ccw) is not int or display_rotation_ccw not in {0, 90, 180, 270}:
-        raise ValueError(f"Invalid display rotation: {display_rotation_ccw!r}")
-    if width <= 0 or height <= 0:
-        raise ValueError(f"Invalid source dimensions: {width} x {height}")
-
-    display_width, display_height = (
-        (height, width) if display_rotation_ccw in {90, 270} else (width, height)
-    )
-    # Each photographed spread is 4:3 after display rotation; each half-page
-    # is 2:3 and therefore fits the portrait PDF viewport without trimming.
-    if display_width <= display_height or display_width * 3 != display_height * 4:
-        raise ValueError(
-            f"Expected a 4:3 landscape spread after rotation; got {display_width} x {display_height}"
-        )
-
-    right = display_side == "right"
-    if display_rotation_ccw == 0:
-        bounds = (width / 2, 0, width, height) if right else (0, 0, width / 2, height)
-    elif display_rotation_ccw == 90:
-        bounds = (0, height / 2, width, height) if right else (0, 0, width, height / 2)
-    elif display_rotation_ccw == 180:
-        bounds = (0, 0, width / 2, height) if right else (width / 2, 0, width, height)
-    else:  # 270 degrees counter-clockwise
-        bounds = (0, 0, width, height / 2) if right else (0, height / 2, width, height)
-    return fitz.Rect(*bounds)
 
 
 def make_source_record(image: dict) -> dict:
@@ -303,57 +261,71 @@ def canonicalize_resource_names(path: Path) -> int:
 
 def main() -> int:
     folio_pages = collect_unit3_pages()
-    sources: dict[str, dict] = {}
-    for _, image, _ in folio_pages:
+    source_order: list[dict] = []
+    included_folios_by_source: dict[str, list[int]] = {}
+    seen_sources: set[str] = set()
+    for folio, image, _ in folio_pages:
         source_path = str(image["path"])
-        if source_path not in sources:
-            sources[source_path] = make_source_record(image)
+        included_folios_by_source.setdefault(source_path, []).append(folio)
+        if source_path not in seen_sources:
+            seen_sources.add(source_path)
+            source_order.append(image)
+
+    if len(source_order) != 21:
+        raise ValueError(f"Expected 21 complete source photographs; found {len(source_order)}")
+
+    sources: dict[str, dict] = {}
+    for image in source_order:
+        source_path = str(image["path"])
+        sources[source_path] = make_source_record(image)
 
     output = fitz.open()
-    expected_streams: list[tuple[int, str]] = []
-    crop_audit: list[dict[str, object]] = []
+    expected_streams: list[tuple[list[int], str]] = []
+    expected_sizes: list[tuple[float, float]] = []
+    image_audit: list[dict[str, object]] = []
     try:
-        for folio, image, page_entry in folio_pages:
+        for image in source_order:
             source_path = str(image["path"])
             record = sources[source_path]
-            rotation = int(image["display_rotation_ccw"])
-            clip = source_clip_for_side(
-                record["width"],
-                record["height"],
-                str(page_entry["display_side"]),
-                rotation,
-            ) * SOURCE_SCALE
-            page = output.new_page(width=PAGE_WIDTH, height=PAGE_HEIGHT)
-            page.show_pdf_page(
-                page.rect,
-                record["doc"],
-                0,
-                clip=clip,
-                rotate=rotation,
-                keep_proportion=True,
+            rotation = image.get("display_rotation_ccw")
+            display_width, display_height = displayed_dimensions(
+                record["width"], record["height"], rotation
             )
-            expected_streams.append((folio, record["sha"]))
-            crop_audit.append(
+            if display_width * 3 != display_height * 4:
+                raise ValueError(
+                    f"Expected a complete 4:3 spread after rotation for {image.get('source_filename')}; "
+                    f"got {display_width} x {display_height}"
+                )
+
+            page = add_full_source_page(output, record, rotation, SOURCE_SCALE)
+            source_folios = [
+                entry.get("printed_folio")
+                for entry in image.get("pages", [])
+                if type(entry.get("printed_folio")) is int
+            ]
+            included = included_folios_by_source[source_path]
+            expected_streams.append((included, record["sha"]))
+            expected_sizes.append((display_width * SOURCE_SCALE, display_height * SOURCE_SCALE))
+            image_audit.append(
                 {
-                    "printed_folio": folio,
+                    "pdf_page": output.page_count,
                     "source_filename": image["source_filename"],
-                    "display_side": page_entry["display_side"],
+                    "included_unit_3_folios": included,
+                    "full_photo_folios_visible": source_folios,
                     "display_rotation_ccw": rotation,
-                    "raw_clip_pixels": [round(value) for value in source_clip_for_side(
-                        record["width"], record["height"], str(page_entry["display_side"]), rotation
-                    )],
+                    "uncropped_full_source": True,
                 }
             )
 
-        if output.page_count != len(EXPECTED_FOLIOS):
-            raise ValueError(f"Expected 40 PDF pages; created {output.page_count}")
+        if output.page_count != len(source_order):
+            raise ValueError(f"Expected {len(source_order)} full-photo PDF pages; created {output.page_count}")
         output.set_metadata(
             {
                 "title": "السلسلة المختارة في الكيمياء — الوحدة الثالثة",
-                "subject": f"الكيمياء؛ الوحدة الثالثة؛ الفوليوهات المطبوعة 43–82؛ {UNIT_TITLE}",
+                "subject": f"الكيمياء؛ الوحدة الثالثة؛ صور كاملة للفوليوهات 43–82؛ {UNIT_TITLE}",
                 "creator": "ShadowBooks store PDF builder",
-                "producer": f"PyMuPDF {fitz.VersionBind}; original JPEG streams preserved",
-                "keywords": "الكيمياء، الكيمياء الكهربائية، الأكسدة والاختزال",
+                "producer": f"PyMuPDF {fitz.VersionBind}; original full JPEG streams preserved",
+                "keywords": "الكيمياء، الكيمياء الكهربائية، الأكسدة والاختزال، صور كاملة",
             }
         )
         output.set_toc([[1, f"الوحدة الثالثة — {UNIT_TITLE}", 1]])
@@ -369,39 +341,55 @@ def main() -> int:
     canonicalized = canonicalize_resource_names(TARGET)
     check = fitz.open(TARGET)
     try:
-        if not check.is_pdf or check.is_repaired or check.needs_pass or check.page_count != 40:
-            raise ValueError("Serialized unit 3 PDF failed structural validation")
-        for index, ((folio, expected_sha), page) in enumerate(zip(expected_streams, check), start=1):
+        if not check.is_pdf or check.is_repaired or check.needs_pass or check.page_count != 21:
+            raise ValueError("Serialized unit 3 full-photo PDF failed structural validation")
+        for index, ((folios, expected_sha), expected_size, page) in enumerate(
+            zip(expected_streams, expected_sizes, check), start=1
+        ):
             embedded_hashes = [
                 sha256(check.extract_image(image[0])["image"])
                 for image in check.get_page_images(index - 1, full=True)
             ]
             if embedded_hashes != [expected_sha]:
                 raise ValueError(
-                    f"Original JPEG stream mismatch on PDF page {index} (folio {folio}): {embedded_hashes}"
+                    f"Original full JPEG stream mismatch on PDF page {index} (folios {folios}): {embedded_hashes}"
                 )
-            if page.rotation != 0 or abs(page.rect.width - PAGE_WIDTH) > 0.01 or abs(page.rect.height - PAGE_HEIGHT) > 0.01:
-                raise ValueError(f"Unexpected PDF page geometry on printed folio {folio}")
+            if (
+                page.rotation != 0
+                or abs(page.rect.width - expected_size[0]) > 0.01
+                or abs(page.rect.height - expected_size[1]) > 0.01
+            ):
+                raise ValueError(f"Full-photo page geometry mismatch on PDF page {index} (folios {folios})")
     finally:
         check.close()
 
     data = TARGET.read_bytes()
     manifest = load_manifest(BATCH_004)
+    visible_neighbors = sorted(
+        {
+            folio
+            for item in image_audit
+            for folio in item["full_photo_folios_visible"]
+            if type(folio) is int and folio not in EXPECTED_FOLIOS
+        }
+    )
     print(
         json.dumps(
             {
                 "dest": DEST,
                 "size": len(data),
                 "sha256": sha256(data),
-                "pdf_pages": len(EXPECTED_FOLIOS),
-                "printed_folios": EXPECTED_FOLIOS,
-                "excluded_folio_83": True,
+                "pdf_pages": len(source_order),
+                "printed_folios_included": EXPECTED_FOLIOS,
+                "folio_83_not_a_separate_source_page": True,
+                "adjacent_folios_visible_in_complete_photos": visible_neighbors,
                 "original_source_images_verified": len(sources),
                 "embedded_original_jpeg_streams_verified": len(expected_streams),
+                "no_source_cropping": True,
                 "visible_obstructions_retained": [item["id"] for item in manifest.get("visible_obstructions", [])],
                 "source_raster_edits": False,
                 "canonicalized_resource_name_occurrences": canonicalized,
-                "crop_audit": crop_audit,
+                "source_photo_audit": image_audit,
             },
             ensure_ascii=False,
             indent=2,

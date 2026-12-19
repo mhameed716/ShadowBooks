@@ -24,7 +24,7 @@
     "jpeg_recompression": false,
     "enhancement": false,
     "rotation_method": "PDF placement transform only; originals are not raster-rotated or recompressed.",
-    "split_method": "Each photographed two-page spread may be placed as two page viewports/clips from the same original JPEG stream; page views are ordered by printed folio."
+    "split_method": "Each complete original photographed spread is placed as one PDF page; no source cropping, resampling, or JPEG recompression."
   },
   "images": [
     {
@@ -1025,26 +1025,37 @@
       "units_1_2_entry_unchanged": true,
       "other_release_assets_deleted": false,
       "app_built_or_released": false
-    }
+    },
+    "full_source_photo_per_pdf_page": true,
+    "source_spread_image_count": 21,
+    "expected_full_photo_pdf_page_count": 21,
+    "visible_neighbor_folios_in_full_source_photos": [
+      42,
+      83
+    ],
+    "no_source_cropping": true
   },
   "final_delivery": "standalone_unit_3_pdf_published_to_store_only",
   "pdf_embedding_check": {
-    "result": "passed_original_jpeg_streams_and_crop_rotation_validation",
+    "result": "passed_original_jpeg_streams_and_full_photo_geometry_validation",
     "source_pixels_unchanged": true,
-    "original_source_images_verified": 21,
-    "embedded_original_jpeg_streams_verified": 40,
-    "pdf_page_count": 40,
-    "pdf_size": 18153384,
-    "pdf_sha256": "2609710f7c52819b954f821f3bce81ed5e4510b7233ba5e6a8392aba52b0b756",
+    "source_images_verified_across_batches_003_and_004": 21,
+    "source_images_from_batch_004": 20,
+    "embedded_original_jpeg_streams_verified": 21,
+    "pdf_page_count": 21,
+    "pdf_path": "app/build/store-content/books/study/summaries/09-الوحدة_الثالثة.pdf",
+    "pdf_size": 18142832,
+    "pdf_sha256": "8c4504ba8e4b6455b80acb35d98f4acee2663889df5de9b84c1e0c51bac7d012",
     "display_orientation_source": "display_rotation_ccw from each source-image manifest entry",
-    "crop_side_source": "display_side and printed_folio from each source-image manifest entry",
-    "pdf_only_viewport_crop_and_rotation": true,
+    "full_source_photo_per_page": true,
+    "no_source_cropping": true,
+    "adjacent_neighbor_folios_visible": [
+      42,
+      83
+    ],
     "local_visual_review_completed": true,
-    "store_publication_pending": false,
-    "store_published": true,
-    "published_asset": "f-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.pdf",
-    "published_sha256": "2609710f7c52819b954f821f3bce81ed5e4510b7233ba5e6a8392aba52b0b756",
-    "publication_run_id": 50526250198
+    "store_publication_pending": true,
+    "store_published": false
   },
   "gaps_resolved_by_second_intake": [
     {
@@ -1212,6 +1223,13 @@
       75,
       81
     ],
+    "application_build_or_release_authorized": false
+  },
+  "unit_3_full_photo_update_authorization": {
+    "received": true,
+    "date": "2026-12-19",
+    "scope": "Replace the existing standalone unit 3 store PDF with a full-photo edition: one complete source JPEG per PDF page, apply display rotations only, preserve original JPEG bytes, and republish the unit 3 PDF and related catalog entry.",
+    "boundary_spread_acceptance": "The full first photo shows folios 42–43; the final photo shows folios 82–83. Adjacent folios remain visible rather than cropped.",
     "application_build_or_release_authorized": false
   }
 }

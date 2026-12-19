@@ -15,7 +15,7 @@
     "jpeg_recompression": false,
     "enhancement": false,
     "rotation_method": "PDF placement transform; no raster recompression",
-    "split_method": "PDF view clips of the same original JPEG stream, preserving complete printed text and folios"
+    "split_method": "Each complete original photographed spread is placed as one PDF page; no source cropping, resampling, or JPEG recompression."
   },
   "images": [
     {
@@ -28,7 +28,7 @@
         4032
       ],
       "source_exif_orientation": 0,
-      "display_rotation_ccw": 270,
+      "display_rotation_ccw": 90,
       "pages": [
         {
           "printed_folio": 6,
@@ -58,7 +58,7 @@
         4032
       ],
       "source_exif_orientation": 0,
-      "display_rotation_ccw": 270,
+      "display_rotation_ccw": 90,
       "pages": [
         {
           "printed_folio": 8,
@@ -88,7 +88,7 @@
         4032
       ],
       "source_exif_orientation": 0,
-      "display_rotation_ccw": 270,
+      "display_rotation_ccw": 90,
       "pages": [
         {
           "printed_folio": 10,
@@ -118,7 +118,7 @@
         4032
       ],
       "source_exif_orientation": 0,
-      "display_rotation_ccw": 270,
+      "display_rotation_ccw": 90,
       "pages": [
         {
           "printed_folio": 16,
@@ -148,7 +148,7 @@
         4032
       ],
       "source_exif_orientation": 0,
-      "display_rotation_ccw": 270,
+      "display_rotation_ccw": 90,
       "pages": [
         {
           "printed_folio": 18,
@@ -178,7 +178,7 @@
         4032
       ],
       "source_exif_orientation": 0,
-      "display_rotation_ccw": 270,
+      "display_rotation_ccw": 90,
       "pages": [
         {
           "printed_folio": 20,
@@ -208,7 +208,7 @@
         4032
       ],
       "source_exif_orientation": 0,
-      "display_rotation_ccw": 270,
+      "display_rotation_ccw": 90,
       "pages": [
         {
           "printed_folio": 22,
@@ -238,7 +238,7 @@
         4032
       ],
       "source_exif_orientation": 0,
-      "display_rotation_ccw": 270,
+      "display_rotation_ccw": 90,
       "pages": [
         {
           "printed_folio": 24,
@@ -268,7 +268,7 @@
         4032
       ],
       "source_exif_orientation": 0,
-      "display_rotation_ccw": 270,
+      "display_rotation_ccw": 90,
       "pages": [
         {
           "printed_folio": 28,
@@ -298,7 +298,7 @@
         4032
       ],
       "source_exif_orientation": 0,
-      "display_rotation_ccw": 270,
+      "display_rotation_ccw": 90,
       "pages": [
         {
           "printed_folio": 30,
@@ -431,9 +431,18 @@
   ],
   "final_delivery": "awaiting_user_confirmation_that_image_collection_is_complete",
   "pdf_embedding_check": {
-    "result": "not_run_for_batch_002",
-    "reason": "No PDF was assembled at this intake stage.",
-    "source_pixels_unchanged": true
+    "result": "passed_original_jpeg_streams_and_full_photo_geometry_validation",
+    "source_pixels_unchanged": true,
+    "source_images_in_this_batch_verified": 11,
+    "embedded_original_jpeg_streams_from_this_batch_verified": 11,
+    "full_photo_pages_from_this_batch": 11,
+    "combined_pdf_page_count_including_cover": 23,
+    "combined_pdf_path": "app/build/store-content/books/study/summaries/09-الوحدتان_الأولى_والثانية.pdf",
+    "combined_pdf_size": 57686203,
+    "combined_pdf_sha256": "a02304e6d2d177e2f4bb33ab26479c0ef82f86722b9559b739e73d454fa0b72f",
+    "full_source_photo_per_page": true,
+    "no_source_cropping": true,
+    "store_publication_pending": true
   },
   "unassigned_printed_folios": [],
   "gaps_at_batch_002_receipt": [
@@ -524,6 +533,34 @@
       43
     ],
     "page_order": "ascending_printed_folio",
-    "split_spreads_into_single_page_views": true
+    "split_spreads_into_single_page_views": false,
+    "full_source_photo_per_pdf_page": true,
+    "source_spread_image_count": 22,
+    "expected_pdf_page_count_including_cover": 23,
+    "visible_boundary_folios_in_full_source_photos": [
+      43
+    ],
+    "excluded_printed_folios_as_standalone_views": [
+      43
+    ]
+  },
+  "display_rotation_review_correction": {
+    "review_date": "2026-12-19",
+    "previous_display_rotation_ccw": 270,
+    "corrected_display_rotation_ccw": 90,
+    "source_filenames": [
+      "1000282745.jpg",
+      "1000282744.jpg",
+      "1000282746.jpg",
+      "1000282749.jpg",
+      "1000282750.jpg",
+      "1000282751.jpg",
+      "1000282752.jpg",
+      "1000282753.jpg",
+      "1000282755.jpg",
+      "1000282756.jpg"
+    ],
+    "review_basis": "Review of complete source JPEGs against the printed folio headings showed that 90 degrees produces the upright photographed spread; 270 degrees produced an inverted/reversed display.",
+    "jpeg_source_bytes_modified": false
   }
 }
