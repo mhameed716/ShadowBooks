@@ -3,11 +3,11 @@
   "schema_version": 1,
   "series_id": "selected-series",
   "title": "السلسلة المختارة",
-  "status": "awaiting_page_batches",
+  "status": "collecting_unit_1_and_2_page_batches",
   "publishable": false,
   "subject_number": 9,
   "material_kind": "summary",
-  "organization": "ordered_unit_pdfs",
+  "organization": "combined_unit_1_and_2_pdf",
   "reference_behavior": "golden_english_unit_group",
   "cover": {
     "path": "editorial/chemistry/selected-series/cover-original.jpg",
@@ -19,10 +19,48 @@
     "processing": "original_unchanged"
   },
   "units": [],
-  "received_page_batches": [],
+  "received_page_batches": [
+    {
+      "batch_number": 1,
+      "manifest_path": "editorial/chemistry/selected-series/batches/001/manifest.json",
+      "image_count": 3,
+      "verified_printed_folios": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit_numbers": [
+        1
+      ],
+      "unnumbered_pages": 1
+    }
+  ],
   "pending_decisions": [
-    "استلام صور الوحدات على دفعات مع ترتيب الصفحات وحدود كل وحدة"
+    "استلام بقية صور الوحدتين الأولى والثانية مع تحديد بداية الوحدة الثانية",
+    "انتظار تأكيد المستخدم «انتهت الصور» قبل اعتماد اكتمال الملف أو نشره"
   ],
   "subject_title": "الكيمياء",
-  "target_folder": "books/study/summaries/09-السلسلة_المختارة"
+  "target_folder": "books/study/summaries/09-السلسلة_المختارة",
+  "combined_document": {
+    "title": "السلسلة المختارة في الكيمياء — الوحدتان الأولى والثانية",
+    "unit_numbers": [
+      1,
+      2
+    ],
+    "status": "collecting_images",
+    "include_approved_cover": true,
+    "received_printed_folios": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "include_unnumbered_periodic_table": true,
+    "completion_requires_user_confirmation": true,
+    "resample": false,
+    "jpeg_recompression": false
+  }
 }
