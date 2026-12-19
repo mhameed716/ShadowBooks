@@ -2,17 +2,20 @@ name: Publish Store Content
 
 # Full sync is the default. The selected-series catalog-only mode reuses its
 # already-published PDF and only repairs the catalog path so the released app
-# lists it; it never builds or publishes an APK. A full manual sync is also
-# disabled on the active repair branch as a safety rail.
+# lists it. The dedicated selected-series-unit-3 mode builds and publishes only
+# the standalone unit 3 store PDF/catalog entry; it never builds or publishes
+# an APK or changes unrelated store assets. A full manual sync is disabled on
+# the active repair branch as a safety rail.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Choose a full content sync or only reindex the selected-series chemistry PDF in the existing store catalog.'
+        description: 'Choose a full content sync, a catalog-only repair, or publish only selected-series chemistry unit 3.'
         type: choice
         options:
           - full
           - selected-series-catalog-only
+          - selected-series-unit-3
         default: full
         required: true
   push:
@@ -24,6 +27,8 @@ on:
       - 'scripts/download_books.sh'
       - 'scripts/download_study_assets.py'
       - 'scripts/build_selected_series_pdf.py'
+      - 'scripts/build_selected_series_unit3_pdf.py'
+      - 'scripts/publish_selected_series_unit3.py'
       - 'scripts/study-assets-manifest.json'
       - 'editorial/chemistry/selected-series/**'
 
@@ -53,6 +58,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload store app/build/store-content/catalog.json --clobber --repo mhameed716/ShadowBooks
 
+      - name: Install the pinned PDF renderer for selected-series unit 3
+        if: ${{ inputs.mode == 'selected-series-unit-3' }}
+        run: pip install PyMuPDF==2.3
+
+      - name: Build standalone selected-series chemistry unit 3 PDF
+        if: ${{ inputs.mode == 'selected-series-unit-3' }}
+        run: python3 scripts/build_selected_series_unit3_pdf.py
+
+      - name: Publish only the standalone unit 3 PDF and additive store catalog
+        if: ${{ inputs.mode == 'selected-series-unit-3' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish_selected_series_unit3.py
+
       - name: Collect textbooks, study PDFs, and Quran audio from their sources
         if: ${{ github.event_name != 'workflow_dispatch' || (inputs.mode == 'full' && github.ref != 'refs/heads/arena/b3245af1-shadowbooks') }}
         env:
@@ -79,6 +98,10 @@ jobs:
       - name: Build confirmed selected-series chemistry summary
         if: ${{ github.event_name != 'workflow_dispatch' || (inputs.mode == 'full' && github.ref != 'refs/heads/arena/b3245af1-shadowbooks') }}
         run: python3 scripts/build_selected_series_pdf.py
+
+      - name: Build authorized standalone selected-series unit 3
+        if: ${{ github.event_name != 'workflow_dispatch' || (inputs.mode == 'full' && github.ref != 'refs/heads/arena/b3245af1-shadowbooks') }}
+        run: python3 scripts/build_selected_series_unit3_pdf.py
 
       - name: Build the store catalog
         if: ${{ github.event_name != 'workflow_dispatch' || (inputs.mode == 'full' && github.ref != 'refs/heads/arena/b3245af1-shadowbooks') }}
