@@ -246,7 +246,7 @@
       1,
       2
     ],
-    "status": "published_to_store",
+    "status": "published_full_photo_revision",
     "include_approved_cover": true,
     "received_printed_folios": [
       1,
@@ -349,9 +349,9 @@
       43
     ],
     "page_order": "approved cover; unnumbered periodic table; printed folios 1–42 ascending",
-    "split_spreads_into_single_page_views": true,
-    "split_method": "PDF viewport/crop per individual printed page from unchanged source JPEG; one folio per PDF page, ordered by printed folio.",
-    "rotation_method": "PDF placement transforms selected after visual verification against printed folios; no raster rotation or JPEG recompression.",
+    "split_spreads_into_single_page_views": false,
+    "split_method": "Each complete original photographed spread is placed as one full-photo PDF page; no source cropping, resampling, or JPEG recompression.",
+    "rotation_method": "Manifest display_rotation_ccw is applied as a PDF placement transform only; original JPEG pixels and bytes remain unchanged.",
     "unit_boundaries": [
       {
         "unit_number": 1,
@@ -372,11 +372,11 @@
         "included_in_combined_document": false
       }
     ],
-    "expected_pdf_page_count_including_cover_and_periodic_table": 44,
+    "expected_pdf_page_count_including_cover_and_periodic_table": 23,
     "final_pdf": {
       "dest": "books/study/summaries/09-الوحدتان_الأولى_والثانية.pdf",
-      "local_review_copy": "deliverables/selected-series-units-1-2-review.pdf",
-      "pdf_page_count": 44,
+      "local_review_copy": "app/build/store-content/books/study/summaries/09-الوحدتان_الأولى_والثانية.pdf",
+      "pdf_page_count": 23,
       "printed_folios_included": [
         1,
         2,
@@ -421,31 +421,66 @@
         41,
         42
       ],
-      "printed_folio_43_excluded": true,
-      "size": 57696950,
-      "sha256": "a2c9bc388c26cb1a9e82c8b745852bda94fc2409bdaf9ab7756f54b45c4310f5",
+      "printed_folio_43_excluded_as_separate_page": true,
+      "folio_43_visible_on_complete_42_43_photo": true,
+      "source_spread_image_count": 22,
+      "embedded_original_jpeg_stream_count_including_cover": 23,
+      "no_source_cropping": true,
+      "source_pixels_unchanged": true,
+      "size": 57686203,
+      "sha256": "a02304e6d2d177e2f4bb33ab26479c0ef82f86722b9559b739e73d454fa0b72f",
       "release_asset": "f-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.pdf",
-      "source_image_policy": "unchanged source JPEG bytes; PDF viewport clips and placement transforms only",
+      "release_url": "https://github.com/mhameed716/ShadowBooks/releases/download/store/f-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.pdf",
+      "cover_asset": "c-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.jpg",
+      "cover_size": 37474,
+      "cover_sha256": "39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c",
+      "source_image_policy": "Complete unchanged source JPEG on each PDF photo page; PDF-only rotation; no crop, resample, or recompression.",
       "visual_review": {
-        "status": "user_authorized_as_is",
+        "status": "passed_full_photo_review",
+        "pages_reviewed": 23,
+        "boundary_photo": "The final complete source photo shows folios 42–43; folio 43 is not a separate included page.",
         "notable_red_overlays_on_printed_folios": [
           7,
           21,
           37
         ],
-        "note": "The overlays reduce legibility over central text/equations; retained as received and disclosed to the user."
+        "note": "All source photos are shown in full. The visible red overlays remain unchanged and were reviewed."
       },
       "builder": "scripts/build_selected_series_pdf.py",
       "pymupdf_version": "2.3",
       "deterministic_build": true,
       "published": true,
-      "release_sha256": "a2c9bc388c26cb1a9e82c8b745852bda94fc2409bdaf9ab7756f54b45c4310f5",
-      "release_size": 57696950
+      "revision": 2,
+      "release_sha256": "a02304e6d2d177e2f4bb33ab26479c0ef82f86722b9559b739e73d454fa0b72f",
+      "release_size": 57686203
+    },
+    "previous_crop_edition": {
+      "pdf_page_count": 44,
+      "size": 57696950,
+      "sha256": "a2c9bc388c26cb1a9e82c8b745852bda94fc2409bdaf9ab7756f54b45c4310f5",
+      "release_asset": "f-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.pdf",
+      "store_publication_run_id": 50518125852,
+      "superseded_by_full_photo_revision": true
+    },
+    "full_source_photo_per_pdf_page": true,
+    "periodic_table_separate_pdf_page": false,
+    "visible_neighbor_folios_in_complete_boundary_photos": [
+      43
+    ],
+    "full_photo_revision_authorization": {
+      "received": true,
+      "date": "2026-12-19",
+      "scope": "After review, replace the published units 1–2 PDF and standalone unit 3 PDF with editions showing every complete source photograph, using PDF-only display rotation and preserving the original JPEG bytes.",
+      "boundary_photos": "Keep the complete 42–43 photo at the end of units 1–2 and beginning of unit 3; keep the complete 82–83 photo at the end of unit 3.",
+      "store_only": true,
+      "application_build_or_release_authorized": false
     }
   },
   "scope_notes": [
-    "المطلوب ملف PDF واحد للوحدتين الأولى والثانية؛ تُفصل كل صورة لصفحتين إلى صفحتين منفردتين بالقص/العرض داخل PDF.",
-    "الفوليوهات 1–14 للوحدة الأولى، و15–42 للوحدة الثانية؛ الفوليو 43 وما بعده خارج النطاق المطلوب."
+    "ملف واحد للوحدتين الأولى والثانية: الغلاف ثم 22 صورة مصدر كاملة؛ لا قص أو إعادة ضغط، والتدوير بتحويل PDF فقط.",
+    "الفوليوهات 1–42 هي المحتوى المرقم؛ صورة 42–43 كاملة في نهاية الملف ويظل 43 ظاهرًا داخل الصورة دون صفحة مستقلة.",
+    "صورة 42–43 كاملة مكررة في بداية ملف الوحدة الثالثة، وصورة 82–83 كاملة في نهايته.",
+    "اقتصر النشر على ملفي PDF وصورة غلاف الوحدة الثالثة التي تغيرت، ثم الكتالوج؛ لم يُبنَ التطبيق ولم يُعدّل store/sources.json."
   ],
   "user_completion_confirmation": {
     "received": true,
@@ -454,6 +489,45 @@
     "quality_note": "User reviewed the remaining red marks and stated they are clear to the eye; pages 7, 21, and 37 retain red overlays. Original images were not altered."
   },
   "store_publication": {
+    "status": "published_full_photo_selected_series_pdfs",
+    "release_tag": "store",
+    "workflow_run_id": 50531088506,
+    "workflow_run_url": "https://github.com/mhameed716/ShadowBooks/actions/runs/50531088506",
+    "workflow_conclusion": "success",
+    "updated_at": "2026-12-19T19:41:11Z",
+    "updated_pdfs": [
+      {
+        "dest": "books/study/summaries/09-الوحدتان_الأولى_والثانية.pdf",
+        "asset": "f-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.pdf",
+        "size": 57686203,
+        "sha256": "a02304e6d2d177e2f4bb33ab26479c0ef82f86722b9559b739e73d454fa0b72f",
+        "revision": 2
+      },
+      {
+        "dest": "books/study/summaries/09-الوحدة_الثالثة.pdf",
+        "asset": "f-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.pdf",
+        "size": 18142832,
+        "sha256": "8c4504ba8e4b6455b80acb35d98f4acee2663889df5de9b84c1e0c51bac7d012",
+        "revision": 2
+      }
+    ],
+    "unit_3_cover": {
+      "asset": "c-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.jpg",
+      "size": 22738,
+      "sha256": "6ac3a6458a1adc3d97c1c1cd5e0c0f7195674325ad9acbdd8a9b20c021b6f814",
+      "updated": true
+    },
+    "units_1_2_cover_unchanged": true,
+    "catalog_asset": "catalog.json",
+    "catalog_size": 35713,
+    "catalog_sha256": "78f17a40c9957b7d1488125b86d82fbc093bf3d8baf5505d98d122fe24c35af4",
+    "release_asset_count": 145,
+    "other_release_assets_changed": false,
+    "app_build_performed": false,
+    "app_release_performed": false,
+    "store_sources_json_modified": false
+  },
+  "previous_store_publication": {
     "status": "published",
     "release_tag": "store",
     "release_asset": "f-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.pdf",
@@ -480,5 +554,13 @@
       "app_build_performed": false,
       "other_store_assets_touched": false
     }
+  },
+  "full_photo_revision_authorization": {
+    "received": true,
+    "date": "2026-12-19",
+    "scope": "After review, replace the published units 1–2 PDF and standalone unit 3 PDF with editions showing every complete source photograph, using PDF-only display rotation and preserving the original JPEG bytes.",
+    "boundary_photos": "Keep the complete 42–43 photo at the end of units 1–2 and beginning of unit 3; keep the complete 82–83 photo at the end of unit 3.",
+    "store_only": true,
+    "application_build_or_release_authorized": false
   }
 }
