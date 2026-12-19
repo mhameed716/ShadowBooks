@@ -360,7 +360,8 @@ def plan_asset_uploads(
 
 def upload_one(path: Path, asset_name: str, temp_dir: Path) -> None:
     staged = temp_dir / asset_name
-    shutil.copyfile(path, staged)
+    if path.resolve() != staged.resolve():
+        shutil.copyfile(path, staged)
     subprocess.run(
         ["gh", "release", "upload", TAG, str(staged), "--clobber", "--repo", REPO],
         check=True,

@@ -230,6 +230,26 @@ class FullPhotoStorePublisherTests(unittest.TestCase):
         self.assertEqual(2, open_url.call_count)
         sleep.assert_called_once_with(1)
 
+    def test_upload_one_accepts_a_file_already_in_its_staging_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            staged = Path(temporary) / "cover.jpg"
+            staged.write_bytes(b"cover bytes")
+            with mock.patch.object(publisher.subprocess, "run") as run:
+                publisher.upload_one(staged, staged.name, Path(temporary))
+        run.assert_called_once_with(
+            [
+                "gh",
+                "release",
+                "upload",
+                publisher.TAG,
+                str(staged),
+                "--clobber",
+                "--repo",
+                publisher.REPO,
+            ],
+            check=True,
+        )
+
     def test_main_uploads_only_two_pdfs_changed_unit3_cover_then_catalog_last(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
