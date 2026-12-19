@@ -1,0 +1,118 @@
+{
+  "kind": "shadowbooks_study_photo_batch",
+  "series_id": "selected-series",
+  "batch_number": 1,
+  "subject_number": 9,
+  "unit_numbers": [
+    1
+  ],
+  "unit_title": "العناصر الانتقالية",
+  "status": "received_originals_and_visually_checked_folios",
+  "image_policy": {
+    "original_bytes_preserved": true,
+    "resample": false,
+    "jpeg_recompression": false,
+    "enhancement": false,
+    "rotation_method": "PDF placement transform; no raster recompression",
+    "split_method": "PDF view clips of the same original JPEG stream, preserving complete printed text and folios"
+  },
+  "images": [
+    {
+      "path": "editorial/chemistry/selected-series/batches/001/1000282676.jpg",
+      "source_filename": "1000282676.jpg",
+      "bytes": 392054,
+      "sha256": "8f2ceb2268a2465ff63bc262118ae6748c6ee6e0c28eaa4d1088d91153ba43aa",
+      "raw_pixels": [
+        960,
+        1280
+      ],
+      "source_exif_orientation": 8,
+      "display_rotation_ccw": 90,
+      "pages": [
+        {
+          "printed_folio": null,
+          "role": "periodic_table",
+          "display_side": "right",
+          "additional_rotation_ccw": 90
+        },
+        {
+          "printed_folio": 1,
+          "role": "unit_page",
+          "display_side": "left",
+          "additional_rotation_ccw": 0
+        }
+      ]
+    },
+    {
+      "path": "editorial/chemistry/selected-series/batches/001/1000282703.jpg",
+      "source_filename": "1000282703.jpg",
+      "bytes": 2536741,
+      "sha256": "bf482a7c9f99a00569e63f679ecb73952d572a0774515e461376201b0f724bff",
+      "raw_pixels": [
+        3024,
+        4032
+      ],
+      "source_exif_orientation": 0,
+      "display_rotation_ccw": 90,
+      "pages": [
+        {
+          "printed_folio": 2,
+          "role": "unit_page",
+          "display_side": "right",
+          "additional_rotation_ccw": 0
+        },
+        {
+          "printed_folio": 3,
+          "role": "unit_page",
+          "display_side": "left",
+          "additional_rotation_ccw": 0
+        }
+      ]
+    },
+    {
+      "path": "editorial/chemistry/selected-series/batches/001/1000282695.jpg",
+      "source_filename": "1000282695.jpg",
+      "bytes": 875322,
+      "sha256": "c4ba6bf6fe0c7925e844de55a0bdbcb50c7c95079bc7d8d00f719f94780e9947",
+      "raw_pixels": [
+        960,
+        1280
+      ],
+      "source_exif_orientation": 0,
+      "display_rotation_ccw": 90,
+      "pages": [
+        {
+          "printed_folio": 4,
+          "role": "unit_page",
+          "display_side": "right",
+          "additional_rotation_ccw": 0
+        },
+        {
+          "printed_folio": 5,
+          "role": "unit_page",
+          "display_side": "left",
+          "additional_rotation_ccw": 0
+        }
+      ]
+    }
+  ],
+  "verified_printed_folios": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "unnumbered_material": [
+    "الجدول الدوري للعناصر الكيميائية"
+  ],
+  "missing_folios_within_received_range": [],
+  "known_duplicate_images": [],
+  "final_delivery": "not_complete_waiting_for_more_images_and_user_confirmation",
+  "pdf_embedding_check": {
+    "sample_source_filename": "1000282676.jpg",
+    "result": "passed",
+    "check": "raw_compressed_jpeg_stream_sha256_equals_original_sha256_after_pdf_placement_rotation",
+    "source_pixels_unchanged": true
+  }
+}
