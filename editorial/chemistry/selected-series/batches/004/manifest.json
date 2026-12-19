@@ -8,7 +8,7 @@
     4
   ],
   "unit_title": "الطاقة الكهربائية الناتجة عن تفاعلات الأكسدة والاختزال (الكيمياء الكهربائية)",
-  "status": "unit_3_pdf_built_crop_reviewed_store_publication_pending",
+  "status": "unit_3_pdf_published_to_store_only",
   "intake_summary": {
     "received_original_image_count": 20,
     "copied_byte_for_byte": true,
@@ -928,9 +928,9 @@
       82
     ],
     "page_order": "ascending_printed_folio",
-    "current_collection_status": "complete_user_authorized_pdf_built_and_visual_crop_reviewed",
+    "current_collection_status": "complete_user_authorized_pdf_crop_reviewed_and_published_to_store",
     "pdf_created": true,
-    "store_or_app_published": false,
+    "store_or_app_published": true,
     "pdf_build": {
       "path": "deliverables/selected-series-unit-3-review.pdf",
       "store_destination": "books/study/summaries/09-الوحدة_الثالثة.pdf",
@@ -985,7 +985,12 @@
       "source_image_count": 21,
       "verified_original_jpeg_page_views": 40,
       "crop_rotation_method": "Manifest display_side plus display_rotation_ccw mapped to PDF source-coordinate clips; no pixel rotation, resampling, enhancement, or JPEG recompression.",
-      "deterministic_build": true
+      "deterministic_build": true,
+      "release_tag": "store",
+      "release_asset": "f-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.pdf",
+      "release_url": "https://github.com/mhameed716/ShadowBooks/releases/download/store/f-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.pdf",
+      "release_size": 18153384,
+      "release_sha256": "2609710f7c52819b954f821f3bce81ed5e4510b7233ba5e6a8392aba52b0b756"
     },
     "visual_crop_review": {
       "status": "passed",
@@ -999,9 +1004,30 @@
         81
       ],
       "note": "Reviewed the full-page renders and five contact sheets; the original red overlays remain visible and unaltered."
+    },
+    "store_publication": {
+      "status": "published",
+      "release_tag": "store",
+      "destination": "books/study/summaries/09-الوحدة_الثالثة.pdf",
+      "release_asset": "f-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.pdf",
+      "browser_download_url": "https://github.com/mhameed716/ShadowBooks/releases/download/store/f-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.pdf",
+      "size": 18153384,
+      "sha256": "2609710f7c52819b954f821f3bce81ed5e4510b7233ba5e6a8392aba52b0b756",
+      "revision": 1,
+      "added": "2026-12-19",
+      "cover_asset": "c-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.jpg",
+      "cover_size": 44157,
+      "cover_sha256": "9601085756e0da44487c92f39088a7703f6dcf8624fc5ebc861448b5b7d77688",
+      "catalog_sha256": "ec71570eb286c7ee6d2c740f40185cfcf95bce6fa8b2fe4a308bf07d07d0fd19",
+      "catalog_size": 35713,
+      "run_id": 50526250198,
+      "run_url": "https://github.com/mhameed716/ShadowBooks/actions/runs/50526250198",
+      "units_1_2_entry_unchanged": true,
+      "other_release_assets_deleted": false,
+      "app_built_or_released": false
     }
   },
-  "final_delivery": "unit_3_pdf_built_and_crop_reviewed_store_publication_pending",
+  "final_delivery": "standalone_unit_3_pdf_published_to_store_only",
   "pdf_embedding_check": {
     "result": "passed_original_jpeg_streams_and_crop_rotation_validation",
     "source_pixels_unchanged": true,
@@ -1014,7 +1040,11 @@
     "crop_side_source": "display_side and printed_folio from each source-image manifest entry",
     "pdf_only_viewport_crop_and_rotation": true,
     "local_visual_review_completed": true,
-    "store_publication_pending": true
+    "store_publication_pending": false,
+    "store_published": true,
+    "published_asset": "f-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.pdf",
+    "published_sha256": "2609710f7c52819b954f821f3bce81ed5e4510b7233ba5e6a8392aba52b0b756",
+    "publication_run_id": 50526250198
   },
   "gaps_resolved_by_second_intake": [
     {
