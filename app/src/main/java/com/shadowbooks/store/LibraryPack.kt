@@ -86,8 +86,10 @@ object LibraryPack {
         return Intent(Intent.ACTION_SEND)
             .setType("application/zip")
             .putExtra(Intent.EXTRA_STREAM, uri)
-            .setClipData(ClipData.newUri(context.contentResolver, PACK_FILE_NAME, uri))
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            .apply {
+                clipData = ClipData.newUri(context.contentResolver, PACK_FILE_NAME, uri)
+            }
     }
 
     // ---------------------------------------------------------------- export
