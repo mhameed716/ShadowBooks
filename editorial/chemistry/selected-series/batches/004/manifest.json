@@ -1409,5 +1409,39 @@
       "app_built_or_released": false,
       "store_sources_json_modified": false
     }
+  },
+  "store_only_cache_busting_republication": {
+    "status": "published_and_verified",
+    "scope": "Republish only versioned cover thumbnails and catalog pointers; do not build or publish an APK.",
+    "release_tag": "store",
+    "workflow_run_id": 50656266444,
+    "workflow_run_url": "https://github.com/mhameed716/ShadowBooks/actions/runs/50656266444",
+    "published_cover_assets": [
+      {
+        "destination": "books/study/summaries/09-الوحدتان_الأولى_والثانية.pdf",
+        "asset": "c-selected-series-u12-39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c.jpg",
+        "size": 37474,
+        "sha256": "39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c"
+      },
+      {
+        "destination": "books/study/summaries/09-الوحدة_الثالثة.pdf",
+        "asset": "c-selected-series-u3-39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c.jpg",
+        "size": 37474,
+        "sha256": "39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c"
+      }
+    ],
+    "catalog": {
+      "asset": "catalog.json",
+      "size": 35752,
+      "sha256": "ff0a27d92bd391a80d95d353644de9827a146e09db614ff1408c743d6bcfbdeb"
+    },
+    "release_asset_count_before": 145,
+    "release_asset_count_after": 147,
+    "pdfs_modified_or_reuploaded": false,
+    "unrelated_release_assets_changed": false,
+    "app_built_or_released": false,
+    "catalog_fetch_verified": true,
+    "visual_verification_on_user_device": false,
+    "cache_note": "The catalog now points at new thumbnail URLs; existing app-local thumbnail cache may still require clearing."
   }
 }
