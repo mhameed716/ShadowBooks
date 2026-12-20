@@ -35,7 +35,7 @@ class SelectedSeriesCoverPublisherTests(unittest.TestCase):
             "coverSha256": cover_sha,
         }
 
-    def test_revised_entry_changes_only_cover_metadata(self) -> None:
+    def test_revised_entry_changes_only_cover_pointer_and_metadata(self) -> None:
         for dest in publisher.TARGET_DESTINATIONS:
             with self.subTest(dest=dest):
                 old = self.current_entry(dest)
@@ -44,6 +44,7 @@ class SelectedSeriesCoverPublisherTests(unittest.TestCase):
                 self.assertEqual(snapshot, old)
                 self.assertEqual(self.approved_cover()[0], revised["coverSize"])
                 self.assertEqual(self.approved_cover()[1], revised["coverSha256"])
+                self.assertEqual(publisher.APPROVED_COVER_ASSETS[dest], revised["cover"])
                 self.assertEqual(snapshot["size"], revised["size"])
                 self.assertEqual(snapshot["sha256"], revised["sha256"])
                 self.assertEqual(snapshot["rev"], revised["rev"])
@@ -116,7 +117,7 @@ class SelectedSeriesCoverPublisherTests(unittest.TestCase):
                 expected_sha256="0" * 64,
             )
 
-    def test_main_uploads_only_unit3_cover_and_catalog(self) -> None:
+    def test_main_uploads_fresh_series_thumbnails_and_catalog_only(self) -> None:
         cover_bytes = b"approved-test-cover"
         cover_metadata = (len(cover_bytes), hashlib.sha256(cover_bytes).hexdigest())
         with tempfile.TemporaryDirectory() as temporary:
@@ -126,8 +127,9 @@ class SelectedSeriesCoverPublisherTests(unittest.TestCase):
                 dest: self.current_entry(dest)
                 for dest in publisher.TARGET_DESTINATIONS
             }
-            old_entries[publisher.UNIT12_DEST]["coverSize"] = cover_metadata[0]
-            old_entries[publisher.UNIT12_DEST]["coverSha256"] = cover_metadata[1]
+            for dest in publisher.TARGET_DESTINATIONS:
+                old_entries[dest]["coverSize"] = cover_metadata[0]
+                old_entries[dest]["coverSha256"] = cover_metadata[1]
             catalog = {
                 "version": 1,
                 "entries": [
@@ -146,10 +148,7 @@ class SelectedSeriesCoverPublisherTests(unittest.TestCase):
                 pdf_asset, cover_asset = publisher.PUBLISHED_ASSETS[dest]
                 pdf_size, pdf_sha = publisher.CURRENT_PDF_METADATA[dest]
                 current_assets[pdf_asset] = {"size": pdf_size, "digest": f"sha256:{pdf_sha}"}
-                if dest == publisher.UNIT12_DEST:
-                    cover_size, cover_sha = cover_metadata
-                else:
-                    cover_size, cover_sha = publisher.CURRENT_COVER_METADATA[dest]
+                cover_size, cover_sha = cover_metadata
                 current_assets[cover_asset] = {
                     "size": cover_size,
                     "digest": f"sha256:{cover_sha}",
@@ -194,12 +193,16 @@ class SelectedSeriesCoverPublisherTests(unittest.TestCase):
                 self.assertEqual(0, publisher.main())
 
             self.assertEqual(
-                [publisher.PUBLISHED_ASSETS[publisher.UNIT3_DEST][1], "catalog.json"],
+                [
+                    publisher.APPROVED_COVER_ASSETS[publisher.UNIT12_DEST],
+                    publisher.APPROVED_COVER_ASSETS[publisher.UNIT3_DEST],
+                    "catalog.json",
+                ],
                 uploaded,
             )
             self.assertEqual(
                 "sha256:" + hashlib.sha256(cover_bytes).hexdigest(),
-                current_assets[publisher.PUBLISHED_ASSETS[publisher.UNIT3_DEST][1]]["digest"],
+                current_assets[publisher.APPROVED_COVER_ASSETS[publisher.UNIT3_DEST]]["digest"],
             )
             self.assertEqual(
                 "sha256:" + "e" * 64,
@@ -211,7 +214,13 @@ class SelectedSeriesCoverPublisherTests(unittest.TestCase):
                 if entry["dest"] == publisher.UNIT3_DEST
             )
             self.assertEqual(2, revised_unit3["rev"])
+            self.assertEqual(publisher.APPROVED_COVER_ASSETS[publisher.UNIT3_DEST], revised_unit3["cover"])
             self.assertEqual(publisher.CURRENT_PDF_METADATA[publisher.UNIT3_DEST][1], revised_unit3["sha256"])
+            revised_unit12 = next(
+                entry for entry in revised_catalog["entries"]
+                if entry["dest"] == publisher.UNIT12_DEST
+            )
+            self.assertEqual(publisher.APPROVED_COVER_ASSETS[publisher.UNIT12_DEST], revised_unit12["cover"])
 
 
 if __name__ == "__main__":

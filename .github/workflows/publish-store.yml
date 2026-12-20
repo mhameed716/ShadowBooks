@@ -98,7 +98,7 @@ jobs:
         if: ${{ inputs.mode == 'selected-series-cover-only' }}
         run: pip install PyMuPDF==2.3
 
-      - name: Publish only the approved selected-series cover and catalog metadata
+      - name: Publish versioned selected-series covers and catalog pointers only (no PDFs or APK)
         if: ${{ inputs.mode == 'selected-series-cover-only' }}
         env:
           GH_TOKEN: ${{ github.token }}

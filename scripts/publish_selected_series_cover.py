@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Publish the approved selected-series cover to its current store entries.
+"""Republish the approved selected-series cover under fresh store URLs.
 
-Only the unit 3 thumbnail and catalog pointer may change. The combined units
-1–2 thumbnail is checked against the same approved cover and is already
-byte-identical. Neither PDF, unrelated store assets, nor the app are rebuilt.
+Both chemistry entries point to the same reviewed cover design. Versioned
+thumbnail assets and the catalog pointers may change; existing PDFs and all
+unrelated release assets remain untouched. No APK is built or released.
 """
 from __future__ import annotations
 
@@ -45,6 +45,8 @@ CURRENT_PDF_METADATA = {
         "8c4504ba8e4b6455b80acb35d98f4acee2663889df5de9b84c1e0c51bac7d012",
     ),
 }
+# Existing PDF and thumbnail release assets stay untouched. Publish fresh,
+# content-addressed thumbnail URLs so clients/CDNs cannot serve a replaced blob.
 PUBLISHED_ASSETS = {
     UNIT12_DEST: (
         "f-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.pdf",
@@ -54,6 +56,10 @@ PUBLISHED_ASSETS = {
         "f-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.pdf",
         "c-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.jpg",
     ),
+}
+APPROVED_COVER_ASSETS = {
+    UNIT12_DEST: "c-selected-series-u12-39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c.jpg",
+    UNIT3_DEST: "c-selected-series-u3-39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c.jpg",
 }
 CURRENT_COVER_METADATA = {
     UNIT12_DEST: (
@@ -146,10 +152,10 @@ def validate_current_entry(
 ) -> None:
     if dest not in PUBLISHED_ASSETS:
         raise ValueError(f"Unsupported selected-series destination: {dest}")
-    expected_pdf_asset, expected_cover_asset = PUBLISHED_ASSETS[dest]
+    expected_pdf_asset, legacy_cover_asset = PUBLISHED_ASSETS[dest]
     if entry.get("dest") != dest or entry.get("asset") != expected_pdf_asset:
         raise ValueError(f"Unexpected destination or PDF asset in the {dest} catalog entry")
-    if entry.get("cover") != expected_cover_asset:
+    if entry.get("cover") not in {legacy_cover_asset, APPROVED_COVER_ASSETS[dest]}:
         raise ValueError(f"Unexpected thumbnail asset in the {dest} catalog entry")
     if (entry.get("size"), entry.get("sha256")) != CURRENT_PDF_METADATA[dest]:
         raise ValueError(f"Published PDF metadata for {dest} differs from the reviewed full-photo edition")
@@ -167,6 +173,7 @@ def revised_entry(
 ) -> dict[str, object]:
     validate_current_entry(old, dest, approved_cover)
     updated = dict(old)
+    updated["cover"] = APPROVED_COVER_ASSETS[dest]
     updated["coverSize"] = approved_cover[0]
     updated["coverSha256"] = approved_cover[1]
     return updated
@@ -258,8 +265,12 @@ def assert_only_allowed_assets_changed(
 ) -> None:
     old_inventory = asset_inventory(before)
     new_inventory = asset_inventory(after)
-    if old_inventory.keys() != new_inventory.keys():
-        raise ValueError("The limited cover publication unexpectedly added or removed release assets")
+    removed = old_inventory.keys() - new_inventory.keys()
+    added = new_inventory.keys() - old_inventory.keys()
+    if removed:
+        raise ValueError(f"The limited cover publication unexpectedly removed release assets: {sorted(removed)}")
+    if added - allowed_names:
+        raise ValueError(f"The limited cover publication unexpectedly added release assets: {sorted(added - allowed_names)}")
     for name in old_inventory.keys() - allowed_names:
         if old_inventory[name] != new_inventory[name]:
             raise ValueError(f"The limited cover publication unexpectedly changed asset: {name}")
@@ -277,7 +288,7 @@ def upload_one(path: Path, asset_name: str, temp_dir: Path) -> None:
 
 def build_approved_cover_paths() -> tuple[dict[str, Path], tuple[int, str]]:
     paths = {
-        dest: STAGING / "covers" / PUBLISHED_ASSETS[dest][1]
+        dest: STAGING / "covers" / APPROVED_COVER_ASSETS[dest]
         for dest in TARGET_DESTINATIONS
     }
     metadata = selected_series_cover.render_thumbnail(paths[UNIT12_DEST])
@@ -310,24 +321,29 @@ def main() -> int:
             raise ValueError("The published catalog has no valid size/SHA-256 metadata")
 
         for dest in TARGET_DESTINATIONS:
-            pdf_asset, cover_asset = PUBLISHED_ASSETS[dest]
+            pdf_asset, legacy_cover_asset = PUBLISHED_ASSETS[dest]
             pdf_size, pdf_sha = CURRENT_PDF_METADATA[dest]
             verify_asset(assets_before, pdf_asset, pdf_size, pdf_sha)
-            current_cover = assets_before.get(cover_asset)
-            if current_cover is None:
-                raise ValueError(f"The published thumbnail asset is missing: {cover_asset}")
-            current_cover_state = (current_cover.get("size"), current_cover.get("digest"))
+            legacy_cover = assets_before.get(legacy_cover_asset)
+            if legacy_cover is None:
+                raise ValueError(f"The legacy published thumbnail asset is missing: {legacy_cover_asset}")
+            legacy_cover_state = (legacy_cover.get("size"), legacy_cover.get("digest"))
             allowed_cover_states = {
                 (CURRENT_COVER_METADATA[dest][0], f"sha256:{CURRENT_COVER_METADATA[dest][1]}"),
                 (approved_cover[0], f"sha256:{approved_cover[1]}"),
             }
-            if current_cover_state not in allowed_cover_states:
-                raise ValueError(f"Unexpected published thumbnail asset state for {dest}")
+            if legacy_cover_state not in allowed_cover_states:
+                raise ValueError(f"Unexpected legacy thumbnail asset state for {dest}")
             if (
                 candidate_covers[dest].stat().st_size != approved_cover[0]
                 or hashlib.sha256(candidate_covers[dest].read_bytes()).hexdigest() != approved_cover[1]
             ):
-                raise ValueError(f"Staged thumbnail failed integrity verification: {cover_asset}")
+                raise ValueError(f"Staged thumbnail failed integrity verification: {APPROVED_COVER_ASSETS[dest]}")
+            versioned_cover = assets_before.get(APPROVED_COVER_ASSETS[dest])
+            if versioned_cover is not None and (
+                versioned_cover.get("size"), versioned_cover.get("digest")
+            ) != (approved_cover[0], f"sha256:{approved_cover[1]}"):
+                raise ValueError(f"Versioned thumbnail asset has unexpected bytes: {APPROVED_COVER_ASSETS[dest]}")
 
         catalog = fetch_published_catalog(
             expected_size=catalog_size,
@@ -342,9 +358,9 @@ def main() -> int:
 
         uploaded_covers: set[str] = set()
         for dest in TARGET_DESTINATIONS:
-            asset_name = PUBLISHED_ASSETS[dest][1]
-            published = assets_before[asset_name]
-            if (published.get("size"), published.get("digest")) != (
+            asset_name = APPROVED_COVER_ASSETS[dest]
+            published = assets_before.get(asset_name)
+            if published is None or (published.get("size"), published.get("digest")) != (
                 approved_cover[0], f"sha256:{approved_cover[1]}"
             ):
                 upload_one(candidate_covers[dest], asset_name, temp_dir)
@@ -355,7 +371,7 @@ def main() -> int:
             verify_asset(assets_after_covers, PUBLISHED_ASSETS[dest][0], *CURRENT_PDF_METADATA[dest])
             verify_asset(
                 assets_after_covers,
-                PUBLISHED_ASSETS[dest][1],
+                APPROVED_COVER_ASSETS[dest],
                 approved_cover[0],
                 approved_cover[1],
             )
@@ -370,7 +386,7 @@ def main() -> int:
             verify_asset(assets_after, PUBLISHED_ASSETS[dest][0], *CURRENT_PDF_METADATA[dest])
             verify_asset(
                 assets_after,
-                PUBLISHED_ASSETS[dest][1],
+                APPROVED_COVER_ASSETS[dest],
                 approved_cover[0],
                 approved_cover[1],
             )
@@ -409,10 +425,10 @@ def main() -> int:
                     "pdf_asset": PUBLISHED_ASSETS[dest][0],
                     "pdf_size": CURRENT_PDF_METADATA[dest][0],
                     "pdf_sha256": CURRENT_PDF_METADATA[dest][1],
-                    "cover_asset": PUBLISHED_ASSETS[dest][1],
+                    "cover_asset": APPROVED_COVER_ASSETS[dest],
                     "cover_size": entry["coverSize"],
                     "cover_sha256": entry["coverSha256"],
-                    "cover_reuploaded": PUBLISHED_ASSETS[dest][1] in uploaded_covers,
+                    "cover_reuploaded": APPROVED_COVER_ASSETS[dest] in uploaded_covers,
                     "pdf_revision": entry["rev"],
                 }
             )

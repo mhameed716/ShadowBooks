@@ -26,7 +26,7 @@ EXPECTED_SHA256 = "a2c9bc388c26cb1a9e82c8b745852bda94fc2409bdaf9ab7756f54b45c431
 # Keep these already-published ASCII release names: changing the catalog path
 # does not change the PDF bytes or require a duplicate 58 MB upload.
 EXPECTED_ASSET = "f-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.pdf"
-EXPECTED_COVER = "c-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.jpg"
+EXPECTED_COVER = "c-selected-series-u12-39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c.jpg"
 EXPECTED_COVER_SIZE = 37_474
 EXPECTED_COVER_SHA256 = "39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c"
 
