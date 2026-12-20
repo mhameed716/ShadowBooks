@@ -1,5 +1,7 @@
 package com.shadowbooks.ui
 
+import android.graphics.Paint as NativePaint
+import android.graphics.Typeface
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,11 +25,13 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.core.content.res.ResourcesCompat
 import com.shadowbooks.R
 
 /** Exact approved composition in both final and trial builds; only decorative light layers move. */
@@ -41,6 +45,39 @@ internal fun ReferenceWelcome(phase: State<Float>, onEnter: () -> Unit) {
     val wish = stringResource(R.string.welcome_wish)
     val credit = stringResource(R.string.welcome_credit)
     val enter = stringResource(R.string.welcome_enter)
+    val context = LocalContext.current
+    val projectTypeface = remember(context) {
+        ResourcesCompat.getFont(context, R.font.tajawal_extrabold)
+            ?: Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+    }
+    val projectGlowPaint = remember(projectTypeface) {
+        NativePaint(NativePaint.ANTI_ALIAS_FLAG).apply {
+            typeface = projectTypeface
+            textSize = 52f
+            textAlign = NativePaint.Align.CENTER
+            color = 0xFFFACA28.toInt()
+            setShadowLayer(7f, 0f, 0f, 0xA0FFB31F.toInt())
+        }
+    }
+    val projectOutlinePaint = remember(projectTypeface) {
+        NativePaint(NativePaint.ANTI_ALIAS_FLAG).apply {
+            typeface = projectTypeface
+            textSize = 52f
+            textAlign = NativePaint.Align.CENTER
+            style = NativePaint.Style.STROKE
+            strokeWidth = 1.5f
+            strokeJoin = NativePaint.Join.ROUND
+            color = 0xFF7E4E09.toInt()
+        }
+    }
+    val projectFillPaint = remember(projectTypeface) {
+        NativePaint(NativePaint.ANTI_ALIAS_FLAG).apply {
+            typeface = projectTypeface
+            textSize = 52f
+            textAlign = NativePaint.Align.CENTER
+            color = 0xFFFACA28.toInt()
+        }
+    }
     val bitmap = ImageBitmap.imageResource(R.drawable.welcome_trial_reference).asAndroidBitmap()
     val motion = remember(bitmap) { ReferenceWelcomeMotion(bitmap) }
     val interaction = remember { MutableInteractionSource() }
@@ -50,7 +87,30 @@ internal fun ReferenceWelcome(phase: State<Float>, onEnter: () -> Unit) {
             Canvas(Modifier.fillMaxSize().semantics {
                 contentDescription = listOf(identity, title, subtitle, project, year, wish, credit).joinToString(". ")
             }) {
-                drawIntoCanvas { motion.draw(it.nativeCanvas, size.width, size.height, phase.value) }
+                drawIntoCanvas { canvas ->
+                    val nativeCanvas = canvas.nativeCanvas
+                    motion.draw(nativeCanvas, size.width, size.height, phase.value)
+
+                    // Draw the exact string resource with Android RTL shaping instead of
+                    // baking Arabic glyphs into the background bitmap.
+                    val saved = nativeCanvas.save()
+                    nativeCanvas.scale(size.width / WELCOME_REFERENCE_WIDTH, size.height / WELCOME_REFERENCE_HEIGHT)
+                    val metrics = projectFillPaint.fontMetrics
+                    val baseline = 926f - (metrics.ascent + metrics.descent) / 2f
+                    nativeCanvas.drawTextRun(
+                        project, 0, project.length, 0, project.length,
+                        421f, baseline, true, projectGlowPaint,
+                    )
+                    nativeCanvas.drawTextRun(
+                        project, 0, project.length, 0, project.length,
+                        421f, baseline, true, projectOutlinePaint,
+                    )
+                    nativeCanvas.drawTextRun(
+                        project, 0, project.length, 0, project.length,
+                        421f, baseline, true, projectFillPaint,
+                    )
+                    nativeCanvas.restoreToCount(saved)
+                }
             }
             // Native accessible button/ripple exactly over the pictured pill. No duplicate label/artwork.
             Box(Modifier.absoluteOffset(x = (frame.width * WelcomeReferenceEnter.left).dp,
