@@ -1351,5 +1351,63 @@
     "release_asset_count": 145,
     "other_release_assets_changed": false,
     "app_built_or_released": false
+  },
+  "series_cover_thumbnail_update": {
+    "authorization": {
+      "received": true,
+      "date": "2026-12-19",
+      "scope": "Use the approved source cover as the store thumbnail for all currently published selected-series entries; leave PDFs unchanged.",
+      "selection": "store_all"
+    },
+    "source_cover": {
+      "path": "editorial/chemistry/selected-series/cover-original.jpg",
+      "bytes": 673681,
+      "sha256": "334c194b74969f3933586c61065d7e67319bafba5496a3cfda9c99d99701a8b0",
+      "source_modified": false
+    },
+    "thumbnail": {
+      "format": "JPEG",
+      "dimensions": [
+        360,
+        487
+      ],
+      "bytes": 37474,
+      "sha256": "39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c"
+    },
+    "unit_3": {
+      "destination": "books/study/summaries/09-الوحدة_الثالثة.pdf",
+      "pdf_asset": "f-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.pdf",
+      "pdf_size": 18142832,
+      "pdf_sha256": "8c4504ba8e4b6455b80acb35d98f4acee2663889df5de9b84c1e0c51bac7d012",
+      "pdf_revision": 2,
+      "previous_cover_size": 22738,
+      "previous_cover_sha256": "6ac3a6458a1adc3d97c1bcdcc5ef0d7195674325ad9acbdd8a9b20c021b6f814",
+      "cover_asset": "c-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.jpg",
+      "cover_size": 37474,
+      "cover_sha256": "39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c",
+      "cover_updated": true
+    },
+    "units_1_2": {
+      "destination": "books/study/summaries/09-الوحدتان_الأولى_والثانية.pdf",
+      "cover_asset": "c-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.jpg",
+      "cover_size": 37474,
+      "cover_sha256": "39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c",
+      "already_matches_source_cover": true,
+      "asset_modified": false
+    },
+    "store_publication": {
+      "status": "published_cover_only_update",
+      "release_tag": "store",
+      "workflow_run_id": 50653836578,
+      "workflow_run_url": "https://github.com/mhameed716/ShadowBooks/actions/runs/50653836578",
+      "catalog_asset": "catalog.json",
+      "catalog_size": 35713,
+      "catalog_sha256": "f60c0be6750b107dc15cb1c3b07017665069585cbee8584174d380ba0932b686",
+      "release_asset_count": 145,
+      "pdfs_modified_or_reuploaded": false,
+      "unrelated_release_assets_changed": false,
+      "app_built_or_released": false,
+      "store_sources_json_modified": false
+    }
   }
 }
