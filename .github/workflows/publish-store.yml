@@ -1,22 +1,21 @@
 name: Publish Store Content
 
-# Full sync is the default. The selected-series catalog-only mode reuses its
-# already-published PDF and only repairs the catalog path so the released app
-# lists it. The dedicated selected-series modes publish only their authorized
-# PDFs, related covers when needed, and catalog updates; they never build or
-# publish an APK or change unrelated store assets. A full manual sync is disabled
-# on the active repair branch as a safety rail.
+# Full sync is the default. Selected-series modes publish only their authorized
+# PDFs or cover thumbnails and the necessary catalog updates; they never build
+# or publish an APK or change unrelated store assets. A full manual sync is
+# disabled on the active repair branch as a safety rail.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Choose a full sync, a catalog-only repair, unit 3 only, or the selected-series full-photo PDF update.'
+        description: 'Choose a full sync, a catalog repair, a selected-series PDF update, or cover-only update.'
         type: choice
         options:
           - full
           - selected-series-catalog-only
           - selected-series-unit-3
           - selected-series-full-photo-pdfs
+          - selected-series-cover-only
         default: full
         required: true
   push:
@@ -32,6 +31,8 @@ on:
       - 'scripts/selected_series_pdf_utils.py'
       - 'scripts/publish_selected_series_unit3.py'
       - 'scripts/publish_selected_series_full_photo_pdfs.py'
+      - 'scripts/selected_series_cover.py'
+      - 'scripts/publish_selected_series_cover.py'
       - 'scripts/study-assets-manifest.json'
       - 'editorial/chemistry/selected-series/**'
 
@@ -92,6 +93,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/publish_selected_series_full_photo_pdfs.py
+
+      - name: Install the pinned renderer for the selected-series cover
+        if: ${{ inputs.mode == 'selected-series-cover-only' }}
+        run: pip install PyMuPDF==2.3
+
+      - name: Publish only the approved selected-series cover and catalog metadata
+        if: ${{ inputs.mode == 'selected-series-cover-only' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish_selected_series_cover.py
 
       - name: Collect textbooks, study PDFs, and Quran audio from their sources
         if: ${{ github.event_name != 'workflow_dispatch' || (inputs.mode == 'full' && github.ref != 'refs/heads/arena/b3245af1-shadowbooks') }}

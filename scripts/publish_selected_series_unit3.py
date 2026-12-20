@@ -32,8 +32,8 @@ REPO = "mhameed716/ShadowBooks"
 TAG = "store"
 CATALOG_URL = f"https://github.com/{REPO}/releases/download/{TAG}/catalog.json"
 UNIT12_DEST = "books/study/summaries/09-الوحدتان_الأولى_والثانية.pdf"
-UNIT12_SIZE = 57_696_950
-UNIT12_SHA256 = "a2c9bc388c26cb1a9e82c8b745852bda94fc2409bdaf9ab7756f54b45c4310f5"
+UNIT12_SIZE = 57_686_203
+UNIT12_SHA256 = "a02304e6d2d177e2f4bb33ab26479c0ef82f86722b9559b739e73d454fa0b72f"
 UNIT12_ASSET = "f-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.pdf"
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -82,8 +82,8 @@ def make_unit3_entry(old: dict | None) -> dict:
         raise ValueError(f"Built unit 3 PDF is missing or invalid: {PDF_PATH}")
     pdf = fitz.open(PDF_PATH)
     try:
-        if pdf.is_repaired or pdf.needs_pass or pdf.page_count != 40:
-            raise ValueError("Unit 3 PDF must be a valid 40-page document before publication")
+        if pdf.is_repaired or pdf.needs_pass or pdf.page_count != 21:
+            raise ValueError("Unit 3 PDF must be a valid 21-page full-photo document before publication")
     finally:
         pdf.close()
 
@@ -102,7 +102,7 @@ def make_unit3_entry(old: dict | None) -> dict:
 
     cover_name = store_catalog.cover_name(DEST)
     cover_path = STAGING / "covers" / cover_name
-    cover = store_catalog.make_cover(PDF_PATH, cover_path)
+    cover = store_catalog.make_store_cover(DEST, PDF_PATH, cover_path)
     if cover is None:
         raise ValueError("Could not render the unit 3 store thumbnail")
 
@@ -233,7 +233,7 @@ def main() -> int:
                 "store_only": True,
                 "app_built_or_released": False,
                 "dest": DEST,
-                "pdf_pages": 40,
+                "pdf_pages": 21,
                 "printed_folios": [43, *range(44, 83)],
                 "size": new_entry["size"],
                 "sha256": new_entry["sha256"],

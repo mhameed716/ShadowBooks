@@ -2,9 +2,9 @@
 """Publish only the two selected-series full-photo PDFs and their catalog entries.
 
 The existing store release is updated in place, without a full sync, app build,
-APK, ``store/sources.json`` edit, or changes to unrelated release assets. The
-units 1–2 thumbnail must remain byte-identical; unit 3's thumbnail is refreshed
-only if the new first full-photo page changes it. The catalog is uploaded last.
+APK, ``store/sources.json`` edit, or changes to unrelated release assets. Both
+entries use the approved shared selected-series source cover. The catalog is
+uploaded last after PDF and thumbnail assets pass verification.
 """
 from __future__ import annotations
 
@@ -39,8 +39,8 @@ UNIT3_OLD_SIZE = 18_153_384
 UNIT3_OLD_SHA256 = "2609710f7c52819b954f821f3bce81ed5e4510b7233ba5e6a8392aba52b0b756"
 UNIT12_OLD_COVER_SIZE = 37_474
 UNIT12_OLD_COVER_SHA256 = "39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c"
-UNIT3_OLD_COVER_SIZE = 44_157
-UNIT3_OLD_COVER_SHA256 = "9601085756e0da44487c92f39088a7703f6dcf8624fc5ebc861448b5b7d77688"
+UNIT3_OLD_COVER_SIZE = 22_738
+UNIT3_OLD_COVER_SHA256 = "6ac3a6458a1adc3d97c1bcdcc5ef0d7195674325ad9acbdd8a9b20c021b6f814"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_store_catalog as store_catalog  # noqa: E402
@@ -388,7 +388,7 @@ def build_candidate_metadata(temp_dir: Path) -> tuple[dict[str, dict[str, object
         digest = sha256_file(pdf_path)
         asset_name, cover_name = PUBLISHED_ASSETS[dest]
         cover_path = temp_dir / cover_name
-        cover = store_catalog.make_cover(pdf_path, cover_path)
+        cover = store_catalog.make_store_cover(dest, pdf_path, cover_path)
         if cover is None:
             raise ValueError(f"Could not render the store thumbnail for {dest}")
         entries[dest] = {
@@ -409,9 +409,9 @@ def main() -> int:
         temp_dir = Path(temporary)
         candidates, candidate_covers = build_candidate_metadata(temp_dir)
 
-        # The units 1–2 cover page is unchanged and its release thumbnail must
-        # remain byte-for-byte identical. Unit 3's first full photo changes its
-        # thumbnail, so that asset is updated only when its digest differs.
+        # Both selected-series entries use the approved shared source cover.
+        # The units 1–2 thumbnail already matches it; unit 3 is refreshed only
+        # when its published asset still contains the old first-spread preview.
         unit12_cover = candidates[UNIT12_DEST]
         if (
             unit12_cover["coverSize"], unit12_cover["coverSha256"]

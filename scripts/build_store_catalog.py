@@ -35,6 +35,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+import selected_series_cover
+
 ROOT = Path(__file__).resolve().parents[1]
 STAGING = ROOT / "app" / "build" / "store-content"
 SOURCES_PATH = ROOT / "store" / "sources.json"
@@ -133,6 +135,16 @@ def make_cover(pdf: Path, out: Path) -> tuple[int, str] | None:
     except Exception as error:
         print(f"Cover failed for {pdf.name}: {error}")
         return None
+
+
+def make_store_cover(dest: str, pdf: Path, out: Path) -> tuple[int, str] | None:
+    """Render the store cover, honoring the approved selected-series artwork."""
+    if selected_series_cover.is_series_destination(dest):
+        # A missing renderer or changed source image is a hard error for these
+        # reviewed entries; silently falling back to a spread page would undo
+        # the explicit series-cover choice.
+        return selected_series_cover.render_thumbnail(out)
+    return make_cover(pdf, out)
 
 
 def is_pdf(path: Path) -> bool:
@@ -615,7 +627,7 @@ def main() -> int:
         }
         if added:
             entry["added"] = added
-        cover = make_cover(pdf, STAGING / "covers" / cover_name(dest))
+        cover = make_store_cover(dest, pdf, STAGING / "covers" / cover_name(dest))
         if cover is not None:
             entry["cover"] = cover_name(dest)
             entry["coverSize"] = cover[0]
