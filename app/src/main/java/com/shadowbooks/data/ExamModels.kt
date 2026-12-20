@@ -4,6 +4,9 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 
+/** Length of every automatic exam model: 3 hours. */
+const val DEFAULT_EXAM_DURATION_SECONDS = 3 * 60 * 60
+
 /** Question types supported by reviewed automatic-exam model data. */
 enum class ExamQuestionType {
     TrueFalse,
@@ -25,6 +28,10 @@ data class ExamQuestion(
     /** Optional inline image, embedded in a downloadable pack as Base64. */
     val imageMimeType: String? = null,
     val imageDataBase64: String? = null,
+    /** Model answer for a written question; the student's text is checked against it. */
+    val modelAnswerText: String? = null,
+    /** Free composition: no reference-answer matching and no automatic language grade. */
+    val essayRequirements: EssayRequirements? = null,
 )
 
 data class ExamModel(
@@ -35,7 +42,173 @@ data class ExamModel(
     val durationSeconds: Int?,
     /** Optional academic year inherited from the approved model pack. */
     val academicYear: String? = null,
+    /** Optional unit/term section key or free Arabic label (defaults to final_exam when blank). */
+    val section: String? = null,
+    /** Optional explicit Arabic display label for [section]. */
+    val sectionLabel: String? = null,
 )
+
+/** One horizontal navigation pill above the academic-year bar on the automatic-quiz screen. */
+data class QuizSectionTab(
+    val id: String,
+    val label: String,
+    val isExamMilestone: Boolean = false,
+)
+
+/**
+ * Default & extensible unit/term navigation strip shared across all automatic-quiz subjects.
+ *
+ * Every subject starts with the standard two-term academic strip:
+ * الكل · الوحدة الأولى..الثالثة · اختبار نصف العام · الوحدة الأولى..الرابعة · اختبار آخر العام
+ *
+ * Any custom label published via a pack's `section` / `section_label` field or a subject entry
+ * in `catalog.json` (`quizSections`) is added dynamically with no APK update needed.
+ */
+object QuizSections {
+    const val ALL_ID = "all"
+    const val MIDTERM_ID = "midterm"
+    const val FINAL_EXAM_ID = "final_exam"
+
+    val defaultTabs: List<QuizSectionTab> = listOf(
+        QuizSectionTab(ALL_ID, "الكل"),
+        QuizSectionTab("t1_u1", "الوحدة الأولى"),
+        QuizSectionTab("t1_u2", "الوحدة الثانية"),
+        QuizSectionTab("t1_u3", "الوحدة الثالثة"),
+        QuizSectionTab(MIDTERM_ID, "اختبار نصف العام", isExamMilestone = true),
+        QuizSectionTab("t2_u1", "الوحدة الأولى"),
+        QuizSectionTab("t2_u2", "الوحدة الثانية"),
+        QuizSectionTab("t2_u3", "الوحدة الثالثة"),
+        QuizSectionTab("t2_u4", "الوحدة الرابعة"),
+        QuizSectionTab(FINAL_EXAM_ID, "اختبار آخر العام", isExamMilestone = true),
+    )
+
+    fun looksLikeMilestone(label: String): Boolean {
+        val trimmed = label.trim()
+        return trimmed.contains("نصف العام") ||
+            trimmed.contains("نصف السنة") ||
+            trimmed.contains("آخر العام") ||
+            trimmed.contains("اخر العام") ||
+            trimmed.contains("نهاية العام") ||
+            trimmed.contains("وزاري")
+    }
+
+    /** Parses an array of strings or `{id, label, milestone}` objects into unique [QuizSectionTab]s. */
+    fun parseSectionArray(array: JSONArray): List<QuizSectionTab> {
+        val usedIds = mutableSetOf<String>()
+        val result = mutableListOf<QuizSectionTab>()
+        for (i in 0 until array.length()) {
+            val raw = array.opt(i) ?: continue
+            val (rawId, rawLabel, explicitMilestone) = when (raw) {
+                is String -> Triple("", raw.trim(), null)
+                is JSONObject -> {
+                    val label = raw.optString("label").trim().ifBlank { raw.optString("title").trim() }
+                    val id = raw.optString("id").trim()
+                    val milestone = if (raw.has("milestone") && !raw.isNull("milestone")) {
+                        raw.optBoolean("milestone")
+                    } else {
+                        null
+                    }
+                    Triple(id, label, milestone)
+                }
+                else -> continue
+            }
+            if (rawLabel.isEmpty()) continue
+            val baseId = rawId.ifBlank {
+                when (rawLabel) {
+                    "الكل" -> ALL_ID
+                    "اختبار نصف العام" -> MIDTERM_ID
+                    "اختبار آخر العام", "اختبار اخر العام" -> FINAL_EXAM_ID
+                    else -> "sec_$i"
+                }
+            }
+            var uniqueId = baseId
+            var suffix = 2
+            while (!usedIds.add(uniqueId)) {
+                uniqueId = "${baseId}_$suffix"
+                suffix++
+            }
+            result += QuizSectionTab(
+                id = uniqueId,
+                label = rawLabel,
+                isExamMilestone = explicitMilestone ?: looksLikeMilestone(rawLabel),
+            )
+        }
+        return ensureAllFirst(result)
+    }
+
+    /** Builds the final ordered list of tabs, appending any free-text section labels from models/packs. */
+    fun resolveTabs(
+        configuredTabs: List<QuizSectionTab>?,
+        itemSections: List<Pair<String?, String?>>,
+    ): List<QuizSectionTab> {
+        val base = if (!configuredTabs.isNullOrEmpty()) {
+            ensureAllFirst(configuredTabs)
+        } else {
+            defaultTabs
+        }
+        val tabs = base.toMutableList()
+        val labelCounts = tabs.groupingBy { it.label.trim() }.eachCount().toMutableMap()
+
+        for ((rawSection, rawLabel) in itemSections) {
+            val key = rawSection?.trim().orEmpty()
+            val label = rawLabel?.trim().orEmpty()
+            if (key.isEmpty() && label.isEmpty()) continue
+            if (key == ALL_ID) continue
+            val matchedById = key.isNotEmpty() && tabs.any { it.id == key }
+            if (matchedById) continue
+            val candidateLabel = label.ifEmpty { key }
+            val matchedUniqueLabel = (key.isEmpty() || key == candidateLabel) && (labelCounts[candidateLabel] == 1)
+            if (matchedUniqueLabel) continue
+
+            val customId = key.ifEmpty { "label:$candidateLabel" }
+            if (tabs.any { it.id == customId }) continue
+            val customTab = QuizSectionTab(
+                id = customId,
+                label = candidateLabel,
+                isExamMilestone = looksLikeMilestone(candidateLabel),
+            )
+            val finalIdx = tabs.indexOfLast { it.id == FINAL_EXAM_ID }
+            if (finalIdx > 0) {
+                tabs.add(finalIdx, customTab)
+            } else {
+                tabs.add(customTab)
+            }
+            labelCounts[candidateLabel] = (labelCounts[candidateLabel] ?: 0) + 1
+        }
+        return tabs
+    }
+
+    /** Maps a model or downloadable pack to its owning tab ID (untagged packs belong to final_exam). */
+    fun resolveItemSectionId(
+        rawSection: String?,
+        rawLabel: String?,
+        tabs: List<QuizSectionTab>,
+    ): String {
+        val key = rawSection?.trim().orEmpty()
+        val label = rawLabel?.trim().orEmpty()
+        if (key.isEmpty() && label.isEmpty()) {
+            return if (tabs.any { it.id == FINAL_EXAM_ID }) FINAL_EXAM_ID else ALL_ID
+        }
+        if (key.isNotEmpty()) {
+            tabs.firstOrNull { it.id == key }?.let { return it.id }
+        }
+        val candidateLabel = label.ifEmpty { key }
+        val matchingLabels = tabs.filter { it.label.trim() == candidateLabel }
+        if (matchingLabels.size == 1) return matchingLabels.first().id
+        val fallbackId = key.ifEmpty { "label:$candidateLabel" }
+        return tabs.firstOrNull { it.id == fallbackId }?.id
+            ?: if (tabs.any { it.id == FINAL_EXAM_ID }) FINAL_EXAM_ID else ALL_ID
+    }
+
+    private fun ensureAllFirst(items: List<QuizSectionTab>): List<QuizSectionTab> {
+        if (items.isEmpty()) return defaultTabs
+        val withoutAll = items.filterNot { it.id == ALL_ID || it.label == "الكل" }
+        val existingAll = items.firstOrNull { it.id == ALL_ID || it.label == "الكل" }
+            ?.copy(id = ALL_ID)
+            ?: QuizSectionTab(ALL_ID, "الكل")
+        return listOf(existingAll) + withoutAll
+    }
+}
 
 data class ExamModelPack(
     val subjectNumber: Int,
@@ -67,6 +240,8 @@ object ExamModelRepository {
             models,
             deliveryStatus = "bundled_asset",
             defaultAcademicYear = root.optString("year").takeIf(String::isNotBlank),
+            defaultSection = root.optString("section").trim().takeIf(String::isNotEmpty),
+            defaultSectionLabel = root.optString("section_label").trim().takeIf(String::isNotEmpty),
         )
     }
 
@@ -103,6 +278,8 @@ object ExamModelRepository {
             deliveryStatus = "store_asset",
             rejectUnexpectedDelivery = true,
             defaultAcademicYear = root.optString("year").takeIf(String::isNotBlank),
+            defaultSection = root.optString("section").trim().takeIf(String::isNotEmpty),
+            defaultSectionLabel = root.optString("section_label").trim().takeIf(String::isNotEmpty),
         )
         require(approved.isNotEmpty()) { "Automatic-exam pack contains no approved models" }
         require(approved.map(ExamModel::id).distinct().size == approved.size) {
@@ -117,6 +294,8 @@ object ExamModelRepository {
         deliveryStatus: String,
         rejectUnexpectedDelivery: Boolean = false,
         defaultAcademicYear: String? = null,
+        defaultSection: String? = null,
+        defaultSectionLabel: String? = null,
     ): List<ExamModel> {
         val approved = mutableListOf<ExamModel>()
         for (modelIndex in 0 until models.length()) {
@@ -155,7 +334,8 @@ object ExamModelRepository {
 
             val id = modelObject.requiredText("id", "An approved model is missing its ID").trim()
             val title = modelObject.requiredText("title", "An approved model is missing its title").trim()
-            val duration = modelObject.optionalInt("duration_seconds")
+            // Every automatic exam model lasts 3 hours unless a pack states otherwise.
+            val duration = modelObject.optionalInt("duration_seconds") ?: DEFAULT_EXAM_DURATION_SECONDS
             require(duration == null || duration > 0) {
                 "Invalid duration_seconds for $id"
             }
@@ -166,6 +346,10 @@ object ExamModelRepository {
                 durationSeconds = duration,
                 academicYear = modelObject.optString("academic_year")
                     .takeIf(String::isNotBlank) ?: defaultAcademicYear,
+                section = modelObject.optString("section").trim()
+                    .takeIf(String::isNotEmpty) ?: defaultSection,
+                sectionLabel = modelObject.optString("section_label").trim()
+                    .takeIf(String::isNotEmpty) ?: defaultSectionLabel,
             )
         }
         return approved
@@ -252,6 +436,26 @@ object ExamModelRepository {
                 "Invalid or oversized image data in question $number"
             }
         }
+        val modelAnswerText = question.optionalText("model_answer_text")
+        require(modelAnswerText == null || type == ExamQuestionType.WrittenResponse) {
+            "Model answer is only allowed for written questions (question $number)"
+        }
+        val essayObject = question.optJSONObject("essay_requirements")
+        require(!question.has("essay_requirements") || essayObject != null) { "Invalid essay requirements" }
+        val essayRequirements = if (essayObject != null) {
+            require(type == ExamQuestionType.WrittenResponse) { "Essay requirements require a written question" }
+            val minLines = essayObject.requiredInt("min_lines")
+            val topics = essayObject.getJSONArray("topics")
+            require(minLines in 1..100 && topics.length() == 2) { "Invalid essay rubric" }
+            require(essayObject.optString("review_mode") == "formal_requirements_only") { "Unsupported essay review mode" }
+            EssayRequirements(minLines, (0 until topics.length()).map { index ->
+                val topic = topics.get(index)
+                require(topic is String && topic.isNotBlank()) { "Invalid essay topic" }
+                topic.trim()
+            })
+        } else if (type == ExamQuestionType.WrittenResponse) {
+            legacyArabicEssayRequirements(questionId, text)
+        } else null
         return ExamQuestion(
             id = questionId,
             number = number,
@@ -260,10 +464,12 @@ object ExamModelRepository {
             options = options,
             correctOptionIndex = correctOptionIndex,
             points = question.optionalInt("points"),
-            explanation = explanation,
+            explanation = if (essayRequirements == null) explanation else null,
             bookPageForExplanation = question.optionalInt("book_page_for_explanation"),
             imageMimeType = imageMimeType,
             imageDataBase64 = imageDataBase64,
+            modelAnswerText = if (essayRequirements == null) modelAnswerText else null,
+            essayRequirements = essayRequirements,
         )
     }
 

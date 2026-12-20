@@ -1,0 +1,298 @@
+{
+ "kind": "shadowbooks_exam_models",
+ "schema_version": 1,
+ "subject_number": 6,
+ "title": "النموذج الأول — النحو والصرف — النصف الثاني",
+ "year": 2026,
+ "section": "t2_grammar",
+ "section_label": "النحو والصرف — النصف الثاني",
+ "models": [
+  {
+   "id": "arabic-2026-p28-nahw-half2",
+   "title": "النموذج الأول — النحو والصرف — النصف الثاني",
+   "academic_year": "2026",
+   "academic_year_hijri": "1447هـ",
+   "academic_year_gregorian": "2025–2026م",
+   "section": "t2_grammar",
+   "section_label": "النحو والصرف — النصف الثاني",
+   "exam_type": "نماذج وزارة التربية والتعليم اليمنية — اللغة العربية (القسم العلمي)",
+   "exam_code": "AR-2026-P28-NAHW-HALF2",
+   "duration_seconds": null,
+   "question_count_from_source": 6,
+   "total_points": 10,
+   "auto_graded_points": 10,
+   "source_pdf": "نماذج اللغة العربية 2026.pdf",
+   "source_pdf_pages": [
+    37,
+    38,
+    39
+   ],
+   "source_model_label": "P.28",
+   "review_status": "approved_for_app",
+   "app_delivery_status": "store_asset",
+   "review_notes_ar": [
+    "أسئلة مستخرجة من قسم النحو والصرف للنموذج الوزاري P.28 دون تغيير نصوصها أو مفاتيحها.",
+    "النصف الأول حتى الصفحة المطبوعة 98 شاملة، والنصف الثاني من الصفحة 99 إلى نهاية الكتاب؛ التصنيف بحسب موضع القاعدة التي يختبرها السؤال.",
+    "الاختبار النصفي يضم أسئلة النصف الأول فقط، والنهائي يضم أسئلة النصفين.",
+    "تلي كل تفسير إحالة إلى الكتاب والدرس والصفحات المطبوعة؛ المدى يشير إلى صفحتي المسح المتقابلتين أو الصفحات التي تغطي القاعدة."
+   ],
+   "questions": [
+    {
+     "id": "AR-2026-P28-nahw-q01-half2",
+     "number": 1,
+     "type": "true_false",
+     "text": "النعت السببي هو التابع المقصود بالحكم بلا واسطة",
+     "options": [
+      {
+       "number": 1,
+       "text": "صح"
+      },
+      {
+       "number": 2,
+       "text": "خطأ"
+      }
+     ],
+     "correct_option_number": 2,
+     "correct_answer_text": "خطأ",
+     "points": 1,
+     "source_pdf_page": 39,
+     "source_question_number": 1,
+     "answer_key_pdf_page": 40,
+     "answer_status": "transcribed_from_answer_key",
+     "explanation": "العبارة خاطئة؛ فهذا تعريف البدل، أما النعت السببي فهو التابع الذي يدل على صفة في اسم بعده ويشتمل على ضمير يعود على الموصوف، نحو: «جاء الطالب الكريم خلقه».\n\nالمصدر: النحو والصرف — النعت السببي؛ والبدل، ص 111–112 (ترقيم الكتاب المطبوع). ولتعريف البدل: ص 135–136.",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 111,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "النعت السببي؛ والبدل",
+      "printed_page": "111–112",
+      "printed_page_start": 111,
+      "printed_page_end": 112,
+      "scan_page_index": 56,
+      "additional_printed_pages": "135–136"
+     },
+     "curriculum_half": 2
+    },
+    {
+     "id": "AR-2026-P28-nahw-q04-half2",
+     "number": 2,
+     "type": "true_false",
+     "text": "يجب حذف المخصوص بالمدح أو الذم مع الفعلين (نعم، وبئس)",
+     "options": [
+      {
+       "number": 1,
+       "text": "صح"
+      },
+      {
+       "number": 2,
+       "text": "خطأ"
+      }
+     ],
+     "correct_option_number": 2,
+     "correct_answer_text": "خطأ",
+     "points": 1,
+     "source_pdf_page": 39,
+     "source_question_number": 4,
+     "answer_key_pdf_page": 40,
+     "answer_status": "transcribed_from_answer_key",
+     "explanation": "العبارة خاطئة؛ فحذف المخصوص بالمدح أو الذم جائز إذا عُلم من السياق، نحو: «نعم الرجل» أي: الصادق؛ وليس واجبًا.\n\nالمصدر: النحو والصرف — أسلوب المدح والذم: أحكام المخصوص، ص 99–100 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 99,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "أسلوب المدح والذم: أحكام المخصوص",
+      "printed_page": "99–100",
+      "printed_page_start": 99,
+      "printed_page_end": 100,
+      "scan_page_index": 50
+     },
+     "curriculum_half": 2
+    },
+    {
+     "id": "AR-2026-P28-nahw-q06-half2",
+     "number": 3,
+     "type": "multiple_choice",
+     "text": "(الالتزام بمنهج القرآن القرآن طريق النجاة). نوع التابع في الجملة السابقة",
+     "options": [
+      {
+       "number": 1,
+       "text": "بدل بعض من كل"
+      },
+      {
+       "number": 2,
+       "text": "بدل اشتمال"
+      },
+      {
+       "number": 3,
+       "text": "توكيد معنوي"
+      },
+      {
+       "number": 4,
+       "text": "توكيد لفظي"
+      }
+     ],
+     "correct_option_number": 4,
+     "correct_answer_text": "توكيد لفظي",
+     "points": 2,
+     "source_pdf_page": 39,
+     "source_question_number": 17,
+     "answer_key_pdf_page": 40,
+     "answer_status": "transcribed_from_answer_key",
+     "explanation": "«توكيد لفظي» هو الصواب؛ لأن كلمة «القرآن» الثانية تكرار للأولى بلفظها نفسه، والتوكيد اللفظي يكون بتكرار اللفظ أو الجملة.\n\nالمصدر: النحو والصرف — التوكيد اللفظي، ص 127–128 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 127,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "التوكيد اللفظي",
+      "printed_page": "127–128",
+      "printed_page_start": 127,
+      "printed_page_end": 128,
+      "scan_page_index": 64
+     },
+     "curriculum_half": 2
+    },
+    {
+     "id": "AR-2026-P28-nahw-q09-half2",
+     "number": 4,
+     "type": "multiple_choice",
+     "text": "(هدف كل مجاهد في سبيل الله النصر ......... الشهادة). حرف العطف المناسب في الفراغ",
+     "options": [
+      {
+       "number": 1,
+       "text": "لا"
+      },
+      {
+       "number": 2,
+       "text": "أم"
+      },
+      {
+       "number": 3,
+       "text": "أو"
+      },
+      {
+       "number": 4,
+       "text": "لكن"
+      }
+     ],
+     "correct_option_number": 3,
+     "correct_answer_text": "أو",
+     "points": 2,
+     "source_pdf_page": 39,
+     "source_question_number": 20,
+     "answer_key_pdf_page": 40,
+     "answer_status": "transcribed_from_answer_key",
+     "explanation": "«أو» هو الصواب؛ لأنها تفيد التخيير بين النصر والشهادة، وكلاهما هدف للمجاهد في سبيل الله.\n\nالمصدر: النحو والصرف — عطف النسق: معاني حروف العطف، ص 121–124 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 121,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "عطف النسق: معاني حروف العطف",
+      "printed_page": "121–124",
+      "printed_page_start": 121,
+      "printed_page_end": 124,
+      "scan_page_index": 61
+     },
+     "curriculum_half": 2
+    },
+    {
+     "id": "AR-2026-P28-nahw-q13-half2",
+     "number": 5,
+     "type": "multiple_choice",
+     "text": "إحدى الجمل الآتية تتضمن بدل تفصيل: (قرأت عن)",
+     "options": [
+      {
+       "number": 1,
+       "text": "الخنساء شعرها"
+      },
+      {
+       "number": 2,
+       "text": "الخنساء تماضر بنت عمرو"
+      },
+      {
+       "number": 3,
+       "text": "الأغراض الشعرية: المدح والرثاء والفخر"
+      },
+      {
+       "number": 4,
+       "text": "تلك الأغراض الشعرية"
+      }
+     ],
+     "correct_option_number": 3,
+     "correct_answer_text": "الأغراض الشعرية: المدح والرثاء والفخر",
+     "points": 2,
+     "source_pdf_page": 39,
+     "source_question_number": 24,
+     "answer_key_pdf_page": 40,
+     "answer_status": "transcribed_from_answer_key",
+     "explanation": "«الأغراض الشعرية: المدح والرثاء والفخر» هو الصواب؛ فإن «المدح والرثاء والفخر» تفصيل لما أجملته «الأغراض الشعرية»، وهذا هو بدل التفصيل.\n\nالمصدر: النحو والصرف — البدل: بدل التفصيل، ص 137–138 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 137,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "البدل: بدل التفصيل",
+      "printed_page": "137–138",
+      "printed_page_start": 137,
+      "printed_page_end": 138,
+      "scan_page_index": 69
+     },
+     "curriculum_half": 2
+    },
+    {
+     "id": "AR-2026-P28-nahw-q15-half2",
+     "number": 6,
+     "type": "multiple_choice",
+     "text": "قال تعالى: (لا تأخذه سنة ولا نوم). المادة الأصلية للكشف في المعاجم عن معنى (سنة)",
+     "options": [
+      {
+       "number": 1,
+       "text": "س ن ة"
+      },
+      {
+       "number": 2,
+       "text": "س ن ن"
+      },
+      {
+       "number": 3,
+       "text": "و س ن"
+      },
+      {
+       "number": 4,
+       "text": "ي س ن"
+      }
+     ],
+     "correct_option_number": 3,
+     "correct_answer_text": "و س ن",
+     "points": 2,
+     "source_pdf_page": 39,
+     "source_question_number": 26,
+     "answer_key_pdf_page": 40,
+     "answer_status": "transcribed_from_answer_key",
+     "explanation": "«و س ن» هو الصواب؛ فكلمة «سنة» (النعاس) من «وسن يوسن»، فترد في المعاجم إلى مادتها الأصلية: و س ن.\n\nالمصدر: النحو والصرف — الكشف في المعاجم: معرفة أصول الكلمات، ص 155–156 (ترقيم الكتاب المطبوع).",
+     "review_status": "approved_for_app",
+     "book_page_for_explanation": 155,
+     "explanation_source": "ministry_textbook",
+     "textbook": {
+      "book": "nahw",
+      "title": "النحو والصرف",
+      "lesson": "الكشف في المعاجم: معرفة أصول الكلمات",
+      "printed_page": "155–156",
+      "printed_page_start": 155,
+      "printed_page_end": 156,
+      "scan_page_index": 78
+     },
+     "curriculum_half": 2
+    }
+   ]
+  }
+ ]
+}

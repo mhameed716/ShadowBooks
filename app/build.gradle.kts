@@ -4,9 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// Only the pupil translation and Quran recitations stay bundled with the app;
-// textbooks and study PDFs are delivered by the in-app store (see store/).
+// Only the pupil translation, Quran recitations, and study reminder sounds stay
+// bundled with the app; textbooks and study PDFs are delivered by the in-app store (see store/).
 val generatedBundledAssets = layout.buildDirectory.dir("generated/bundled-assets")
+val generatedBundledRes = layout.buildDirectory.dir("generated/bundled-res")
 
 android {
     namespace = "com.shadowbooks"
@@ -16,8 +17,8 @@ android {
         applicationId = "com.shadowbooks"
         minSdk = 24
         targetSdk = 35
-        versionCode = 24
-        versionName = "1.5"
+        versionCode = 48
+        versionName = "1.6.23"
         manifestPlaceholders["appLabel"] = "ShadowBooks"
     }
 
@@ -51,7 +52,7 @@ android {
         create("trial") {
             initWith(getByName("release"))
             applicationIdSuffix = ".trial"
-            versionNameSuffix = "-trial"
+            versionNameSuffix = "-trial-reference"
             manifestPlaceholders["appLabel"] = "ShadowBooks تجريبي"
             matchingFallbacks += "release"
             signingConfig = signingConfigs.getByName("debug")
@@ -69,6 +70,8 @@ android {
         getByName("main").assets.setSrcDirs(listOf("src/shared/assets"))
         getByName("debug").assets.srcDir(generatedBundledAssets)
         getByName("release").assets.srcDir(generatedBundledAssets)
+        getByName("debug").res.srcDir(generatedBundledRes)
+        getByName("release").res.srcDir(generatedBundledRes)
         // src/trial/assets provides five-page samples for every book and study file plus an offline sample catalog; shared assets remain available to every variant.
     }
 

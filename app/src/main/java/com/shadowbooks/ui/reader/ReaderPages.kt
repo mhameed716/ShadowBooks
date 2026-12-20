@@ -3,6 +3,7 @@ package com.shadowbooks.ui.reader
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateCentroid
@@ -12,6 +13,7 @@ import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,6 +37,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -51,6 +55,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import com.shadowbooks.R
 import kotlin.math.roundToInt
@@ -65,6 +70,7 @@ private val nightMatrix = floatArrayOf(
 )
 private val nightFilter = ColorFilter.colorMatrix(ColorMatrix(nightMatrix))
 
+/** What the automatic reader wants drawn above the pages, if anything. */
 @Composable
 internal fun ReaderPages(
     document: ReaderDocument,
@@ -74,6 +80,7 @@ internal fun ReaderPages(
     focus: Boolean,
     arabicPages: IntArray,
     onReveal: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val reveal = if (focus) Modifier.clickable(
         interactionSource = remember { MutableInteractionSource() },
@@ -81,7 +88,7 @@ internal fun ReaderPages(
         onClickLabel = stringResource(R.string.reader_reveal),
         onClick = onReveal,
     ) else Modifier
-    Box(Modifier.fillMaxSize().onSizeChanged(view::resize).then(reveal).pointerInput(view) {
+    Box(modifier.fillMaxSize().onSizeChanged(view::resize).then(reveal).pointerInput(view) {
         // Intercept only multi-touch. One finger belongs to the native lazy list (drag/fling)
         // or to horizontal pan on an enlarged page; a pinch must not accidentally turn a page.
         awaitEachGesture {

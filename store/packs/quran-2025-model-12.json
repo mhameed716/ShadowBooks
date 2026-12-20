@@ -1,0 +1,1496 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 1,
+  "title": "نماذج الاختبار الآلي للقرآن الكريم 2025",
+  "year": "2025",
+  "models": [
+    {
+      "id": "model-12",
+      "title": "النموذج الثاني عشر",
+      "academic_year": "2025",
+      "academic_year_hijri": "1446هـ",
+      "academic_year_gregorian": "2024–2025م",
+      "exam_type": "اختبار الشهادة الثانوية العامة (القسم العلمي)",
+      "exam_code": "P.34",
+      "answer_sheet_model_code": "3P.34",
+      "duration_seconds": null,
+      "source_pdf": "نماذج 2025.pdf",
+      "source_pdf_sha256": "049f34dcde1427dead582cc3eacd7f8f370966fced462d90ed6c7d86fa24531d",
+      "source_pdf_pages": [
+        43,
+        44
+      ],
+      "answer_key_pdf_page": 45,
+      "question_count_from_source": 47,
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "نُقل النموذج الثاني عشر (رمز P.34) بصريًا من صفحتَي PDF 43 و44 (الأسئلة 1–16 صح/خطأ و17–28 اختيار من متعدد في ص43، والأسئلة 29–46 اختيار من متعدد وسؤال الحفظ 47 في ص44).",
+        "طوبقت جميع الإجابات (1–46) مع جدول التصحيح الإلكتروني وورقة التظليل الرسمية 3P.34 في صفحة PDF 45 (درجة التصحيح الآلي 76/76 + 4 درجات لسؤال الحفظ = 80 درجة).",
+        "تعديل إملائي طفيف دون تغيير المعنى أو الإجابة: س2 (بينه ← بينة)، مع توحيد رسم تنوين الفتح.",
+        "أُضيفت الإجابة النموذجية لسؤال الحفظ 47 (سورة النور: 55–56) مضبوطة بالشكل لتفعيل التصحيح الكتابي داخل التطبيق.",
+        "جميع فقرات النموذج واضحة تمامًا ولا تحتوي على رموز غامضة أو رسومات تحتاج إلى قصّ صورة."
+      ],
+      "questions": [
+        {
+          "id": "m12-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "لتكون عقوبة الزاني عبرة للآخرين يجب أن يحضرها جماعة من المؤمنين.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 1,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صحيحة؛ لقوله تعالى ﴿وَلْيَشْهَدْ عَذَابَهُمَا طَائِفَةٌ مِنَ الْمُؤْمِنِينَ﴾؛ ليُحقّق العبرة والردع والزجر والعذاب النفسي مع البدني. ولذلك يُستبعد خيار «خطأ».",
+          "book_page_for_explanation": 15,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "قذف الآخرين دون بينة يوجب الحد ثمانين جلدة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 2,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صحيحة؛ لقوله تعالى ﴿فَاجْلِدُوهُمْ ثَمَانِينَ جَلْدَةً﴾ (النور: 4) لكل من اتهم غيره بالفاحشة دون أربعة شهود. ولذلك يُستبعد خيار «خطأ».",
+          "book_page_for_explanation": 20,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "التحدث عن الإشاعة يعدّ من التصدي لها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 3,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خاطئة؛ فالتعامل الصحيح مع الشائعات يوجب التصدي لها واستنكارها ووأدها لا الاكتفاء بترك نقلها ولا التحدث عنها ولا بناء الأحكام عليها، وسماعها من ثقة يوسّع انتشارها لا يضيّقه. ولذلك يُستبعد خيار «صح».",
+          "book_page_for_explanation": 28,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "تورط بعض المسلمين في الإشاعات كان سببًا في إقامة الحد عليهم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 4,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صحيحة؛ فمنهج الإسلام في التعامل مع الشائعات يوجب مواجهتها والتصدي لها واستنكارها وإغلاق المجال أمامها، ومن تورط فيها أُقيم عليه الحد. ولذلك يُستبعد خيار «خطأ».",
+          "book_page_for_explanation": 28,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "تفسير القرآن الكريم بحسب ترتيب الآيات والسور هو أحد مميزات التفسير الموضوعي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 5,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خاطئة؛ فالتفسير حسب ترتيب الآيات والسور وسهولة الوصول للآية ومراعاة سياقها من مميزات التفسير التجزيئي، لا الموضوعي. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "حرف الشين من حروف الإخفاء الحقيقي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صحيحة؛ فحرف الشين أحد حروف الإخفاء الحقيقي الخمسة عشر المجموعة في أوائل بيت: «صف ذا ثنا كم جاد شخص قد سما…». ولذلك يُستبعد خيار «خطأ» (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "عند الاستئذان ثلاثًا دون ردّ يجوز الدخول إلى بيوت الغير.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خاطئة؛ فالسنة والأدب الاقتصار على الاستئذان ثلاث مرات فقط (لا خمسًا)، فإن لم يُؤذن له وجب عليه الانصراف والرجوع لا الدخول. ولذلك يُستبعد خيار «صح».",
+          "book_page_for_explanation": 39,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "يجوز للمرأة أن ترتدي الحجاب الملفت للأنظار.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 8,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خاطئة؛ بل يُشترط في الحجاب أن يكون ساترًا فضفاضًا غير ملفت للأنظار ولا معطرًا. ولذلك يُستبعد خيار «صح».",
+          "book_page_for_explanation": 45,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "أمر الإسلام بتيسير الزواج وتذليل العقبات في سبيل تحقيقه.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 9,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صحيحة؛ فقد حثّ الإسلام على تيسير الزواج وتذليل عقباته واختيار صاحب الإيمان والخلق لعلاج أسباب الانحراف وصيانة المجتمع. ولذلك يُستبعد خيار «خطأ».",
+          "book_page_for_explanation": 50,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "تفسير القرآن الكريم مرّ بخمس مراحل.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خاطئة؛ فقد مرّ التفسير بأربع مراحل رئيسة (عصر النبوة، عصر الصحابة، عصر التابعين، عصور ما بعد التابعين) لا خمس مراحل. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "الحرف الذي تدغم عنده الميم الساكنة هو (الباء).",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 11,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خاطئة؛ فتُدغم الميم الساكنة عند حرف الميم فقط (إدغام متماثلين)، لا عند اللام (إظهار شفوي) ولا الباء (إخفاء شفوي). ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "الشجرة المباركة التي ورد ذكرها في سورة النور هي النخيل.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 12,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خاطئة؛ فالشجرة المباركة المذكورة في النور: 35 هي شجرة الزيتون ﴿شَجَرَةٍ مُبَارَكَةٍ زَيْتُونَةٍ﴾، لا النخيل. ولذلك يُستبعد خيار «صح».",
+          "book_page_for_explanation": 56,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "أعمال الكافرين الصالحة لا تنفعهم في آخرتهم لأنها كالسراب.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 13,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صحيحة؛ لقوله تعالى ﴿وَالَّذِينَ كَفَرُوا أَعْمَالُهُمْ كَسَرَابٍ بِقِيعَةٍ﴾ (النور: 39)؛ فلا ينتفعون بها يوم القيامة. ولذلك يُستبعد خيار «خطأ».",
+          "book_page_for_explanation": 58,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "قال تعالى: (فَتَرَى الْوَدْقَ يَخْرُجُ مِنْ خِلَالِهِ) الضمير في كلمة (خِلَالِهِ) يعود على البَرَد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 14,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خاطئة؛ فالضمير في ﴿مِنْ خِلَالِهِ﴾ يعود على السحاب الركام (فالمطر يخرج من بين السحاب)، لا على البَرَد الذي يُذكر بعده. ولذلك يُستبعد خيار «صح».",
+          "book_page_for_explanation": 60,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "اكتشف العلم الحديث كل أسرار القرآن الكريم وأوجه إعجازه.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 15,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة خاطئة؛ فالعلم الحديث لم يكشف إلا عن بعض وجوه الإعجاز، وتبقى أسرار القرآن ووجوه إعجازه متجددة لا تنقضي عبر العصور. ولذلك يُستبعد خيار «صح» (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "من شروط القلقلة أن تكون حروفها ساكنة سكونًا أصليًا وعارضًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 43,
+          "source_question_number": 16,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة صحيحة؛ فيُشترط لإظهار القلقلة أن يكون حرفها ساكنًا سواء أكان سكونه أصليًا أم عارضًا للوقف. ولذلك يُستبعد خيار «خطأ» (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q17",
+          "number": 17,
+          "type": "multiple_choice",
+          "text": "قال تعالى: (فَإِنَّ اللَّهَ مِنْ بَعْدِ إِكْرَاهِهِنَّ غَفُورٌ رَحِيمٌ) الآية التي بعدها بدأت بقوله تعالى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "قُلْ لِلْمُؤْمِنِينَ"
+            },
+            {
+              "number": 2,
+              "text": "وَلَقَدْ أَنْزَلْنَا إِلَيْكُمْ"
+            },
+            {
+              "number": 3,
+              "text": "فِي بُيُوتٍ أَذِنَ اللَّهُ"
+            },
+            {
+              "number": 4,
+              "text": "وَأَنْكِحُوا الْأَيَامَى"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "وَلَقَدْ أَنْزَلْنَا إِلَيْكُمْ",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 17,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "تلي الآية (33) مباشرةً الآية (34): ﴿وَلَقَدْ أَنْزَلْنَا إِلَيْكُمْ آيَاتٍ مُبَيِّنَاتٍ وَمَثَلًا مِنَ الَّذِينَ خَلَوْا مِنْ قَبْلِكُمْ وَمَوْعِظَةً لِلْمُتَّقِينَ﴾؛ لذا فالصواب هو «وَلَقَدْ أَنْزَلْنَا إِلَيْكُمْ»؛ أما بقية الخيارات («قُلْ لِلْمُؤْمِنِينَ»، «فِي بُيُوتٍ أَذِنَ اللَّهُ»، «وَأَنْكِحُوا الْأَيَامَى») فتنتمي إلى آيات أو مواضع أخرى ولا توافق المطلوب في السؤال.",
+          "book_page_for_explanation": 48,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q18",
+          "number": 18,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (أَلَمْ تَرَ أَنَّ اللَّهَ يُسَبِّحُ لَهُ) ختمت هذه الآية بقوله تعالى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "وَاللَّهُ عَلِيمٌ بِمَا يَفْعَلُونَ"
+            },
+            {
+              "number": 2,
+              "text": "وَإِلَى اللَّهِ الْمَصِيرُ"
+            },
+            {
+              "number": 3,
+              "text": "عَلَى كُلِّ شَيْءٍ قَدِيرٌ"
+            },
+            {
+              "number": 4,
+              "text": "لِأُولِي الْأَبْصَارِ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "وَاللَّهُ عَلِيمٌ بِمَا يَفْعَلُونَ",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 18,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في سورة النور (الآية 41): ﴿…قَدْ عَلِمَ صَلَاتَهُ وَتَسْبِيحَهُ وَاللَّهُ عَلِيمٌ بِمَا يَفْعَلُونَ﴾؛ لذا فالصواب هو «وَاللَّهُ عَلِيمٌ بِمَا يَفْعَلُونَ»؛ أما بقية الخيارات («وَإِلَى اللَّهِ الْمَصِيرُ»، «عَلَى كُلِّ شَيْءٍ قَدِيرٌ»، «لِأُولِي الْأَبْصَارِ») فتنتمي إلى آيات أو مواضع أخرى ولا توافق المطلوب في السؤال.",
+          "book_page_for_explanation": 60,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q19",
+          "number": 19,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (وَمَأْوَاهُمُ النَّارُ وَلَبِئْسَ ...)",
+          "options": [
+            {
+              "number": 1,
+              "text": "الْمِهَادُ"
+            },
+            {
+              "number": 2,
+              "text": "الْعَشِيرُ"
+            },
+            {
+              "number": 3,
+              "text": "مَا شَرَوْا بِهِ"
+            },
+            {
+              "number": 4,
+              "text": "الْمَصِيرُ"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "الْمَصِيرُ",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 19,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "النص الصحيح من سورة النور (الآية 57): ﴿لَا تَحْسَبَنَّ الَّذِينَ كَفَرُوا مُعْجِزِينَ فِي الْأَرْضِ وَمَأْوَاهُمُ النَّارُ وَلَبِئْسَ الْمَصِيرُ﴾؛ لذا فالإكمال الصحيح هو «الْمَصِيرُ»، أما الخيارات الأخرى («الْمِهَادُ»، «الْعَشِيرُ»، «مَا شَرَوْا بِهِ») فلا تطابق لفظ هذه الآية وموضعها في المصحف.",
+          "book_page_for_explanation": 70,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q20",
+          "number": 20,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (أَوْ كَظُلُمَاتٍ فِي بَحْرٍ لُجِّيٍّ يَغْشَاهُ مَوْجٌ مِنْ فَوْقِهِ ...)",
+          "options": [
+            {
+              "number": 1,
+              "text": "سَحَابٌ"
+            },
+            {
+              "number": 2,
+              "text": "ظُلَلٌ"
+            },
+            {
+              "number": 3,
+              "text": "مَوْجٌ"
+            },
+            {
+              "number": 4,
+              "text": "غَوَاشٍ"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "مَوْجٌ",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 20,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "النص الصحيح من سورة النور (الآية 40): ﴿أَوْ كَظُلُمَاتٍ فِي بَحْرٍ لُجِّيٍّ يَغْشَاهُ مَوْجٌ مِنْ فَوْقِهِ مَوْجٌ مِنْ فَوْقِهِ سَحَابٌ ظُلُمَاتٌ بَعْضُهَا…﴾؛ لذا فالإكمال الصحيح هو «مَوْجٌ»، أما الخيارات الأخرى («سَحَابٌ»، «ظُلَلٌ»، «غَوَاشٍ») فلا تطابق لفظ هذه الآية وموضعها في المصحف.",
+          "book_page_for_explanation": 55,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q21",
+          "number": 21,
+          "type": "multiple_choice",
+          "text": "التهاون في إقامة الحدود ... تدريجيًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "يغلق مجال الانحراف"
+            },
+            {
+              "number": 2,
+              "text": "يتيح المجال للانحراف"
+            },
+            {
+              "number": 3,
+              "text": "يمنع الانحراف"
+            },
+            {
+              "number": 4,
+              "text": "يقطع مجال الانحراف"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "يتيح المجال للانحراف",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 21,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«يتيح المجال للانحراف» هو الصواب؛ لقوله تعالى ﴿وَلَا تَأْخُذْكُمْ بِهِمَا رَأْفَةٌ فِي دِينِ اللَّهِ﴾، وللحديث الشريف: «من حالت شفاعته دون حد من حدود الله فقد ضادّ الله في أمره»، فالتطبيق الصارم يقلل الجريمة والتهاون ينشر الفاحشة؛ أما بقية الخيارات («يغلق مجال الانحراف»، «يمنع الانحراف»، «يقطع مجال الانحراف») فتخالف أثر تطبيق الحدود الشرعية أو نص الحديث.",
+          "book_page_for_explanation": 15,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q22",
+          "number": 22,
+          "type": "multiple_choice",
+          "text": "الحل الأنسب لمشكلة اتهام الرجل لزوجته بالزنى هو ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "يحد الرجل"
+            },
+            {
+              "number": 2,
+              "text": "تحد المرأة"
+            },
+            {
+              "number": 3,
+              "text": "يحد الرجل والمرأة"
+            },
+            {
+              "number": 4,
+              "text": "اللعان بينهما"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "اللعان بينهما",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«اللعان بينهما» هو الصواب؛ فإذا اتهم الرجل زوجته بالزنا بلا شهود شُرع اللعان بينهما، وبعد أداء الزوجة شهاداتها الخمس يتوازن الموقفان وتتساقط الشهادتان ويسقط الحد عنهما؛ أما بقية الخيارات («يحد الرجل»، «تحد المرأة»، «يحد الرجل والمرأة») فلا توافق أحكام اللعان في النور: 6–9.",
+          "book_page_for_explanation": 21,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q23",
+          "number": 23,
+          "type": "multiple_choice",
+          "text": "ما تميزت به الشهادة في حد الزنى أن عدد الشهود فيه ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "رجل وامرأتان"
+            },
+            {
+              "number": 2,
+              "text": "شاهدان وامرأة"
+            },
+            {
+              "number": 3,
+              "text": "ثلاثة شهود"
+            },
+            {
+              "number": 4,
+              "text": "أربعة شهود"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "أربعة شهود",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 23,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«أربعة شهود» هو الصواب؛ فقد شدّد الإسلام في شهادة الزنا فاشترط أربعة شهود عدول ﴿ثُمَّ لَمْ يَأْتُوا بِأَرْبَعَةِ شُهَدَاءَ﴾، بينما القتل يكفي فيه شاهدان؛ أما بقية الخيارات («رجل وامرأتان»، «شاهدان وامرأة»، «ثلاثة شهود») فأقل من أربعة لا يثبت بها حد الزنا.",
+          "book_page_for_explanation": 22,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q24",
+          "number": 24,
+          "type": "multiple_choice",
+          "text": "الآية التي تدل على أن كل من شارك في حديث الإفك يجزى بقدر مشاركته فيه هي قوله تعالى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "إِنَّ الَّذِينَ جَاءُوا بِالْإِفْكِ"
+            },
+            {
+              "number": 2,
+              "text": "لِكُلِّ امْرِئٍ مِنْهُمْ مَا اكْتَسَبَ مِنَ الْإِثْمِ"
+            },
+            {
+              "number": 3,
+              "text": "وَتَحْسَبُونَهُ هَيِّنًا وَهُوَ عِنْدَ اللَّهِ عَظِيمٌ"
+            },
+            {
+              "number": 4,
+              "text": "الَّذِينَ يُحِبُّونَ أَنْ تَشِيعَ الْفَاحِشَةُ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "لِكُلِّ امْرِئٍ مِنْهُمْ مَا اكْتَسَبَ مِنَ الْإِثْمِ",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 24,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في سورة النور (الآية 11): ﴿…بَلْ هُوَ خَيْرٌ لَكُمْ لِكُلِّ امْرِئٍ مِنْهُمْ مَا اكْتَسَبَ مِنَ الْإِثْمِ وَالَّذِي تَوَلَّى كِبْرَهُ مِنْهُمْ لَهُ…﴾؛ لذا فالصواب هو «لِكُلِّ امْرِئٍ مِنْهُمْ مَا اكْتَسَبَ مِنَ الْإِثْمِ»؛ أما بقية الخيارات («إِنَّ الَّذِينَ جَاءُوا بِالْإِفْكِ»، «وَتَحْسَبُونَهُ هَيِّنًا وَهُوَ عِنْدَ اللَّهِ عَظِيمٌ»، «الَّذِينَ يُحِبُّونَ أَنْ تَشِيعَ الْفَاحِشَةُ») فتنتمي إلى آيات أو مواضع أخرى ولا توافق المطلوب في السؤال.",
+          "book_page_for_explanation": 24,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q25",
+          "number": 25,
+          "type": "multiple_choice",
+          "text": "الاقتصار في الاستئذان على ثلاث مرات يعدّ من ... الاستئذان.",
+          "options": [
+            {
+              "number": 1,
+              "text": "مميزات"
+            },
+            {
+              "number": 2,
+              "text": "أدوات"
+            },
+            {
+              "number": 3,
+              "text": "وسائل"
+            },
+            {
+              "number": 4,
+              "text": "آداب"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "آداب",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 25,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«آداب» هو الصواب؛ إذ من آداب الاستئذان في الكتاب الاكتفاء بثلاث مرات مع التريث بينها، ثم الانصراف إذا لم يُؤذن له؛ أما بقية الخيارات («مميزات»، «أدوات»، «وسائل») فتخالف العدد والآداب الشرعية للاستئذان.",
+          "book_page_for_explanation": 39,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "معرفة ... يساعد على فهم معنى الآية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "أسباب النزول"
+            },
+            {
+              "number": 2,
+              "text": "الموروثات المذهبية"
+            },
+            {
+              "number": 3,
+              "text": "الأهواء والميول"
+            },
+            {
+              "number": 4,
+              "text": "القيود المذهبية"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "أسباب النزول",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 26,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«أسباب النزول» هو الصواب؛ فمعرفة أسباب النزول تُعين على فهم مراد الآية؛ أما الأهواء والقيود والموروثات المذهبية فتُفسد التفسير؛ أما بقية الخيارات («الموروثات المذهبية»، «الأهواء والميول»، «القيود المذهبية») فهي مؤثرات سلبية تحرف الفهم. (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "تفخم الراء إذا كانت ساكنة ما قبلها ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "ياء"
+            },
+            {
+              "number": 2,
+              "text": "حرف استعلاء"
+            },
+            {
+              "number": 3,
+              "text": "فتح"
+            },
+            {
+              "number": 4,
+              "text": "حرف مد"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "فتح",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 27,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«فتح» هو الصواب؛ فتُفخّم الراء الساكنة إذا سبقها فتح أو ضم؛ أما الكسر الأصلي (دون استعلاء) والياء الساكنة فسببان للترقيق؛ أما بقية الخيارات («ياء»، «حرف استعلاء»، «حرف مد») فلا توجب وحدها تفخيم الراء الساكنة. (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (وَالْخَامِسَةُ أَنَّ لَعْنَةَ اللَّهِ عَلَيْهِ ...)",
+          "options": [
+            {
+              "number": 1,
+              "text": "إِنْ كَانَ مِنَ الْكَاذِبِينَ"
+            },
+            {
+              "number": 2,
+              "text": "إِنْ كَانَ مِنَ الصَّادِقِينَ"
+            },
+            {
+              "number": 3,
+              "text": "إِنَّهُ لَمِنَ الْكَاذِبِينَ"
+            },
+            {
+              "number": 4,
+              "text": "إِنَّهُ لَمِنَ الصَّادِقِينَ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "إِنْ كَانَ مِنَ الْكَاذِبِينَ",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 28,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "النص الصحيح من سورة النور (الآية 7): ﴿وَالْخَامِسَةُ أَنَّ لَعْنَتَ اللَّهِ عَلَيْهِ إِنْ كَانَ مِنَ الْكَاذِبِينَ﴾؛ لذا فالإكمال الصحيح هو «إِنْ كَانَ مِنَ الْكَاذِبِينَ»، أما الخيارات الأخرى («إِنْ كَانَ مِنَ الصَّادِقِينَ» (واردة في النور: 9)، «إِنَّهُ لَمِنَ الْكَاذِبِينَ» (واردة في النور: 8)، «إِنَّهُ لَمِنَ الصَّادِقِينَ» (واردة في النور: 6)) فلا تطابق لفظ هذه الآية وموضعها في المصحف.",
+          "book_page_for_explanation": 18,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (فَإِذْ لَمْ يَأْتُوا بِالشُّهَدَاءِ فَأُولَئِكَ عِنْدَ اللَّهِ هُمُ ...)",
+          "options": [
+            {
+              "number": 1,
+              "text": "الْمُفْسِدُونَ"
+            },
+            {
+              "number": 2,
+              "text": "الْكَاذِبُونَ"
+            },
+            {
+              "number": 3,
+              "text": "الْخَاسِرُونَ"
+            },
+            {
+              "number": 4,
+              "text": "الظَّالِمُونَ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "الْكَاذِبُونَ",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 29,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "النص الصحيح من سورة النور (الآية 13): ﴿لَوْلَا جَاءُوا عَلَيْهِ بِأَرْبَعَةِ شُهَدَاءَ فَإِذْ لَمْ يَأْتُوا بِالشُّهَدَاءِ فَأُولَئِكَ عِنْدَ اللَّهِ هُمُ الْكَاذِبُونَ﴾؛ لذا فالإكمال الصحيح هو «الْكَاذِبُونَ»، أما الخيارات الأخرى («الْمُفْسِدُونَ»، «الْخَاسِرُونَ»، «الظَّالِمُونَ») فلا تطابق لفظ هذه الآية وموضعها في المصحف.",
+          "book_page_for_explanation": 24,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (وَلَكِنَّ اللَّهَ يُزَكِّي مَنْ يَشَاءُ وَاللَّهُ ...)",
+          "options": [
+            {
+              "number": 1,
+              "text": "رَءُوفٌ بِالْعِبَادِ"
+            },
+            {
+              "number": 2,
+              "text": "غَفُورٌ رَحِيمٌ"
+            },
+            {
+              "number": 3,
+              "text": "غَفُورٌ حَلِيمٌ"
+            },
+            {
+              "number": 4,
+              "text": "سَمِيعٌ عَلِيمٌ"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "سَمِيعٌ عَلِيمٌ",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 30,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "النص الصحيح من سورة النور (الآية 21): ﴿…مِنْكُمْ مِنْ أَحَدٍ أَبَدًا وَلَكِنَّ اللَّهَ يُزَكِّي مَنْ يَشَاءُ وَاللَّهُ سَمِيعٌ عَلِيمٌ﴾؛ لذا فالإكمال الصحيح هو «سَمِيعٌ عَلِيمٌ»، أما الخيارات الأخرى («رَءُوفٌ بِالْعِبَادِ»، «غَفُورٌ رَحِيمٌ» (واردة في النور: 5)، «غَفُورٌ حَلِيمٌ») فلا تطابق لفظ هذه الآية وموضعها في المصحف.",
+          "book_page_for_explanation": 32,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "انتشار الأمراض الخبيثة التي يصعب علاجها يعدّ أثرًا من آثار ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "القذف"
+            },
+            {
+              "number": 2,
+              "text": "الرق"
+            },
+            {
+              "number": 3,
+              "text": "البغاء"
+            },
+            {
+              "number": 4,
+              "text": "الإشاعة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "البغاء",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 31,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«البغاء» هو الصواب؛ إذ حرّم الله البغاء ﴿وَلَا تُكْرِهُوا فَتَيَاتِكُمْ عَلَى الْبِغَاءِ﴾ لما يسببه من تهدّم الأسر وانتشار الأمراض الخبيثة وامتهان الإنسان وحدوث الكوارث؛ أما بقية الخيارات («القذف»، «الرق»، «الإشاعة») فلا توافق الموضوع المنهي عنه في الآية (33).",
+          "book_page_for_explanation": 51,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "الكوة غير النافذة هي ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الركن"
+            },
+            {
+              "number": 2,
+              "text": "القيعة"
+            },
+            {
+              "number": 3,
+              "text": "السراب"
+            },
+            {
+              "number": 4,
+              "text": "المشكاة"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "المشكاة",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 32,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«المشكاة» هو الصواب؛ ففي معاني المفردات: ﴿كَمِشْكَاةٍ﴾ الكوة (الفتحة) غير النافذة في الجدار؛ أما بقية الخيارات («الركن»، «القيعة»، «السراب») فلا تؤدي معنى الكوة غير النافذة.",
+          "book_page_for_explanation": 55,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "(شدة لمعانه وسطوعه قد تتلف الأبصار) ورد هذا المعنى في قوله تعالى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "يُزْجِي سَحَابًا"
+            },
+            {
+              "number": 2,
+              "text": "يَكَادُ سَنَا بَرْقِهِ يَذْهَبُ"
+            },
+            {
+              "number": 3,
+              "text": "فَتَرَى الْوَدْقَ"
+            },
+            {
+              "number": 4,
+              "text": "فَيُصِيبُ بِهِ مَنْ يَشَاءُ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "يَكَادُ سَنَا بَرْقِهِ يَذْهَبُ",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 33,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«يَكَادُ سَنَا بَرْقِهِ يَذْهَبُ» هو الصواب؛ لأن هذا المعنى مستفاد من سورة النور (الآية 43) بلفظ ﴿يَكَادُ سَنَا بَرْقِهِ يَذْهَبُ﴾؛ أما بقية الخيارات («يُزْجِي سَحَابًا»، «فَتَرَى الْوَدْقَ»، «فَيُصِيبُ بِهِ مَنْ يَشَاءُ») فهي من آيات أو عبارات أخرى لا تؤدي هذا المعنى.",
+          "book_page_for_explanation": 60,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "إذا كان الحكم الشرعي لصالح المنافقين فإنهم ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "يتجاهلونه"
+            },
+            {
+              "number": 2,
+              "text": "يعرضون عنه"
+            },
+            {
+              "number": 3,
+              "text": "يترددون فيه"
+            },
+            {
+              "number": 4,
+              "text": "يسارعون لقبوله"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "يسارعون لقبوله",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 34,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«يسارعون لقبوله» هو الصواب؛ لقوله تعالى ﴿وَإِنْ يَكُنْ لَهُمُ الْحَقُّ يَأْتُوا إِلَيْهِ مُذْعِنِينَ﴾ (النور: 49)؛ فالمنافقون يقبلون الحكم الشرعي ويسارعون إليه فقط إذا كان لصالحهم ومراعيًا لمصالحهم؛ أما بقية الخيارات («يتجاهلونه»، «يعرضون عنه»، «يترددون فيه») فلا تتفق مع وصف الآية (49) لحالهم.",
+          "book_page_for_explanation": 66,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "(يجعل دين الإسلام مستقرًا في النفوس منتشرًا في أرجاء الأرض) جاء هذا المعنى في قوله تعالى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "لَيَسْتَخْلِفَنَّهُمْ فِي الْأَرْضِ"
+            },
+            {
+              "number": 2,
+              "text": "وَلَيُمَكِّنَنَّ لَهُمْ دِينَهُمْ"
+            },
+            {
+              "number": 3,
+              "text": "وَلَيُبَدِّلَنَّهُمْ مِنْ بَعْدِ خَوْفِهِمْ"
+            },
+            {
+              "number": 4,
+              "text": "يَعْبُدُونَنِي لَا يُشْرِكُونَ بِي شَيْئًا"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "وَلَيُمَكِّنَنَّ لَهُمْ دِينَهُمْ",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«وَلَيُمَكِّنَنَّ لَهُمْ دِينَهُمْ» هو الصواب؛ لأن هذا المعنى مستفاد من سورة النور (الآية 55) بلفظ ﴿وَلَيُمَكِّنَنَّ لَهُمْ دِينَهُمْ﴾؛ أما بقية الخيارات («لَيَسْتَخْلِفَنَّهُمْ فِي الْأَرْضِ»، «وَلَيُبَدِّلَنَّهُمْ مِنْ بَعْدِ خَوْفِهِمْ»، «يَعْبُدُونَنِي لَا يُشْرِكُونَ بِي شَيْئًا») فهي من آيات أو عبارات أخرى لا تؤدي هذا المعنى.",
+          "book_page_for_explanation": 70,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "أضاف التابعون إلى الوسائل التي اعتمدها الصحابة في التفسير وسيلة أخرى وهي ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "ذكر أقوال الصحابة"
+            },
+            {
+              "number": 2,
+              "text": "معايشة الوقائع"
+            },
+            {
+              "number": 3,
+              "text": "الرجوع إلى النبي صلى الله عليه وآله وسلم"
+            },
+            {
+              "number": 4,
+              "text": "فهم النص مباشرة"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "ذكر أقوال الصحابة",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«ذكر أقوال الصحابة» هو الصواب؛ فقد أضاف التابعون إلى وسائل التفسير الرجوع إلى أقوال الصحابة وروايتها، إذ لم يشاهدوا التنزيل ولم يعاصروا النبي ﷺ؛ أما بقية الخيارات («معايشة الوقائع»، «الرجوع إلى النبي صلى الله عليه وآله وسلم»، «فهم النص مباشرة») فكانت خاصةً بالصحابة أو مشتركة قبل التابعين. (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "حروف المد عددها ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "أربعة"
+            },
+            {
+              "number": 2,
+              "text": "خمسة"
+            },
+            {
+              "number": 3,
+              "text": "ثلاثة"
+            },
+            {
+              "number": 4,
+              "text": "اثنان"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "ثلاثة",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«ثلاثة» هو الصواب؛ فحروف المد ثلاثة فقط مجموعة في كلمة «واي» بشروطها: الألف الساكنة المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها؛ أما بقية الخيارات («أربعة»، «خمسة»، «اثنان») فلا تطابق عدد حروف المد الثلاثة. (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (فَإِنْ لَمْ تَجِدُوا فِيهَا أَحَدًا) ختمت هذه الآية بقوله تعالى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "وَاللَّهُ بِمَا تَعْمَلُونَ عَلِيمٌ"
+            },
+            {
+              "number": 2,
+              "text": "مَا تُبْدُونَ وَمَا تَكْتُمُونَ"
+            },
+            {
+              "number": 3,
+              "text": "لَعَلَّكُمْ تَذَكَّرُونَ"
+            },
+            {
+              "number": 4,
+              "text": "لَعَلَّكُمْ تُفْلِحُونَ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "وَاللَّهُ بِمَا تَعْمَلُونَ عَلِيمٌ",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 38,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في سورة النور (الآية 28): ﴿…فَارْجِعُوا هُوَ أَزْكَى لَكُمْ وَاللَّهُ بِمَا تَعْمَلُونَ عَلِيمٌ﴾؛ لذا فالصواب هو «وَاللَّهُ بِمَا تَعْمَلُونَ عَلِيمٌ»؛ أما بقية الخيارات («مَا تُبْدُونَ وَمَا تَكْتُمُونَ»، «لَعَلَّكُمْ تَذَكَّرُونَ»، «لَعَلَّكُمْ تُفْلِحُونَ») فتنتمي إلى آيات أو مواضع أخرى ولا توافق المطلوب في السؤال.",
+          "book_page_for_explanation": 38,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (إِنَّ اللَّهَ خَبِيرٌ بِمَا يَصْنَعُونَ) بدأت الآية بقوله تعالى ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "قُلْ لِعِبَادِيَ"
+            },
+            {
+              "number": 2,
+              "text": "وَقُلِ اعْمَلُوا"
+            },
+            {
+              "number": 3,
+              "text": "قُلْ لِلْمُؤْمِنِينَ"
+            },
+            {
+              "number": 4,
+              "text": "قُلِ الْحَمْدُ لِلَّهِ"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "قُلْ لِلْمُؤْمِنِينَ",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في سورة النور (الآية 30): ﴿قُلْ لِلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ وَيَحْفَظُوا فُرُوجَهُمْ ذَلِكَ أَزْكَى لَهُمْ إِنَّ اللَّهَ خَبِيرٌ بِمَا يَصْنَعُونَ﴾؛ لذا فالصواب هو «قُلْ لِلْمُؤْمِنِينَ»؛ أما بقية الخيارات («قُلْ لِعِبَادِيَ»، «وَقُلِ اعْمَلُوا»، «قُلِ الْحَمْدُ لِلَّهِ») فتنتمي إلى آيات أو مواضع أخرى ولا توافق المطلوب في السؤال.",
+          "book_page_for_explanation": 42,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "قال الله تعالى: (وَأَقْسَمُوا بِاللَّهِ ...)",
+          "options": [
+            {
+              "number": 1,
+              "text": "وَالْيَوْمِ الْآخِرِ"
+            },
+            {
+              "number": 2,
+              "text": "جَهْدَ أَيْمَانِهِمْ"
+            },
+            {
+              "number": 3,
+              "text": "لَشَهَادَتُنَا"
+            },
+            {
+              "number": 4,
+              "text": "إِنَّهُمْ لَمِنْكُمْ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "جَهْدَ أَيْمَانِهِمْ",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 40,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "النص الصحيح من سورة النور (الآية 53): ﴿وَأَقْسَمُوا بِاللَّهِ جَهْدَ أَيْمَانِهِمْ لَئِنْ أَمَرْتَهُمْ لَيَخْرُجُنَّ قُلْ لَا تُقْسِمُوا طَاعَةٌ مَعْرُوفَةٌ إِنَّ اللَّهَ خَبِيرٌ بِمَا تَعْمَلُونَ﴾؛ لذا فالإكمال الصحيح هو «جَهْدَ أَيْمَانِهِمْ»، أما الخيارات الأخرى («وَالْيَوْمِ الْآخِرِ» (واردة في النور: 2)، «لَشَهَادَتُنَا»، «إِنَّهُمْ لَمِنْكُمْ») فلا تطابق لفظ هذه الآية وموضعها في المصحف.",
+          "book_page_for_explanation": 64,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "يجب على الإنسان الاستئذان عند دخول ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "المساجد"
+            },
+            {
+              "number": 2,
+              "text": "الأماكن العامة"
+            },
+            {
+              "number": 3,
+              "text": "ما وضع عليه ستار"
+            },
+            {
+              "number": 4,
+              "text": "الأماكن المهجورة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "ما وضع عليه ستار",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 41,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«ما وضع عليه ستار» هو الصواب؛ فما أُسدل عليه ستار وغرف الفنادق المسكونة لها خصوصية السكن فيجب الاستئذان عند دخولها، بخلاف الأماكن العامة المفتوحة؛ أما بقية الخيارات («المساجد»، «الأماكن العامة»، «الأماكن المهجورة») فهي أماكن عامة لا تحتاج إلى استئذان.",
+          "book_page_for_explanation": 40,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "حقيقة إيمان المنافقين هي ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "أقوال باللسان"
+            },
+            {
+              "number": 2,
+              "text": "حقيقة صادقة"
+            },
+            {
+              "number": 3,
+              "text": "قول وعمل"
+            },
+            {
+              "number": 4,
+              "text": "تصديق بالقلب"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "أقوال باللسان",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 42,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«أقوال باللسان» هو الصواب؛ فقد نفى الله عنهم الإيمان الحقيقي في النور: 47 لأن إيمانهم مجرد أقوال باللسان لا تصدّقها المواقف العملية؛ أما بقية الخيارات («حقيقة صادقة»، «قول وعمل»، «تصديق بالقلب») فلا تصف حقيقة إيمان المنافقين في الآية.",
+          "book_page_for_explanation": 66,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "ثبات الموقف والتزام توجيهات القيادة المستقيمة يعدّ خلقًا من أخلاق ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "المنافقين"
+            },
+            {
+              "number": 2,
+              "text": "المرتابين"
+            },
+            {
+              "number": 3,
+              "text": "المؤمنين"
+            },
+            {
+              "number": 4,
+              "text": "المترددين"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "المؤمنين",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 43,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«المؤمنين» هو الصواب؛ فقد خُتمت سورة النور (62–64) بتنظيم علاقة الأمة/الرعية بقيادتها المؤمنة على أساس الثبات والانقياد والطاعة الملازمة لطاعة الله ورسوله، وهي علاقة متميزة تختلف عن علاقة الأفراد ببعضهم؛ أما بقية الخيارات («المنافقين»، «المرتابين»، «المترددين») فتخالف مضمون ختام سورة النور (62–64).",
+          "book_page_for_explanation": 83,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "يستأذن الأطفال وما ملكت الأيمان في ... أوقات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "ثلاثة"
+            },
+            {
+              "number": 2,
+              "text": "ستة"
+            },
+            {
+              "number": 3,
+              "text": "أربعة"
+            },
+            {
+              "number": 4,
+              "text": "خمسة"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "ثلاثة",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 44,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«ثلاثة» هو الصواب؛ إذ حددت الآية (النور: 58) استئذان العبيد والأطفال غير البالغين بثلاثة أوقات فقط (قبل الفجر، والظهيرة، وبعد العشاء) وهي «ثلاث عورات» أي أوقات لها خصوصيتها؛ أما بقية الخيارات («ستة»، «أربعة»، «خمسة») فلا تطابق العدد أو المعنى المقرر في الآية (58).",
+          "book_page_for_explanation": 77,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "كان لنبينا محمد ﷺ معجزات كثيرة أعظمها ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "الإسراء إلى بيت المقدس"
+            },
+            {
+              "number": 2,
+              "text": "انشقاق القمر"
+            },
+            {
+              "number": 3,
+              "text": "السنة النبوية"
+            },
+            {
+              "number": 4,
+              "text": "القرآن الكريم"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "القرآن الكريم",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 45,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«القرآن الكريم» هو الصواب؛ إذ أيّد الله نبينا محمدًا ﷺ بمعجزات عدة أعظمها وأخلدها القرآن الكريم الباقي حجةً على الناس جميعًا؛ أما بقية الخيارات («الإسراء إلى بيت المقدس»، «انشقاق القمر»، «السنة النبوية») فليست أعظم معجزاته الخالدة.",
+          "book_page_for_explanation": 92,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "أحد البدائل الآتية حكم من أحكام النون الساكنة والتنوين ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "إدغام المتماثلين"
+            },
+            {
+              "number": 2,
+              "text": "الإخفاء الشفوي"
+            },
+            {
+              "number": 3,
+              "text": "الإخفاء الحقيقي"
+            },
+            {
+              "number": 4,
+              "text": "الإظهار الشفوي"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الإخفاء الحقيقي",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 46,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "«الإخفاء الحقيقي» هو الصواب؛ لأن «الإخفاء الحقيقي» من أحكام النون الساكنة والتنوين الأربعة، بينما الإظهار الشفوي والإخفاء الشفوي وإدغام المتماثلين من أحكام الميم الساكنة؛ أما بقية الخيارات («إدغام المتماثلين»، «الإخفاء الشفوي»، «الإظهار الشفوي») فهي من أحكام الميم الساكنة لا النون. (من مقرر طبعة 2025م).",
+          "book_page_for_explanation": null,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "m12-q47",
+          "number": 47,
+          "type": "written_response",
+          "text": "اكتب (خلف ورقة الأسئلة) من قوله تعالى: (وَعَدَ اللَّهُ الَّذِينَ آمَنُوا ...) إلى قوله تعالى: (لَعَلَّكُمْ تُرْحَمُونَ).",
+          "options": [],
+          "correct_option_number": null,
+          "correct_answer_text": null,
+          "points": 4,
+          "source_pdf_page": 44,
+          "source_question_number": 47,
+          "answer_key_pdf_page": 45,
+          "answer_status": "no_automatic_answer_in_source_key",
+          "answer_key_printed_value": "0",
+          "answer_status_note": "ورقة الأسئلة تذكر لسؤال الحفظ (47) أربع درجات، بينما يعرض جدول التصحيح الإلكتروني الدرجة 0 ولا يتضمن نص الإجابة النموذجية؛ أُضيف نص الآيات في model_answer_text للمراجعة والتصحيح الكتابي داخل التطبيق.",
+          "model_answer_text": "وَعَدَ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ وَعَمِلُوا الصَّالِحَاتِ لَيَسْتَخْلِفَنَّهُمْ فِي الْأَرْضِ كَمَا اسْتَخْلَفَ الَّذِينَ مِنْ قَبْلِهِمْ وَلَيُمَكِّنَنَّ لَهُمْ دِينَهُمُ الَّذِي ارْتَضَى لَهُمْ وَلَيُبَدِّلَنَّهُمْ مِنْ بَعْدِ خَوْفِهِمْ أَمْنًا يَعْبُدُونَنِي لَا يُشْرِكُونَ بِي شَيْئًا وَمَنْ كَفَرَ بَعْدَ ذَلِكَ فَأُولَئِكَ هُمُ الْفَاسِقُونَ وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَأَطِيعُوا الرَّسُولَ لَعَلَّكُمْ تُرْحَمُونَ",
+          "model_answer_source": "سورة النور، الآيتان 55–56 (برواية حفص عن عاصم بالرسم الإملائي المضبوط).",
+          "explanation": "نص الحفظ المقرر هو الآيات (55–56) من سورة النور (الدرس الحادي عشر: استخلاف الله للمؤمنين في الأرض)، ويُشترط سلامة الألفاظ وترتيب الآيات ومراعاة الرسم الإملائي دون زيادة أو نقصان؛ راجع الإجابة النموذجية للتأكد من دقة حفظك.",
+          "book_page_for_explanation": 70,
+          "review_status": "approved_for_app"
+        }
+      ]
+    }
+  ]
+}

@@ -41,12 +41,8 @@ public final class MainActivity extends Activity {
      *  the channel has a higher versionCode; none = app not installed; unknown =
      *  metadata check did not finish or the network was unavailable. */
     private volatile String versionVerdict = "unknown";
-    public static final String EXTRA_SELF_UPDATE = "self_update";
-    private volatile boolean selfUpdateBusy = false;
     private volatile boolean installVerificationBusy = false;
     private boolean awaitingMainInstallerResult;
-    private boolean awaitingSelfInstallerResult;
-    private boolean awaitingSelfUpdatePermissionResult;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable poll = new Runnable() {
@@ -70,7 +66,6 @@ public final class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         prefs = getSharedPreferences(DownloadService.PREFS, MODE_PRIVATE);
-        clearPendingSelfUpdateIfInstalled();
 
         int padding = dp(24);
         LinearLayout layout = new LinearLayout(this);
@@ -162,9 +157,6 @@ public final class MainActivity extends Activity {
                     REQUEST_NOTIFICATIONS);
         }
         checkVersionsAsync();
-        if (getIntent() != null && getIntent().getBooleanExtra(EXTRA_SELF_UPDATE, false)) {
-            maybeStartSelfUpdate(getIntent());
-        }
         render();
     }
 
@@ -172,107 +164,6 @@ public final class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        maybeStartSelfUpdate(intent);
-    }
-
-    /**
-     * One-tap self-update. The release metadata, downloaded bytes, APK identity,
-     * monotonic versionCode and signing certificate are all checked before Installer opens.
-     */
-    private void maybeStartSelfUpdate(Intent intent) {
-        if (intent == null || !intent.getBooleanExtra(EXTRA_SELF_UPDATE, false)) return;
-        if (getIntent() != null) getIntent().removeExtra(EXTRA_SELF_UPDATE);
-        if (selfUpdateBusy) return;
-        prefs.edit().putBoolean("pendingSelfUpdate", true).apply();
-        if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
-            requestSelfUpdateInstallPermission("اسمح لهذا المنزّل بتثبيت التطبيقات من إعدادات أندرويد؛ "
-                    + "سيُكمل التحقق والتنزيل عند عودتك.");
-            return;
-        }
-        selfUpdateBusy = true;
-        statusView.setText("جارٍ التحقق من تحديث المنزّل وتنزيله…");
-        new Thread(() -> {
-            File target = new File(getCacheDir(), VersionCheck.DOWNLOADER_APK_NAME);
-            try {
-                VersionCheck.ReleaseManifest release = VersionCheck.fetchReleaseManifest();
-                VersionCheck.AssetInfo asset = release.downloader;
-                int own = VersionCheck.ownVersionCode(this);
-                if (own < 0) throw new IOException("تعذر قراءة رقم إصدار المنزّل المثبّت.");
-                if (asset.versionCode <= own) {
-                    prefs.edit().putBoolean("pendingSelfUpdate", false)
-                            .putInt("pendingSelfUpdateTargetVersion", 0).apply();
-                    handler.post(() -> {
-                        selfUpdateBusy = false;
-                        Intent currentIntent = getIntent();
-                        if (currentIntent != null) currentIntent.removeExtra(EXTRA_SELF_UPDATE);
-                        statusView.setText("منزّلك محدّث بأحدث إصدار (بناء " + own + ").");
-                    });
-                    return;
-                }
-                prefs.edit().putInt("pendingSelfUpdateTargetVersion", asset.versionCode).apply();
-
-                VersionCheck.downloadAsset(asset, target);
-                PackageInfo downloaded = ApkVerifier.verify(this, target,
-                        VersionCheck.DOWNLOADER_PACKAGE, asset.versionCode, getPackageName());
-                if (VersionCheck.versionCode(downloaded) <= own) {
-                    throw new IOException("رقم APK لا يسمح بتحديث المنزّل المثبّت.");
-                }
-
-                // If the channel changed during the download, do not offer the older package.
-                VersionCheck.ReleaseManifest current = VersionCheck.fetchReleaseManifest();
-                if (!asset.sameBuild(current.downloader)) {
-                    throw new IOException("نُشر تحديث أحدث أثناء التنزيل؛ افتح إشعار التحديث من جديد.");
-                }
-                handler.post(() -> installSelfUpdate(target));
-            } catch (Exception error) {
-                //noinspection ResultOfMethodCallIgnored
-                target.delete();
-                handler.post(() -> {
-                    selfUpdateBusy = false;
-                    statusView.setText("تعذّر التحقق من تحديث المنزّل أو تنزيله بأمان. "
-                            + "تحقق من الاتصال وحاول مجددًا.");
-                });
-            }
-        }, "sb-self-update").start();
-    }
-
-    private void requestSelfUpdateInstallPermission(String message) {
-        awaitingSelfUpdatePermissionResult = true;
-        try {
-            startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                    Uri.parse("package:" + getPackageName())));
-            statusView.setText(message);
-        } catch (Exception error) {
-            awaitingSelfUpdatePermissionResult = false;
-            statusView.setText("تعذر فتح إعدادات تثبيت التطبيقات. "
-                    + "افتح إعدادات أندرويد واسمح بالتثبيت لهذا المنزّل.");
-        }
-    }
-
-    private void installSelfUpdate(File apk) {
-        selfUpdateBusy = false;
-        if (!apk.isFile()) {
-            statusView.setText("ملف تحديث المنزّل غير موجود. افتح إشعار التحديث وحاول مجددًا.");
-            return;
-        }
-        if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
-            requestSelfUpdateInstallPermission(
-                    "اسمح لهذا المنزّل بتثبيت التطبيقات، ثم سيعيد التحقق من التحديث عند عودتك.");
-            return;
-        }
-        Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".files", apk);
-        Intent install = new Intent(Intent.ACTION_VIEW);
-        install.setDataAndType(uri, "application/vnd.android.package-archive");
-        install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        install.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        try {
-            awaitingSelfInstallerResult = true;
-            startActivity(install);
-        } catch (Exception error) {
-            awaitingSelfInstallerResult = false;
-            statusView.setText("تعذّر فتح مُثبّت أندرويد لتحديث المنزّل. "
-                    + "تحقق من إذن التثبيت ثم أعد المحاولة.");
-        }
     }
 
     /**
@@ -326,28 +217,8 @@ public final class MainActivity extends Activity {
             }
             checkVersionsAsync();
         }
-        if (awaitingSelfInstallerResult) {
-            awaitingSelfInstallerResult = false;
-            clearPendingSelfUpdateIfInstalled();
-        }
-        if (awaitingSelfUpdatePermissionResult) {
-            awaitingSelfUpdatePermissionResult = false;
-            if (prefs != null && prefs.getBoolean("pendingSelfUpdate", false)
-                    && (Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls())) {
-                maybeStartSelfUpdate(new Intent().putExtra(EXTRA_SELF_UPDATE, true));
-            }
-        }
         handler.removeCallbacks(poll);
         handler.post(poll);
-    }
-
-    private void clearPendingSelfUpdateIfInstalled() {
-        if (prefs == null || !prefs.getBoolean("pendingSelfUpdate", false)) return;
-        int targetVersion = prefs.getInt("pendingSelfUpdateTargetVersion", 0);
-        if (targetVersion > 0 && VersionCheck.ownVersionCode(this) >= targetVersion) {
-            prefs.edit().putBoolean("pendingSelfUpdate", false)
-                    .putInt("pendingSelfUpdateTargetVersion", 0).apply();
-        }
     }
 
     @Override
@@ -357,12 +228,7 @@ public final class MainActivity extends Activity {
     }
 
     private void onActionClicked() {
-        if (selfUpdateBusy || installVerificationBusy) return;
-        if (prefs.getBoolean("pendingSelfUpdate", false)
-                || (getIntent() != null && getIntent().getBooleanExtra(EXTRA_SELF_UPDATE, false))) {
-            maybeStartSelfUpdate(new Intent().putExtra(EXTRA_SELF_UPDATE, true));
-            return;
-        }
+        if (installVerificationBusy) return;
         if ("latest".equals(versionVerdict)) {
             openMainApp();
         } else if (completeApkExists()) {
@@ -468,24 +334,6 @@ public final class MainActivity extends Activity {
         boolean complete = completeApkExists();
         File part = DownloadService.partFile(this);
         boolean hasPartial = part.isFile() && part.length() > 0;
-
-        if (selfUpdateBusy && !active) {
-            statusView.setText("جارٍ التحقق من تحديث المنزّل وتنزيله بأمان…");
-            actionButton.setText("جارٍ تحديث المنزّل…");
-            actionButton.setEnabled(false);
-            pauseButton.setVisibility(View.GONE);
-            deleteButton.setVisibility(View.GONE);
-            return;
-        }
-        if (prefs.getBoolean("pendingSelfUpdate", false) && !active) {
-            statusView.setText("يوجد تحديث للمنزّل بانتظار التحقق أو التثبيت. "
-                    + "اضغط متابعة لإعادة المحاولة، واسمح بالتثبيت إذا طلب أندرويد ذلك.");
-            actionButton.setText("إكمال تحديث المنزّل");
-            actionButton.setEnabled(true);
-            pauseButton.setVisibility(View.GONE);
-            deleteButton.setVisibility(View.GONE);
-            return;
-        }
 
         if ("latest".equals(versionVerdict) && !active) {
             progressBar.setProgress(1000);

@@ -1,14 +1,17 @@
 package com.shadowbooks.ui
 
 import android.Manifest
+import android.app.Activity
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.runtime.DisposableEffect
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.provider.MediaStore
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -37,12 +40,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material3.Button
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,6 +71,7 @@ import com.shadowbooks.data.DevicePdfEntry
 import com.shadowbooks.data.DevicePdfLibrary
 import com.shadowbooks.data.Favorites
 import com.shadowbooks.store.StoreCovers
+import com.shadowbooks.store.TrashBin
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
@@ -73,6 +79,7 @@ import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -100,6 +107,37 @@ fun DevicePdfsScreen(
     var removeTarget by remember { mutableStateOf<DevicePdfEntry?>(null) }
     var storageGranted by remember(context) { mutableStateOf(hasPhoneFileAccess(context)) }
     var askedPermission by remember { mutableStateOf(false) }
+    // Keep the pending item across rotation while Android displays its approval prompt.
+    var phoneTrashTargetUri by rememberSaveable { mutableStateOf("") }
+    var phoneTrashTargetName by rememberSaveable { mutableStateOf("") }
+    var phoneTrashTargetSize by rememberSaveable { mutableStateOf(0L) }
+    var storageWarning by remember { mutableStateOf<String?>(null) }
+    val trashVersion = TrashBin.version
+    val phoneTrashLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult(),
+    ) { result ->
+        val target = phoneTrashTargetUri.takeIf(String::isNotBlank)?.let {
+            DevicePdfEntry(it, phoneTrashTargetName, phoneTrashTargetSize)
+        }
+        phoneTrashTargetUri = ""
+        phoneTrashTargetName = ""
+        phoneTrashTargetSize = 0L
+        if (target != null && result.resultCode == Activity.RESULT_OK) {
+            entries = entries.filterNot { it.uri == target.uri }
+            DevicePdfLibrary.save(context, entries)
+            runCatching {
+                context.contentResolver.releasePersistableUriPermission(
+                    Uri.parse(target.uri),
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                )
+            }
+            TrashBin.addDeviceFile(context, target.uri, target.displayName, target.size)
+            discovered = discovered.filterNot { it.uri == target.uri }
+            Toast.makeText(context, "نُقل الملف إلى سلة Android ويمكن استعادته من الإعدادات.", Toast.LENGTH_SHORT).show()
+        } else if (target != null) {
+            storageWarning = "لم ينقل Android الملف إلى السلة. لم يُحذف الملف؛ تحقّق من الصلاحيات أو وافق على طلب النظام."
+        }
+    }
 
     // Returning from the all-files-access settings (Android 13+) re-checks
     // the switch the student just flipped, then lists everything at once.
@@ -118,12 +156,36 @@ fun DevicePdfsScreen(
         discovered = withContext(Dispatchers.IO) { DevicePdfLibrary.discover(context) }
     }
 
+    fun movePhonePdfToTrash(entry: DevicePdfEntry) {
+        val uri = Uri.parse(entry.uri)
+        if (Build.VERSION.SDK_INT < 30) {
+            storageWarning = "نقل ملفات الهاتف إلى سلة Android يتطلب Android 11 أو أحدث. لم يُحذف الملف."
+            return
+        }
+        if (uri.authority != "media") {
+            storageWarning = "مزوّد هذا الملف لا يدعم النقل إلى سلة Android. لم يُحذف الملف، ويمكنك إبقاؤه أو فتحه من موقعه."
+            return
+        }
+        runCatching {
+            val request = MediaStore.createTrashRequest(context.contentResolver, listOf(uri), true)
+            phoneTrashTargetUri = entry.uri
+            phoneTrashTargetName = entry.displayName
+            phoneTrashTargetSize = entry.size
+            phoneTrashLauncher.launch(IntentSenderRequest.Builder(request.intentSender).build())
+        }.onFailure {
+            phoneTrashTargetUri = ""
+            phoneTrashTargetName = ""
+            phoneTrashTargetSize = 0L
+            storageWarning = "منع Android أو مزوّد الملفات نقل هذا الملف إلى السلة. لم يُحذف الملف؛ تحقّق من الإذن أو اختر ملفًا يدعم السلة."
+        }
+    }
+
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted ->
         storageGranted = granted
     }
-    LaunchedEffect(storageGranted) {
+    LaunchedEffect(storageGranted, trashVersion) {
         Favorites.load(context)
         if (storageGranted) refreshDiscovered()
     }
@@ -248,26 +310,24 @@ fun DevicePdfsScreen(
     removeTarget?.let { entry ->
         ConfirmTwiceDialog(
             what = entry.displayName,
-            note = "سيُزال من قائمة ملفات الهاتف فقط؛ الملف نفسه يبقى في هاتفك.",
-            confirmLabel = "نعم، أزِل",
+            note = "سيطلب Android تأكيد النقل إلى سلة الهاتف. ستبقى نسخة الملف في موقعها الأصلي داخل سلة النظام حتى تستعيدها.",
+            confirmLabel = "نقل إلى السلة",
             onDismiss = { removeTarget = null },
             onConfirmed = {
                 removeTarget = null
-                if (entries.any { it.uri == entry.uri }) {
-                    val updated = entries.filterNot { it.uri == entry.uri }
-                    DevicePdfLibrary.save(context, updated)
-                    entries = updated
-                    runCatching {
-                        context.contentResolver.releasePersistableUriPermission(
-                            Uri.parse(entry.uri),
-                            Intent.FLAG_GRANT_READ_URI_PERMISSION,
-                        )
-                    }
-                } else {
-                    // A discovered file is only hidden here; it stays on the phone.
-                    val updatedHidden = hiddenUris + entry.uri
-                    DevicePdfLibrary.saveHidden(context, updatedHidden)
-                    hiddenUris = updatedHidden
+                movePhonePdfToTrash(entry)
+            },
+        )
+    }
+
+    storageWarning?.let { message ->
+        AlertDialog(
+            onDismissRequest = { storageWarning = null },
+            title = { Text("تعذّر نقل الملف إلى السلة", color = Color.White, fontFamily = DevicePdfFont, fontWeight = FontWeight.Bold) },
+            text = { Text(message, color = Color(0xFFE0E9F4), fontFamily = DevicePdfFont) },
+            confirmButton = {
+                TextButton(onClick = { storageWarning = null }) {
+                    Text("حسنًا", color = DevicePdfCyan, fontFamily = DevicePdfFont)
                 }
             },
         )

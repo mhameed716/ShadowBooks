@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STAGING = ROOT / "app" / "build" / "store-content"
 SOURCES_PATH = ROOT / "store" / "sources.json"
 MANUAL_PATH = ROOT / "store" / "manual-entries.json"
+QUIZ_SECTIONS_PATH = ROOT / "store" / "quiz_sections.json"
 CATALOG_URL = (
     "https://github.com/mhameed716/ShadowBooks/releases/download/store/catalog.json"
 )
@@ -46,9 +47,18 @@ EXAM_MODEL_PACK_KIND = "shadowbooks_exam_models"
 EXAM_MODEL_PACK_SCHEMA_VERSION = 1
 EXAM_MODEL_DELIVERY_STATUS = "store_asset"
 MAX_EXAM_MODEL_PACK_BYTES = 10 * 1024 * 1024
+MAX_ALARM_SOUND_BYTES = 25 * 1024 * 1024
+# One narrated book, two hours of speech at 32 kbit/s: the whole book in a
+# single downloadable file, so the reader can start anywhere quickly.
+MAX_QURAN_AUDIO_BYTES = 96 * 1024 * 1024
+ALARM_SOUND_EXTENSIONS = {".mp3", ".m4a", ".ogg", ".wav"}
 MAX_QUESTION_IMAGE_BYTES = 2 * 1024 * 1024
 MAX_QUESTION_IMAGE_BASE64_CHARS = ((MAX_QUESTION_IMAGE_BYTES + 2) // 3) * 4
 EXAM_MODEL_DEST = re.compile(r"^exams/(\d{2})/([A-Za-z0-9][A-Za-z0-9._-]*\.json)$")
+# The narrated edition of a book ships as one long audio file. It lives under
+# audio/narration/ (not audio/alarms/, which the alarm picker reads) and is the
+# biggest thing the store ever publishes: a two-hour book at 32 kbit/s mono.
+QURAN_AUDIO_DEST = re.compile(r"^audio/narration/([A-Za-z0-9][A-Za-z0-9._-]*\.mp3)$")
 
 
 def sha256_file(path: Path) -> str:
@@ -72,7 +82,7 @@ def asset_name(dest: str) -> str:
     extension is kept, so old PDF asset names remain byte-for-byte unchanged.
     """
     suffix = Path(dest).suffix.lower()
-    if suffix not in {".pdf", ".json"}:
+    if suffix not in {".pdf", ".json"} | ALARM_SOUND_EXTENSIONS:
         raise ValueError(f"Unsupported store content extension: {dest}")
     return "f-" + hashlib.sha256(dest.encode("utf-8")).hexdigest() + suffix
 
@@ -150,6 +160,107 @@ def is_pdf_destination(dest: str) -> bool:
     )
 
 
+def is_alarm_sound_destination(dest: str) -> bool:
+    if not dest.startswith("audio/alarms/"):
+        return False
+    if dest.startswith("/") or "\\" in dest or ".." in dest:
+        return False
+    segments = dest.split("/")
+    if len(segments) != 3:
+        return False
+    filename = segments[2]
+    if not filename or filename.startswith(".") or filename in (".", ".."):
+        return False
+    return Path(filename).suffix.lower() in ALARM_SOUND_EXTENSIONS
+
+
+def default_alarm_sound_title(dest: str) -> str:
+    stem = Path(dest).stem.replace("_", " ").replace("-", " ").strip()
+    return re.sub(r"\s+", " ", stem) or Path(dest).name
+
+
+def is_valid_alarm_sound(path: Path, dest: str) -> bool:
+    if not is_alarm_sound_destination(dest) or not path.is_file():
+        return False
+    size = path.stat().st_size
+    if size <= 12 or size > MAX_ALARM_SOUND_BYTES:
+        return False
+    with path.open("rb") as stream:
+        header = stream.read(16)
+    suffix = Path(dest).suffix.lower()
+    if suffix == ".mp3":
+        return header.startswith(b"ID3") or (len(header) >= 2 and header[0] == 0xFF and (header[1] & 0xE0) == 0xE0)
+    if suffix == ".ogg":
+        return header.startswith(b"OggS")
+    if suffix == ".wav":
+        return len(header) >= 12 and header[:4] == b"RIFF" and header[8:12] == b"WAVE"
+    if suffix == ".m4a":
+        return len(header) >= 8 and header[4:8] == b"ftyp"
+    return False
+
+
+def is_quran_audio_destination(dest: str) -> bool:
+    """``audio/narration/<name>.mp3``: one narrated book, published as one file."""
+    return bool(QURAN_AUDIO_DEST.fullmatch(dest))
+
+
+def is_valid_quran_audio(path: Path, dest: str) -> bool:
+    if not is_quran_audio_destination(dest) or not path.is_file():
+        return False
+    size = path.stat().st_size
+    if size <= 1024 or size > MAX_QURAN_AUDIO_BYTES:
+        return False
+    with path.open("rb") as stream:
+        header = stream.read(16)
+    return header.startswith(b"ID3") or (len(header) >= 2 and header[0] == 0xFF and (header[1] & 0xE0) == 0xE0)
+
+
+def quran_audio_metadata(dest: str, explicit_title: object = None) -> dict[str, object]:
+    """Metadata that files the narration under its book in the app's library."""
+    stem = Path(dest).stem
+    title = (
+        explicit_title.strip()
+        if isinstance(explicit_title, str) and explicit_title.strip()
+        else stem.replace("_", " ").replace("-", " ").strip()
+    )
+    book_file = stem.replace("-narration", "") + ".pdf"
+    return {
+        "contentType": "quran_audio",
+        "audioTitle": title,
+        "audioBook": "books/" + book_file,
+        "audioDurationMs": 0,
+    }
+
+
+def _apply_quran_audio_overrides(entry: dict[str, object], declared: dict[str, object]) -> None:
+    """Let sources.json/manual-entries.json name the book and the exact length."""
+    book = declared.get("audioBook")
+    if isinstance(book, str) and is_pdf_destination(book.strip()):
+        entry["audioBook"] = book.strip()
+    elif "audioBook" in declared and isinstance(book, str) and not book.strip():
+        # An explicit empty book is the truth for a recording that reads no
+        # pages (the reviewer's collections): do not let the file name invent one.
+        entry["audioBook"] = ""
+    title = declared.get("audioTitle") or declared.get("title")
+    if isinstance(title, str) and title.strip():
+        entry["audioTitle"] = title.strip()
+    duration = declared.get("audioDurationMs")
+    if type(duration) is int and duration > 0:
+        entry["audioDurationMs"] = duration
+
+
+def alarm_sound_metadata(dest: str, explicit_title: object = None) -> dict[str, object]:
+    title = (
+        explicit_title.strip()
+        if isinstance(explicit_title, str) and explicit_title.strip()
+        else default_alarm_sound_title(dest)
+    )
+    return {
+        "contentType": "alarm_sound",
+        "soundTitle": title,
+    }
+
+
 def _required_text(value: object, field: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{field} must be a non-empty string")
@@ -221,8 +332,23 @@ def _validate_exam_question(question: object, model_id: str) -> None:
     elif question_type == "written_response":
         # Written questions deliberately have no answer key, including free text.
         valid = not option_texts and correct is None and question.get("correct_answer_text") is None
+        model_answer = question.get("model_answer_text")
+        if model_answer is not None and (not isinstance(model_answer, str) or not model_answer.strip()):
+            raise ValueError(f"Invalid model answer in {model_id}, question {number}")
     else:
         valid = False
+    if "essay_requirements" in question:
+        rubric = question["essay_requirements"]
+        if (
+            question_type != "written_response" or not isinstance(rubric, dict)
+            or type(rubric.get("min_lines")) is not int
+            or not 1 <= rubric["min_lines"] <= 100
+            or rubric.get("review_mode") != "formal_requirements_only"
+            or not isinstance(rubric.get("topics"), list) or len(rubric["topics"]) != 2
+            or not all(isinstance(t, str) and t.strip() for t in rubric["topics"])
+            or question.get("model_answer_text") is not None
+        ):
+            raise ValueError(f"Invalid essay requirements in {model_id}, question {number}")
     if not valid:
         raise ValueError(f"Invalid answer-key structure in {model_id}, question {number}")
 
@@ -283,12 +409,22 @@ def parse_exam_model_pack(path: Path, dest: str) -> dict[str, object]:
 
     if not approved_titles:
         raise ValueError("Automatic-exam pack contains no approved store models")
-    return {
+    metadata: dict[str, object] = {
         "contentType": "exam_models",
         "subjectNumber": subject_number,
         "packTitle": pack_title,
         "modelTitles": approved_titles,
     }
+    raw_section = data.get("section")
+    raw_section_label = data.get("section_label")
+    if (not isinstance(raw_section, str) or not raw_section.strip()) and len(models) == 1 and isinstance(models[0], dict):
+        raw_section = models[0].get("section")
+        raw_section_label = raw_section_label or models[0].get("section_label")
+    if isinstance(raw_section, str) and raw_section.strip():
+        metadata["section"] = raw_section.strip()
+    if isinstance(raw_section_label, str) and raw_section_label.strip():
+        metadata["sectionLabel"] = raw_section_label.strip()
+    return metadata
 
 
 def manual_exam_pack_metadata(entry: dict[str, object], dest: str) -> dict[str, object]:
@@ -302,21 +438,73 @@ def manual_exam_pack_metadata(entry: dict[str, object], dest: str) -> dict[str, 
     if not isinstance(titles, list) or not titles:
         raise ValueError("Manual modelTitles must be a non-empty list")
     model_titles = [_required_text(title, "Manual model title") for title in titles]
-    return {
+    metadata: dict[str, object] = {
         "contentType": "exam_models",
         "subjectNumber": subject_number,
         "packTitle": pack_title,
         "modelTitles": model_titles,
     }
+    raw_section = entry.get("section")
+    raw_label = entry.get("sectionLabel") or entry.get("section_label")
+    if isinstance(raw_section, str) and raw_section.strip():
+        metadata["section"] = raw_section.strip()
+    if isinstance(raw_label, str) and raw_label.strip():
+        metadata["sectionLabel"] = raw_label.strip()
+    return metadata
+
+
+def load_quiz_sections(path: Path = QUIZ_SECTIONS_PATH) -> dict[str, list[object]]:
+    """Read optional per-subject custom navigation strips (`store/quiz_sections.json`)."""
+    if not path.is_file():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError("quiz_sections.json must be a JSON object mapping subject numbers to tab arrays")
+    cleaned: dict[str, list[object]] = {}
+    for key, items in raw.items():
+        key_str = str(key).strip()
+        if key_str != "default":
+            if not key_str.isdigit() or not (1 <= int(key_str) <= 13):
+                raise ValueError(f"Invalid subject key in quiz_sections.json: {key!r}")
+            key_str = str(int(key_str))
+        if not isinstance(items, list) or not items:
+            raise ValueError(f"Section list for subject {key_str} must be a non-empty array")
+        out_items: list[object] = []
+        for item in items:
+            if isinstance(item, str) and item.strip():
+                out_items.append(item.strip())
+            elif isinstance(item, dict):
+                label = item.get("label") or item.get("title")
+                if not isinstance(label, str) or not label.strip():
+                    raise ValueError(f"Section object in subject {key_str} is missing a label")
+                entry_obj: dict[str, object] = {"label": label.strip()}
+                if isinstance(item.get("id"), str) and item["id"].strip():
+                    entry_obj["id"] = item["id"].strip()
+                if isinstance(item.get("milestone"), bool):
+                    entry_obj["milestone"] = item["milestone"]
+                out_items.append(entry_obj)
+            else:
+                raise ValueError(f"Invalid section entry in subject {key_str}: {item!r}")
+        cleaned[key_str] = out_items
+    return cleaned
 
 
 def is_store_content(dest: str) -> bool:
-    return is_pdf_destination(dest) or exam_model_destination_subject(dest) is not None
+    return (
+        is_pdf_destination(dest)
+        or exam_model_destination_subject(dest) is not None
+        or is_alarm_sound_destination(dest)
+        or is_quran_audio_destination(dest)
+    )
 
 
 def is_valid_store_content(path: Path, dest: str) -> bool:
     if is_pdf_destination(dest):
         return is_pdf(path)
+    if is_alarm_sound_destination(dest):
+        return is_valid_alarm_sound(path, dest)
+    if is_quran_audio_destination(dest):
+        return is_valid_quran_audio(path, dest)
     try:
         parse_exam_model_pack(path, dest)
         return True
@@ -471,6 +659,93 @@ def main() -> int:
         entries.append(entry)
         seen.add(dest)
 
+    # Downloadable alarm sounds appear automatically inside the app's alarm
+    # sound picker with a download button whenever added under audio/alarms/.
+    source_titles = {
+        str(item.get("dest", "")).strip(): item.get("title") or item.get("soundTitle")
+        for item in load_json(SOURCES_PATH, {"entries": []}).get("entries", [])
+        if isinstance(item, dict)
+    }
+    alarm_sounds = sorted(
+        path for path in STAGING.glob("audio/alarms/*") if path.is_file()
+    )
+    for sound in alarm_sounds:
+        dest = sound.relative_to(STAGING).as_posix()
+        if not is_valid_alarm_sound(sound, dest):
+            failures.append(f"Invalid alarm sound {dest}")
+            continue
+        size = sound.stat().st_size
+        digest = sha256_file(sound)
+        old = previous.get(dest)
+        rev = int(old["rev"]) if old and old["sha256"] == digest else (
+            int(old["rev"]) + 1 if old else 1
+        )
+        added = (
+            str(old.get("added", ""))
+            if old
+            else datetime.now(timezone.utc).date().isoformat()
+        )
+        entry = {
+            "dest": dest,
+            "size": size,
+            "sha256": digest,
+            "rev": rev,
+            "asset": asset_name(dest),
+            **alarm_sound_metadata(dest, source_titles.get(dest)),
+        }
+        if added:
+            entry["added"] = added
+        entries.append(entry)
+        seen.add(dest)
+
+    # The narrated Quran book: one long MP3 for the whole book, built by
+    # scripts/build_quran_narration.py. Staged under audio/narration/ when present;
+    # otherwise its manifest declaration (store/manual-entries.json) is verified
+    # against the release by publish_store.sh.
+    source_metadata = {
+        str(item.get("dest", "")).strip(): item
+        for item in load_json(SOURCES_PATH, {"entries": []}).get("entries", [])
+        if isinstance(item, dict)
+    }
+    manual_metadata = {
+        str(item.get("dest", "")).strip(): item
+        for item in load_json(MANUAL_PATH, {"entries": []}).get("entries", [])
+        if isinstance(item, dict)
+    }
+    quran_audio_files = sorted(
+        path for path in STAGING.glob("audio/narration/*") if path.is_file()
+    )
+    for audio in quran_audio_files:
+        dest = audio.relative_to(STAGING).as_posix()
+        if not is_valid_quran_audio(audio, dest):
+            failures.append(f"Invalid narration audio {dest}")
+            continue
+        size = audio.stat().st_size
+        digest = sha256_file(audio)
+        old = previous.get(dest)
+        rev = int(old["rev"]) if old and old["sha256"] == digest else (
+            int(old["rev"]) + 1 if old else 1
+        )
+        added = (
+            str(old.get("added", ""))
+            if old
+            else datetime.now(timezone.utc).date().isoformat()
+        )
+        declared = manual_metadata.get(dest) or source_metadata.get(dest) or {}
+        entry = {
+            "dest": dest,
+            "size": size,
+            "sha256": digest,
+            "rev": rev,
+            "asset": asset_name(dest),
+            **quran_audio_metadata(dest, declared.get("audioTitle")),
+        }
+        _apply_quran_audio_overrides(entry, declared)
+        if added:
+            entry["added"] = added
+        entries.append(entry)
+        seen.add(dest)
+
     # Manually uploaded files are not staged locally; their declared placement
     # joins the catalog verbatim (publish_store.sh verifies them on the release).
     manual = load_json(MANUAL_PATH, {"entries": []}).get("entries", [])
@@ -481,9 +756,43 @@ def main() -> int:
         dest = str(entry.get("dest", "")).strip()
         size = entry.get("size")
         digest = str(entry.get("sha256", "")).strip().lower()
+        # Already catalogued from its staged file (the narration is staged
+        # whenever this run carries it): the file on disk wins, it is what was
+        # hashed, and the declaration is only a fallback for absent bytes.
+        if dest in seen:
+            continue
+        # A narration declared here is uploaded by hand (see publish_store.sh);
+        # keep its declared metadata instead of letting a bare entry fall back
+        # to a title and a book guessed from the file name.
+        if is_quran_audio_destination(dest) and (
+            not is_valid_quran_audio(Path(dest), dest)
+        ):
+            declared = dict(entry)
+            size = entry.get("size")
+            digest = str(entry.get("sha256", "")).strip().lower()
+            if (
+                type(size) is int
+                and size > 0
+                and len(digest) == 64
+                and all(character in "0123456789abcdef" for character in digest)
+            ):
+                metadata = dict(quran_audio_metadata(dest, declared.get("audioTitle")))
+                _apply_quran_audio_overrides(metadata, declared)
+                added = str(declared.get("added", "")) or datetime.now(timezone.utc).date().isoformat()
+                record = {
+                    "dest": dest,
+                    "size": size,
+                    "sha256": digest,
+                    "rev": int(declared.get("rev", 1)),
+                    "asset": asset_name(dest),
+                    **metadata,
+                    "added": added,
+                }
+                entries.append(record)
+                seen.add(dest)
+                continue
         if (
             not is_store_content(dest)
-            or dest in seen
             or type(size) is not int
             or size <= 0
             or len(digest) != 64
@@ -500,6 +809,24 @@ def main() -> int:
             except ValueError as error:
                 failures.append(f"Invalid manual model entry {dest}: {error}")
                 continue
+        elif is_alarm_sound_destination(dest):
+            if size > MAX_ALARM_SOUND_BYTES:
+                failures.append(f"Invalid manual alarm sound {dest}: exceeds size limit")
+                continue
+            metadata = alarm_sound_metadata(dest, entry.get("soundTitle") or entry.get("title"))
+        elif is_quran_audio_destination(dest):
+            # The bytes are NOT rebuilt here: the narration is authored audio
+            # (scripts/build_quran_narration.py) published once to the release.
+            # A publish that does not carry the file forwards the declaration
+            # verbatim; publish_store.sh verifies size and SHA-256 on the release.
+            if size > MAX_QURAN_AUDIO_BYTES:
+                failures.append(f"Invalid manual narration audio {dest}: exceeds size limit")
+                continue
+            if size <= 1024:
+                failures.append(f"Invalid manual narration audio {dest}: file is empty")
+                continue
+            metadata = quran_audio_metadata(dest, entry.get("audioTitle") or entry.get("title"))
+            _apply_quran_audio_overrides(metadata, entry)
         old = previous.get(dest)
         rev = int(entry.get("rev", 1))
         if old and old["sha256"] == digest:
@@ -529,7 +856,10 @@ def main() -> int:
         return 1
 
     entries.sort(key=lambda item: str(item["dest"]))
-    catalog = {"version": 1, "entries": entries}
+    catalog: dict[str, object] = {"version": 1, "entries": entries}
+    quiz_sections = load_quiz_sections()
+    if quiz_sections:
+        catalog["quizSections"] = quiz_sections
     catalog_path = STAGING / "catalog.json"
     catalog_path.write_text(
         json.dumps(catalog, ensure_ascii=False, indent=1), encoding="utf-8"

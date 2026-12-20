@@ -29,12 +29,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.SystemUpdateAlt
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -78,7 +80,6 @@ import com.shadowbooks.data.StudyMaterialFile
 import com.shadowbooks.data.StudyMaterialKind
 import com.shadowbooks.store.LibraryPack
 import com.shadowbooks.store.TrashBin
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.ui.window.Dialog
@@ -428,14 +429,19 @@ fun StoreScreen(
                             val rows = volumes.mapNotNull { volume ->
                                 entriesByDest["books/${volume.fileName}"]?.let { volume to it }
                             }
-                            // Once a book is on the device it leaves the
-                            // shop window; its home is «الملفات المحمّلة»
-                            // inside the settings now.
-                            val visible = rows.filterNot {
-                                StoreContent.localFile(context, it.second.dest).isFile
-                            }.sortedByDescending {
-                                Favorites.isFavorite(it.second.dest)
-                            }
+                            // Once an up-to-date book is on the device it leaves the
+                            // shop window (living in «الملفات المحمّلة»); it reappears
+                            // automatically whenever a newer update is available.
+                            val visible = rows.filter { (_, entry) ->
+                                !StoreContent.localFile(context, entry.dest).isFile ||
+                                    StoreContent.hasUpdate(context, entry)
+                            }.sortedWith(
+                                compareByDescending<Pair<BookVolume, StoreEntry>> {
+                                    StoreContent.hasUpdate(context, it.second)
+                                }.thenByDescending {
+                                    Favorites.isFavorite(it.second.dest)
+                                },
+                            )
                             if (visible.isNotEmpty()) {
                                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     StoreHeader(book.title)
@@ -508,11 +514,16 @@ fun StoreScreen(
                             }
                         }
                         items(sections, key = { it.key }) { studySection ->
-                            val visible = studySection.rows.filterNot {
-                                StoreContent.localFile(context, it.second.dest).isFile
-                            }.sortedByDescending {
-                                Favorites.isFavorite(it.second.dest)
-                            }
+                            val visible = studySection.rows.filter { (_, entry) ->
+                                !StoreContent.localFile(context, entry.dest).isFile ||
+                                    StoreContent.hasUpdate(context, entry)
+                            }.sortedWith(
+                                compareByDescending<Pair<StudyMaterialFile, StoreEntry>> {
+                                    StoreContent.hasUpdate(context, it.second)
+                                }.thenByDescending {
+                                    Favorites.isFavorite(it.second.dest)
+                                },
+                            )
                             if (visible.isNotEmpty()) {
                                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     StoreHeader(studySection.title)
@@ -624,14 +635,15 @@ private fun FilePreviewDialog(
 ) {
     val context = LocalContext.current
     val entry = target.entry
-    // Subscribing refreshes the dialog the moment a download lands.
+    // Subscribing refreshes the dialog the moment a download or update lands.
     val installedVersion = StoreContent.installedVersion
-    val installed = StoreContent.isInstalled(context, entry)
+    val hasLocal = StoreContent.hasLocalOrBundled(context, entry)
+    val update = StoreContent.hasUpdate(context, entry)
     val state = StoreDownloader.states[entry.dest]
     val running = state as? StoreDownloadState.Running
     var pages by remember(entry.dest) { mutableStateOf<List<android.graphics.Bitmap>>(emptyList()) }
     var loading by remember(entry.dest) { mutableStateOf(true) }
-    LaunchedEffect(entry.dest, installedVersion, installed) {
+    LaunchedEffect(entry.dest, installedVersion, hasLocal) {
         loading = true
         pages = StoreCovers.loadPreviewPages(context, entry)
         loading = false
@@ -759,25 +771,55 @@ private fun FilePreviewDialog(
                         }
                     }
                 }
+                if (pages.isNotEmpty() && running != null) {
+                    LinearProgressIndicator(
+                        progress = {
+                            if (running.total > 0) {
+                                (running.done.toFloat() / running.total).coerceIn(0f, 1f)
+                            } else {
+                                0f
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        color = StoreCyan,
+                    )
+                    Text(
+                        "جارٍ التحديث... ${formatStoreSize(running.done)} من ${formatStoreSize(running.total)}",
+                        color = Color(0xFFFFCA6B),
+                        fontFamily = StoreFont,
+                        fontSize = 11.sp,
+                    )
+                } else if (pages.isNotEmpty() && update) {
+                    Text(
+                        "يتوفر تحديث جديد (${formatStoreSize(entry.size)}) — ستُحفظ النسخة القديمة في سلة المحذوفات.",
+                        color = Color(0xFFFFCA6B),
+                        fontFamily = StoreFont,
+                        fontSize = 11.sp,
+                    )
+                }
                 Row(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    if (pages.isNotEmpty() || installed) {
+                    if (pages.isNotEmpty() || hasLocal) {
                         TextButton(onClick = { onDismiss(); target.onOpenFull() }) {
                             Text("فتح في القارئ", color = StoreCyan, fontFamily = StoreFont, fontWeight = FontWeight.Bold)
                         }
                     }
-                    if (!installed) {
+                    if (!hasLocal || update) {
                         TextButton(
                             onClick = {
                                 if (running != null) StoreDownloader.pause(entry.dest) else onDownload()
                             },
                         ) {
                             Text(
-                                if (running != null) "إيقاف مؤقت" else "تنزيل",
-                                color = StoreCyan,
+                                when {
+                                    running != null -> "إيقاف مؤقت"
+                                    update -> "تحديث"
+                                    else -> "تنزيل"
+                                },
+                                color = if (update && running == null) Color(0xFFFFCA6B) else StoreCyan,
                                 fontFamily = StoreFont,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -840,9 +882,9 @@ private fun StoreEntryRow(
 ) {
     val context = LocalContext.current
     val state = StoreDownloader.states[entry.dest]
-    val installed = StoreContent.isInstalled(context, entry)
+    val hasLocal = StoreContent.hasLocalOrBundled(context, entry)
     val update = StoreContent.hasUpdate(context, entry)
-    val partial = if (!installed && state !is StoreDownloadState.Running) {
+    val partial = if ((!hasLocal || update) && state !is StoreDownloadState.Running) {
         StoreDownloader.partialBytes(context, entry)
     } else {
         0L
@@ -864,7 +906,19 @@ private fun StoreEntryRow(
                 contentAlignment = Alignment.Center,
             ) {
                 StoreCover(entry, Modifier.fillMaxSize())
-                if (StoreFreshness.hasNewBadge(entry.added)) {
+                if (update) {
+                    Text(
+                        "تحديث",
+                        color = Color.White,
+                        fontFamily = StoreFont,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 9.sp,
+                        modifier = Modifier.align(Alignment.TopStart)
+                            .padding(start = 6.dp, top = 6.dp)
+                            .background(Color(0xFFEF6C00), RoundedCornerShape(50))
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                    )
+                } else if (StoreFreshness.hasNewBadge(entry.added)) {
                     Text(
                         "New",
                         color = Color.White,
@@ -922,25 +976,52 @@ private fun StoreEntryRow(
                 // Download arrow: a small bare cyan arrow floating in the
                 // bottom-End corner — no circle, no background at all
                 // (pause while running).
-                if (running != null || !installed || update) {
-                    Box(
-                        modifier = Modifier.align(Alignment.BottomEnd)
-                            .padding(3.dp).size(24.dp)
-                            .clickable(role = Role.Button) {
-                                if (running != null) {
-                                    StoreDownloader.pause(entry.dest)
-                                } else {
-                                    onDownload()
-                                }
-                            },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            if (running != null) Icons.Filled.Pause else Icons.Filled.Download,
-                            contentDescription = if (running != null) "إيقاف مؤقت" else "تنزيل",
-                            tint = StoreCyan,
-                            modifier = Modifier.size(17.dp),
-                        )
+                if (running != null || !hasLocal || update) {
+                    if (update && running == null) {
+                        Row(
+                            modifier = Modifier.align(Alignment.BottomEnd)
+                                .padding(4.dp)
+                                .clip(RoundedCornerShape(50))
+                                .background(Color(0xE6EF6C00))
+                                .clickable(role = Role.Button, onClick = onDownload)
+                                .padding(horizontal = 6.dp, vertical = 2.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            Icon(
+                                Icons.Filled.SystemUpdateAlt,
+                                contentDescription = "تحديث",
+                                tint = Color.White,
+                                modifier = Modifier.size(12.dp),
+                            )
+                            Text(
+                                "تحديث",
+                                color = Color.White,
+                                fontFamily = StoreFont,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 8.5.sp,
+                            )
+                        }
+                    } else {
+                        Box(
+                            modifier = Modifier.align(Alignment.BottomEnd)
+                                .padding(3.dp).size(24.dp)
+                                .clickable(role = Role.Button) {
+                                    if (running != null) {
+                                        StoreDownloader.pause(entry.dest)
+                                    } else {
+                                        onDownload()
+                                    }
+                                },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                if (running != null) Icons.Filled.Pause else Icons.Filled.Download,
+                                contentDescription = if (running != null) "إيقاف مؤقت" else "تنزيل",
+                                tint = StoreCyan,
+                                modifier = Modifier.size(17.dp),
+                            )
+                        }
                     }
                 }
             }
@@ -965,14 +1046,18 @@ private fun StoreEntryRow(
                     running != null ->
                         "${formatStoreSize(running.done)} من ${formatStoreSize(running.total)}"
                     state is StoreDownloadState.Failed -> state.message
-                    installed && update -> "يتوفر تحديث · ${formatStoreSize(entry.size)}"
-                    installed -> formatStoreSize(entry.size)
+                    update -> "يتوفر تحديث · ${formatStoreSize(entry.size)}"
+                    hasLocal -> formatStoreSize(entry.size)
                     partial > 0L -> "محفوظ ${formatStoreSize(partial)} من ${formatStoreSize(entry.size)}"
                     else -> formatStoreSize(entry.size)
                 }
                 Text(
                     detail,
-                    color = if (state is StoreDownloadState.Failed) Color(0xFFFF9D9D) else StoreMuted,
+                    color = when {
+                        state is StoreDownloadState.Failed -> Color(0xFFFF9D9D)
+                        update -> Color(0xFFFFCA6B)
+                        else -> StoreMuted
+                    },
                     fontFamily = StoreFont,
                     fontSize = 8.sp,
                     maxLines = 1,
@@ -982,6 +1067,7 @@ private fun StoreEntryRow(
         }
     }
 }
+
 
 private fun formatEta(seconds: Long): String = when {
     seconds < 60L -> "أقل من دقيقة"

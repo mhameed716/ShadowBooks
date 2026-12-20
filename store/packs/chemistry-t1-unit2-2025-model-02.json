@@ -1,0 +1,1351 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 9,
+  "title": "الوحدة الثانية — النموذج 02",
+  "year": 2025,
+  "section": "t1_u2",
+  "section_label": "الوحدة الثانية",
+  "models": [
+    {
+      "id": "t1-unit2-model-02",
+      "title": "الوحدة الثانية — النموذج الثاني",
+      "academic_year": "2025",
+      "academic_year_hijri": "1446هـ",
+      "academic_year_gregorian": "2024–2025م",
+      "section": "t1_u2",
+      "section_label": "الوحدة الثانية",
+      "exam_type": "نماذج الوحدة الثانية (الفصل الأول) — الطاقة الحرارية المصاحبة لتغيرات المادة (ص22–41)",
+      "exam_code": "U2.M02",
+      "duration_seconds": null,
+      "question_count_from_source": 42,
+      "total_points": 65,
+      "auto_graded_points": 65,
+      "source_pdf": "نماذج_اختبارات_الكيمياء_ثالث_ثانوي_2025م.pdf",
+      "source_pdf_sha256": "25643a36c97590d252074155d41800065632fa8aef6c65a6a6a4775129e3a236",
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": "نموذج تدريبي مجمّع من الأسئلة الوزارية الرسمية لعام 2025م (1446هـ) — الوحدة الثانية: الطاقة الحرارية المصاحبة لتغيرات المادة (ص22–41)، دون تكرار داخل الوحدة، ومزوّد بتفسير موثّق ورقم الصفحة لكل سؤال من كتاب الكيمياء (3ث، اليمن).",
+      "questions": [
+        {
+          "id": "chem-t1-unit2-m02-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "حرارة التكوين تغير حراري فيزيائي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 18,
+          "source_question_number": 3,
+          "answer_key_pdf_page": 21,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ حرارة التعادل والاحتراق والتكوين تغيرات حرارية كيميائية وليست فيزيائية (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — أنواع التغيرات الحرارية، ص35).",
+          "book_page_for_explanation": 35,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — أنواع التغيرات الحرارية"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "يستخدم قانون هس في قياس حرارة التفاعلات الخطرة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 54,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 57,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — قانون هس",
+          "explanation": "عبارة صحيحة؛ ينص قانون هس على أن حرارة التفاعل (ΔH) مقدار ثابت في الظروف القياسية سواء تم التفاعل في خطوة واحدة أو عدة خطوات، وهو نتيجة لقانون حفظ الطاقة ويُستخدم لحساب حرارة التفاعلات الخطرة أو المعقدة أو التي يصعب قياسها عمليًا (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — قانون هس، ص39).",
+          "book_page_for_explanation": 39,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "كمية معينة من الحرارة ترفع درجة حرارة 1 جم من الماء أكبر مما ترفعه في 1 جم من الرصاص.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 6,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 9,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ لأن الحرارة النوعية للماء (4.18 جول/جم.°م) أكبر بكثير من المعادن (الحديد 0.449، النحاس 0.387، الزئبق 0.140، الرصاص 0.129)، فإن كمية الحرارة نفسها ترفع درجة حرارة 1 جم من المعدن بمقدار أكبر مما ترفعه في 1 جم من الماء (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "حرارة التفاعل مقدار ثابت في الظروف القياسية سواء تم التفاعل في خطوة أو عدة خطوات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 6,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 9,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ ينص قانون هس على أن حرارة التفاعل (ΔH) مقدار ثابت في الظروف القياسية سواء تم التفاعل في خطوة واحدة أو عدة خطوات، وهو نتيجة لقانون حفظ الطاقة ويُستخدم لحساب حرارة التفاعلات الخطرة أو المعقدة أو التي يصعب قياسها عمليًا (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — قانون هس، ص38).",
+          "book_page_for_explanation": 38,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — قانون هس"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "قانون هس أحد نتائج قانون حفظ الطاقة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 70,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 73,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — قانون هس",
+          "explanation": "عبارة صحيحة؛ ينص قانون هس على أن حرارة التفاعل (ΔH) مقدار ثابت في الظروف القياسية سواء تم التفاعل في خطوة واحدة أو عدة خطوات، وهو نتيجة لقانون حفظ الطاقة ويُستخدم لحساب حرارة التفاعلات الخطرة أو المعقدة أو التي يصعب قياسها عمليًا (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — قانون هس، ص39).",
+          "book_page_for_explanation": 39,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "المحتوى الحراري للنواتج أكبر من المحتوى الحراري للمتفاعلات في التفاعل الطارد للحرارة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 26,
+          "source_question_number": 4,
+          "answer_key_pdf_page": 29,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ في التفاعل الماص للحرارة يكون ΣH(النواتج) > ΣH(المتفاعلات) وΔH موجبة، أما في الطارد فيكون ΣH(النواتج) < ΣH(المتفاعلات) وΔH سالبة (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — التفاعلات الحرارية، ص28).",
+          "book_page_for_explanation": 28,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — التفاعلات الحرارية"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "يستخدم قانون هس في حساب حرارة التفاعلات المعقدة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 42,
+          "source_question_number": 8,
+          "answer_key_pdf_page": 45,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ ينص قانون هس على أن حرارة التفاعل (ΔH) مقدار ثابت في الظروف القياسية سواء تم التفاعل في خطوة واحدة أو عدة خطوات، وهو نتيجة لقانون حفظ الطاقة ويُستخدم لحساب حرارة التفاعلات الخطرة أو المعقدة أو التي يصعب قياسها عمليًا (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — قانون هس، ص39).",
+          "book_page_for_explanation": 39,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — قانون هس"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "الحرارة النوعية لمعظم المواد أقل من الحرارة النوعية للماء.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 14,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 17,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ الحرارة النوعية للماء (4.18 جول/جم.°م) أكبر من الحرارة النوعية لمعظم المواد والمعادن (مثل الحديد 0.449، النحاس 0.387، الفضة، الزئبق 0.140، الرصاص 0.129) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "عندما تكون قيمة ΔH موجبة فإن التفاعل طارد للحرارة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 34,
+          "source_question_number": 20,
+          "answer_key_pdf_page": 37,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ إشارة ΔH موجبة في التفاعلات الماصة للحرارة وسالبة في التفاعلات الطاردة للحرارة (ص28 و30) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — التفاعلات الحرارية، ص28).",
+          "book_page_for_explanation": 28,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — التفاعلات الحرارية"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "كمية معينة من الحرارة ترفع درجة حرارة 1 جم من الماء أكبر مما ترفعه في 1 جم من الزئبق.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 82,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 85,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية",
+          "explanation": "عبارة خاطئة؛ لأن الحرارة النوعية للماء (4.18 جول/جم.°م) أكبر بكثير من المعادن (الحديد 0.449، النحاس 0.387، الزئبق 0.140، الرصاص 0.129)، فإن كمية الحرارة نفسها ترفع درجة حرارة 1 جم من المعدن بمقدار أكبر مما ترفعه في 1 جم من الماء (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "يستخدم مسعر القنبلة في قياس حرارة الاحتراق.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 62,
+          "source_question_number": 4,
+          "answer_key_pdf_page": 65,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حرارة الاحتراق",
+          "explanation": "عبارة صحيحة؛ تُقاس حرارة الاحتراق لكثير من المواد بدقة باستخدام مسعرات حرارية خاصة مثل مسعر القنبلة (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حرارة الاحتراق، ص34).",
+          "book_page_for_explanation": 34,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "حرارة التفاعل مقدار ثابت في الظروف القياسية سواء تم التفاعل في خطوة واحدة أو عدة خطوات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 98,
+          "source_question_number": 5,
+          "answer_key_pdf_page": 101,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — قانون هس",
+          "explanation": "عبارة صحيحة؛ ينص قانون هس على أن حرارة التفاعل (ΔH) مقدار ثابت في الظروف القياسية سواء تم التفاعل في خطوة واحدة أو عدة خطوات، وهو نتيجة لقانون حفظ الطاقة ويُستخدم لحساب حرارة التفاعلات الخطرة أو المعقدة أو التي يصعب قياسها عمليًا (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — قانون هس، ص38).",
+          "book_page_for_explanation": 38,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "مسعر القنبلة يستخدم لقياس حرارة الاحتراق لكثير من المواد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 34,
+          "source_question_number": 4,
+          "answer_key_pdf_page": 37,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ تُقاس حرارة الاحتراق لكثير من المواد بدقة باستخدام مسعرات حرارية خاصة مثل مسعر القنبلة (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حرارة الاحتراق، ص34).",
+          "book_page_for_explanation": 34,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حرارة الاحتراق"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "يستخدم قانون هس في حساب حرارة التفاعلات الخطرة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 41,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ ينص قانون هس على أن حرارة التفاعل (ΔH) مقدار ثابت في الظروف القياسية سواء تم التفاعل في خطوة واحدة أو عدة خطوات، وهو نتيجة لقانون حفظ الطاقة ويُستخدم لحساب حرارة التفاعلات الخطرة أو المعقدة أو التي يصعب قياسها عمليًا (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — قانون هس، ص39).",
+          "book_page_for_explanation": 39,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — قانون هس"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "تستخدم حرارة التعادل في حساب القيم الحرارية للأغذية المختلفة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 42,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 45,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة خاطئة؛ تُستخدم حرارة الاحتراق (وليست حرارة التعادل) لاختيار أفضل الوقود وحساب القيم الحرارية للأغذية (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — أهمية حرارة الاحتراق، ص35).",
+          "book_page_for_explanation": 35,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — أهمية حرارة الاحتراق"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "يستخدم قانون هس لحساب حرارة التفاعلات التي يصعب قياسها عمليًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 18,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 21,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ ينص قانون هس على أن حرارة التفاعل (ΔH) مقدار ثابت في الظروف القياسية سواء تم التفاعل في خطوة واحدة أو عدة خطوات، وهو نتيجة لقانون حفظ الطاقة ويُستخدم لحساب حرارة التفاعلات الخطرة أو المعقدة أو التي يصعب قياسها عمليًا (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — قانون هس، ص38).",
+          "book_page_for_explanation": 38,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — قانون هس"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "حرارة التفاعل مقدار ثابت في الظروف القياسية يعتمد على الحالة الابتدائية والنهائية للتفاعل.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 26,
+          "source_question_number": 8,
+          "answer_key_pdf_page": 29,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ ينص قانون هس على أن حرارة التفاعل (ΔH) مقدار ثابت في الظروف القياسية سواء تم التفاعل في خطوة واحدة أو عدة خطوات، وهو نتيجة لقانون حفظ الطاقة ويُستخدم لحساب حرارة التفاعلات الخطرة أو المعقدة أو التي يصعب قياسها عمليًا (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — قانون هس، ص39).",
+          "book_page_for_explanation": 39,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — قانون هس"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "الحرارة النوعية للمعادن أكبر من الحرارة النوعية للماء.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 78,
+          "source_question_number": 6,
+          "answer_key_pdf_page": 81,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية",
+          "explanation": "عبارة خاطئة؛ الحرارة النوعية للماء (4.18 جول/جم.°م) أكبر من الحرارة النوعية لمعظم المواد والمعادن (مثل الحديد 0.449، النحاس 0.387، الفضة، الزئبق 0.140، الرصاص 0.129) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "حرارة التكوين تغير حراري كيميائي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 22,
+          "source_question_number": 3,
+          "answer_key_pdf_page": 25,
+          "answer_status": "verified_from_source_key",
+          "explanation": "عبارة صحيحة؛ حرارة التعادل والاحتراق والتكوين تُعد تغيرات حرارية كيميائية (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — أنواع التغيرات الحرارية، ص35).",
+          "book_page_for_explanation": 35,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — أنواع التغيرات الحرارية"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q20",
+          "number": 20,
+          "type": "multiple_choice",
+          "text": "مقياس لشدة الحرارة أو البرودة .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "الحرارة"
+            },
+            {
+              "number": 2,
+              "text": "درجة الحرارة"
+            },
+            {
+              "number": 3,
+              "text": "السعة الحرارية"
+            },
+            {
+              "number": 4,
+              "text": "الحرارة النوعية"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "درجة الحرارة",
+          "points": 2,
+          "source_pdf_page": 42,
+          "source_question_number": 21,
+          "answer_key_pdf_page": 45,
+          "answer_status": "verified_from_source_key",
+          "explanation": "درجة الحرارة هي مقياس لشدة الحرارة أو البرودة وتُقاس بالدرجة المئوية (°م) أو بالكلفن (K) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — درجة الحرارة، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — درجة الحرارة"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q21",
+          "number": 21,
+          "type": "multiple_choice",
+          "text": "معدن كتلته 16 جم اكتسب حرارة مقدارها 200 جول، فارتفعت درجة حرارته بمقدار 50°م؛ فإن الحرارة النوعية للمعدن تساوي ...... جول/جم.°م",
+          "options": [
+            {
+              "number": 1,
+              "text": "2.5"
+            },
+            {
+              "number": 2,
+              "text": "2.05"
+            },
+            {
+              "number": 3,
+              "text": "2.06"
+            },
+            {
+              "number": 4,
+              "text": "0.25"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "0.25",
+          "points": 2,
+          "source_pdf_page": 91,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 93,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية",
+          "explanation": "الحرارة النوعية = الطاقة المكتسبة ÷ (الكتلة × التغير في درجة الحرارة) = 200 ÷ (16 × 50) = 200 ÷ 800 = 0.25 جول/جم.°م (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q22",
+          "number": 22,
+          "type": "multiple_choice",
+          "text": "من التفاعل: NO + ½O2 → NO2، إذا علمت أن حرارة تكوين (NO، NO2) على الترتيب (+90.37، +33.9) كيلوجول/مول؛ فإن حرارة التفاعل ...... كيلوجول/مول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "−124.27"
+            },
+            {
+              "number": 2,
+              "text": "+124.27"
+            },
+            {
+              "number": 3,
+              "text": "−56.47"
+            },
+            {
+              "number": 4,
+              "text": "+56.47"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "−56.47",
+          "points": 2,
+          "source_pdf_page": 15,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 17,
+          "answer_status": "verified_from_source_key",
+          "explanation": "من القانون ΔH° = ΣΔH°f(النواتج) − ΣΔH°f(المتفاعلات)، مع ملاحظة أن حرارة تكوين العنصر الحر = صفر: ΔH = ΔHf(NO₂) − [ΔHf(NO) + 0] = (+33.9) − (+90.37) = −56.47 كيلوجول/مول (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حساب حرارة التفاعل، ص37).",
+          "book_page_for_explanation": 37,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حساب حرارة التفاعل"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q23",
+          "number": 23,
+          "type": "multiple_choice",
+          "text": "معدن كتلته 40 جم اكتسب حرارة مقدارها 112 جول، فارتفعت درجة حرارته بمقدار 20°م؛ فإن الحرارة النوعية للمعدن تساوي ..... جول/جم.°م",
+          "options": [
+            {
+              "number": 1,
+              "text": "0.38"
+            },
+            {
+              "number": 2,
+              "text": "0.44"
+            },
+            {
+              "number": 3,
+              "text": "0.82"
+            },
+            {
+              "number": 4,
+              "text": "0.14"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "0.14",
+          "points": 2,
+          "source_pdf_page": 31,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 33,
+          "answer_status": "verified_from_source_key",
+          "explanation": "الحرارة النوعية = الطاقة المكتسبة ÷ (الكتلة × التغير في درجة الحرارة) = 112 ÷ (40 × 20) = 112 ÷ 800 = 0.14 جول/جم.°م (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q24",
+          "number": 24,
+          "type": "multiple_choice",
+          "text": "معدن كتلته 15 جم اكتسب حرارة مقدارها 133.5 جول، فتغيرت درجة حرارته بمقدار 10°م؛ فإن الحرارة النوعية للمعدن تساوي ...... جول/جم.°م",
+          "options": [
+            {
+              "number": 1,
+              "text": "0.44"
+            },
+            {
+              "number": 2,
+              "text": "0.12"
+            },
+            {
+              "number": 3,
+              "text": "0.89"
+            },
+            {
+              "number": 4,
+              "text": "0.13"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "0.89",
+          "points": 2,
+          "source_pdf_page": 59,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 61,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية",
+          "explanation": "الحرارة النوعية = الطاقة المكتسبة ÷ (الكتلة × التغير في درجة الحرارة) = 133.5 ÷ (15 × 10) = 133.5 ÷ 150 = 0.89 جول/جم.°م (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q25",
+          "number": 25,
+          "type": "multiple_choice",
+          "text": "الرمز ΔHf يمثل حرارة ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "التعادل"
+            },
+            {
+              "number": 2,
+              "text": "التكوين"
+            },
+            {
+              "number": 3,
+              "text": "الاحتراق"
+            },
+            {
+              "number": 4,
+              "text": "التبخير"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "التكوين",
+          "points": 2,
+          "source_pdf_page": 15,
+          "source_question_number": 34,
+          "answer_key_pdf_page": 17,
+          "answer_status": "verified_from_source_key",
+          "explanation": "يرمز الرمز ΔHf إلى حرارة التكوين القياسية (Heat of Formation) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حرارة التكوين، ص35).",
+          "book_page_for_explanation": 35,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حرارة التكوين"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "من التفاعل: C2H4 + H2 → C2H6، إذا علمت أن حرارة تكوين (C2H4 ، C2H6) على الترتيب (+52.3 ، −84.7) كيلوجول/مول؛ فإن حرارة التفاعل ...... كيلوجول/مول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "−32.4"
+            },
+            {
+              "number": 2,
+              "text": "+32.4"
+            },
+            {
+              "number": 3,
+              "text": "−137"
+            },
+            {
+              "number": 4,
+              "text": "+137"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "−137",
+          "points": 2,
+          "source_pdf_page": 19,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 21,
+          "answer_status": "verified_from_source_key",
+          "explanation": "من القانون ΔH° = ΣΔH°f(النواتج) − ΣΔH°f(المتفاعلات)، مع ملاحظة أن حرارة تكوين العنصر الحر = صفر: ΔH = ΔHf(C₂H₆) − [ΔHf(C₂H₄) + ΔHf(H₂)] = (−84.7) − (+52.3 + 0) = −137 كيلوجول/مول (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حساب حرارة التفاعل، ص37).",
+          "book_page_for_explanation": 37,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حساب حرارة التفاعل"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "يصاحب تغير حرارة ..... NaOH(s) + H₂O(l) → Na⁺ + OH⁻",
+          "options": [
+            {
+              "number": 1,
+              "text": "التكوين"
+            },
+            {
+              "number": 2,
+              "text": "التعادل"
+            },
+            {
+              "number": 3,
+              "text": "الاحتراق"
+            },
+            {
+              "number": 4,
+              "text": "الذوبان"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "الذوبان",
+          "points": 2,
+          "source_pdf_page": 27,
+          "source_question_number": 33,
+          "answer_key_pdf_page": 29,
+          "answer_status": "verified_from_source_key",
+          "explanation": "إذابة مول من المادة الصلبة في الماء لتفككها إلى أيونات يُصاحبها حرارة ذوبان (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حرارة الذوبان، ص31).",
+          "book_page_for_explanation": 31,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حرارة الذوبان"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "جميع ما يلي من خواص النظام عدا ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "الضغط"
+            },
+            {
+              "number": 2,
+              "text": "الحجم"
+            },
+            {
+              "number": 3,
+              "text": "درجة الحرارة"
+            },
+            {
+              "number": 4,
+              "text": "العامل الحفاز"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "العامل الحفاز",
+          "points": 2,
+          "source_pdf_page": 34,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 37,
+          "answer_status": "verified_from_source_key",
+          "explanation": "تُسمى المتغيرات الفيزيائية للنظام التي يمكن ملاحظتها أو قياسها (مثل الحجم والضغط ودرجة الحرارة) خواص النظام، أما العامل الحفاز فليس من خواصه (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط، ص25).",
+          "book_page_for_explanation": 25,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "رمز يمثل المحتوى الحراري ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "ΔH_N"
+            },
+            {
+              "number": 2,
+              "text": "ΔH_C"
+            },
+            {
+              "number": 3,
+              "text": "ΔH_f"
+            },
+            {
+              "number": 4,
+              "text": "H"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "H",
+          "points": 2,
+          "source_pdf_page": 79,
+          "source_question_number": 32,
+          "answer_key_pdf_page": 81,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — المحتوى الحراري",
+          "explanation": "يرمز الحرف (H) إلى المحتوى الحراري للمادة (بينما ΔH لحرارة التفاعل) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — المحتوى الحراري، ص27).",
+          "book_page_for_explanation": 27,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "معدن كتلته 40 جم امتص حرارة مقدارها 890 جول ؛ فتغيرت درجة حرارته بمقدار 25°م فإن الحرارة النوعية للمعدن تساوي ...... جول/جم.°م",
+          "options": [
+            {
+              "number": 1,
+              "text": "0.449"
+            },
+            {
+              "number": 2,
+              "text": "0.89"
+            },
+            {
+              "number": 3,
+              "text": "0.129"
+            },
+            {
+              "number": 4,
+              "text": "0.13"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "0.89",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 41,
+          "answer_status": "verified_from_source_key",
+          "explanation": "الحرارة النوعية = الطاقة المكتسبة ÷ (الكتلة × التغير في درجة الحرارة) = 890 ÷ (40 × 25) = 890 ÷ 1000 = 0.89 جول/جم.°م (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "جزء معين من الكون محدود بحدود معينة قد تكون حقيقية أو تخيلية يسمى ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "النظام"
+            },
+            {
+              "number": 2,
+              "text": "الوسط المحيط"
+            },
+            {
+              "number": 3,
+              "text": "عناصر النظام"
+            },
+            {
+              "number": 4,
+              "text": "حدود النظام"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "النظام",
+          "points": 2,
+          "source_pdf_page": 74,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 77,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط",
+          "explanation": "يُعرَّف النظام بأنه جزء معين من الكون محدود بحدود معينة قد تكون حقيقية أو تخيلية (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط، ص25).",
+          "book_page_for_explanation": 25,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "كل مما يلي من خواص النظام ما عدا ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "الضغط"
+            },
+            {
+              "number": 2,
+              "text": "درجة الحرارة"
+            },
+            {
+              "number": 3,
+              "text": "الحجم"
+            },
+            {
+              "number": 4,
+              "text": "العامل الحفاز"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "العامل الحفاز",
+          "points": 2,
+          "source_pdf_page": 54,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 57,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط",
+          "explanation": "تُسمى المتغيرات الفيزيائية للنظام التي يمكن ملاحظتها أو قياسها (مثل الحجم والضغط ودرجة الحرارة) خواص النظام، أما العامل الحفاز فليس من خواصه (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط، ص25).",
+          "book_page_for_explanation": 25,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "يصاحب التفاعل حرارة ...... HCl + KOH → KCl + H₂O",
+          "options": [
+            {
+              "number": 1,
+              "text": "الاحتراق"
+            },
+            {
+              "number": 2,
+              "text": "التكوين"
+            },
+            {
+              "number": 3,
+              "text": "التعادل"
+            },
+            {
+              "number": 4,
+              "text": "الذوبان"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "التعادل",
+          "points": 2,
+          "source_pdf_page": 7,
+          "source_question_number": 34,
+          "answer_key_pdf_page": 9,
+          "answer_status": "verified_from_source_key",
+          "explanation": "تفاعل حمض مع قاعدة لتكوين ملح وماء (مثل HCl + KOH → KCl + H₂O) يُصاحبه حرارة تعادل (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حرارة التعادل، ص33).",
+          "book_page_for_explanation": 33,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حرارة التعادل"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "معدن كتلته 25 جم اكتسب حرارة مقدارها 115 جول؛ فارتفعت درجة حرارته بمقدار 20°م؛ فإن الحرارة النوعية للمعدن تساوي ...... جول/جم.°م",
+          "options": [
+            {
+              "number": 1,
+              "text": "0.13"
+            },
+            {
+              "number": 2,
+              "text": "0.23"
+            },
+            {
+              "number": 3,
+              "text": "0.8"
+            },
+            {
+              "number": 4,
+              "text": "0.4"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "0.23",
+          "points": 2,
+          "source_pdf_page": 63,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 65,
+          "answer_status": "verified_from_source_key",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية",
+          "explanation": "الحرارة النوعية = الطاقة المكتسبة ÷ (الكتلة × التغير في درجة الحرارة) = 115 ÷ (25 × 20) = 115 ÷ 500 = 0.23 جول/جم.°م (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "المتغيرات الفيزيائية التي يمكن ملاحظتها أو قياسها تسمى ...... النظام.",
+          "options": [
+            {
+              "number": 1,
+              "text": "مكونات"
+            },
+            {
+              "number": 2,
+              "text": "عناصر"
+            },
+            {
+              "number": 3,
+              "text": "حدود"
+            },
+            {
+              "number": 4,
+              "text": "خواص"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "خواص",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 41,
+          "answer_status": "verified_from_source_key",
+          "explanation": "تُسمى المتغيرات الفيزيائية للنظام التي يمكن ملاحظتها أو قياسها (مثل الحجم والضغط ودرجة الحرارة) خواص النظام، أما العامل الحفاز فليس من خواصه (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط، ص25).",
+          "book_page_for_explanation": 25,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "من التفاعل: CO + H₂O → CO₂ + H₂ إذا علمت أن حرارة تكوين (H₂O ، CO ، CO₂) على الترتيب (−242 ، −110.5 ، −393.5) كيلوجول/مول؛ فإن حرارة التفاعل ...... كيلوجول/مول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "+746"
+            },
+            {
+              "number": 2,
+              "text": "−746"
+            },
+            {
+              "number": 3,
+              "text": "−41"
+            },
+            {
+              "number": 4,
+              "text": "+41"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "−41",
+          "points": 2,
+          "source_pdf_page": 35,
+          "source_question_number": 34,
+          "answer_key_pdf_page": 37,
+          "answer_status": "verified_from_source_key",
+          "explanation": "من القانون ΔH° = ΣΔH°f(النواتج) − ΣΔH°f(المتفاعلات)، مع ملاحظة أن حرارة تكوين العنصر الحر = صفر: ΔH = [ΔHf(CO₂) + 0] − [ΔHf(CO) + ΔHf(H₂O)] = (−393.5) − (−110.5 − 242) = −393.5 + 352.5 = −41 كيلوجول/مول (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حساب حرارة التفاعل، ص37).",
+          "book_page_for_explanation": 37,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حساب حرارة التفاعل"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "معدن كتلته 20 جم امتص حرارة مقدارها 38.7 جول، فارتفعت درجة حرارته بمقدار 5°م؛ فإن الحرارة النوعية للمعدن تساوي ...... جول/جم.°م",
+          "options": [
+            {
+              "number": 1,
+              "text": "0.12"
+            },
+            {
+              "number": 2,
+              "text": "0.449"
+            },
+            {
+              "number": 3,
+              "text": "0.387"
+            },
+            {
+              "number": 4,
+              "text": "0.129"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "0.387",
+          "points": 2,
+          "source_pdf_page": 47,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 49,
+          "answer_status": "verified_from_source_key",
+          "explanation": "الحرارة النوعية = الطاقة المكتسبة ÷ (الكتلة × التغير في درجة الحرارة) = 38.7 ÷ (20 × 5) = 38.7 ÷ 100 = 0.387 جول/جم.°م (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية، ص26).",
+          "book_page_for_explanation": 26,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — الحرارة النوعية"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "يصاحب التغير حرارة H₂O(l) → H₂O(g) ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "التكوين"
+            },
+            {
+              "number": 2,
+              "text": "الاحتراق"
+            },
+            {
+              "number": 3,
+              "text": "التبخير"
+            },
+            {
+              "number": 4,
+              "text": "التكثيف"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "التبخير",
+          "points": 2,
+          "source_pdf_page": 11,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 13,
+          "answer_status": "verified_from_source_key",
+          "explanation": "تحول الماء من الحالة السائلة (l) إلى الحالة الغازية (g) يُصاحبه حرارة تبخير (ماصة للحرارة) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حرارة التبخير والتكثيف، ص32).",
+          "book_page_for_explanation": 32,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حرارة التبخير والتكثيف"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "المركب الأكثر ثباتًا حراريًا عند درجة حرارة الغرفة تكوينه ...... كيلوجول/مول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "− 635.1"
+            },
+            {
+              "number": 2,
+              "text": "− 426.8"
+            },
+            {
+              "number": 3,
+              "text": "− 393.5"
+            },
+            {
+              "number": 4,
+              "text": "+ 33.9"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "− 635.1",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 41,
+          "answer_status": "verified_from_source_key",
+          "explanation": "كلما كانت حرارة التكوين القياسية (ΔHf) أكثر سالبية كان المركب أكثر ثباتًا واستقرارًا حراريًا عند درجة حرارة الغرفة؛ وأصغر قيمة (الأكثر سالبية) هنا هي (− 635.1) كيلوجول/مول (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — ثبات المركبات، ص35).",
+          "book_page_for_explanation": 35,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — ثبات المركبات"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "في التفاعل: 2Al + Fe₂O₃ → Al₂O₃ + 2Fe ، إذا علمت أن حرارة تكوين (Al₂O₃ ، Fe₂O₃) على الترتيب (−1669 ، −822) كيلوجول/مول؛ فإن حرارة التفاعل ...... كيلوجول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "+ 847"
+            },
+            {
+              "number": 2,
+              "text": "− 847"
+            },
+            {
+              "number": 3,
+              "text": "− 2491"
+            },
+            {
+              "number": 4,
+              "text": "+ 2491"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "− 847",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 41,
+          "answer_status": "verified_from_source_key",
+          "explanation": "من القانون ΔH° = ΣΔH°f(النواتج) − ΣΔH°f(المتفاعلات)، مع ملاحظة أن حرارة تكوين العنصر الحر = صفر: ΔH = [ΔHf(Al₂O₃) + 0] − [ΔHf(Fe₂O₃) + 0] = (−1669) − (−822) = −847 كيلوجول/مول (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — حساب حرارة التفاعل، ص37).",
+          "book_page_for_explanation": 37,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — حساب حرارة التفاعل"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "يرمز للحالة الصلبة في المعادلة الكيميائية الحرارية بـ ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "S"
+            },
+            {
+              "number": 2,
+              "text": "L"
+            },
+            {
+              "number": 3,
+              "text": "g"
+            },
+            {
+              "number": 4,
+              "text": "aq"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "S",
+          "points": 2,
+          "source_pdf_page": 30,
+          "source_question_number": 24,
+          "answer_key_pdf_page": 33,
+          "answer_status": "verified_from_source_key",
+          "explanation": "تُكتب الحالات الفيزيائية في المعادلة الحرارية بالرموز: الصلبة (s)، السائلة (l)، الغازية (g)، والمحلول المائي (aq)؛ لذا الإجابة (S) (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — المعادلة الكيميائية الحرارية، ص30).",
+          "book_page_for_explanation": 30,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — المعادلة الكيميائية الحرارية"
+        },
+        {
+          "id": "chem-t1-unit2-m02-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "الجزء المتبقي خارج حدود النظام ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "الوسط المحيط"
+            },
+            {
+              "number": 2,
+              "text": "عناصر النظام"
+            },
+            {
+              "number": 3,
+              "text": "خواص النظام"
+            },
+            {
+              "number": 4,
+              "text": "مكونات النظام"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "الوسط المحيط",
+          "points": 2,
+          "source_pdf_page": 10,
+          "source_question_number": 22,
+          "answer_key_pdf_page": 13,
+          "answer_status": "verified_from_source_key",
+          "explanation": "يُعرَّف الوسط المحيط بأنه الجزء المتبقي خارج حدود النظام (كتاب الكيمياء (3ث)، الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط، ص25).",
+          "book_page_for_explanation": 25,
+          "review_status": "approved_for_app",
+          "unit_lesson": "الوحدة الثانية: الطاقة الحرارية — النظام والوسط المحيط"
+        }
+      ]
+    }
+  ]
+}

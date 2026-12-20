@@ -32,6 +32,40 @@ path.
   `{"dest": "books/study/exams/…pdf", "size": 123, "sha256": "…"}`. The next
   publish verifies the uploaded asset against the declaration.
 
+## The whole-book narration («القراءة الآلية»)
+
+One book can ship as **one audio file for the whole book**, read aloud page by
+page. It lives at `audio/narration/<book>-narration.mp3` (never under
+`audio/alarms/`, which the alarm picker reads) and is published by hand, once,
+because it is authored audio rather than something a build can re-encode:
+`scripts/build_quran_narration.py` joins the reviewed segments, writes the
+timing sidecar at `app/src/shared/assets/reader/quran-narration.json`, and the
+finished MP3 is uploaded to the `store` release under its catalog asset name
+`f-<sha256(dest)>.mp3`. Repeat the `f-…` upload and swap the checksum in
+`manual-entries.json` whenever the narration changes.
+
+The declaration in `manual-entries.json` carries, besides `size`/`sha256`/`rev`:
+
+- `audioTitle` — the title shown under the book in the store and in
+  «الملفات المحمّلة»;
+- `audioBook` — the PDF whose cover and library shelf the audio belongs to
+  (for example `books/quran-and-its-sciences.pdf`);
+- `audioDurationMs` — the exact length, so the app can show whole minutes
+  before downloading.
+
+If the checkout no longer holds the MP3 (it is deliberately not committed),
+publish it through the **Upload the whole-book narration audio** workflow with a
+download link — it converts a Google Drive link, checks the bytes against
+`manual-entries.json`, and uploads them under the expected asset name. Until
+that upload happens the publish keeps the narration *out* of `catalog.json`, so
+no phone is ever offered a download that cannot finish.
+
+The app then offers the file under its book in the store's library section,
+badges the shelf cover once it is on the phone, and the reader's
+«القراءة الآلية» button plays it with automatic page turns and the pointing
+finger. `scripts/publish_store.sh` already verifies declared-only entries
+against the release, so a publish that does not carry the MP3 keeps it intact.
+
 ## Adding automatic-exam model packs
 
 Automatic-exam packs are JSON, separate from traditional exam PDFs. They are
@@ -68,7 +102,9 @@ The pack schema is:
   before download.
 
 - **By link**: add a `dest` ending in `.json` and a `url` to `sources.json`.
-  The publisher downloads and validates the JSON pack before publishing it.
+  The publisher first stages a matching checked-in `store/packs/<filename>` when
+  present, otherwise it downloads the declared URL, then validates the JSON
+  pack before publishing it.
 - **By hand**: upload the pack to the `store` release as the asset named
   `f-<SHA-256 of the UTF-8 destination>.json`, then add its metadata and
   checksum to `manual-entries.json`, for example:
@@ -95,3 +131,19 @@ one another.
 
 Nothing here requires an app build: phones see new or revised files the next
 time they open the store.
+
+## نماذج اللغة العربية الآلية (المادة 06)
+
+تصل نماذج وزارة التربية اليمنية للغة العربية (2026: 28 نموذجا، 2025: 27 نموذجا)
+في حزمتين لكل ورقة، مقسومتين كما يظهر في شريط التبويبات:
+
+- `exams/06/arabic-<السنة>-p<رمز>-nahw.json` — النحو والصرف:
+  الأسئلة 1–5 (صح/خطأ) و17–26 (اختيار من متعدد)، التبويب `t1_grammar`.
+- `exams/06/arabic-<السنة>-p<رمز>-qiraa.json` — القراءة والنصوص والأدب:
+  الأسئلة 6–16 (صح/خطأ) و27–46 (اختيار من متعدد) وسؤال التعبير 47، التبويب `t2_reading`.
+
+كل سؤال يحمل `explanation` يذكر القاعدة ويحدد موضعها في الورقة (صفحة النموذج ورقم
+السؤال)، و`correct_option_number` منقولا من ورقة الإجابة المرفقة بالنموذج نفسه
+(`answer_status: transcribed_from_answer_key`). سؤال التعبير (47) لا يُصحح آليا ويصل
+بصورة صندوق الموضوعين كما هي في الورقة (`image_data_base64`). أرقام الأسئلة داخل كل
+حزمة متسلسلة من 1، ويحمل كل سؤال `source_question_number` برقمه الأصلي في الورقة.

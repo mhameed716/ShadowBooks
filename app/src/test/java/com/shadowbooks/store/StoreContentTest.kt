@@ -1,5 +1,6 @@
 package com.shadowbooks.store
 
+import com.shadowbooks.data.QuizSections
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -66,5 +67,157 @@ class StoreContentTest {
         assertTrue(entries.isEmpty())
         assertFalse(StoreContent.isSupportedDest("exams/99/models.json"))
         assertFalse(StoreContent.isSupportedDest("books/../private.pdf"))
+        assertFalse(StoreContent.isSupportedDest("audio/alarms/../evil.mp3"))
+        assertFalse(StoreContent.isSupportedDest("audio/alarms/script.exe"))
+        assertFalse(StoreContent.isSupportedDest("audio/alarms/temp.mp3.replacing"))
+    }
+
+    @Test
+    fun catalogAcceptsStoreAlarmSoundsAndRejectsWrongTypeOrOversizedAudio() {
+        val sound = JSONObject()
+            .put("dest", "audio/alarms/dawn_motivation.mp3")
+            .put("size", 512_000)
+            .put("sha256", "e".repeat(64))
+            .put("rev", 2)
+            .put("asset", "f-dawn.mp3")
+            .put("contentType", "alarm_sound")
+            .put("soundTitle", "همّة الفجر")
+        val fallbackTitle = JSONObject()
+            .put("dest", "audio/alarms/calm-chime.ogg")
+            .put("size", 10_000)
+            .put("sha256", "f".repeat(64))
+        val wrongType = JSONObject()
+            .put("dest", "audio/alarms/bad_type.mp3")
+            .put("size", 10_000)
+            .put("sha256", "2".repeat(64))
+            .put("contentType", "exam_models")
+        val oversized = JSONObject()
+            .put("dest", "audio/alarms/too_big.mp3")
+            .put("size", StoreContent.MAX_ALARM_SOUND_BYTES + 1L)
+            .put("sha256", "1".repeat(64))
+            .put("contentType", "alarm_sound")
+            .put("soundTitle", "ضخم")
+        val catalog = JSONObject().put(
+            "entries",
+            JSONArray().put(sound).put(fallbackTitle).put(wrongType).put(oversized),
+        )
+
+        val entries = StoreContent.parseCatalog(catalog.toString())
+        assertEquals(2, entries.size)
+        val parsed = entries.single { it.dest.endsWith("dawn_motivation.mp3") }
+        assertTrue(parsed.isAlarmSound)
+        assertFalse(parsed.isBook)
+        assertFalse(parsed.isStudy)
+        assertFalse(parsed.isExamModel)
+        assertEquals("همّة الفجر", parsed.soundTitle)
+        val fallback = entries.single { it.dest.endsWith("calm-chime.ogg") }
+        assertTrue(fallback.isAlarmSound)
+        assertEquals("calm chime", fallback.soundTitle)
+        assertTrue(StoreContent.isAlarmSoundDest("audio/alarms/clip.m4a"))
+        assertTrue(StoreContent.isAlarmSoundDest("audio/alarms/clip.ogg"))
+        assertTrue(StoreContent.isAlarmSoundDest("audio/alarms/clip.wav"))
+        assertEquals("dawn motivation", StoreContent.defaultAlarmSoundTitle("audio/alarms/dawn_motivation.mp3"))
+    }
+
+
+    @Test
+    fun aCatalogThatStillListsANarrationIsNotOfferedAsContent() {
+        // The narration was removed at the reviewer's request. An older catalog
+        // may still list the file; the app must ignore it rather than offer a
+        // download the app can no longer play.
+        val narration = JSONObject()
+            .put("dest", "audio/narration/quran-and-its-sciences-narration.mp3")
+            .put("size", 1_976_588)
+            .put("sha256", "9".repeat(64))
+            .put("rev", 9)
+            .put("asset", "f-narration.mp3")
+            .put("contentType", "quran_audio")
+        val catalog = JSONObject().put("entries", JSONArray().put(narration))
+
+        assertEquals(0, StoreContent.parseCatalog(catalog.toString()).size)
+        assertFalse(StoreContent.isSupportedDest("audio/narration/anything.mp3"))
+        assertFalse(StoreContent.isAlarmSoundDest("audio/narration/anything.mp3"))
+        // Alarm sounds stay exactly as they were.
+        assertTrue(StoreContent.isSupportedDest("audio/alarms/bell.mp3"))
+    }
+
+    @Test
+    fun quizSectionsSupportTwoTermDefaultsFreeTextLabelsAndCatalogOverrides() {
+        val defaults = QuizSections.defaultTabs
+        assertEquals(
+            listOf(
+                "الكل",
+                "الوحدة الأولى",
+                "الوحدة الثانية",
+                "الوحدة الثالثة",
+                "اختبار نصف العام",
+                "الوحدة الأولى",
+                "الوحدة الثانية",
+                "الوحدة الثالثة",
+                "الوحدة الرابعة",
+                "اختبار آخر العام",
+            ),
+            defaults.map { it.label },
+        )
+        // Term 1 and Term 2 unit labels share display text but keep distinct IDs.
+        assertEquals(defaults.size, defaults.map { it.id }.distinct().size)
+
+        // Untagged ministerial packs default to final_exam.
+        assertEquals(
+            QuizSections.FINAL_EXAM_ID,
+            QuizSections.resolveItemSectionId(null, null, defaults),
+        )
+        assertEquals("t1_u1", QuizSections.resolveItemSectionId("t1_u1", null, defaults))
+        assertEquals("t2_u1", QuizSections.resolveItemSectionId("t2_u1", null, defaults))
+        assertEquals(
+            QuizSections.MIDTERM_ID,
+            QuizSections.resolveItemSectionId("اختبار نصف العام", null, defaults),
+        )
+
+        // Arbitrary free-text custom labels from packs are inserted automatically before final_exam.
+        val expanded = QuizSections.resolveTabs(
+            configuredTabs = null,
+            itemSections = listOf("الوحدة العاشرة" to null, "t2_u5" to "مراجعة شاملة"),
+        )
+        assertTrue(expanded.any { it.label == "الوحدة العاشرة" })
+        assertTrue(expanded.any { it.id == "t2_u5" && it.label == "مراجعة شاملة" })
+        assertEquals(QuizSections.FINAL_EXAM_ID, expanded.last().id)
+
+        val catalogJson = JSONObject()
+            .put(
+                "entries",
+                JSONArray().put(
+                    JSONObject()
+                        .put("dest", "exams/09/chem-u1.json")
+                        .put("size", 2048)
+                        .put("sha256", "a".repeat(64))
+                        .put("contentType", "exam_models")
+                        .put("subjectNumber", 9)
+                        .put("packTitle", "كيمياء الوحدة الأولى")
+                        .put("modelTitles", JSONArray().put("نموذج 1"))
+                        .put("section", "t1_u1")
+                        .put("sectionLabel", "الوحدة الأولى"),
+                ),
+            )
+            .put(
+                "quizSections",
+                JSONObject().put(
+                    "09",
+                    JSONArray()
+                        .put("الكيمياء العضوية")
+                        .put(JSONObject().put("id", "midterm").put("label", "اختبار نصف العام").put("milestone", true))
+                        .put("الكيمياء العضوية"),
+                ),
+            )
+            .toString()
+
+        val parsedEntry = StoreContent.parseCatalog(catalogJson).single()
+        assertEquals("t1_u1", parsedEntry.section)
+        assertEquals("الوحدة الأولى", parsedEntry.sectionLabel)
+
+        val parsedSections = StoreContent.parseQuizSections(catalogJson)["9"]!!
+        assertEquals(listOf("الكل", "الكيمياء العضوية", "اختبار نصف العام", "الكيمياء العضوية"), parsedSections.map { it.label })
+        assertEquals(parsedSections.size, parsedSections.map { it.id }.distinct().size)
+        assertTrue(parsedSections[2].isExamMilestone)
     }
 }

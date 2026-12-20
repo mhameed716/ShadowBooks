@@ -9,12 +9,19 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.key
 import androidx.core.content.ContextCompat
+import com.shadowbooks.data.LastReadStore
+import com.shadowbooks.data.QuizProgressStore
+import com.shadowbooks.reminder.StudyReminder
 import com.shadowbooks.store.PackImportRequest
 import com.shadowbooks.ui.ShadowBooksApp
 import com.shadowbooks.ui.theme.ShadowBooksTheme
 
 class MainActivity : ComponentActivity() {
+    // A recreated Activity starts a fresh Compose session instead of restoring its old navigation tree.
+    private val compositionSessionKey = Any()
+
     private val firstRunPermissions =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { }
 
@@ -23,12 +30,24 @@ class MainActivity : ComponentActivity() {
         window.statusBarColor = android.graphics.Color.rgb(10, 16, 32)
         window.navigationBarColor = android.graphics.Color.rgb(10, 16, 32)
         askFirstRunPermissions()
+        handleAlarmIntent(intent)
+        if (StudyReminder.isEnabled(this)) {
+            StudyReminder.scheduleNext(this)
+        }
         handlePackIntent(intent)
         setContent {
-            ShadowBooksTheme {
-                ShadowBooksApp(onExit = { finishAndRemoveTask() })
+            key(compositionSessionKey) {
+                ShadowBooksTheme {
+                    ShadowBooksApp(onExit = { finishAndRemoveTask() })
+                }
             }
         }
+    }
+
+    override fun onStop() {
+        QuizProgressStore.flush(this)
+        LastReadStore.flush(this)
+        super.onStop()
     }
 
     /**
@@ -59,7 +78,14 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        handleAlarmIntent(intent)
         handlePackIntent(intent)
+    }
+
+    private fun handleAlarmIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(StudyReminder.EXTRA_FROM_ALARM, false) == true) {
+            StudyReminder.stopRinging(this)
+        }
     }
 
     /**

@@ -38,7 +38,7 @@ object StoreCovers {
 
     suspend fun load(context: Context, entry: StoreEntry): Bitmap? =
         withContext(Dispatchers.IO) {
-            if (entry.isExamModel) return@withContext null
+            if (entry.isExamModel || entry.isAlarmSound) return@withContext null
             memory.get(entry.dest)?.let { return@withContext it }
             val bitmap = decodeCached(context, entry)
                 ?: renderLocal(context, entry)
@@ -95,7 +95,7 @@ object StoreCovers {
         entry: StoreEntry,
         maxPages: Int = 6,
     ): List<Bitmap> = withContext(Dispatchers.IO) {
-        if (entry.isExamModel) return@withContext emptyList()
+        if (entry.isExamModel || entry.isAlarmSound) return@withContext emptyList()
         val local = StoreContent.localFile(context, entry.dest)
         if (local.isFile) return@withContext renderPages(local, maxPages)
         if (StoreContent.isBundled(context, entry.dest)) {

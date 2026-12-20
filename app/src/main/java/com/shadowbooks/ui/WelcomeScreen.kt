@@ -149,24 +149,7 @@ fun WelcomeScreen(onEnter: () -> Unit) {
         modifier = Modifier.fillMaxSize().background(Navy).safeDrawingPadding(),
         contentAlignment = Alignment.TopCenter,
     ) {
-        // Avoid a screen-sized illustration in short landscape or split-screen windows.
-        val panelWidth = minOf(maxWidth, 520.dp, (maxHeight * 0.7f).coerceAtLeast(340.dp))
-        val bodyMinHeight = (maxHeight - panelWidth / HeroAspect).coerceAtLeast(0.dp)
-        Column(
-            modifier = Modifier.width(panelWidth).fillMaxHeight().verticalScroll(rememberScrollState()),
-        ) {
-            Box(Modifier.fillMaxWidth().aspectRatio(HeroAspect)) {
-                WelcomeBackdrop(WelcomePlane.Sky, phase, Modifier.matchParentSize())
-                // Original emblem, wordmark and neon book: fixed above the moving blue sky.
-                Image(
-                    painter = painterResource(R.drawable.welcome_hero),
-                    contentDescription = stringResource(R.string.welcome_identity),
-                    contentScale = ContentScale.FillBounds,
-                    modifier = Modifier.matchParentSize(),
-                )
-            }
-            WelcomeDetails(panelWidth, bodyMinHeight, phase, enter)
-        }
+        ReferenceWelcome(phase, enter)
     }
     if (showGate) {
         ChannelGateDialog(
@@ -279,6 +262,7 @@ private fun GoldRule(modifier: Modifier, diamond: Alignment?) {
 
 @Composable
 private fun EnterButton(scale: Float, onEnter: () -> Unit) {
+    val glowColor = Cyan
     Button(
         onClick = onEnter,
         modifier = Modifier
@@ -289,7 +273,7 @@ private fun EnterButton(scale: Float, onEnter: () -> Unit) {
                 for (layer in 12 downTo 1) {
                     val spread = 14.dp.toPx() * layer / 12f
                     drawRoundRect(
-                        color = Cyan.copy(alpha = 0.012f + 0.002f * (12 - layer)),
+                        color = glowColor.copy(alpha = 0.012f + 0.002f * (12 - layer)),
                         topLeft = Offset(-spread, -spread),
                         size = Size(size.width + spread * 2, size.height + spread * 2),
                         cornerRadius = CornerRadius(size.height / 2 + spread),

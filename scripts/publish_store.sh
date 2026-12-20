@@ -37,15 +37,36 @@ trap 'rm -f "$REMOTE_FILE"' EXIT
 gh api "repos/$REPO/releases/tags/$TAG" \
   --jq '.assets[] | "\(.name) \(.size) \(.digest // "")"' > "$REMOTE_FILE" || true
 
-asset_name() { printf '%s' "$1" | sed 's|/|__|g'; }
+# Assets are named by the catalog ("asset": f-<sha256(dest)>.<ext>), never by
+# the destination path itself; this fallback matters only for an unbuilt entry.
+asset_name() {
+  local dest="$1" ext="${1##*.}"
+  printf 'f-%s.%s' "$(printf '%s' "$dest" | sha256sum | cut -d' ' -f1)" "$ext"
+}
 
 remote_field() { # name, column(2=size,3=digest)
   awk -v n="$1" -v c="$2" '$1 == n { print $c }' "$REMOTE_FILE" | tail -n 1
 }
 
+# Upload one file. Large assets (the two-hour narration is the first of them)
+# can die at the first dropped connection on a slow link, so every upload is
+# retried with a growing pause before it counts as a failure.
+release_upload() { # local path, asset name
+  local source="$1" name="$2" attempt
+  for attempt in 1 2 3; do
+    if gh release upload "$TAG" "$source" --clobber --repo "$REPO"; then
+      return 0
+    fi
+    echo "Upload attempt $attempt failed for $name; retrying ..." >&2
+    sleep $((attempt * 10))
+  done
+  return 1
+}
+
 added=0; updated=0; skipped=0; failed=0
 UPLOAD_DIR="$(mktemp -d)"
-trap 'rm -rf "$UPLOAD_DIR" "$REMOTE_FILE"' EXIT
+MISSING_NARRATION="$(mktemp)"
+trap 'rm -rf "$UPLOAD_DIR" "$REMOTE_FILE" "$MISSING_NARRATION"' EXIT
 
 while IFS= read -r entry; do
   dest="$(printf '%s' "$entry" | python3 -c 'import json,sys; print(json.load(sys.stdin)["dest"])')"
@@ -63,6 +84,15 @@ while IFS= read -r entry; do
     if [[ "$remote_size" == "$size" && "$remote_sha" == "$sha" ]]; then
       echo "Manual entry verified on release: $dest"
       skipped=$((skipped + 1))
+    elif [[ "$dest" == audio/narration/* ]]; then
+      # A whole-book narration is authored audio that only a human can upload
+      # (it is far too big to rebuild in CI). While it is missing from the
+      # release, leave it OUT of the catalog instead of offering the app a
+      # download that cannot finish — the rest of the store still publishes.
+      echo "WARNING: narration not on the store release yet, left out of the catalog: $dest" >&2
+      printf '%s\n' "$dest" >> "$MISSING_NARRATION"
+      true
+      skipped=$((skipped + 1))
     else
       echo "ERROR: manual entry missing or mismatched on the store release: $dest" >&2
       failed=$((failed + 1))
@@ -79,7 +109,7 @@ while IFS= read -r entry; do
   staged_upload="$UPLOAD_DIR/$name"
   cp "$local_file" "$staged_upload"
   echo "Uploading $dest ($(numfmt --to=iec-size --suffix=B "$size" 2>/dev/null || echo "$size bytes")) ..."
-  if gh release upload "$TAG" "$staged_upload" --clobber --repo "$REPO"; then
+  if release_upload "$staged_upload" "$name"; then
     if [[ -n "$remote_size" ]]; then updated=$((updated + 1)); else added=$((added + 1)); fi
   else
     echo "ERROR: upload failed: $dest" >&2
@@ -133,6 +163,23 @@ if [[ "$failed" -gt 0 ]]; then
   exit 1
 fi
 
+# A narration that never reached the release is dropped from the catalog (see
+# above): the app must never list a book audio it cannot download.
+if [[ -s "$MISSING_NARRATION" ]]; then
+  python3 - "$CATALOG" "$MISSING_NARRATION" <<'PY'
+import json, sys
+from pathlib import Path
+catalog_path, missing_path = Path(sys.argv[1]), Path(sys.argv[2])
+missing = {line.strip() for line in missing_path.read_text(encoding="utf-8").splitlines() if line.strip()}
+catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+before = len(catalog["entries"])
+catalog["entries"] = [e for e in catalog["entries"] if e["dest"] not in missing]
+catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=1), encoding="utf-8")
+dropped = before - len(catalog["entries"])
+print(f"Narration pending upload: {dropped} entr(y/ies) kept out of this catalog.")
+PY
+fi
+
 echo "Uploading catalog.json (always last) ..."
 cp "$CATALOG" "$UPLOAD_DIR/catalog.json"
 gh release upload "$TAG" "$UPLOAD_DIR/catalog.json" --clobber --repo "$REPO"
@@ -173,5 +220,9 @@ if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
     echo "- Added: $added"
     echo "- Updated: $updated"
     echo "- Unchanged: $skipped"
+    if [[ -s "$MISSING_NARRATION" ]]; then
+      echo "- **Narration pending upload** (not in the catalog yet):"
+      sed 's/^/  - /' "$MISSING_NARRATION"
+    fi
   } >> "$GITHUB_STEP_SUMMARY"
 fi

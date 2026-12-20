@@ -104,7 +104,7 @@ object StoreDownloader {
         executor.execute {
             try {
                 for (entry in StoreContent.cachedCatalog(appContext)) {
-                    if (StoreContent.isInstalled(appContext, entry)) continue
+                    if (StoreContent.isInstalled(appContext, entry) && !StoreContent.hasUpdate(appContext, entry)) continue
                     if (partialBytes(appContext, entry) > 0L) enqueue(appContext, entry)
                 }
             } catch (e: Exception) {
@@ -139,6 +139,10 @@ object StoreDownloader {
     fun enqueue(context: Context, entry: StoreEntry) {
         if (!active.add(entry.dest)) return
         cancelled.remove(entry.dest)
+        // A partial belongs to the bytes it was cut from. When an update changes
+        // the file, resuming that partial would splice two recordings together,
+        // so a stale partial (different size or digest) is thrown away first.
+        dropStalePartial(context, entry)
         pauseFlags[entry.dest] = AtomicBoolean(false)
         states[entry.dest] = StoreDownloadState.Running(partialBytes(context, entry), entry.size)
         StoreDownloadService.start(context)
@@ -248,10 +252,52 @@ object StoreDownloader {
                 }
             }
             target.parentFile?.mkdirs()
-            if (target.exists()) target.delete()
-            if (!part.renameTo(target)) {
+            val shouldArchive = TrashBin.isArchiveOnUpdateEnabled(context)
+            var tempBackup: File? = null
+            val archivedOld = if (target.isFile && shouldArchive) {
+                val oldRev = StoreContent.installedRev(context, dest)
+                val oldSha = StoreContent.installedSha256(context, dest)
+                    .ifBlank { runCatching { StoreContent.sha256Hex(target) }.getOrDefault("") }
+                val archived = TrashBin.archiveReplaced(
+                    context = context,
+                    liveFile = target,
+                    dest = dest,
+                    previousRev = oldRev,
+                    previousSha256 = oldSha,
+                    reason = TrashReason.REPLACED_BY_UPDATE,
+                )
+                if (archived == null && target.exists()) target.delete()
+                archived
+            } else if (target.isFile) {
+                val backup = File(target.path + ".replacing")
+                if (backup.exists()) backup.delete()
+                if (target.renameTo(backup)) {
+                    tempBackup = backup
+                } else {
+                    target.delete()
+                }
+                null
+            } else {
+                null
+            }
+            val installedNew = part.renameTo(target) || run {
+                try {
+                    part.copyTo(target, overwrite = true)
+                    part.delete()
+                    true
+                } catch (_: Exception) {
+                    false
+                }
+            }
+            if (!installedNew) {
+                if (archivedOld != null) {
+                    TrashBin.rollbackArchive(context, archivedOld, target)
+                } else if (tempBackup != null && tempBackup.isFile) {
+                    tempBackup.renameTo(target)
+                }
                 throw IOException("تعذر حفظ الملف في مكانه.")
             }
+            tempBackup?.delete()
             progressFile(context, entry).delete()
             StoreContent.markInstalled(context, entry)
             states.remove(dest)
@@ -371,6 +417,28 @@ object StoreDownloader {
             // Losing the resume map only restarts this file's segments; the
             // download itself continues and the final SHA-256 still guards it.
         }
+    }
+
+    /**
+     * Delete a resumable partial that cannot belong to this catalog entry: it was
+     * recorded against another size, or against another SHA-256. Kept partials
+     * resume as before; this only guards a replaced file.
+     */
+    private fun dropStalePartial(context: Context, entry: StoreEntry) {
+        val file = progressFile(context, entry)
+        if (!file.isFile) return
+        val (recordedSize, recordedSha) = try {
+            val properties = Properties()
+            file.inputStream().use { properties.load(it) }
+            (properties.getProperty("size")?.toLongOrNull() ?: -1L) to
+                properties.getProperty("sha256").orEmpty()
+        } catch (e: Exception) {
+            -1L to ""
+        }
+        val stale = (entry.size > 0L && recordedSize != entry.size) ||
+            (recordedSha.isNotBlank() && entry.sha256.isNotBlank() &&
+                !recordedSha.equals(entry.sha256, ignoreCase = true))
+        if (stale) deletePartial(context, entry)
     }
 
     private fun deletePartial(context: Context, entry: StoreEntry) {
