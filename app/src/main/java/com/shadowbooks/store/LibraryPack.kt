@@ -1,7 +1,9 @@
 package com.shadowbooks.store
 
+import android.content.ClipData
 import android.content.ContentValues
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
@@ -9,12 +11,14 @@ import android.provider.MediaStore
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.FileProvider
 import com.shadowbooks.data.ExamModelRepository
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.io.IOException
 import java.security.MessageDigest
 import java.util.zip.Deflater
 import java.util.zip.ZipEntry
@@ -69,6 +73,22 @@ object LibraryPack {
         val sha256: String,
         val rev: Int,
     )
+
+    /** Build a share intent with the URI in both Android's legacy extra and ClipData.
+     * The ClipData form is what Android's URI-grant machinery and many receivers
+     * inspect; keeping both makes the pack readable across share targets. */
+    fun shareIntent(context: Context, file: File): Intent {
+        val uri = FileProvider.getUriForFile(
+            context,
+            "${context.packageName}.fileprovider",
+            file,
+        )
+        return Intent(Intent.ACTION_SEND)
+            .setType("application/zip")
+            .putExtra(Intent.EXTRA_STREAM, uri)
+            .setClipData(ClipData.newUri(context.contentResolver, PACK_FILE_NAME, uri))
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
 
     // ---------------------------------------------------------------- export
 
@@ -146,16 +166,28 @@ object LibraryPack {
             put(MediaStore.Downloads.DISPLAY_NAME, PACK_FILE_NAME)
             put(MediaStore.Downloads.MIME_TYPE, "application/zip")
             put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+            // Keep incomplete copies hidden until the stream has closed successfully.
+            put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
         var uri: Uri? = null
         return try {
             uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
                 ?: return false
-            resolver.openOutputStream(uri)?.use { output ->
+            val insertedUri = checkNotNull(uri)
+            val copied = resolver.openOutputStream(insertedUri, "w")?.use { output ->
                 BufferedInputStream(FileInputStream(file)).use { input ->
                     input.copyTo(output, BUFFER)
                 }
-            } ?: return false
+            } ?: throw IOException("Downloads provider did not open the output stream.")
+            if (copied != file.length()) {
+                throw IOException("The exported pack copy was incomplete.")
+            }
+            val publish = ContentValues().apply {
+                put(MediaStore.MediaColumns.IS_PENDING, 0)
+            }
+            if (resolver.update(insertedUri, publish, null, null) != 1) {
+                throw IOException("Downloads provider did not publish the exported pack.")
+            }
             true
         } catch (e: Exception) {
             uri?.let { runCatching { resolver.delete(it, null, null) } }

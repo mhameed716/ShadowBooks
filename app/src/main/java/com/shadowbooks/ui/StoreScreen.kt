@@ -9,7 +9,6 @@ import android.os.PowerManager
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.FileProvider
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -164,16 +163,12 @@ fun StoreScreen(
     var exportedPack by remember { mutableStateOf<File?>(null) }
 
     fun sharePack(file: File) {
-        val uri = FileProvider.getUriForFile(
-            context,
-            "${context.packageName}.fileprovider",
-            file,
+        context.startActivity(
+            Intent.createChooser(
+                LibraryPack.shareIntent(context, file),
+                "إرسال ملفات ShadowBooks",
+            ),
         )
-        val intent = Intent(Intent.ACTION_SEND)
-            .setType("application/zip")
-            .putExtra(Intent.EXTRA_STREAM, uri)
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        context.startActivity(Intent.createChooser(intent, "إرسال ملفات ShadowBooks"))
     }
 
     fun startImport(uri: Uri) {

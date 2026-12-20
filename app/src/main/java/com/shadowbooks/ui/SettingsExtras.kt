@@ -56,7 +56,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import androidx.core.content.FileProvider
 import com.shadowbooks.R
 import com.shadowbooks.data.BookCatalog
 import com.shadowbooks.data.BookVolume
@@ -331,16 +330,12 @@ fun FileTransferSheet(onDismiss: () -> Unit) {
     var exportedPack by remember { mutableStateOf<File?>(null) }
 
     fun sharePack(file: File) {
-        val uri = FileProvider.getUriForFile(
-            context,
-            "${context.packageName}.fileprovider",
-            file,
+        context.startActivity(
+            Intent.createChooser(
+                LibraryPack.shareIntent(context, file),
+                "إرسال ملفات ShadowBooks",
+            ),
         )
-        val intent = Intent(Intent.ACTION_SEND)
-            .setType("application/zip")
-            .putExtra(Intent.EXTRA_STREAM, uri)
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        context.startActivity(Intent.createChooser(intent, "إرسال ملفات ShadowBooks"))
     }
 
     fun startImport(uri: Uri) {

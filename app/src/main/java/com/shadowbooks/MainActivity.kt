@@ -67,14 +67,19 @@ class MainActivity : ComponentActivity() {
      * shared into the app is handed to the store screen for verified import.
      */
     private fun handlePackIntent(intent: Intent?) {
-        val uri: Uri? = when (intent?.action) {
-            Intent.ACTION_VIEW -> intent.data
-            Intent.ACTION_SEND -> if (Build.VERSION.SDK_INT >= 33) {
-                intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-            } else {
-                @Suppress("DEPRECATION")
-                intent.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
-            }
+        if (intent == null) return
+        val clipUri = intent.clipData?.let { clip ->
+            if (clip.itemCount > 0) clip.getItemAt(0).uri else null
+        }
+        val sharedUri = if (Build.VERSION.SDK_INT >= 33) {
+            intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            intent.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
+        }
+        val uri: Uri? = when (intent.action) {
+            Intent.ACTION_VIEW -> intent.data ?: clipUri
+            Intent.ACTION_SEND -> sharedUri ?: intent.data ?: clipUri
             else -> null
         }
         if (uri != null) PackImportRequest.pendingUri = uri.toString()
