@@ -18,33 +18,54 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Cover thumbnails for store cards — the real first page of each PDF.
+ * Store thumbnails and local PDF previews.
  *
- * Order of sources: a downloaded file renders its own first page locally
- * (cached as a small JPEG afterwards); before download, the publisher's
- * tiny pre-rendered cover is fetched once and cached on disk. Books bundled
- * inside the APK are only rendered from a local copy when small (the two
- * guides) — large bundled books use the publisher cover instead of copying
- * hundreds of megabytes around. Anything unavailable shows a placeholder.
+ * Generic previews may render the local PDF page. Store cards prefer the
+ * publisher-controlled thumbnail, even when the PDF is downloaded. Its
+ * versioned cache is separate from locally rendered previews so store updates
+ * cannot remain hidden behind an old PDF thumbnail. Large bundled books use
+ * the publisher cover rather than copying hundreds of megabytes around.
  */
 object StoreCovers {
     private const val COVER_BASE =
         "https://github.com/mhameed716/ShadowBooks/releases/download/store/"
     private const val COVER_WIDTH = 360
+    private val COVER_SHA256 = Regex("^[0-9a-f]{64}$")
 
     private val memory = LruCache<String, Bitmap>(48)
 
     fun peek(dest: String): Bitmap? = memory.get(dest)
 
+    private fun storeCardMemoryKey(entry: StoreEntry): String =
+        "store|${entry.dest}|${entry.cover}|${entry.coverSize}|${entry.coverSha256.lowercase()}"
+
+    fun peekStoreCard(entry: StoreEntry): Bitmap? = memory.get(storeCardMemoryKey(entry))
+
     suspend fun load(context: Context, entry: StoreEntry): Bitmap? =
         withContext(Dispatchers.IO) {
             if (entry.isExamModel || entry.isAlarmSound) return@withContext null
             memory.get(entry.dest)?.let { return@withContext it }
-            val bitmap = decodeCached(context, entry)
+            val bitmap = decodeLocalCached(context, entry)
                 ?: renderLocal(context, entry)
+                ?: decodePublishedCached(context, entry)
                 ?: downloadCover(context, entry)
                 ?: renderBundled(context, entry)
             if (bitmap != null) memory.put(entry.dest, bitmap)
+            bitmap
+        }
+
+    /** Store cards prefer the GitHub catalog thumbnail over a local PDF page. */
+    suspend fun loadStoreCard(context: Context, entry: StoreEntry): Bitmap? =
+        withContext(Dispatchers.IO) {
+            if (entry.isExamModel || entry.isAlarmSound) return@withContext null
+            val key = storeCardMemoryKey(entry)
+            memory.get(key)?.let { return@withContext it }
+            val bitmap = decodePublishedCached(context, entry)
+                ?: downloadCover(context, entry)
+                ?: decodeLocalCached(context, entry)
+                ?: renderLocal(context, entry)
+                ?: renderBundled(context, entry)
+            if (bitmap != null) memory.put(key, bitmap)
             bitmap
         }
 
@@ -242,8 +263,15 @@ object StoreCovers {
         null
     }
 
-    private fun decodeCached(context: Context, entry: StoreEntry): Bitmap? {
-        val file = cacheFile(context, entry)
+    private fun decodeLocalCached(context: Context, entry: StoreEntry): Bitmap? =
+        decodeCachedFile(localPreviewCacheFile(context, entry))
+
+    private fun decodePublishedCached(context: Context, entry: StoreEntry): Bitmap? {
+        if (entry.cover.isBlank()) return null
+        return decodeCachedFile(publishedCoverCacheFile(context, entry))
+    }
+
+    private fun decodeCachedFile(file: File): Bitmap? {
         if (!file.isFile) return null
         return try {
             BitmapFactory.decodeFile(file.path)
@@ -256,9 +284,12 @@ object StoreCovers {
         if (entry.cover.isBlank()) return null
         return try {
             val bytes = fetchBytes(COVER_BASE + entry.cover)
+            if (entry.coverSize > 0L && bytes.size.toLong() != entry.coverSize) return null
+            val expectedSha256 = entry.coverSha256.lowercase()
+            if (COVER_SHA256.matches(expectedSha256) && sha256(bytes) != expectedSha256) return null
             val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
                 ?: return null
-            val file = cacheFile(context, entry)
+            val file = publishedCoverCacheFile(context, entry)
             file.outputStream().use { it.write(bytes) }
             bitmap
         } catch (e: Exception) {
@@ -268,7 +299,7 @@ object StoreCovers {
 
     private fun cacheJpeg(context: Context, entry: StoreEntry, bitmap: Bitmap) {
         try {
-            cacheFile(context, entry).outputStream().use { output ->
+            localPreviewCacheFile(context, entry).outputStream().use { output ->
                 bitmap.compress(Bitmap.CompressFormat.JPEG, 80, output)
             }
         } catch (e: Exception) {
@@ -276,13 +307,27 @@ object StoreCovers {
         }
     }
 
-    private fun cacheFile(context: Context, entry: StoreEntry): File {
+    private fun localPreviewCacheFile(context: Context, entry: StoreEntry): File {
         val dir = File(context.filesDir, "store/covers").apply { mkdirs() }
-        val key = entry.asset.ifBlank { entry.dest }
-            .removeSuffix(".pdf")
-            .replace('/', '_')
-        return File(dir, "$key.jpg")
+        val base = cacheToken(entry.asset.ifBlank { entry.dest }.removeSuffix(".pdf"))
+        return File(dir, "pdf-$base.jpg")
     }
+
+    private fun publishedCoverCacheFile(context: Context, entry: StoreEntry): File {
+        val dir = File(context.filesDir, "store/covers").apply { mkdirs() }
+        val base = cacheToken(entry.cover.substringAfterLast('/').removeSuffix(".jpg"))
+        val digest = entry.coverSha256.lowercase().takeIf(COVER_SHA256::matches)
+        val version = digest?.take(16)?.let { "-$it" }
+            ?: entry.coverSize.takeIf { it > 0L }?.let { "-size$it" }.orEmpty()
+        return File(dir, "store-$base$version.jpg")
+    }
+
+    private fun cacheToken(value: String): String =
+        value.replace(Regex("[^A-Za-z0-9._-]"), "_").take(180).ifBlank { "cover" }
+
+    private fun sha256(bytes: ByteArray): String = MessageDigest.getInstance("SHA-256")
+        .digest(bytes)
+        .joinToString("") { "%02x".format(it.toInt() and 0xff) }
 
     /** GET with manual redirect handling (release URLs redirect to signed hosts). */
     private fun fetchBytes(initialUrl: String): ByteArray {
@@ -291,9 +336,12 @@ object StoreCovers {
             val connection = URL(currentUrl).openConnection() as HttpURLConnection
             try {
                 connection.instanceFollowRedirects = false
+                connection.useCaches = false
                 connection.connectTimeout = 20_000
                 connection.readTimeout = 30_000
                 connection.setRequestProperty("User-Agent", "ShadowBooks-Store/1.0")
+                connection.setRequestProperty("Cache-Control", "no-cache, no-store")
+                connection.setRequestProperty("Pragma", "no-cache")
                 val code = connection.responseCode
                 if (code in intArrayOf(301, 302, 303, 307, 308)) {
                     val location = connection.getHeaderField("Location")

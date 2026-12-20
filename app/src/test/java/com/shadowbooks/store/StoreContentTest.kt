@@ -1,6 +1,8 @@
 package com.shadowbooks.store
 
 import com.shadowbooks.data.QuizSections
+import com.shadowbooks.data.StudyMaterialCatalog
+import com.shadowbooks.data.StudyMaterialKind
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -41,6 +43,42 @@ class StoreContentTest {
         assertEquals(9, downloadedPack.examSubjectNumber)
         assertEquals("نماذج الكيمياء", downloadedPack.packTitle)
         assertEquals(listOf("النموذج الأول", "النموذج الثاني"), downloadedPack.modelTitles)
+    }
+
+    @Test
+    fun selectedChemistrySeriesEntriesParseTheirGitHubCoverMetadata() {
+        val coverSha = "39c9a714f4add8590af2f2dfa1d04d30a6ffa6c72cc36ef431f83dcb539c2a7c"
+        val unit12 = JSONObject()
+            .put("dest", "books/study/summaries/09-الوحدتان_الأولى_والثانية.pdf")
+            .put("size", 57_686_203)
+            .put("sha256", "a02304e6d2d177e2f4bb33ab26479c0ef82f86722b9559b739e73d454fa0b72f")
+            .put("rev", 2)
+            .put("asset", "f-046a36bd844ce978ffabae264b802ff3f1be236588d830911cfb82db462726df.pdf")
+            .put("cover", "c-selected-series-u12-$coverSha.jpg")
+            .put("coverSize", 37_474)
+            .put("coverSha256", coverSha)
+        val unit3 = JSONObject()
+            .put("dest", "books/study/summaries/09-الوحدة_الثالثة.pdf")
+            .put("size", 18_142_832)
+            .put("sha256", "8c4504ba8e4b6455b80acb35d98f4acee2663889df5de9b84c1e0c51bac7d012")
+            .put("rev", 2)
+            .put("asset", "f-5ccfe946e5c6951f087719ec1b513bde9945554d9d3a18cea88578d780596b05.pdf")
+            .put("cover", "c-selected-series-u3-$coverSha.jpg")
+            .put("coverSize", 37_474)
+            .put("coverSha256", coverSha)
+        val entries = StoreContent.parseCatalog(
+            JSONObject().put("entries", JSONArray().put(unit12).put(unit3)).toString(),
+        )
+
+        assertEquals(2, entries.size)
+        assertTrue(entries.all(StoreEntry::isStudy))
+        assertTrue(entries.all { it.coverSize == 37_474L && it.coverSha256 == coverSha })
+        val summaries = StudyMaterialCatalog.fromAssetNames(
+            StudyMaterialKind.Summary,
+            entries.map(StoreEntry::fileName),
+        )
+        assertEquals(2, summaries.size)
+        assertTrue(summaries.all { it.bookNumber == 9 })
     }
 
     @Test

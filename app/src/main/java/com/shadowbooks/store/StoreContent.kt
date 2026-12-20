@@ -41,8 +41,11 @@ data class StoreEntry(
     /** ISO date (yyyy-MM-dd) the file first entered the catalog; the store
      * shows a red "New" badge for 14 days from it. Blank when unknown. */
     val added: String = "",
-    /** Release asset name of the cover thumbnail (first-page render), if any. */
+    /** Release asset name of the publisher-controlled store thumbnail, if any. */
     val cover: String = "",
+    /** Published thumbnail metadata used to validate and version its local cache. */
+    val coverSize: Long = 0L,
+    val coverSha256: String = "",
     /** Metadata used only by downloadable automatic-exam model packs. */
     val examSubjectNumber: Int? = null,
     val packTitle: String = "",
@@ -70,6 +73,7 @@ data class StoreEntry(
 }
 
 object StoreContent {
+    private val SHA256_HEX = Regex("^[0-9a-f]{64}$")
     private val EXAM_MODEL_DEST = Regex("^exams/(\\d{2})/([A-Za-z0-9][A-Za-z0-9._-]*\\.json)$")
     private val ALARM_SOUND_EXTENSIONS = setOf("mp3", "m4a", "ogg", "wav")
     const val MAX_ALARM_SOUND_BYTES = 25L * 1024L * 1024L
@@ -77,6 +81,8 @@ object StoreContent {
 
     const val CATALOG_URL =
         "https://github.com/mhameed716/ShadowBooks/releases/download/store/catalog.json"
+    private fun versionedCatalogUrl(): String =
+        "$CATALOG_URL?app_version=${BuildConfig.VERSION_CODE}&cache_bust=${System.currentTimeMillis()}"
     private const val TRIAL_CATALOG_ASSET = "store/catalog.json"
 
     /** Reviewed automatic quiz-model packs (`exams/XX/<name>.json`). */
@@ -288,6 +294,8 @@ object StoreContent {
                     asset = catalogEntry?.asset.orEmpty(),
                     added = catalogEntry?.added.orEmpty(),
                     cover = catalogEntry?.cover.orEmpty(),
+                    coverSize = catalogEntry?.coverSize ?: 0L,
+                    coverSha256 = catalogEntry?.coverSha256.orEmpty(),
                     examSubjectNumber = examModelSubjectNumber(dest),
                     packTitle = catalogEntry?.packTitle?.takeIf { it.isNotBlank() }
                         ?: if (isExamModelDest(dest)) {
@@ -397,7 +405,7 @@ object StoreContent {
                 return@withContext runCatching { bundledTrialCatalog(context) }
             }
             try {
-                val text = fetchText(CATALOG_URL)
+                val text = fetchText(versionedCatalogUrl())
                 val entries = parseCatalog(text)
                 val cache = catalogCacheFile(context)
                 cache.parentFile?.mkdirs()
@@ -426,6 +434,9 @@ object StoreContent {
                 val asset = item.optString("asset")
                 val added = item.optString("added")
                 val cover = item.optString("cover")
+                val coverSize = item.optLong("coverSize", 0L).coerceAtLeast(0L)
+                val rawCoverSha256 = item.optString("coverSha256").trim().lowercase(Locale.US)
+                val coverSha256 = rawCoverSha256.takeIf(SHA256_HEX::matches).orEmpty()
                 if (size <= 0 || sha.length != 64 || !isSupportedDest(dest)) continue
 
                 if (isExamModelDest(dest)) {
@@ -460,6 +471,8 @@ object StoreContent {
                             asset = asset,
                             added = added,
                             cover = cover,
+                            coverSize = coverSize,
+                            coverSha256 = coverSha256,
                             examSubjectNumber = subjectNumber,
                             packTitle = packTitle,
                             modelTitles = modelTitles,
@@ -489,8 +502,20 @@ object StoreContent {
                         ),
                     )
                 } else {
-                    // Keep the existing PDF catalog contract unchanged.
-                    add(StoreEntry(dest, size, sha, rev, asset, added, cover))
+                    // Optional cover fields are controlled by the live store catalog.
+                    add(
+                        StoreEntry(
+                            dest,
+                            size,
+                            sha,
+                            rev,
+                            asset,
+                            added,
+                            cover,
+                            coverSize,
+                            coverSha256,
+                        ),
+                    )
                 }
             }
         }
@@ -503,9 +528,12 @@ object StoreContent {
             val connection = URL(currentUrl).openConnection() as HttpURLConnection
             try {
                 connection.instanceFollowRedirects = false
+                connection.useCaches = false
                 connection.connectTimeout = 30_000
                 connection.readTimeout = 30_000
                 connection.setRequestProperty("User-Agent", "ShadowBooks-Store/1.0")
+                connection.setRequestProperty("Cache-Control", "no-cache, no-store")
+                connection.setRequestProperty("Pragma", "no-cache")
                 val code = connection.responseCode
                 if (code in intArrayOf(301, 302, 303, 307, 308)) {
                     val location = connection.getHeaderField("Location")

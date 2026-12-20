@@ -62,7 +62,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -1075,37 +1074,22 @@ private fun formatEta(seconds: Long): String = when {
     else -> "حوالي ${seconds / 3600} ساعة و${(seconds % 3600 + 59) / 60} دقيقة"
 }
 
-/** The PDF's own first page, large on top of each card; placeholder until it lands. */
+/** The GitHub store catalog's published thumbnail, large on top of each card. */
 @Composable
 private fun StoreCover(entry: StoreEntry, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    // Golden-English units 2 and 3 keep their supplied antique covers here
-    // too, exactly as in «الملخصات والاختبارات».
-    val goldenCover = remember(entry.dest) {
-        when (StudyMaterialCatalog.goldenUnitNumber(entry.dest.removePrefix("books/"))) {
-            1 -> R.drawable.golden_english_unit1
-            2 -> R.drawable.golden_english_unit2
-            3 -> R.drawable.golden_english_unit3
-            else -> null
-        }
+    var bitmap by remember(entry.dest, entry.cover, entry.coverSize, entry.coverSha256) {
+        mutableStateOf(StoreCovers.peekStoreCard(entry))
     }
-    var bitmap by remember(entry.dest) { mutableStateOf(StoreCovers.peek(entry.dest)) }
-    LaunchedEffect(entry.dest) {
-        if (bitmap == null && goldenCover == null) bitmap = StoreCovers.load(context, entry)
+    LaunchedEffect(entry.dest, entry.cover, entry.coverSize, entry.coverSha256) {
+        if (bitmap == null) bitmap = StoreCovers.loadStoreCard(context, entry)
     }
     Box(
         modifier.background(Color(0xFF1B2C47)),
         contentAlignment = Alignment.Center,
     ) {
         val cover = bitmap
-        if (goldenCover != null) {
-            Image(
-                painter = painterResource(goldenCover),
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop,
-            )
-        } else if (cover != null) {
+        if (cover != null) {
             // The WHOLE cover, never cropped — like the books on the library
             // shelves. Any spare width stays the calm dark backing.
             Image(
