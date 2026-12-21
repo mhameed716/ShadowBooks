@@ -3,7 +3,7 @@
   "schema_version": 1,
   "series_id": "mathematics-differentiation",
   "title": "التفاضل",
-  "status": "user_authorized_for_store_update",
+  "status": "published_to_store",
   "publishable": true,
   "subject_number": 12,
   "material_kind": "summary",
@@ -201,7 +201,10 @@
     "أضيفت الدفعة الرابعة للصفحات المطبوعة 31–40؛ الصورة الإضافية ذات الرقم 30 موثقة كمكررة ومستبعدة من PDF."
   ],
   "publication_result": {
-    "status": "update_in_progress",
+    "status": "published_and_verified",
+    "store_release_tag": "store",
+    "workflow_run_id": 50849082488,
+    "workflow_run_url": "https://github.com/mhameed716/ShadowBooks/actions/runs/50849082488",
     "previous_revision": 3,
     "new_printed_pages": [
       31,
@@ -218,6 +221,27 @@
     "excluded_duplicate_printed_pages": [
       30
     ],
+    "catalog_entry": {
+      "dest": "books/study/summaries/12-التفاضل.pdf",
+      "revision": 4,
+      "added": "2026-12-19",
+      "asset": "f-417bb535645c4c98380d6ad0bae656195d2a9ffe3276c1a624d772682bb23c09.pdf",
+      "bytes": 52446467,
+      "sha256": "979b2e9ba440344177a09d4512d2464e9434e35f42e94c2778dadd99fe638d68"
+    },
+    "cover_asset": {
+      "asset": "c-417bb535645c4c98380d6ad0bae656195d2a9ffe3276c1a624d772682bb23c09.jpg",
+      "bytes": 23411,
+      "sha256": "28a5281592b9289d57e85f391a43baa6a51482f15cabfc918a660cf93d33a0d8"
+    },
+    "catalog_asset": {
+      "asset": "catalog.json",
+      "bytes": 36240,
+      "sha256": "6130f01bb79c4f7ba50baebd9b402e5becbfd5050efe104c126b6f3e35ca0fc1"
+    },
+    "unrelated_store_assets_changed": false,
+    "all_41_pdf_pages_rendered_and_verified": true,
+    "previous_31_pages_unchanged": true,
     "apk_built_or_published": false
   },
   "publication_history": [
@@ -311,6 +335,50 @@
         "sha256": "742ad72840627de8bdcc8e5fa04f6529d4b4cc36e8546e06db303315b93e9b4f"
       },
       "unrelated_store_assets_changed": false,
+      "apk_built_or_published": false
+    },
+    {
+      "status": "published_and_verified",
+      "store_release_tag": "store",
+      "workflow_run_id": 50849082488,
+      "workflow_run_url": "https://github.com/mhameed716/ShadowBooks/actions/runs/50849082488",
+      "previous_revision": 3,
+      "new_printed_pages": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "excluded_duplicate_printed_pages": [
+        30
+      ],
+      "catalog_entry": {
+        "dest": "books/study/summaries/12-التفاضل.pdf",
+        "revision": 4,
+        "added": "2026-12-19",
+        "asset": "f-417bb535645c4c98380d6ad0bae656195d2a9ffe3276c1a624d772682bb23c09.pdf",
+        "bytes": 52446467,
+        "sha256": "979b2e9ba440344177a09d4512d2464e9434e35f42e94c2778dadd99fe638d68"
+      },
+      "cover_asset": {
+        "asset": "c-417bb535645c4c98380d6ad0bae656195d2a9ffe3276c1a624d772682bb23c09.jpg",
+        "bytes": 23411,
+        "sha256": "28a5281592b9289d57e85f391a43baa6a51482f15cabfc918a660cf93d33a0d8"
+      },
+      "catalog_asset": {
+        "asset": "catalog.json",
+        "bytes": 36240,
+        "sha256": "6130f01bb79c4f7ba50baebd9b402e5becbfd5050efe104c126b6f3e35ca0fc1"
+      },
+      "unrelated_store_assets_changed": false,
+      "all_41_pdf_pages_rendered_and_verified": true,
+      "previous_31_pages_unchanged": true,
       "apk_built_or_published": false
     }
   ]
