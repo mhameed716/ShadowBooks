@@ -245,31 +245,31 @@
   "publication_result": {
     "status": "published_and_verified",
     "store_release_tag": "store",
-    "workflow_run_id": 50849082488,
-    "workflow_run_url": "https://github.com/mhameed716/ShadowBooks/actions/runs/50849082488",
-    "previous_revision": 3,
+    "workflow_run_id": 50861369019,
+    "workflow_run_url": "https://github.com/mhameed716/ShadowBooks/actions/runs/50861369019",
+    "previous_revision": 4,
     "new_printed_pages": [
-      31,
-      32,
-      33,
-      34,
-      35,
-      36,
-      37,
-      38,
-      39,
-      40
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
     ],
     "excluded_duplicate_printed_pages": [
-      30
+      46
     ],
     "catalog_entry": {
       "dest": "books/study/summaries/12-التفاضل.pdf",
-      "revision": 4,
+      "revision": 5,
       "added": "2026-12-19",
       "asset": "f-417bb535645c4c98380d6ad0bae656195d2a9ffe3276c1a624d772682bb23c09.pdf",
-      "bytes": 52446467,
-      "sha256": "979b2e9ba440344177a09d4512d2464e9434e35f42e94c2778dadd99fe638d68"
+      "bytes": 75036578,
+      "sha256": "1fe07b5e95e9b8593f296a98afc789c129ccbd2a467879d4b07dbc73f241957f"
     },
     "cover_asset": {
       "asset": "c-417bb535645c4c98380d6ad0bae656195d2a9ffe3276c1a624d772682bb23c09.jpg",
@@ -279,11 +279,11 @@
     "catalog_asset": {
       "asset": "catalog.json",
       "bytes": 36240,
-      "sha256": "6130f01bb79c4f7ba50baebd9b402e5becbfd5050efe104c126b6f3e35ca0fc1"
+      "sha256": "8d0ba8320b98983e9d87038eead51131ac7991f9526e3be738f6ce305b166bbf"
     },
     "unrelated_store_assets_changed": false,
-    "all_41_pdf_pages_rendered_and_verified": true,
-    "previous_31_pages_unchanged": true,
+    "all_51_pdf_pages_rendered_and_verified": true,
+    "previous_41_pages_unchanged": true,
     "apk_built_or_published": false
   },
   "publication_history": [
@@ -421,6 +421,50 @@
       "unrelated_store_assets_changed": false,
       "all_41_pdf_pages_rendered_and_verified": true,
       "previous_31_pages_unchanged": true,
+      "apk_built_or_published": false
+    },
+    {
+      "status": "published_and_verified",
+      "store_release_tag": "store",
+      "workflow_run_id": 50861369019,
+      "workflow_run_url": "https://github.com/mhameed716/ShadowBooks/actions/runs/50861369019",
+      "previous_revision": 4,
+      "new_printed_pages": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "excluded_duplicate_printed_pages": [
+        46
+      ],
+      "catalog_entry": {
+        "dest": "books/study/summaries/12-التفاضل.pdf",
+        "revision": 5,
+        "added": "2026-12-19",
+        "asset": "f-417bb535645c4c98380d6ad0bae656195d2a9ffe3276c1a624d772682bb23c09.pdf",
+        "bytes": 75036578,
+        "sha256": "1fe07b5e95e9b8593f296a98afc789c129ccbd2a467879d4b07dbc73f241957f"
+      },
+      "cover_asset": {
+        "asset": "c-417bb535645c4c98380d6ad0bae656195d2a9ffe3276c1a624d772682bb23c09.jpg",
+        "bytes": 23411,
+        "sha256": "28a5281592b9289d57e85f391a43baa6a51482f15cabfc918a660cf93d33a0d8"
+      },
+      "catalog_asset": {
+        "asset": "catalog.json",
+        "bytes": 36240,
+        "sha256": "8d0ba8320b98983e9d87038eead51131ac7991f9526e3be738f6ce305b166bbf"
+      },
+      "unrelated_store_assets_changed": false,
+      "all_51_pdf_pages_rendered_and_verified": true,
+      "previous_41_pages_unchanged": true,
       "apk_built_or_published": false
     }
   ]
