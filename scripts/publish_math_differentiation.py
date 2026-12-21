@@ -32,7 +32,6 @@ CATALOG_PATH = STAGING / "catalog.json"
 REPO = "mhameed716/ShadowBooks"
 TAG = "store"
 CATALOG_URL = f"https://github.com/{REPO}/releases/download/{TAG}/catalog.json"
-EXPECTED_PDF_PAGES = 11
 INTAKE_PATH = ROOT / "editorial/mathematics/differentiation/intake.json"
 
 import sys
@@ -174,13 +173,26 @@ def store_entry_added_date() -> str:
     return value
 
 
+def expected_pdf_pages() -> int:
+    intake = json.loads(INTAKE_PATH.read_text(encoding="utf-8"))
+    final_pdf = intake.get("combined_document", {}).get("final_pdf", {}) if isinstance(intake, dict) else {}
+    expected = final_pdf.get("expected_pages") if isinstance(final_pdf, dict) else None
+    page_order = final_pdf.get("page_order") if isinstance(final_pdf, dict) else None
+    if type(expected) is not int or expected < 2 or not isinstance(page_order, list) or len(page_order) != expected:
+        raise ValueError("The intake does not declare a valid expected math-summary page count")
+    if page_order[0] != "cover" or page_order[1:] != list(range(1, expected)):
+        raise ValueError("The intake page order must be the cover followed by consecutive printed pages")
+    return expected
+
+
 def make_entry(old: dict | None, assets_before: dict[str, dict]) -> dict:
     if not store_catalog.is_pdf(PDF_PATH):
         raise ValueError(f"Built mathematics summary PDF is missing or invalid: {PDF_PATH}")
+    pdf_pages = expected_pdf_pages()
     pdf = fitz.open(PDF_PATH)
     try:
-        if pdf.is_repaired or pdf.needs_pass or pdf.page_count != EXPECTED_PDF_PAGES:
-            raise ValueError(f"The math summary must be a valid {EXPECTED_PDF_PAGES}-page PDF")
+        if pdf.is_repaired or pdf.needs_pass or pdf.page_count != pdf_pages:
+            raise ValueError(f"The math summary must be a valid {pdf_pages}-page PDF")
     finally:
         pdf.close()
 

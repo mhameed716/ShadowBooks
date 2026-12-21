@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the mathematics «التفاضل» summary from its cover and numbered full-page photos.
 
-The user asked to order the ten source sheets by the printed number at the
+The user asked to order all source sheets by the printed number at the
 bottom. The PDF keeps the complete original JPEG for every page: no crop,
 resampling, raster rotation, color correction, or JPEG recompression is applied.
 EXIF orientation is represented as a PDF placement rotation only.
@@ -27,13 +27,10 @@ from selected_series_pdf_utils import (
 
 ROOT = Path(__file__).resolve().parents[1]
 INTAKE_PATH = ROOT / "editorial/mathematics/differentiation/intake.json"
-BATCH_PATH = ROOT / "editorial/mathematics/differentiation/batches/001/manifest.json"
 STAGING = ROOT / "app/build/store-content"
 DEST = "books/study/summaries/12-التفاضل.pdf"
 TARGET = STAGING.joinpath(*DEST.split("/"))
 SOURCE_SCALE = 0.24
-EXPECTED_PRINTED_PAGES = list(range(1, 11))
-EXPECTED_PDF_PAGES = 1 + len(EXPECTED_PRINTED_PAGES)
 
 
 def sha256(data: bytes) -> str:
@@ -140,6 +137,93 @@ def validate_source(spec: dict, *, label: str) -> dict:
     }
 
 
+def load_numbered_batches(intake: dict) -> tuple[list[int], dict[int, dict]]:
+    records = intake.get("received_page_batches")
+    if not isinstance(records, list) or not records:
+        raise ValueError("The intake has no received page batches")
+
+    numbered: dict[int, dict] = {}
+    batch_numbers: set[int] = set()
+    for record in records:
+        if not isinstance(record, dict):
+            raise ValueError("Invalid received page-batch record in the intake")
+        batch_number = record.get("batch_number")
+        if type(batch_number) is not int or batch_number < 1 or batch_number in batch_numbers:
+            raise ValueError(f"Invalid or duplicate batch number in intake: {batch_number!r}")
+        batch_numbers.add(batch_number)
+
+        raw_path = str(record.get("manifest_path", ""))
+        relative = Path(raw_path)
+        if not raw_path or relative.is_absolute() or ".." in relative.parts:
+            raise ValueError(f"Unsafe batch manifest path: {raw_path!r}")
+        manifest = load_json(ROOT / relative)
+        if (
+            manifest.get("series_id") != "mathematics-differentiation"
+            or manifest.get("batch_number") != batch_number
+            or manifest.get("missing_printed_page_numbers") != []
+            or manifest.get("duplicate_printed_page_numbers") != []
+        ):
+            raise ValueError(f"Batch {batch_number} manifest is invalid or incomplete")
+        page_range = manifest.get("complete_for_range")
+        if (
+            not isinstance(page_range, list)
+            or len(page_range) != 2
+            or any(type(value) is not int for value in page_range)
+            or page_range[0] < 1
+            or page_range[1] < page_range[0]
+        ):
+            raise ValueError(f"Batch {batch_number} has an invalid printed-page range")
+        expected_batch_pages = list(range(page_range[0], page_range[1] + 1))
+        if record.get("complete_for_range", page_range) != page_range:
+            raise ValueError(f"Intake and manifest disagree about batch {batch_number}'s page range")
+        if record.get("verified_printed_page_numbers", expected_batch_pages) != expected_batch_pages:
+            raise ValueError(f"Intake and manifest disagree about batch {batch_number}'s printed pages")
+        if record.get("missing_printed_page_numbers", []) != [] or record.get("duplicate_printed_page_numbers", []) != []:
+            raise ValueError(f"Intake batch {batch_number} records missing or duplicate pages")
+
+        images = manifest.get("images")
+        if (
+            not isinstance(images, list)
+            or manifest.get("source_image_count") != len(images)
+            or len(images) != len(expected_batch_pages)
+            or record.get("image_count") != len(images)
+        ):
+            raise ValueError(f"Batch {batch_number} image count does not match its printed-page range")
+        reported_count = record.get("user_reported_image_count")
+        if reported_count is not None and reported_count != len(images):
+            raise ValueError(f"Batch {batch_number} count differs from the user's received image count")
+
+        batch_pages: set[int] = set()
+        for image in images:
+            pages = image.get("pages", []) if isinstance(image, dict) else []
+            if len(pages) != 1 or not isinstance(pages[0], dict):
+                raise ValueError(f"Each image in batch {batch_number} must map to one printed page")
+            page_number = pages[0].get("printed_page_number")
+            if (
+                type(page_number) is not int
+                or page_number not in expected_batch_pages
+                or page_number in batch_pages
+                or page_number in numbered
+            ):
+                raise ValueError(f"Invalid or duplicate printed page number: {page_number!r}")
+            if pages[0].get("included_in_pdf") is not True:
+                raise ValueError(f"Printed page {page_number} is not marked for PDF inclusion")
+            if pages[0].get("visual_review_status") != "reviewed":
+                raise ValueError(f"Printed page {page_number} has not been visually reviewed")
+            batch_pages.add(page_number)
+            numbered[page_number] = image
+        if batch_pages != set(expected_batch_pages):
+            raise ValueError(
+                f"Batch {batch_number} does not cover its declared range: "
+                f"expected {expected_batch_pages}, found {sorted(batch_pages)}"
+            )
+
+    expected_pages = list(range(1, max(numbered) + 1))
+    if sorted(numbered) != expected_pages:
+        raise ValueError(f"Printed page sequence must be contiguous from 1; found {sorted(numbered)}")
+    return expected_pages, numbered
+
+
 def main() -> int:
     intake = load_json(INTAKE_PATH)
     if (
@@ -160,35 +244,20 @@ def main() -> int:
     cover_spec = dict(cover_spec)
     cover_spec.update({"raw_pixels": cover_spec.get("pixels"), "source_exif_orientation": 0, "display_rotation_ccw": 0})
 
-    batch = load_json(BATCH_PATH)
+    expected_printed_pages, numbered = load_numbered_batches(intake)
+    document_spec = intake.get("combined_document", {}).get("final_pdf", {})
+    expected_pdf_pages = 1 + len(expected_printed_pages)
+    last_printed_page = expected_printed_pages[-1]
     if (
-        batch.get("series_id") != "mathematics-differentiation"
-        or batch.get("complete_for_range") != [1, 10]
-        or batch.get("missing_printed_page_numbers") != []
-        or batch.get("duplicate_printed_page_numbers") != []
+        document_spec.get("dest") != DEST
+        or document_spec.get("expected_pages") != expected_pdf_pages
+        or document_spec.get("page_order") != ["cover", *expected_printed_pages]
     ):
-        raise ValueError("The received page batch is not a complete, non-duplicated sequence 1–10")
-    images = batch.get("images")
-    if not isinstance(images, list) or len(images) != len(EXPECTED_PRINTED_PAGES):
-        raise ValueError("Expected exactly ten original page photographs")
-
-    numbered: dict[int, dict] = {}
-    for image in images:
-        pages = image.get("pages", []) if isinstance(image, dict) else []
-        if len(pages) != 1 or not isinstance(pages[0], dict):
-            raise ValueError("Each source photograph must identify exactly one printed page number")
-        page_number = pages[0].get("printed_page_number")
-        if type(page_number) is not int or page_number in numbered:
-            raise ValueError(f"Missing or duplicated printed page number: {page_number!r}")
-        if pages[0].get("included_in_pdf") is not True:
-            raise ValueError(f"Printed page {page_number} is not marked for inclusion")
-        numbered[page_number] = image
-    if sorted(numbered) != EXPECTED_PRINTED_PAGES:
-        raise ValueError(f"Printed page numbers must be exactly 1–10; found {sorted(numbered)}")
+        raise ValueError("The combined-document specification does not match the reviewed page batches")
 
     cover = validate_source(cover_spec, label="cover")
     page_sources: list[tuple[int, dict, dict]] = []
-    for printed_page_number in EXPECTED_PRINTED_PAGES:
+    for printed_page_number in expected_printed_pages:
         spec = numbered[printed_page_number]
         source = validate_source(spec, label=f"printed page {printed_page_number}")
         page_sources.append((printed_page_number, spec, source))
@@ -223,12 +292,12 @@ def main() -> int:
             if page.rotation != 0:
                 raise ValueError(f"Unexpected page-level rotation on PDF page {pdf_page_number}")
 
-        if output.page_count != EXPECTED_PDF_PAGES:
-            raise ValueError(f"Expected {EXPECTED_PDF_PAGES} PDF pages; created {output.page_count}")
+        if output.page_count != expected_pdf_pages:
+            raise ValueError(f"Expected {expected_pdf_pages} PDF pages; created {output.page_count}")
         output.set_metadata(
             {
                 "title": "التفاضل",
-                "subject": "ملخص التفاضل في الرياضيات؛ الغلاف ثم الصفحات المطبوعة 1–10",
+                "subject": f"ملخص التفاضل في الرياضيات؛ الغلاف ثم الصفحات المطبوعة 1–{last_printed_page}",
                 "creator": "ShadowBooks mathematics summary builder",
                 "producer": f"PyMuPDF {fitz.VersionBind}; original JPEG streams preserved",
                 "keywords": "الرياضيات، التفاضل، ملخص، صور كاملة",
@@ -245,7 +314,7 @@ def main() -> int:
     canonicalized_names = canonicalize_resource_names(TARGET, namespace="MathDiff")
     check = fitz.open(TARGET)
     try:
-        if not check.is_pdf or check.is_repaired or check.needs_pass or check.page_count != EXPECTED_PDF_PAGES:
+        if not check.is_pdf or check.is_repaired or check.needs_pass or check.page_count != expected_pdf_pages:
             raise ValueError("Serialized mathematics summary PDF failed structural validation")
         for index, (page, expected_hash, expected_size) in enumerate(
             zip(check, expected_hashes, expected_dimensions), start=1
@@ -273,9 +342,9 @@ def main() -> int:
                 "dest": DEST,
                 "size": len(payload),
                 "sha256": sha256(payload),
-                "pdf_pages": EXPECTED_PDF_PAGES,
+                "pdf_pages": expected_pdf_pages,
                 "cover_first": True,
-                "printed_page_numbers_in_order": EXPECTED_PRINTED_PAGES,
+                "printed_page_numbers_in_order": expected_printed_pages,
                 "original_jpeg_streams_verified": len(expected_hashes),
                 "source_photos_cropped_or_raster_edited": False,
                 "canonicalized_resource_name_occurrences": canonicalized_names,

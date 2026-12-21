@@ -113,15 +113,16 @@ class MathDifferentiationPublisherTest(unittest.TestCase):
             )
         self.assertEqual([], result["entries"])
 
-    def test_manifest_pages_and_source_metadata_are_verified(self):
-        manifest_path = ROOT / "editorial/mathematics/differentiation/batches/001/manifest.json"
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        self.assertEqual([1, 10], manifest["complete_for_range"])
-        self.assertEqual([], manifest["missing_printed_page_numbers"])
-        self.assertEqual([], manifest["duplicate_printed_page_numbers"])
-        self.assertEqual(10, len(manifest["images"]))
+    def test_all_manifest_batches_cover_pages_1_through_19(self):
+        intake = json.loads(
+            (ROOT / "editorial/mathematics/differentiation/intake.json").read_text(encoding="utf-8")
+        )
+        page_numbers, numbered = pdf_builder.load_numbered_batches(intake)
+        self.assertEqual(list(range(1, 20)), page_numbers)
+        self.assertEqual(20, publisher.expected_pdf_pages())
+        self.assertEqual(19, len(numbered))
 
-        for page_number, image in enumerate(manifest["images"], start=1):
+        for page_number, image in numbered.items():
             with self.subTest(page=page_number):
                 self.assertEqual(page_number, image["pages"][0]["printed_page_number"])
                 self.assertEqual("reviewed", image["pages"][0]["visual_review_status"])
