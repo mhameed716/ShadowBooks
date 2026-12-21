@@ -313,6 +313,7 @@ def main() -> int:
 
     canonicalized_names = canonicalize_resource_names(TARGET, namespace="MathDiff")
     check = fitz.open(TARGET)
+    rendered_pages = 0
     try:
         if not check.is_pdf or check.is_repaired or check.needs_pass or check.page_count != expected_pdf_pages:
             raise ValueError("Serialized mathematics summary PDF failed structural validation")
@@ -332,6 +333,10 @@ def main() -> int:
                 or abs(page.rect.height - expected_size[1]) > 0.01
             ):
                 raise ValueError(f"Full-photo page geometry mismatch on PDF page {index}")
+            preview = page.get_pixmap(matrix=fitz.Matrix(0.1, 0.1), alpha=False)
+            if len(set(preview.samples)) < 8:
+                raise ValueError(f"PDF page {index} did not render its source photograph")
+            rendered_pages += 1
     finally:
         check.close()
 
@@ -346,6 +351,7 @@ def main() -> int:
                 "cover_first": True,
                 "printed_page_numbers_in_order": expected_printed_pages,
                 "original_jpeg_streams_verified": len(expected_hashes),
+                "rendered_pages_verified": rendered_pages,
                 "source_photos_cropped_or_raster_edited": False,
                 "canonicalized_resource_name_occurrences": canonicalized_names,
                 "source_photo_audit": page_audit,

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -13,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_math_differentiation_pdf as pdf_builder  # noqa: E402
 import publish_math_differentiation as publisher  # noqa: E402
+from selected_series_pdf_utils import add_full_source_page, canonicalize_resource_names  # noqa: E402
 
 
 class FakeResponse:
@@ -113,14 +115,59 @@ class MathDifferentiationPublisherTest(unittest.TestCase):
             )
         self.assertEqual([], result["entries"])
 
-    def test_all_manifest_batches_cover_pages_1_through_19(self):
+    def test_canonicalizer_updates_resource_names_inside_compressed_form_streams(self):
+        source_path = ROOT / "editorial/mathematics/differentiation/batches/003/1000284152.jpg"
+        source_bytes = source_path.read_bytes()
+        source_pixmap = pdf_builder.fitz.Pixmap(source_bytes)
+        source = pdf_builder.fitz.open()
+        source_page = source.new_page(width=source_pixmap.width, height=source_pixmap.height)
+        source_page.insert_image(
+            source_page.rect,
+            stream=source_bytes,
+            alpha=0,
+            keep_proportion=False,
+        )
+
+        output = pdf_builder.fitz.open()
+        add_full_source_page(
+            output,
+            {"width": source_pixmap.width, "height": source_pixmap.height, "doc": source},
+            90,
+            0.24,
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            pdf_path = Path(temporary) / "compressed-form.pdf"
+            output.save(
+                pdf_path,
+                garbage=0,
+                deflate=False,
+                clean=False,
+                no_new_id=True,
+                reproducible=True,
+            )
+            output.close()
+            source.close()
+            self.assertGreater(canonicalize_resource_names(pdf_path, namespace="Regression"), 0)
+
+            checked = pdf_builder.fitz.open(pdf_path)
+            try:
+                rendered = checked[0].get_pixmap(matrix=pdf_builder.fitz.Matrix(1, 1), alpha=False)
+                self.assertGreater(len(set(rendered.samples)), 8)
+                image_xrefs = checked.get_page_images(0, full=True)
+                self.assertEqual(1, len(image_xrefs))
+                embedded = checked.extract_image(image_xrefs[0][0])["image"]
+                self.assertEqual(hashlib.sha256(source_bytes).hexdigest(), hashlib.sha256(embedded).hexdigest())
+            finally:
+                checked.close()
+
+    def test_all_manifest_batches_cover_pages_1_through_30(self):
         intake = json.loads(
             (ROOT / "editorial/mathematics/differentiation/intake.json").read_text(encoding="utf-8")
         )
         page_numbers, numbered = pdf_builder.load_numbered_batches(intake)
-        self.assertEqual(list(range(1, 20)), page_numbers)
-        self.assertEqual(20, publisher.expected_pdf_pages())
-        self.assertEqual(19, len(numbered))
+        self.assertEqual(list(range(1, 31)), page_numbers)
+        self.assertEqual(31, publisher.expected_pdf_pages())
+        self.assertEqual(30, len(numbered))
 
         for page_number, image in numbered.items():
             with self.subTest(page=page_number):
