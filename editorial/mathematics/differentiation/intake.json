@@ -1,0 +1,82 @@
+{
+  "kind": "shadowbooks_study_series_intake",
+  "schema_version": 1,
+  "series_id": "mathematics-differentiation",
+  "title": "التفاضل",
+  "status": "user_authorized_for_store_publication",
+  "publishable": true,
+  "subject_number": 12,
+  "material_kind": "summary",
+  "organization": "cover_then_printed_page_number_order",
+  "reference_behavior": "selected_series_full_photo",
+  "planned_store_dest": "books/study/summaries/12-التفاضل.pdf",
+  "publication_authorization": {
+    "user_requested_publish_now": true,
+    "requested_scope": "publish_this_math_summary_to_the_in_app_store_only",
+    "build_or_publish_apk": false
+  },
+  "cover": {
+    "path": "editorial/mathematics/differentiation/cover-original.jpg",
+    "source_filename": "1000284008.jpg",
+    "sha256": "e55a2d0bf074edcca0e09d04495c2c3606408a11ca333a3362d3d10992a79249",
+    "bytes": 1804344,
+    "pixels": [
+      3340,
+      2404
+    ],
+    "role": "summary_cover",
+    "approval": "user_supplied_as_cover",
+    "processing": "original_unchanged"
+  },
+  "received_page_batches": [
+    {
+      "batch_number": 1,
+      "manifest_path": "editorial/mathematics/differentiation/batches/001/manifest.json",
+      "image_count": 10,
+      "user_reported_image_count": 10,
+      "ordering_basis": "printed_page_number_at_bottom_of_sheet",
+      "verified_printed_page_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "missing_printed_page_numbers": [],
+      "duplicate_printed_page_numbers": [],
+      "user_authorized_immediate_publication": true
+    }
+  ],
+  "combined_document": {
+    "title": "التفاضل",
+    "final_pdf": {
+      "dest": "books/study/summaries/12-التفاضل.pdf",
+      "expected_pages": 11,
+      "page_order": [
+        "cover",
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "source_policy": "one_uncropped_original_jpeg_per_pdf_page; apply_exif_orientation_as_pdf_rotation_only"
+  },
+  "notes": [
+    "المادة هي الرياضيات رقم 12 في فهرس التطبيق.",
+    "تم اعتماد ترتيب الصفحات من الرقم المطبوع أسفل كل ورقة، من 1 إلى 10، والغلاف أولًا.",
+    "الصور الأصلية تُضمّن كاملة دون قص أو إعادة ضغط؛ تصحيح الاتجاه يكون بتحويل عرض PDF فقط.",
+    "تمت مراجعة كل صورة بصريًا للتحقق من رقم الصفحة أسفل الورقة واتجاه النص؛ التسلسل هو 1–10."
+  ]
+}

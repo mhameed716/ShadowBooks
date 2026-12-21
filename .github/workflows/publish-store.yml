@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Choose a full sync, a catalog repair, a selected-series PDF update, or cover-only update.'
+        description: 'Choose a full sync, a selected-series update, or the mathematics differentiation summary only.'
         type: choice
         options:
           - full
@@ -16,6 +16,7 @@ on:
           - selected-series-unit-3
           - selected-series-full-photo-pdfs
           - selected-series-cover-only
+          - mathematics-differentiation
         default: full
         required: true
   push:
@@ -35,6 +36,9 @@ on:
       - 'scripts/publish_selected_series_cover.py'
       - 'scripts/study-assets-manifest.json'
       - 'editorial/chemistry/selected-series/**'
+      - 'scripts/build_math_differentiation_pdf.py'
+      - 'scripts/publish_math_differentiation.py'
+      - 'editorial/mathematics/differentiation/**'
 
 permissions:
   contents: write
@@ -103,6 +107,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/publish_selected_series_cover.py
+
+      - name: Install the pinned PDF renderer for the mathematics differentiation summary
+        if: ${{ inputs.mode == 'mathematics-differentiation' }}
+        run: pip install PyMuPDF==2.3
+
+      - name: Build the full-photo mathematics differentiation summary in printed-page order
+        if: ${{ inputs.mode == 'mathematics-differentiation' }}
+        run: python3 scripts/build_math_differentiation_pdf.py
+
+      - name: Publish only the mathematics differentiation summary and additive catalog entry
+        if: ${{ inputs.mode == 'mathematics-differentiation' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish_math_differentiation.py
 
       - name: Collect textbooks, study PDFs, and Quran audio from their sources
         if: ${{ github.event_name != 'workflow_dispatch' || (inputs.mode == 'full' && github.ref != 'refs/heads/arena/b3245af1-shadowbooks') }}
