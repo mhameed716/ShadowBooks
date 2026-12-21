@@ -3,7 +3,7 @@
   "schema_version": 1,
   "series_id": "mathematics-differentiation",
   "title": "التفاضل",
-  "status": "user_authorized_for_store_update",
+  "status": "published_to_store",
   "publishable": true,
   "subject_number": 12,
   "material_kind": "summary",
@@ -117,22 +117,32 @@
     "تم اعتماد ترتيب الصفحات من الرقم المطبوع أسفل كل ورقة، من 1 إلى 10، والغلاف أولًا.",
     "الصور الأصلية تُضمّن كاملة دون قص أو إعادة ضغط؛ تصحيح الاتجاه يكون بتحويل عرض PDF فقط.",
     "تمت مراجعة كل صورة بصريًا للتحقق من رقم الصفحة أسفل الورقة واتجاه النص؛ التسلسل هو 1–10.",
-    "أضيفت الدفعة الثانية بعد مراجعة الأرقام المطبوعة 11–19 واتجاه الصور؛ يُحدّث PDF المتجر بإدراجها بعد الصفحة 10."
+    "تم نشر الدفعة الثانية بإدراج الصفحات المطبوعة 11–19 بعد الصفحة 10 في ملف المتجر."
   ],
   "publication_result": {
-    "status": "update_in_progress",
-    "previous_revision": 1,
-    "new_printed_pages": [
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19
-    ],
+    "status": "published_and_verified",
+    "store_release_tag": "store",
+    "workflow_run_id": 50833848630,
+    "workflow_run_url": "https://github.com/mhameed716/ShadowBooks/actions/runs/50833848630",
+    "catalog_entry": {
+      "dest": "books/study/summaries/12-التفاضل.pdf",
+      "revision": 2,
+      "added": "2026-12-19",
+      "asset": "f-417bb535645c4c98380d6ad0bae656195d2a9ffe3276c1a624d772682bb23c09.pdf",
+      "bytes": 38502582,
+      "sha256": "b384c6c34f29c55fe2e444384c4c6ed6732526939adad4ad20cf6f39e7a278a1"
+    },
+    "cover_asset": {
+      "asset": "c-417bb535645c4c98380d6ad0bae656195d2a9ffe3276c1a624d772682bb23c09.jpg",
+      "bytes": 23411,
+      "sha256": "28a5281592b9289d57e85f391a43baa6a51482f15cabfc918a660cf93d33a0d8"
+    },
+    "catalog_asset": {
+      "asset": "catalog.json",
+      "bytes": 36240,
+      "sha256": "0a130c4d0daeb07cec3a960fcbe14aeb51a1be33614bb93dd0c82453839fde6d"
+    },
+    "unrelated_store_assets_changed": false,
     "apk_built_or_published": false
   },
   "publication_history": [
