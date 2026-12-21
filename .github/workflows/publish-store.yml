@@ -6,6 +6,15 @@ name: Publish Store Content
 # fixed "store" release, and publishes the catalog last.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Choose a full sync or the mathematics differentiation summary only.'
+        type: choice
+        options:
+          - full
+          - mathematics-differentiation
+        default: mathematics-differentiation
+        required: true
   push:
     branches: [main]
     paths:
@@ -15,6 +24,10 @@ on:
       - 'scripts/download_books.sh'
       - 'scripts/download_study_assets.py'
       - 'scripts/study-assets-manifest.json'
+      - 'scripts/build_math_differentiation_pdf.py'
+      - 'scripts/publish_math_differentiation.py'
+      - 'scripts/selected_series_pdf_utils.py'
+      - 'editorial/mathematics/differentiation/**'
 
 permissions:
   contents: write
