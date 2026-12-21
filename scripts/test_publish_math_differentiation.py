@@ -160,14 +160,47 @@ class MathDifferentiationPublisherTest(unittest.TestCase):
             finally:
                 checked.close()
 
-    def test_all_manifest_batches_cover_pages_1_through_30(self):
+    def test_all_manifest_batches_cover_pages_1_through_40_and_exclude_duplicate_30(self):
         intake = json.loads(
             (ROOT / "editorial/mathematics/differentiation/intake.json").read_text(encoding="utf-8")
         )
         page_numbers, numbered = pdf_builder.load_numbered_batches(intake)
-        self.assertEqual(list(range(1, 31)), page_numbers)
-        self.assertEqual(31, publisher.expected_pdf_pages())
-        self.assertEqual(30, len(numbered))
+        self.assertEqual(list(range(1, 41)), page_numbers)
+        self.assertEqual(41, publisher.expected_pdf_pages())
+        self.assertEqual(40, len(numbered))
+
+        batch_record = intake["received_page_batches"][-1]
+        manifest = json.loads((ROOT / batch_record["manifest_path"]).read_text(encoding="utf-8"))
+        self.assertEqual([30], batch_record["excluded_duplicate_printed_page_numbers"])
+        self.assertEqual([30], manifest["excluded_duplicate_printed_page_numbers"])
+        self.assertEqual(11, manifest["received_file_count"])
+        self.assertEqual(10, manifest["source_image_count"])
+        self.assertEqual(1, manifest["excluded_duplicate_image_count"])
+        self.assertEqual(1, len(manifest["excluded_duplicate_images"]))
+        duplicate = manifest["excluded_duplicate_images"][0]
+        self.assertEqual(30, duplicate["printed_page_number"])
+        self.assertFalse(duplicate["included_in_pdf"])
+        self.assertNotIn(duplicate["path"], [image["path"] for image in manifest["images"]])
+        self.assertEqual(30, numbered[30]["pages"][0]["printed_page_number"])
+        self.assertEqual(
+            {
+                31: "1000284163.jpg",
+                32: "1000284162.jpg",
+                33: "1000284171.jpg",
+                34: "1000284170.jpg",
+                35: "1000284169.jpg",
+                36: "1000284168.jpg",
+                37: "1000284167.jpg",
+                38: "1000284166.jpg",
+                39: "1000284165.jpg",
+                40: "1000284227.jpg",
+            },
+            {
+                page_number: Path(image["path"]).name
+                for page_number, image in numbered.items()
+                if page_number >= 31
+            },
+        )
 
         for page_number, image in numbered.items():
             with self.subTest(page=page_number):

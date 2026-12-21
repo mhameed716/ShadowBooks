@@ -182,15 +182,25 @@ def load_numbered_batches(intake: dict) -> tuple[list[int], dict[int, dict]]:
             raise ValueError(f"Intake batch {batch_number} records missing or duplicate pages")
 
         images = manifest.get("images")
+        excluded_duplicates = manifest.get("excluded_duplicate_images", [])
+        if not isinstance(excluded_duplicates, list):
+            raise ValueError(f"Batch {batch_number} has an invalid excluded-duplicate list")
+        received_count = len(images) + len(excluded_duplicates) if isinstance(images, list) else -1
         if (
             not isinstance(images, list)
             or manifest.get("source_image_count") != len(images)
             or len(images) != len(expected_batch_pages)
             or record.get("image_count") != len(images)
+            or manifest.get("received_file_count", received_count) != received_count
+            or record.get("received_file_count", received_count) != received_count
+            or manifest.get("excluded_duplicate_image_count", len(excluded_duplicates))
+            != len(excluded_duplicates)
+            or record.get("excluded_duplicate_image_count", len(excluded_duplicates))
+            != len(excluded_duplicates)
         ):
-            raise ValueError(f"Batch {batch_number} image count does not match its printed-page range")
+            raise ValueError(f"Batch {batch_number} image counts do not match its reviewed records")
         reported_count = record.get("user_reported_image_count")
-        if reported_count is not None and reported_count != len(images):
+        if reported_count is not None and reported_count != received_count:
             raise ValueError(f"Batch {batch_number} count differs from the user's received image count")
 
         batch_pages: set[int] = set()
@@ -217,6 +227,34 @@ def load_numbered_batches(intake: dict) -> tuple[list[int], dict[int, dict]]:
                 f"Batch {batch_number} does not cover its declared range: "
                 f"expected {expected_batch_pages}, found {sorted(batch_pages)}"
             )
+
+        excluded_page_numbers: list[int] = []
+        for duplicate in excluded_duplicates:
+            if not isinstance(duplicate, dict):
+                raise ValueError(f"Batch {batch_number} has an invalid excluded duplicate")
+            page_number = duplicate.get("printed_page_number")
+            if (
+                type(page_number) is not int
+                or page_number not in numbered
+                or page_number in batch_pages
+                or duplicate.get("duplicate_of_existing_printed_page_number") != page_number
+            ):
+                raise ValueError(f"Batch {batch_number} has an unverified duplicate page: {page_number!r}")
+            if duplicate.get("included_in_pdf") is not False:
+                raise ValueError(f"Duplicate printed page {page_number} must be excluded from the PDF")
+            if duplicate.get("visual_review_status") != "reviewed":
+                raise ValueError(f"Duplicate printed page {page_number} has not been visually reviewed")
+            duplicate_source = validate_source(duplicate, label=f"excluded duplicate page {page_number}")
+            duplicate_source["doc"].close()
+            excluded_page_numbers.append(page_number)
+        if len(set(excluded_page_numbers)) != len(excluded_page_numbers):
+            raise ValueError(f"Batch {batch_number} repeats an excluded duplicate page number")
+        if (
+            manifest.get("excluded_duplicate_printed_page_numbers", []) != excluded_page_numbers
+            or record.get("excluded_duplicate_printed_page_numbers", excluded_page_numbers)
+            != excluded_page_numbers
+        ):
+            raise ValueError(f"Intake and manifest disagree about batch {batch_number}'s excluded duplicates")
 
     expected_pages = list(range(1, max(numbered) + 1))
     if sorted(numbered) != expected_pages:
