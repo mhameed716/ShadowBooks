@@ -83,6 +83,9 @@ class MathDifferentiationPublisherTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             publisher.merge_catalog(catalog, {"dest": publisher.DEST})
 
+    def test_store_entry_date_comes_from_the_reviewed_intake_record(self):
+        self.assertEqual("2026-12-19", publisher.store_entry_added_date())
+
     def test_catalog_download_must_match_current_release_metadata(self):
         payload = json.dumps(
             {"version": 1, "entries": [{"dest": "books/other.pdf"}]}

@@ -13,7 +13,7 @@ import shutil
 import subprocess
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import datetime
 from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -33,6 +33,7 @@ REPO = "mhameed716/ShadowBooks"
 TAG = "store"
 CATALOG_URL = f"https://github.com/{REPO}/releases/download/{TAG}/catalog.json"
 EXPECTED_PDF_PAGES = 11
+INTAKE_PATH = ROOT / "editorial/mathematics/differentiation/intake.json"
 
 import sys
 
@@ -159,6 +160,20 @@ def validate_previous_asset(assets: dict[str, dict], entry: dict, *, label: str)
         raise ValueError(f"Existing {label} catalog entry does not match its GitHub release asset")
 
 
+def store_entry_added_date() -> str:
+    intake = json.loads(INTAKE_PATH.read_text(encoding="utf-8"))
+    value = intake.get("store_entry_added_date") if isinstance(intake, dict) else None
+    if not isinstance(value, str):
+        raise ValueError("The intake must record a first-publication date for the store entry")
+    try:
+        parsed = datetime.strptime(value, "%Y-%m-%d")
+    except ValueError as error:
+        raise ValueError(f"Invalid store entry date in the intake: {value!r}") from error
+    if parsed.strftime("%Y-%m-%d") != value:
+        raise ValueError(f"Invalid store entry date in the intake: {value!r}")
+    return value
+
+
 def make_entry(old: dict | None, assets_before: dict[str, dict]) -> dict:
     if not store_catalog.is_pdf(PDF_PATH):
         raise ValueError(f"Built mathematics summary PDF is missing or invalid: {PDF_PATH}")
@@ -221,9 +236,9 @@ def make_entry(old: dict | None, assets_before: dict[str, dict]) -> dict:
         revision = old_revision + 1
     else:
         revision = 1
-    added = str(old.get("added", "")) if old else ""
-    if not added:
-        added = datetime.now(timezone.utc).date().isoformat()
+    # Keep the first-publication date aligned with the user-facing date in the
+    # intake, rather than inheriting the runner's clock or a stale prior value.
+    added = store_entry_added_date()
 
     return {
         "dest": DEST,
