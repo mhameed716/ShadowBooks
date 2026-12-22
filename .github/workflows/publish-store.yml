@@ -13,7 +13,7 @@ on:
         options:
           - full
           - mathematics-differentiation
-        default: mathematics-differentiation
+        default: full
         required: true
   push:
     branches: [main]
