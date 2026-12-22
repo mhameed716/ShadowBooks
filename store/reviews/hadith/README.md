@@ -60,3 +60,26 @@ SHA-256, page-count or rendering mismatch.
   runs the merger `--in-place` on `hadith-part-1.pdf` after downloading,
   so a later full publish stages the same single merged file and can
   never revert the book to part 1 alone.
+
+## Publication record
+
+* 2026-12-22 — GitHub Actions run `51176958700`
+  (`mode: hadith-merged`) succeeded. The publisher downloaded both
+  pinned Drive sources in CI, merged and pixel-verified them, and
+  uploaded the result over the existing Hadith release asset.
+* Published PDF asset
+  `f-5273cd3864765249d19c109718fd1b6350e7c877db317df30d3ce1df0eaba5f1.pdf`:
+  158,903,640 bytes,
+  SHA-256 `7a6ea0a300856658e583f58a806a38368f586edd35e504a77af162ec3e8ba575`
+  (matches the locally verified merge byte-for-byte).
+* Cover asset
+  `c-5273cd3864765249d19c109718fd1b6350e7c877db317df30d3ce1df0eaba5f1.jpg`:
+  21,178 bytes, SHA-256
+  `8dbca9280abe85109dde4b91fdc1136c014a4020a7e68c123fbbce3cdcdaf790`.
+* `catalog.json` after publish: 35,799 bytes, SHA-256
+  `252d97b71d4ccb7ceb4bf33b7160892382f07dabf29fcffc2d749e4579b0a8d7`;
+  the Hadith entry's revision was bumped by one and every other entry
+  verified unchanged by the publisher.
+* The old separate part 2 release asset
+  (`f-42d8735108d1c45b1430b45a45d3f51dbf0fb0ab221fbcae12c59fdf735d0260.pdf`,
+  72,128,310 bytes) remains in the release, unreferenced.
