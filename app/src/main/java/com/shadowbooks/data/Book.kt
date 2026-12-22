@@ -24,8 +24,10 @@ object BookCatalog {
         Book(1, "القرآن الكريم وعلومه", "quran-and-its-sciences.pdf", R.drawable.library_cover_quran),
         Book(2, "الإيمان والتزكية", "faith-and-purification.pdf", R.drawable.library_cover_faith),
         Book(3, "الفقه", "fiqh.pdf", R.drawable.library_cover_fiqh),
-        // One single book, like the rest: the first file already contains
-        // both parts, so there is no separate «الجزء الثاني» volume.
+        // One single book, like the rest: the published file is the two
+        // Drive parts merged into one (part 1 ends at lesson 5, part 2
+        // continues from lesson 6 in the same file), so there is no
+        // separate «الجزء الثاني» volume. See scripts/merge_hadith_parts.py.
         Book(4, "الحديث الشريف", "hadith-part-1.pdf", R.drawable.library_cover_hadith),
         Book(5, "السيرة النبوية", "seerah.pdf", R.drawable.library_cover_seerah),
         Book(6, "النحو والصرف", "grammar-and-morphology.pdf", R.drawable.library_cover_grammar),

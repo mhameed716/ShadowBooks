@@ -8,11 +8,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Choose a full sync or the mathematics differentiation summary only.'
+        description: 'Choose a full sync, the mathematics differentiation summary only, or the merged Hadith book only.'
         type: choice
         options:
           - full
           - mathematics-differentiation
+          - hadith-merged
         default: full
         required: true
   push:
@@ -26,6 +27,8 @@ on:
       - 'scripts/study-assets-manifest.json'
       - 'scripts/build_math_differentiation_pdf.py'
       - 'scripts/publish_math_differentiation.py'
+      - 'scripts/merge_hadith_parts.py'
+      - 'scripts/publish_hadith_merged.py'
       - 'scripts/selected_series_pdf_utils.py'
       - 'editorial/mathematics/differentiation/**'
 
@@ -57,6 +60,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/publish_math_differentiation.py
 
+      - name: Install the pinned PDF tooling for the merged Hadith book
+        if: ${{ inputs.mode == 'hadith-merged' || github.event_name != 'workflow_dispatch' || inputs.mode == 'full' }}
+        run: pip install PyMuPDF==2.3
+
+      - name: Publish only the merged Hadith book and its catalog entry
+        if: ${{ inputs.mode == 'hadith-merged' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish_hadith_merged.py
+
       - name: Collect textbooks, study PDFs, and Quran audio from their sources
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'full' }}
         env:
@@ -75,10 +88,6 @@ jobs:
             cp -r app/build/generated/study-assets/books/study/. "$staging/books/study/"
           fi
           find "$staging" -type f | sort
-
-      - name: Install the cover renderer
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'full' }}
-        run: pip install PyMuPDF
 
       - name: Build the store catalog
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'full' }}
