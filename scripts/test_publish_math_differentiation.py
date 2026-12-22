@@ -160,28 +160,28 @@ class MathDifferentiationPublisherTest(unittest.TestCase):
             finally:
                 checked.close()
 
-    def test_all_manifest_batches_cover_pages_1_through_50_and_exclude_duplicate_46(self):
+    def test_all_manifest_batches_cover_pages_1_through_60_and_exclude_duplicate_50(self):
         intake = json.loads(
             (ROOT / "editorial/mathematics/differentiation/intake.json").read_text(encoding="utf-8")
         )
         page_numbers, numbered = pdf_builder.load_numbered_batches(intake)
-        self.assertEqual(list(range(1, 51)), page_numbers)
-        self.assertEqual(51, publisher.expected_pdf_pages())
-        self.assertEqual(50, len(numbered))
+        self.assertEqual(list(range(1, 61)), page_numbers)
+        self.assertEqual(61, publisher.expected_pdf_pages())
+        self.assertEqual(60, len(numbered))
 
         batch_record = intake["received_page_batches"][-1]
         manifest = json.loads((ROOT / batch_record["manifest_path"]).read_text(encoding="utf-8"))
-        self.assertEqual([46], batch_record["excluded_duplicate_printed_page_numbers"])
-        self.assertEqual([46], manifest["excluded_duplicate_printed_page_numbers"])
+        self.assertEqual([50], batch_record["excluded_duplicate_printed_page_numbers"])
+        self.assertEqual([50], manifest["excluded_duplicate_printed_page_numbers"])
         self.assertEqual(11, manifest["received_file_count"])
         self.assertEqual(10, manifest["source_image_count"])
         self.assertEqual(1, manifest["excluded_duplicate_image_count"])
         self.assertEqual(1, len(manifest["excluded_duplicate_images"]))
         duplicate = manifest["excluded_duplicate_images"][0]
-        self.assertEqual(46, duplicate["printed_page_number"])
+        self.assertEqual(50, duplicate["printed_page_number"])
         self.assertFalse(duplicate["included_in_pdf"])
         self.assertNotIn(duplicate["path"], [image["path"] for image in manifest["images"]])
-        self.assertEqual(46, numbered[46]["pages"][0]["printed_page_number"])
+        self.assertEqual(50, numbered[50]["pages"][0]["printed_page_number"])
         self.assertEqual(
             {
                 31: "1000284163.jpg",
@@ -204,6 +204,16 @@ class MathDifferentiationPublisherTest(unittest.TestCase):
                 48: "1000284249.jpg",
                 49: "1000284239.jpg",
                 50: "1000284240.jpg",
+                51: "1000284644.jpg",
+                52: "1000284645.jpg",
+                53: "1000284646.jpg",
+                54: "1000284647.jpg",
+                55: "1000284648.jpg",
+                56: "1000284649.jpg",
+                57: "1000284659.jpg",
+                58: "1000284657.jpg",
+                59: "1000284658.jpg",
+                60: "1000284660.jpg",
             },
             {
                 page_number: Path(image["path"]).name

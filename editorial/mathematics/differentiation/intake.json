@@ -13,7 +13,7 @@
   "store_entry_added_date": "2026-12-19",
   "publication_authorization": {
     "user_requested_publish_now": true,
-    "requested_scope": "append_printed_pages_41_through_50_to_existing_math_summary",
+    "requested_scope": "append_printed_pages_51_through_60_to_existing_math_summary",
     "build_or_publish_apk": false
   },
   "cover": {
@@ -169,13 +169,44 @@
       "missing_printed_page_numbers": [],
       "duplicate_printed_page_numbers": [],
       "user_authorized_immediate_publication": true
+    },
+    {
+      "batch_number": 6,
+      "manifest_path": "editorial/mathematics/differentiation/batches/006/manifest.json",
+      "image_count": 10,
+      "user_reported_image_count": 11,
+      "received_file_count": 11,
+      "excluded_duplicate_image_count": 1,
+      "excluded_duplicate_printed_page_numbers": [
+        50
+      ],
+      "complete_for_range": [
+        51,
+        60
+      ],
+      "ordering_basis": "printed_page_number_at_bottom_of_sheet",
+      "verified_printed_page_numbers": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "missing_printed_page_numbers": [],
+      "duplicate_printed_page_numbers": [],
+      "user_authorized_immediate_publication": true
     }
   ],
   "combined_document": {
     "title": "التفاضل",
     "final_pdf": {
       "dest": "books/study/summaries/12-التفاضل.pdf",
-      "expected_pages": 51,
+      "expected_pages": 61,
       "page_order": [
         "cover",
         1,
@@ -227,7 +258,17 @@
         47,
         48,
         49,
-        50
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
       ]
     },
     "source_policy": "one_uncropped_original_jpeg_per_pdf_page; apply_exif_orientation_as_pdf_rotation_only"
@@ -240,7 +281,8 @@
     "تم نشر الدفعة الثانية بإدراج الصفحات المطبوعة 11–19 بعد الصفحة 10 في ملف المتجر.",
     "نُشرت الدفعة الثالثة بإضافة الصفحات المطبوعة 20–30؛ الملف الآن من 31 صفحة مع الغلاف، وأصول المتجر الأخرى وملف APK لم تتغير.",
     "أضيفت الدفعة الرابعة للصفحات المطبوعة 31–40؛ الصورة الإضافية ذات الرقم 30 موثقة كمكررة ومستبعدة من PDF.",
-    "أضيفت الدفعة الخامسة للصفحات المطبوعة 41–50؛ الصورة الإضافية للصفحة 46 موثقة كمكررة ومستبعدة من PDF."
+    "أضيفت الدفعة الخامسة للصفحات المطبوعة 41–50؛ الصورة الإضافية للصفحة 46 موثقة كمكررة ومستبعدة من PDF.",
+    "أضيفت الدفعة السادسة للصفحات المطبوعة 51–60؛ الصورة الإضافية للصفحة 50 مكررة من الدفعة السابقة وموثقة كمستبعدة من PDF."
   ],
   "publication_result": {
     "status": "published_and_verified",
