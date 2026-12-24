@@ -88,6 +88,10 @@ class StoreCatalogContentTest(unittest.TestCase):
             generated = json.loads((staging / "catalog.json").read_text(encoding="utf-8"))
             self.assertEqual(["exams/01/quran-models.json"], [item["dest"] for item in generated["entries"]])
             self.assertRegex(generated["entries"][0]["added"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertEqual(
+                ["all", "t2_u1", "t2_u2", "t2_u3", "final_exam"],
+                [item["id"] for item in generated["quizSections"]["10"]],
+            )
 
     def test_quran_model02_is_registered_as_a_repository_store_source(self) -> None:
         sources = json.loads((ROOT / "store/sources.json").read_text(encoding="utf-8"))
@@ -181,6 +185,80 @@ class StoreCatalogContentTest(unittest.TestCase):
                     staged_pack,
                     "exams/09/chemistry-2025-model-01.json",
                 )
+
+    def test_physics_unit_packs_carry_sections_and_short_model_titles(self) -> None:
+        short_titles = [
+            "النموذج الأول", "النموذج الثاني", "النموذج الثالث", "النموذج الرابع",
+            "النموذج الخامس", "النموذج السادس", "النموذج السابع", "النموذج الثامن",
+            "النموذج التاسع", "النموذج العاشر",
+        ]
+        expected = {
+            "physics-2025-unit04-models.json": ("t2_u1", "الوحدة الرابعة"),
+            "physics-2025-unit05-models.json": ("t2_u2", "الوحدة الخامسة"),
+            "physics-2025-unit06-models.json": ("t2_u3", "الوحدة السادسة"),
+        }
+        for filename, (section, label) in expected.items():
+            dest = f"exams/10/{filename}"
+            metadata = catalog_builder.parse_exam_model_pack(
+                ROOT / "store/packs" / filename,
+                dest,
+            )
+            self.assertEqual(10, metadata["subjectNumber"])
+            self.assertEqual(section, metadata["section"])
+            self.assertEqual(label, metadata["sectionLabel"])
+            self.assertEqual(short_titles, metadata["modelTitles"])
+
+    def test_physics_general_models_are_the_final_exam_section(self) -> None:
+        metadata = catalog_builder.parse_exam_model_pack(
+            ROOT / "store/packs/physics-2025-model-01.json",
+            "exams/10/physics-2025-model-01.json",
+        )
+        self.assertEqual("final_exam", metadata["section"])
+        self.assertEqual("اختبار آخر العام", metadata["sectionLabel"])
+        self.assertEqual(["النموذج الأول"], metadata["modelTitles"])
+
+    def test_quiz_sections_definition_includes_physics_like_chemistry(self) -> None:
+        sections = catalog_builder.QUIZ_SECTIONS
+        for subject in ("2", "6", "9", "10"):
+            self.assertIn(subject, sections)
+        physics = sections["10"]
+        self.assertEqual(
+            ["all", "t2_u1", "t2_u2", "t2_u3", "final_exam"],
+            [item["id"] for item in physics],
+        )
+        self.assertEqual(
+            ["الكل", "الوحدة الرابعة", "الوحدة الخامسة", "الوحدة السادسة", "اختبار آخر العام"],
+            [item["label"] for item in physics],
+        )
+        self.assertEqual(
+            [item["id"] for item in physics if item.get("milestone")],
+            ["final_exam"],
+        )
+        # The already-published chemistry definition is preserved verbatim.
+        self.assertEqual(
+            ["all", "t1_u1", "t1_u2", "t1_u3", "midterm", "t2_u1", "t2_u2", "t2_u3", "final_exam"],
+            [item["id"] for item in sections["9"]],
+        )
+
+    def test_manual_pack_section_must_match_quiz_sections_definition(self) -> None:
+        entry = {
+            "subjectNumber": 10,
+            "packTitle": "حزمة يدوية",
+            "modelTitles": ["النموذج الأول"],
+            "section": "t2_u2",
+            "sectionLabel": "الوحدة الخامسة",
+        }
+        metadata = catalog_builder.manual_exam_pack_metadata(
+            entry, "exams/10/physics-manual.json"
+        )
+        self.assertEqual("t2_u2", metadata["section"])
+        self.assertEqual("الوحدة الخامسة", metadata["sectionLabel"])
+
+        entry["sectionLabel"] = "الوحدة الرابعة"
+        with self.assertRaises(ValueError):
+            catalog_builder.manual_exam_pack_metadata(
+                entry, "exams/10/physics-manual.json"
+            )
 
     def test_wrong_subject_and_written_answer_key_are_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
