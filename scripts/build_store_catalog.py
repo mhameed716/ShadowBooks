@@ -287,6 +287,7 @@ def exam_section_for_dest(dest: str) -> tuple[str, str] | None:
 
     Physics (10) packs are tagged here, mirroring the published chemistry
     catalog exactly: one single-model pack per model, named
+    physics-t1-unit1-2025-model-NN for term-1 unit 1 and
     physics-t2-unit{4,5,6}-2025-model-NN for the term-2 units, and every
     other physics pack is a general 2025 model, tagged as the final exam.
     Other subjects keep whatever section their published/manual entry
@@ -296,6 +297,8 @@ def exam_section_for_dest(dest: str) -> tuple[str, str] | None:
     if subject_number != 10:
         return None
     slug = dest.rsplit("/", 1)[-1]
+    if "t1-unit1" in slug or "unit01" in slug:
+        return ("t1_u1", "الوحدة الأولى")
     if "t2-unit4" in slug or "unit04" in slug:
         return ("t2_u1", "الوحدة الرابعة")
     if "t2-unit5" in slug or "unit05" in slug:

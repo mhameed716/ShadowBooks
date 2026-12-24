@@ -198,13 +198,14 @@ class StoreCatalogContentTest(unittest.TestCase):
             "السادس", "السابع", "الثامن", "التاسع", "العاشر",
         ]
         expected = {
-            4: ("t2_u1", "الوحدة الرابعة"),
-            5: ("t2_u2", "الوحدة الخامسة"),
-            6: ("t2_u3", "الوحدة السادسة"),
+            1: ("t1_u1", "الوحدة الأولى", "physics-t1-unit1"),
+            4: ("t2_u1", "الوحدة الرابعة", "physics-t2-unit4"),
+            5: ("t2_u2", "الوحدة الخامسة", "physics-t2-unit5"),
+            6: ("t2_u3", "الوحدة السادسة", "physics-t2-unit6"),
         }
-        for unit, (section, label) in expected.items():
+        for unit, (section, label, slug_prefix) in expected.items():
             for number in range(1, 11):
-                filename = f"physics-t2-unit{unit}-2025-model-{number:02d}.json"
+                filename = f"{slug_prefix}-2025-model-{number:02d}.json"
                 metadata = catalog_builder.parse_exam_model_pack(
                     ROOT / "store/packs" / filename,
                     f"exams/10/{filename}",
