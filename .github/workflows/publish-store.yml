@@ -202,6 +202,12 @@ jobs:
               for key, value in catalog.items():
                   if key not in ("version", "entries"):
                       out_catalog[key] = value
+              # Quiz section chips come from the catalog builder definition
+              # (merged over the live ones) so a packs-only publish can add
+              # a subject's sections without a full rebuild.
+              merged_sections = dict(catalog.get("quizSections") or {})
+              merged_sections.update(b.QUIZ_SECTIONS)
+              out_catalog["quizSections"] = merged_sections
               catalog_path.write_text(
                   json.dumps(out_catalog, ensure_ascii=False, indent=1),
                   encoding="utf-8",

@@ -50,6 +50,56 @@ MAX_QUESTION_IMAGE_BYTES = 2 * 1024 * 1024
 MAX_QUESTION_IMAGE_BASE64_CHARS = ((MAX_QUESTION_IMAGE_BYTES + 2) // 3) * 4
 EXAM_MODEL_DEST = re.compile(r"^exams/(\d{2})/([A-Za-z0-9][A-Za-z0-9._-]*\.json)$")
 
+# Automatic-quiz section chips, keyed by subject number (as strings, exactly
+# as published in catalog.json). The quiz screen shows these beside the
+# academic-year chips: each section is an independent filter, and packs carry
+# a matching "section"/"sectionLabel" pair (see exam_section_for_dest).
+# Subjects 2, 6 and 9 were already published this way; 10 (physics) follows
+# the same shape for its term-2 units, with the general 2025 models tagged
+# as the final exam, exactly like the chemistry models.
+QUIZ_SECTIONS: dict[str, list[dict[str, object]]] = {
+    "2": [
+        {"label": "الكل", "id": "all"},
+        {"label": "الإيمان", "id": "t1_faith"},
+        {"label": "الحديث", "id": "t1_hadith"},
+        {"label": "الفقه", "id": "t1_fiqh"},
+        {"label": "السيرة", "id": "t1_seerah"},
+        {"label": "اختبار نصف العام", "id": "midterm", "milestone": True},
+        {"label": "الإيمان", "id": "t2_faith"},
+        {"label": "الحديث", "id": "t2_hadith"},
+        {"label": "الفقه", "id": "t2_fiqh"},
+        {"label": "السيرة", "id": "t2_seerah"},
+        {"label": "اختبار آخر العام", "id": "final_exam", "milestone": True},
+    ],
+    "9": [
+        {"label": "الكل", "id": "all"},
+        {"label": "الوحدة الأولى", "id": "t1_u1"},
+        {"label": "الوحدة الثانية", "id": "t1_u2"},
+        {"label": "الوحدة الثالثة", "id": "t1_u3"},
+        {"label": "اختبار نصف العام", "id": "midterm", "milestone": True},
+        {"label": "الوحدة الرابعة", "id": "t2_u1"},
+        {"label": "الوحدة الخامسة", "id": "t2_u2"},
+        {"label": "الوحدة السادسة", "id": "t2_u3"},
+        {"label": "اختبار آخر العام", "id": "final_exam", "milestone": True},
+    ],
+    "6": [
+        {"label": "الكل", "id": "all"},
+        {"label": "النحو والصرف — شامل", "id": "grammar_all"},
+        {"label": "النحو والصرف — النصف الأول", "id": "t1_grammar"},
+        {"label": "اختبار نصف العام", "id": "midterm", "milestone": True},
+        {"label": "النحو والصرف — النصف الثاني", "id": "t2_grammar"},
+        {"label": "القراءة والنصوص", "id": "t2_reading"},
+        {"label": "اختبار آخر العام", "id": "final_exam", "milestone": True},
+    ],
+    "10": [
+        {"label": "الكل", "id": "all"},
+        {"label": "الوحدة الرابعة", "id": "t2_u1"},
+        {"label": "الوحدة الخامسة", "id": "t2_u2"},
+        {"label": "الوحدة السادسة", "id": "t2_u3"},
+        {"label": "اختبار آخر العام", "id": "final_exam", "milestone": True},
+    ],
+}
+
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -227,6 +277,28 @@ def _validate_exam_question(question: object, model_id: str) -> None:
         raise ValueError(f"Invalid answer-key structure in {model_id}, question {number}")
 
 
+def exam_section_for_dest(dest: str) -> tuple[str, str] | None:
+    """Return the (section id, Arabic label) a pack belongs to, if any.
+
+    Physics (10) packs are tagged here, mirroring the published chemistry
+    catalog: the three unit packs are the term-2 units 4/5/6, and every
+    other physics pack is a general 2025 model, tagged as the final exam.
+    Other subjects keep whatever section their published/manual entry
+    already declares, so their metadata is left untouched.
+    """
+    subject_number = exam_model_destination_subject(dest)
+    if subject_number != 10:
+        return None
+    slug = dest.rsplit("/", 1)[-1]
+    if "unit04" in slug:
+        return ("t2_u1", "الوحدة الرابعة")
+    if "unit05" in slug:
+        return ("t2_u2", "الوحدة الخامسة")
+    if "unit06" in slug:
+        return ("t2_u3", "الوحدة السادسة")
+    return ("final_exam", "اختبار آخر العام")
+
+
 def parse_exam_model_pack(path: Path, dest: str) -> dict[str, object]:
     """Validate a reviewed JSON pack and return its safe store-card metadata."""
     subject_number = exam_model_destination_subject(dest)
@@ -283,12 +355,16 @@ def parse_exam_model_pack(path: Path, dest: str) -> dict[str, object]:
 
     if not approved_titles:
         raise ValueError("Automatic-exam pack contains no approved store models")
-    return {
+    metadata: dict[str, object] = {
         "contentType": "exam_models",
         "subjectNumber": subject_number,
         "packTitle": pack_title,
         "modelTitles": approved_titles,
     }
+    section = exam_section_for_dest(dest)
+    if section is not None:
+        metadata["section"], metadata["sectionLabel"] = section
+    return metadata
 
 
 def manual_exam_pack_metadata(entry: dict[str, object], dest: str) -> dict[str, object]:
@@ -302,12 +378,28 @@ def manual_exam_pack_metadata(entry: dict[str, object], dest: str) -> dict[str, 
     if not isinstance(titles, list) or not titles:
         raise ValueError("Manual modelTitles must be a non-empty list")
     model_titles = [_required_text(title, "Manual model title") for title in titles]
-    return {
+    metadata: dict[str, object] = {
         "contentType": "exam_models",
         "subjectNumber": subject_number,
         "packTitle": pack_title,
         "modelTitles": model_titles,
     }
+    # A hand-uploaded pack may declare its quiz section; it must match the
+    # published QUIZ_SECTIONS definition for the subject exactly.
+    declared_section = entry.get("section")
+    if declared_section is not None:
+        section_label = _required_text(entry.get("sectionLabel"), "Manual sectionLabel")
+        defined = {
+            str(item["id"]): str(item["label"])
+            for item in QUIZ_SECTIONS.get(str(subject_number), [])
+        }
+        if defined.get(str(declared_section)) != section_label:
+            raise ValueError(
+                "Manual section does not match the subject's QUIZ_SECTIONS definition"
+            )
+        metadata["section"] = str(declared_section)
+        metadata["sectionLabel"] = section_label
+    return metadata
 
 
 def is_store_content(dest: str) -> bool:
@@ -529,7 +621,7 @@ def main() -> int:
         return 1
 
     entries.sort(key=lambda item: str(item["dest"]))
-    catalog = {"version": 1, "entries": entries}
+    catalog = {"version": 1, "entries": entries, "quizSections": QUIZ_SECTIONS}
     catalog_path = STAGING / "catalog.json"
     catalog_path.write_text(
         json.dumps(catalog, ensure_ascii=False, indent=1), encoding="utf-8"
