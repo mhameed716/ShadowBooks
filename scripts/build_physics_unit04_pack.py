@@ -43,7 +43,7 @@ LESSON_BUCKET = {
     "عملية إرسال الصور تلفازيًّا": "لاسلكي",
     "التلفاز الملون": "لاسلكي",
 }
-ORDINALS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس"]
+ORDINALS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"]
 
 
 def load_jsonl(path):
@@ -70,7 +70,7 @@ def main():
     # textbook supplements so the 250 bank questions are all unique.
     EXCLUDE_DUPLICATES = {
         "m20-q9", "m17-q33", "m12-q47", "m02-q47", "m20-q20", "m05-q31",
-        "m14-q19", "m03-q32", "m17-q31", "m12-q9", "m04-q31", "m19-q47",
+        "m14-q19", "m03-q32", "m17-q31", "m12-q9", "m04-q31", "m19-q47", "m22-q30", "m23-q48",
     }
     for key in EXCLUDE_DUPLICATES:
         explanations.pop(key, None)
@@ -131,15 +131,15 @@ def main():
 
     # ---- deal into 5 models: per bucket 25 TF + 25 MCQ -> 5+5 per model ----
     rng = random.Random(20251224)
-    dealt = {b: {"true_false": [[] for _ in range(5)], "multiple_choice": [[] for _ in range(5)]} for b in BUCKETS}
+    dealt = {b: {"true_false": [[] for _ in range(10)], "multiple_choice": [[] for _ in range(10)]} for b in BUCKETS}
     for bucket in BUCKETS:
         for qtype in ("true_false", "multiple_choice"):
             pool = [x for x in bank if x["bucket"] == bucket and x["type"] == qtype]
-            assert len(pool) == 25, f"{bucket}/{qtype}: expected 25, got {len(pool)}"
+            assert len(pool) == 50, f"{bucket}/{qtype}: expected 50, got {len(pool)}"
             seed = int(hashlib.sha256(f"{bucket}|{qtype}".encode()).hexdigest()[:8], 16)
             random.Random(seed).shuffle(pool)
             for i, item in enumerate(pool):
-                dealt[bucket][qtype][i % 5].append(item)
+                dealt[bucket][qtype][i % 10].append(item)
 
     def interleave(items_by_bucket):
         out = []
@@ -156,7 +156,7 @@ def main():
         return out
 
     models = []
-    for k in range(5):
+    for k in range(10):
         tf_items = interleave({b: dealt[b]["true_false"][k] for b in BUCKETS})
         mcq_items = interleave({b: dealt[b]["multiple_choice"][k] for b in BUCKETS})
         ordered = tf_items + mcq_items
@@ -200,7 +200,7 @@ def main():
             questions.append(q)
         models.append({
             "id": f"unit04-model-{k+1:02d}",
-            "title": f"الوحدة الرابعة – الأجهزة الإلكترونية: النموذج {ORDINALS[k]}",
+            "title": f"النموذج {ORDINALS[k]}",
             "academic_year": "2025",
             "duration_seconds": None,
             "source_pdf": "نماذج_اختبارات_فيزياء_ثالث_ثانوي_2025م.pdf + كتاب الفيزياء للصف الثالث الثانوي (الوحدة الرابعة)",
@@ -211,7 +211,7 @@ def main():
             "app_delivery_status": "store_asset",
             "review_notes_ar": [
                 "نموذج من نماذج الوحدة الرابعة (الأجهزة الإلكترونية): 50 سؤالًا (25 صح/خطأ + 25 اختيار من متعدد)، متوازنة على دروس الوحدة الخمسة.",
-                "الأسئلة مأخوذة من النماذج العشرين للفيزياء 2025 (موثقة برقم النموذج والسؤال الأصلي) مع أسئلة مكمّلة من دروس كتاب الفيزياء لسد النقص حتى 250 سؤالًا فريدًا للوحدة.",
+                "الأسئلة مأخوذة من النماذج الأربعة والعشرين للفيزياء 2025 (موثقة برقم النموذج والسؤال الأصلي) مع أسئلة مكمّلة من دروس كتاب الفيزياء لسد النقص حتى 500 سؤال فريد للوحدة.",
                 "لكل سؤال تفسير للإجابة وموثع في الكتاب: الوحدة والدرس ورقم صفحة بداية الدرس في كتاب الفيزياء.",
             ],
             "questions": questions,
