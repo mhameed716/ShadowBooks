@@ -96,6 +96,7 @@ import com.shadowbooks.data.Book
 import com.shadowbooks.data.ExamModel
 import com.shadowbooks.data.ExamModelRepository
 import com.shadowbooks.data.ExamQuestion
+import com.shadowbooks.store.QuizSection
 import com.shadowbooks.store.StoreContent
 import com.shadowbooks.store.StoreDownloadState
 import com.shadowbooks.store.StoreDownloader
@@ -132,6 +133,9 @@ fun AutomaticQuizScreen(
     var models by remember(book.number) { mutableStateOf<List<ExamModel>?>(null) }
     var loadFailed by remember(book.number) { mutableStateOf(false) }
     var catalog by remember(book.number) { mutableStateOf(StoreContent.cachedCatalog(context)) }
+    var quizSections by remember(book.number) {
+        mutableStateOf(StoreContent.cachedQuizSections(context)[book.number].orEmpty())
+    }
     val downloadedEntries = remember(installedVersion) {
         StoreContent.downloadedEntries(context)
     }
@@ -149,7 +153,10 @@ fun AutomaticQuizScreen(
     }
 
     LaunchedEffect(book.number) {
-        StoreContent.refreshCatalog(context).onSuccess { catalog = it }
+        StoreContent.refreshCatalog(context).onSuccess {
+            catalog = it
+            quizSections = StoreContent.cachedQuizSections(context)[book.number].orEmpty()
+        }
     }
 
     LaunchedEffect(book.number, installedVersion, context) {
@@ -176,6 +183,13 @@ fun AutomaticQuizScreen(
                             model.copy(
                                 id = "${entry.dest}:${model.id}",
                                 academicYear = model.academicYear ?: packYear,
+                                // Keep the pack under its catalog section after
+                                // download (the pack file itself may not carry
+                                // it); fall back to any section inside the pack.
+                                sectionId = entry.section.takeIf(String::isNotBlank)
+                                    ?: model.sectionId,
+                                sectionLabel = entry.sectionLabel.takeIf(String::isNotBlank)
+                                    ?: model.sectionLabel,
                             )
                         }
                     }.onFailure { failed = true }
@@ -208,6 +222,7 @@ fun AutomaticQuizScreen(
                 book = book,
                 models = checkNotNull(models),
                 downloadablePacks = downloadablePacks,
+                sections = quizSections,
                 onBack = onBack,
             )
         }
@@ -251,6 +266,7 @@ private fun ExamQuizContent(
     book: Book,
     models: List<ExamModel>,
     downloadablePacks: List<StoreEntry>,
+    sections: List<QuizSection>,
     onBack: () -> Unit,
 ) {
     var stage by rememberSaveable(book.number) { mutableStateOf(QuizStage.Models) }
@@ -263,6 +279,7 @@ private fun ExamQuizContent(
                 bookTitle = book.title,
                 models = models,
                 downloadablePacks = downloadablePacks,
+                sections = sections,
                 selectedModelIndex = -1,
                 onModelSelect = {},
                 onStart = null,
@@ -371,6 +388,7 @@ private fun ExamQuizContent(
                     bookTitle = book.title,
                     models = models,
                     downloadablePacks = downloadablePacks,
+                    sections = sections,
                     selectedModelIndex = selectedModelIndex,
                     onModelSelect = { selectedModelIndex = it },
                     onStart = { stage = QuizStage.Intro },
@@ -530,22 +548,63 @@ private fun ModelPicker(
     bookTitle: String,
     models: List<ExamModel>,
     downloadablePacks: List<StoreEntry>,
+    sections: List<QuizSection> = emptyList(),
     selectedModelIndex: Int,
     onModelSelect: (Int) -> Unit,
     onStart: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     var selectedYear by rememberSaveable(bookTitle) { mutableStateOf("") }
+    // Blank (or the catalog's "all" chip) means every section: «الكل».
+    var selectedSection by rememberSaveable(bookTitle) { mutableStateOf("") }
+    val availableSections = remember(models, downloadablePacks, sections) {
+        if (sections.isNotEmpty()) {
+            sections
+        } else {
+            // No published chip list for this subject: derive chips from the
+            // sections the installed/downloadable packs actually carry.
+            val derived = (
+                models.mapNotNull { model ->
+                    model.sectionId?.takeIf(String::isNotBlank)?.let { id ->
+                        id to (model.sectionLabel?.takeIf(String::isNotBlank) ?: id)
+                    }
+                } + downloadablePacks.mapNotNull { entry ->
+                    entry.section.takeIf(String::isNotBlank)?.let { id ->
+                        id to entry.sectionLabel.takeIf(String::isNotBlank).orEmpty().ifBlank { id }
+                    }
+                }
+                ).distinctBy { it.first }
+            if (derived.isEmpty()) {
+                emptyList()
+            } else {
+                listOf(QuizSection(id = "all", label = "الكل")) +
+                    derived.map { (id, label) -> QuizSection(id = id, label = label) }
+            }
+        }
+    }
     val availableYears = remember(models, downloadablePacks) {
         (models.mapNotNull(::modelAcademicYear) + downloadablePacks.mapNotNull { quizYearFromSource(it.dest) })
             .distinct()
             .sortedByDescending { it.toIntOrNull() ?: 0 }
     }
+    fun matchesSection(sectionId: String?): Boolean =
+        selectedSection.isBlank() || selectedSection == "all" || sectionId == selectedSection
     val visibleModels = models.withIndex().filter { (_, model) ->
-        selectedYear.isBlank() || modelAcademicYear(model) == selectedYear
+        (selectedYear.isBlank() || modelAcademicYear(model) == selectedYear) &&
+            matchesSection(model.sectionId)
     }
     val visiblePacks = downloadablePacks.filter { entry ->
-        selectedYear.isBlank() || quizYearFromSource(entry.dest) == selectedYear
+        (selectedYear.isBlank() || quizYearFromSource(entry.dest) == selectedYear) &&
+            matchesSection(entry.section.takeIf(String::isNotBlank))
+    }
+    val selectedSectionLabel = availableSections
+        .firstOrNull { it.id == selectedSection }?.label
+    fun selectFirstMatching(year: String, section: String) {
+        val first = models.indexOfFirst { model ->
+            (year.isBlank() || modelAcademicYear(model) == year) &&
+                (section.isBlank() || section == "all" || model.sectionId == section)
+        }
+        if (first >= 0) onModelSelect(first)
     }
     val canStartSelectedModel = visibleModels.any { it.index == selectedModelIndex }
 
@@ -563,12 +622,35 @@ private fun ModelPicker(
                 fontSize = 24.sp,
             )
             Text(
-                "اختر سنة الاختبار والنموذج، أو نزّل نموذجًا معتمدًا مباشرةً من هنا.",
+                "اختر قسم الاختبار وسنته والنموذج، أو نزّل نموذجًا معتمدًا مباشرةً من هنا.",
                 color = QuizMuted,
                 fontFamily = QuizFont,
                 fontSize = 14.sp,
                 lineHeight = 21.sp,
             )
+
+            if (availableSections.size > 1) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    availableSections.forEach { section ->
+                        val isAll = section.id == "all"
+                        QuizFilterChip(
+                            label = section.label,
+                            selected = if (isAll) {
+                                selectedSection.isBlank() || selectedSection == "all"
+                            } else {
+                                selectedSection == section.id
+                            },
+                            onClick = {
+                                selectedSection = if (isAll) "" else section.id
+                                selectFirstMatching(selectedYear, selectedSection)
+                            },
+                        )
+                    }
+                }
+            }
 
             if (availableYears.isNotEmpty()) {
                 Row(
@@ -586,8 +668,7 @@ private fun ModelPicker(
                             selected = selectedYear == year,
                             onClick = {
                                 selectedYear = year
-                                val firstForYear = models.indexOfFirst { modelAcademicYear(it) == year }
-                                if (firstForYear >= 0) onModelSelect(firstForYear)
+                                selectFirstMatching(year, selectedSection)
                             },
                         )
                     }
@@ -611,7 +692,13 @@ private fun ModelPicker(
                 }
             } else if (visibleModels.isEmpty()) {
                 Text(
-                    "لا توجد نماذج متاحة لهذا العام حاليًا.",
+                    when {
+                        selectedSectionLabel != null && selectedSection.isNotBlank() &&
+                            selectedSection != "all" ->
+                            "لا توجد نماذج متاحة في قسم «$selectedSectionLabel» حاليًا."
+                        selectedYear.isNotBlank() -> "لا توجد نماذج متاحة لهذا العام حاليًا."
+                        else -> "لا توجد نماذج متاحة حاليًا."
+                    },
                     color = QuizMuted,
                     fontFamily = QuizFont,
                     fontSize = 14.sp,
@@ -646,9 +733,16 @@ private fun ModelPicker(
                     QuizPackDownloadCard(entry)
                 }
             }
-            if (downloadablePacks.isNotEmpty() && visiblePacks.isEmpty() && selectedYear.isNotBlank()) {
+            if (downloadablePacks.isNotEmpty() && visiblePacks.isEmpty() &&
+                (selectedYear.isNotBlank() ||
+                    (selectedSection.isNotBlank() && selectedSection != "all"))
+            ) {
                 Text(
-                    "لا توجد حزم تنزيل مسجلة لعام $selectedYear.",
+                    if (selectedYear.isNotBlank()) {
+                        "لا توجد حزم تنزيل مسجلة لعام $selectedYear."
+                    } else {
+                        "لا توجد حزم تنزيل مسجلة في هذا القسم."
+                    },
                     color = QuizMuted,
                     fontFamily = QuizFont,
                     fontSize = 13.sp,
@@ -727,6 +821,9 @@ private fun ModelCard(
                     modelAcademicYear(model)?.let { year ->
                         Text("عام $year", color = QuizMuted, fontFamily = QuizFont, fontSize = 13.sp)
                     }
+                    model.sectionLabel?.takeIf(String::isNotBlank)?.let { sectionLabel ->
+                        Text(sectionLabel, color = QuizMuted, fontFamily = QuizFont, fontSize = 13.sp)
+                    }
                 }
                 if (selected) {
                     Icon(Icons.Filled.CheckCircle, contentDescription = "النموذج المحدد", tint = QuizBlue)
@@ -782,6 +879,7 @@ private fun QuizPackDownloadCard(entry: StoreEntry) {
                     Text(packTitle, color = QuizInk, fontFamily = QuizFont, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                     Text(
                         buildString {
+                            if (entry.sectionLabel.isNotBlank()) append("${entry.sectionLabel} · ")
                             if (year != null) append("عام $year · ")
                             append("${entry.modelTitles.size} نموذج")
                         },

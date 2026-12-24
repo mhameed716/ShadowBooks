@@ -42,6 +42,12 @@ data class StoreEntry(
     val examSubjectNumber: Int? = null,
     val packTitle: String = "",
     val modelTitles: List<String> = emptyList(),
+    /** Automatic-quiz section (chip) this pack belongs to, e.g. "t1_u1".
+     * Blank for packs the catalog does not tag with a section; such packs
+     * show only under the "الكل" chip. */
+    val section: String = "",
+    /** Arabic label of [section] as published in the catalog, e.g. "الوحدة الأولى". */
+    val sectionLabel: String = "",
 ) {
     val fileName: String get() = dest.substringAfterLast('/')
     val isExamModel: Boolean get() = StoreContent.isExamModelDest(dest)
@@ -50,6 +56,18 @@ data class StoreEntry(
     val isStudy: Boolean get() = dest.startsWith("books/study/") &&
         dest.endsWith(".pdf", ignoreCase = true)
 }
+
+/**
+ * One automatic-quiz section chip for a subject, as published in the
+ * catalog's top-level "quizSections" map (keyed by subject number). The
+ * first chip is always "all" / "الكل"; milestone chips (midterm/final exam)
+ * carry [milestone] = true.
+ */
+data class QuizSection(
+    val id: String,
+    val label: String,
+    val milestone: Boolean = false,
+)
 
 object StoreContent {
     private val EXAM_MODEL_DEST = Regex("^exams/(\\d{2})/([A-Za-z0-9][A-Za-z0-9._-]*\\.json)$")
@@ -76,10 +94,13 @@ object StoreContent {
             (dest.startsWith("books/") && dest.endsWith(".pdf", ignoreCase = true))
     }
 
-    private fun bundledTrialCatalog(context: Context): List<StoreEntry> =
+    private fun bundledTrialCatalogText(context: Context): String =
         context.assets.open(TRIAL_CATALOG_ASSET).bufferedReader(Charsets.UTF_8).use { reader ->
-            parseCatalog(reader.readText())
+            reader.readText()
         }
+
+    private fun bundledTrialCatalog(context: Context): List<StoreEntry> =
+        parseCatalog(bundledTrialCatalogText(context))
 
     /** Bumped whenever a file is installed or deleted, so lists can refresh. */
     var installedVersion by mutableIntStateOf(0)
@@ -181,6 +202,8 @@ object StoreContent {
                             ""
                         },
                     modelTitles = catalogEntry?.modelTitles.orEmpty(),
+                    section = catalogEntry?.section.orEmpty(),
+                    sectionLabel = catalogEntry?.sectionLabel.orEmpty(),
                 )
             }
             .toList()
@@ -229,6 +252,30 @@ object StoreContent {
             parseCatalog(cache.readText(Charsets.UTF_8))
         } catch (e: Exception) {
             emptyList()
+        }
+    }
+
+    /**
+     * Automatic-quiz section chips per subject number, from the cached
+     * catalog's top-level "quizSections" map. Empty when no catalog has
+     * been cached yet (or the published catalog declares none).
+     */
+    fun cachedQuizSections(context: Context): Map<Int, List<QuizSection>> {
+        val text = try {
+            if (BuildConfig.BUILD_TYPE == "trial") {
+                bundledTrialCatalogText(context)
+            } else {
+                val cache = catalogCacheFile(context)
+                if (!cache.isFile) return emptyMap()
+                cache.readText(Charsets.UTF_8)
+            }
+        } catch (e: Exception) {
+            return emptyMap()
+        }
+        return try {
+            parseQuizSections(text)
+        } catch (e: Exception) {
+            emptyMap()
         }
     }
 
@@ -288,6 +335,11 @@ object StoreContent {
                     ) {
                         continue
                     }
+                    // The catalog tags some packs with their automatic-quiz
+                    // section; keep it so a downloaded pack stays under its
+                    // unit chip instead of falling back to "الكل".
+                    val section = (item.opt("section") as? String)?.trim().orEmpty()
+                    val sectionLabel = (item.opt("sectionLabel") as? String)?.trim().orEmpty()
                     add(
                         StoreEntry(
                             dest = dest,
@@ -300,6 +352,8 @@ object StoreContent {
                             examSubjectNumber = subjectNumber,
                             packTitle = packTitle,
                             modelTitles = modelTitles,
+                            section = section,
+                            sectionLabel = sectionLabel,
                         ),
                     )
                 } else {
@@ -308,6 +362,40 @@ object StoreContent {
                 }
             }
         }
+    }
+
+    /**
+     * Parses the catalog's top-level "quizSections" map: subject number ->
+     * ordered section chips. Malformed subjects/chips are skipped rather
+     * than rejecting the whole catalog, so older catalogs without the map
+     * (or without a given subject) simply yield no chips for that subject.
+     */
+    fun parseQuizSections(text: String): Map<Int, List<QuizSection>> {
+        val root = JSONObject(text)
+        val sectionsObject = root.optJSONObject("quizSections") ?: return emptyMap()
+        val result = mutableMapOf<Int, List<QuizSection>>()
+        val subjectKeys = sectionsObject.keys()
+        while (subjectKeys.hasNext()) {
+            val subjectNumber = subjectKeys.next().toIntOrNull() ?: continue
+            val chipsArray = sectionsObject.optJSONArray(subjectNumber.toString()) ?: continue
+            val chips = buildList {
+                for (i in 0 until chipsArray.length()) {
+                    val chip = chipsArray.optJSONObject(i) ?: continue
+                    val id = (chip.opt("id") as? String)?.trim().orEmpty()
+                    val label = (chip.opt("label") as? String)?.trim().orEmpty()
+                    if (id.isEmpty() || label.isEmpty()) continue
+                    add(
+                        QuizSection(
+                            id = id,
+                            label = label,
+                            milestone = chip.opt("milestone") == true,
+                        ),
+                    )
+                }
+            }
+            if (chips.isNotEmpty()) result[subjectNumber] = chips
+        }
+        return result
     }
 
     /** GET with manual redirect handling (release URLs redirect to signed hosts). */
