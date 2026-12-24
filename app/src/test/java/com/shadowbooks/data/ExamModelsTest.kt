@@ -138,6 +138,30 @@ class ExamModelsTest {
         )
     }
 
+    @Test
+    fun parsesSectionAndNumericYearFromPublishedPackFields() {
+        // Published packs (e.g. chemistry units) declare their section inside
+        // the pack with snake_case keys and a numeric root "year".
+        val root = JSONObject(makeStorePackFromApprovedQuranModel())
+            .put("year", 2025)
+            .put("section", "t1_u1")
+            .put("section_label", "الوحدة الأولى")
+        val model = root.getJSONArray("models").getJSONObject(0)
+        model.remove("academic_year")
+        model.put("section", "t1_u1")
+        model.put("section_label", "الوحدة الأولى")
+
+        val parsed = ExamModelRepository.parseDownloadedModelPack(
+            root.toString(),
+            expectedSubjectNumber = 1,
+        )
+
+        val parsedModel = parsed.models.single()
+        assertEquals("t1_u1", parsedModel.sectionId)
+        assertEquals("الوحدة الأولى", parsedModel.sectionLabel)
+        assertEquals("2025", parsedModel.academicYear)
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun rejectsAStorePackWhoseSubjectDoesNotMatchItsDestination() {
         ExamModelRepository.parseDownloadedModelPack(

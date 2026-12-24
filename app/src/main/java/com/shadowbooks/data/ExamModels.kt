@@ -35,6 +35,10 @@ data class ExamModel(
     val durationSeconds: Int?,
     /** Optional academic year inherited from the approved model pack. */
     val academicYear: String? = null,
+    /** Automatic-quiz section chip id (e.g. "t1_u1"), when the pack declares one. */
+    val sectionId: String? = null,
+    /** Arabic label of [sectionId] (e.g. "الوحدة الأولى"). */
+    val sectionLabel: String? = null,
 )
 
 data class ExamModelPack(
@@ -66,7 +70,7 @@ object ExamModelRepository {
         return parseModels(
             models,
             deliveryStatus = "bundled_asset",
-            defaultAcademicYear = root.optString("year").takeIf(String::isNotBlank),
+            defaultAcademicYear = root.yearText("year"),
         )
     }
 
@@ -102,7 +106,9 @@ object ExamModelRepository {
             models,
             deliveryStatus = "store_asset",
             rejectUnexpectedDelivery = true,
-            defaultAcademicYear = root.optString("year").takeIf(String::isNotBlank),
+            defaultAcademicYear = root.yearText("year"),
+            defaultSectionId = root.sectionText("section"),
+            defaultSectionLabel = root.sectionText("sectionLabel", "section_label"),
         )
         require(approved.isNotEmpty()) { "Automatic-exam pack contains no approved models" }
         require(approved.map(ExamModel::id).distinct().size == approved.size) {
@@ -117,6 +123,8 @@ object ExamModelRepository {
         deliveryStatus: String,
         rejectUnexpectedDelivery: Boolean = false,
         defaultAcademicYear: String? = null,
+        defaultSectionId: String? = null,
+        defaultSectionLabel: String? = null,
     ): List<ExamModel> {
         val approved = mutableListOf<ExamModel>()
         for (modelIndex in 0 until models.length()) {
@@ -164,8 +172,10 @@ object ExamModelRepository {
                 title = title,
                 questions = questions,
                 durationSeconds = duration,
-                academicYear = modelObject.optString("academic_year")
-                    .takeIf(String::isNotBlank) ?: defaultAcademicYear,
+                academicYear = modelObject.yearText("academic_year") ?: defaultAcademicYear,
+                sectionId = modelObject.sectionText("section") ?: defaultSectionId,
+                sectionLabel = modelObject.sectionText("sectionLabel", "section_label")
+                    ?: defaultSectionLabel,
             )
         }
         return approved
@@ -265,6 +275,34 @@ object ExamModelRepository {
             imageMimeType = imageMimeType,
             imageDataBase64 = imageDataBase64,
         )
+    }
+
+    /**
+     * Academic-year text accepting both the string form ("2025") and the
+     * numeric form (2025) found in published packs; blank/missing -> null.
+     */
+    private fun JSONObject.yearText(key: String): String? {
+        if (!has(key) || isNull(key)) return null
+        return when (val value = opt(key)) {
+            is String -> value.trim().takeIf { it.isNotEmpty() }
+            is Number -> value.toLong().toString().takeIf { value.toDouble() == value.toLong().toDouble() }
+                ?: value.toString()
+            else -> null
+        }
+    }
+
+    /**
+     * Optional section text; packs in the wild declare the label either as
+     * "sectionLabel" (catalog style) or "section_label" (pack style), so
+     * both keys are accepted and trimmed.
+     */
+    private fun JSONObject.sectionText(vararg keys: String): String? {
+        for (key in keys) {
+            if (!has(key) || isNull(key)) continue
+            val value = opt(key)
+            if (value is String && value.isNotBlank()) return value.trim()
+        }
+        return null
     }
 
     private fun JSONObject.optionalText(key: String): String? {

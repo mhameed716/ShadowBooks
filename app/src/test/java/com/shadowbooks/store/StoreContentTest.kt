@@ -43,6 +43,53 @@ class StoreContentTest {
     }
 
     @Test
+    fun catalogKeepsExamPackSectionAndParsesQuizSections() {
+        val modelPack = JSONObject()
+            .put("dest", "exams/10/physics-t1-unit1-2025-model-01.json")
+            .put("size", 4096)
+            .put("sha256", "d".repeat(64))
+            .put("rev", 1)
+            .put("asset", "f-unit1.json")
+            .put("contentType", "exam_models")
+            .put("subjectNumber", 10)
+            .put("packTitle", "الوحدة الأولى — النموذج 01")
+            .put("modelTitles", JSONArray().put("الوحدة الأولى — النموذج الأول"))
+            .put("section", "t1_u1")
+            .put("sectionLabel", "الوحدة الأولى")
+        val catalog = JSONObject()
+            .put("entries", JSONArray().put(modelPack))
+            .put(
+                "quizSections",
+                JSONObject().put(
+                    "10",
+                    JSONArray()
+                        .put(JSONObject().put("id", "all").put("label", "الكل"))
+                        .put(JSONObject().put("id", "t1_u1").put("label", "الوحدة الأولى"))
+                        .put(
+                            JSONObject().put("id", "midterm").put("label", "اختبار نصف العام")
+                                .put("milestone", true),
+                        ),
+                ),
+            )
+
+        val entries = StoreContent.parseCatalog(catalog.toString())
+        val pack = entries.single()
+        assertEquals("t1_u1", pack.section)
+        assertEquals("الوحدة الأولى", pack.sectionLabel)
+
+        val sections = StoreContent.parseQuizSections(catalog.toString())
+        assertEquals(
+            listOf(
+                QuizSection("all", "الكل"),
+                QuizSection("t1_u1", "الوحدة الأولى"),
+                QuizSection("midterm", "اختبار نصف العام", milestone = true),
+            ),
+            sections[10],
+        )
+        assertTrue(sections[9].isNullOrEmpty())
+    }
+
+    @Test
     fun catalogRejectsUnscopedJsonAndUnsafeDestinations() {
         val untypedJson = JSONObject()
             .put("dest", "exams/09/models.json")
