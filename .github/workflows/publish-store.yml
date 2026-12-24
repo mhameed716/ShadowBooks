@@ -21,6 +21,11 @@ on:
         type: boolean
         required: false
         default: false
+      probe_models:
+        description: 'TEMP: probe physics source PDF model count (writes raw text to branch)'
+        type: boolean
+        required: false
+        default: false
   push:
     branches: [main]
     paths:
@@ -213,3 +218,47 @@ jobs:
               )
               print("Pack-only store publish complete.")
           PY
+
+  probe-models:
+    if: ${{ inputs.probe_models }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: pip install -q gdown PyMuPDF
+      - name: Probe source PDF pages and model headers, commit raw text
+        run: |
+          python3 - <<'PYEOF2'
+          import gdown, fitz, os, re
+          out = []
+          url = 'https://drive.google.com/uc?id=1T20wvISvQnaJ2m5gb-BVZ0__9rT8QtP5'
+          gdown.download(url, 'src.pdf', quiet=True)
+          doc = fitz.open('src.pdf')
+          out.append(f'TOTAL_PAGES {len(doc)}')
+          code_re = re.compile(r'رمز النموذج\\s*([A-Za-z0-9.\\-]+)')
+          hdr_re = re.compile(r'النموذج\\s+(الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|الحادي عشر|الثاني عشر|الثالث عشر|الرابع عشر|الخامس عشر|السادس عشر|السابع عشر|الثامن عشر|التاسع عشر|العشرون|الحادي والعشرون|الثاني والعشرون|الثالث والعشرون|الرابع والعشرون|الخامس والعشرون|السادس والعشرون|السابع والعشرون|الثامن والعشرون|التاسع والعشرون|الثلاثون)')
+          count = 0
+          for i, page in enumerate(doc, start=1):
+              text = page.get_text()
+              for m in code_re.finditer(text):
+                  count += 1
+                  out.append(f'CODE page {i}: {m.group(0)}')
+              for m in hdr_re.finditer(text):
+                  out.append(f'HDR page {i}: {m.group(0)}')
+          out.append(f'CODE_COUNT {count}')
+          # last pages first lines
+          for i in range(max(1, len(doc)-4), len(doc)+1):
+              text = doc[i-1].get_text().replace(chr(10), ' ')
+              out.append(f'LAST page {i}: {text[:160]!r}')
+          out.append('DONE-PROBE')
+          os.makedirs('store/reviews', exist_ok=True)
+          with open('store/reviews/physics-source-probe.txt', 'w', encoding='utf-8') as f:
+              f.write('\n'.join(out))
+          print('WROTE probe, pages:', len(doc), 'codes:', count)
+          PYEOF2
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store/reviews/physics-source-probe.txt
+          git diff --cached --quiet && echo "no changes" || git commit -m "probe: physics source PDF model count (temporary)"
+          git push origin HEAD:${{ github.ref_name }}
