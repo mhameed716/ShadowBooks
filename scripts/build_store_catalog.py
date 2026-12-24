@@ -285,20 +285,29 @@ def _validate_exam_question(question: object, model_id: str) -> None:
 def exam_section_for_dest(dest: str) -> tuple[str, str] | None:
     """Return the (section id, Arabic label) a pack belongs to, if any.
 
-    Physics (10) packs are tagged here, mirroring the published chemistry
-    catalog exactly: one single-model pack per model, named
-    physics-t1-unit1-2025-model-NN for term-1 unit 1 and
-    physics-t2-unit{4,5,6}-2025-model-NN for the term-2 units, and every
-    other physics pack is a general 2025 model, tagged as the final exam.
+    Physics (10) and chemistry (9) packs share the same slug scheme and
+    chip list: one single-model pack per model, named
+    <subject>-t1-unit1-2025-model-NN for term-1 unit 1 and
+    <subject>-t2-unit{4,5,6}-2025-model-NN for the term-2 units, midterm
+    packs tagged as the midterm, and every other pack a general 2025
+    model, tagged as the final exam — exactly as published in the live
+    catalog. Tagging here (instead of relying on manual entries) keeps a
+    pack's section in the catalog whenever its file is (re)published.
     Other subjects keep whatever section their published/manual entry
     already declares, so their metadata is left untouched.
     """
     subject_number = exam_model_destination_subject(dest)
-    if subject_number != 10:
+    if subject_number not in (9, 10):
         return None
     slug = dest.rsplit("/", 1)[-1]
+    if "midterm" in slug:
+        return ("midterm", "اختبار نصف العام")
     if "t1-unit1" in slug or "unit01" in slug:
         return ("t1_u1", "الوحدة الأولى")
+    if "t1-unit2" in slug or "unit02" in slug:
+        return ("t1_u2", "الوحدة الثانية")
+    if "t1-unit3" in slug or "unit03" in slug:
+        return ("t1_u3", "الوحدة الثالثة")
     if "t2-unit4" in slug or "unit04" in slug:
         return ("t2_u1", "الوحدة الرابعة")
     if "t2-unit5" in slug or "unit05" in slug:

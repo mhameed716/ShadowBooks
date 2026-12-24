@@ -230,6 +230,47 @@ class StoreCatalogContentTest(unittest.TestCase):
         self.assertEqual("اختبار آخر العام", metadata["sectionLabel"])
         self.assertEqual(["النموذج الأول"], metadata["modelTitles"])
 
+    def test_chemistry_packs_carry_sections_like_physics(self) -> None:
+        # The general chemistry pack in the repo is the final-exam section,
+        # and unit/midterm chemistry slugs map to their catalog sections so
+        # a (re)publish never drops a chemistry pack's section.
+        metadata = catalog_builder.parse_exam_model_pack(
+            ROOT / "store/packs/chemistry-2025-model-01.json",
+            "exams/09/chemistry-2025-model-01.json",
+        )
+        self.assertEqual("final_exam", metadata["section"])
+        self.assertEqual("اختبار آخر العام", metadata["sectionLabel"])
+        self.assertEqual(
+            ("t1_u1", "الوحدة الأولى"),
+            catalog_builder.exam_section_for_dest(
+                "exams/09/chemistry-t1-unit1-2025-model-01.json"
+            ),
+        )
+        self.assertEqual(
+            ("t1_u2", "الوحدة الثانية"),
+            catalog_builder.exam_section_for_dest(
+                "exams/09/chemistry-t1-unit2-2025-model-01.json"
+            ),
+        )
+        self.assertEqual(
+            ("t1_u3", "الوحدة الثالثة"),
+            catalog_builder.exam_section_for_dest(
+                "exams/09/chemistry-t1-unit3-2025-model-01.json"
+            ),
+        )
+        self.assertEqual(
+            ("midterm", "اختبار نصف العام"),
+            catalog_builder.exam_section_for_dest(
+                "exams/09/chemistry-midterm-2025-model-01.json"
+            ),
+        )
+        self.assertEqual(
+            ("t2_u3", "الوحدة السادسة"),
+            catalog_builder.exam_section_for_dest(
+                "exams/09/chemistry-t2-unit6-2025-model-01.json"
+            ),
+        )
+
     def test_quiz_sections_definition_includes_physics_like_chemistry(self) -> None:
         sections = catalog_builder.QUIZ_SECTIONS
         for subject in ("2", "6", "9", "10"):
