@@ -6,6 +6,16 @@ name: Publish Store Content
 # fixed "store" release, and publishes the catalog last.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Choose a full sync, the mathematics differentiation summary only, or the merged Hadith book only.'
+        type: choice
+        options:
+          - full
+          - mathematics-differentiation
+          - hadith-merged
+        default: full
+        required: true
   push:
     branches: [main]
     paths:
@@ -15,6 +25,12 @@ on:
       - 'scripts/download_books.sh'
       - 'scripts/download_study_assets.py'
       - 'scripts/study-assets-manifest.json'
+      - 'scripts/build_math_differentiation_pdf.py'
+      - 'scripts/publish_math_differentiation.py'
+      - 'scripts/merge_hadith_parts.py'
+      - 'scripts/publish_hadith_merged.py'
+      - 'scripts/selected_series_pdf_utils.py'
+      - 'editorial/mathematics/differentiation/**'
 
 permissions:
   contents: write
@@ -30,12 +46,38 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Install the pinned PDF renderer for the mathematics differentiation summary
+        if: ${{ inputs.mode == 'mathematics-differentiation' }}
+        run: pip install PyMuPDF==2.3
+
+      - name: Build the full-photo mathematics differentiation summary in printed-page order
+        if: ${{ inputs.mode == 'mathematics-differentiation' }}
+        run: python3 scripts/build_math_differentiation_pdf.py
+
+      - name: Publish only the mathematics differentiation summary and additive catalog entry
+        if: ${{ inputs.mode == 'mathematics-differentiation' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish_math_differentiation.py
+
+      - name: Install the pinned PDF tooling for the merged Hadith book
+        if: ${{ inputs.mode == 'hadith-merged' || github.event_name != 'workflow_dispatch' || inputs.mode == 'full' }}
+        run: pip install PyMuPDF==2.3
+
+      - name: Publish only the merged Hadith book and its catalog entry
+        if: ${{ inputs.mode == 'hadith-merged' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish_hadith_merged.py
+
       - name: Collect textbooks, study PDFs, and Quran audio from their sources
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'full' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: bash scripts/download_books.sh
 
       - name: Stage bundled textbooks and study PDFs
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'full' }}
         run: |
           set -euo pipefail
           staging=app/build/store-content
@@ -47,13 +89,12 @@ jobs:
           fi
           find "$staging" -type f | sort
 
-      - name: Install the cover renderer
-        run: pip install PyMuPDF
-
       - name: Build the store catalog
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'full' }}
         run: python3 scripts/build_store_catalog.py
 
       - name: Publish to the store release
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'full' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/publish_store.sh

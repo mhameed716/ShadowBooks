@@ -11,14 +11,16 @@ mkdir -p "$BOOKS_DIR"
 # assembled into app/build/generated/bundled-assets for the Gradle source sets.
 ASSET_MODE="${ASSET_MODE:-full}"
 
-# All fifteen textbook PDFs: filename|public Google Drive file id.
+# All fourteen textbook PDFs: filename|public Google Drive file id.
 # Existing valid PDFs are reused; the English pupil edition is checked against its prepared Arabic pages below.
+# Hadith part 2 is deliberately not listed: the collector merges it into
+# hadith-part-1.pdf below (one single book file: lesson 6 follows lesson 5),
+# so no separate hadith-part-2.pdf is ever staged or published.
 BOOKS=(
   'quran-and-its-sciences.pdf|1-rZkVdr_L1Hic3O2ReeWXePQxQ_yo0vl'
   'faith-and-purification.pdf|1OxZJHGBx2LKIPBkp0N-oxyVDLfBBCS75'
   'fiqh.pdf|1JyEYWVE5lhXnNKDhlsvPhUelwe2ilzW2'
   'hadith-part-1.pdf|14V64TVQ0KKgSrn7-dEM1DhzCixi-WxUs'
-  'hadith-part-2.pdf|1azLcY4ZMfcSuhKEFg072b1mjuuuCg0MK'
   'seerah.pdf|1n02Wsuc0X9Hg7cqj9m41BvVHg7vLwKKu'
   'grammar-and-morphology.pdf|18HTEjeHlZfAgGcfwk-fMOPNygzhh7X2W'
   'reading-and-expression.pdf|1U7Ix8l5qwHSKqOcnsfCcuTTxf1iLp93T'
@@ -70,6 +72,14 @@ for entry in "${BOOKS[@]}"; do
     exit 1
   fi
 done
+
+# Merge Hadith part 2 into hadith-part-1.pdf so the app's Hadith book is a
+# single file (part 1 ends at lesson 5; part 2 continues from lesson 6).
+# The merger pins both Drive sources by SHA-256 and verifies every merged
+# page against its source, failing closed on any mismatch. Requires PyMuPDF.
+if [[ "$ASSET_MODE" == "full" ]]; then
+  python3 "$ROOT_DIR/scripts/merge_hadith_parts.py" --in-place "$BOOKS_DIR/hadith-part-1.pdf"
+fi
 
 # Download study PDFs into app/build (ignored by Git/snapshots), where full variants package them as assets.
 # The reviewed pupil translation now ships in Git, so the light build fetches nothing here.
@@ -419,4 +429,4 @@ done
 cp "$ROOT_DIR/app/src/main/assets/licenses/Noto-Naskh-OFL.txt" "$BUNDLED/licenses/"
 echo "Full bundled assets ready: $(find "$BUNDLED" -type f | wc -l | tr -d ' ') files."
 
-echo "All 15 textbooks, 20 generated study PDFs, the reviewed PDF, both Quran recitations, and the Arabic exam PDFs are ready for the full build."
+echo "All 14 textbooks, 20 generated study PDFs, the reviewed PDF, both Quran recitations, and the Arabic exam PDFs are ready for the full build."
