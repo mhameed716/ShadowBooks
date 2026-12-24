@@ -21,6 +21,11 @@ on:
         type: boolean
         required: false
         default: false
+      probe_book:
+        description: 'TEMP: OCR physics book pages 100-180 headings (writes text to branch)'
+        type: boolean
+        required: false
+        default: false
   push:
     branches: [main]
     paths:
@@ -213,3 +218,40 @@ jobs:
               )
               print("Pack-only store publish complete.")
           PY
+
+  probe-book:
+    if: ${{ inputs.probe_book }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe physics book lesson headings via OCR, commit text
+        run: |
+          pip install -q gdown PyMuPDF
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara >/dev/null 2>&1 || true
+          python3 - <<'PYEOF3'
+          import gdown, fitz, subprocess, os
+          url = 'https://drive.google.com/uc?id=1ydW9Sf53oxj-0xoOSfEPVJJqVXFQ0Is7'
+          gdown.download(url, 'book.pdf', quiet=True)
+          doc = fitz.open('book.pdf')
+          out = [f'TOTAL_PAGES {len(doc)}']
+          os.makedirs('bookpages', exist_ok=True)
+          for pageno in range(100, min(len(doc),180)+1):
+              page = doc[pageno-1]
+              pix = page.get_pixmap(dpi=200)
+              img = f'bookpages/p{pageno:03d}.png'
+              pix.save(img)
+              txt = subprocess.run(['tesseract', img, 'stdout', '-l', 'ara+eng', '--psm','6'], capture_output=True, text=True).stdout
+              lines = [l.strip() for l in txt.splitlines() if l.strip()]
+              out.append(f'===== PDFPAGE {pageno} =====')
+              out.append(' | '.join(lines[:14]))
+          with open('store/reviews/physics-book-probe.txt','w',encoding='utf-8') as f:
+              f.write('\n'.join(out))
+          print('WROTE book probe')
+          PYEOF3
+          rm -rf bookpages book.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store/reviews/physics-book-probe.txt
+          git diff --cached --quiet && echo "no changes" || git commit -m "probe: physics book pages 100-180 OCR headings (temporary)"
+          git push origin HEAD:${{ github.ref_name }}
