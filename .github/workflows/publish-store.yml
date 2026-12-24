@@ -21,11 +21,6 @@ on:
         type: boolean
         required: false
         default: false
-      probe_models:
-        description: 'TEMP: probe physics source PDF model count (writes raw text to branch)'
-        type: boolean
-        required: false
-        default: false
   push:
     branches: [main]
     paths:
@@ -218,38 +213,3 @@ jobs:
               )
               print("Pack-only store publish complete.")
           PY
-
-  probe-models:
-    if: ${{ inputs.probe_models }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install tools
-        run: pip install -q gdown PyMuPDF
-      - name: Probe source PDF pages and model headers, commit raw text
-        run: |
-          python3 - <<'PYEOF2'
-          import gdown, fitz, os
-          out = []
-          url = 'https://drive.google.com/uc?id=1T20wvISvQnaJ2m5gb-BVZ0__9rT8QtP5'
-          gdown.download(url, 'src.pdf', quiet=True)
-          doc = fitz.open('src.pdf')
-          out.append(f'TOTAL_PAGES {len(doc)}')
-          os.makedirs('store/reviews/physics-src-pages', exist_ok=True)
-          for pageno in range(86, 102):
-              page = doc[pageno-1]
-              out.append(f'===== PAGE {pageno} TEXT =====')
-              out.append(page.get_text())
-              pix = page.get_pixmap(dpi=170)
-              pix.save(f'store/reviews/physics-src-pages/p{pageno:03d}.png')
-          out.append('DONE-EXTRACT-21-24')
-          with open('store/reviews/physics-models-21-24.txt', 'w', encoding='utf-8') as f:
-              f.write('\n'.join(out))
-          print('WROTE extract pages 86-101')
-          PYEOF2
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add store/reviews/physics-models-21-24.txt store/reviews/physics-src-pages
-          git diff --cached --quiet && echo "no changes" || git commit -m "extract: source models 21-24 text and renders (temporary)"
-          git push origin HEAD:${{ github.ref_name }}
