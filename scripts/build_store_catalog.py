@@ -54,9 +54,10 @@ EXAM_MODEL_DEST = re.compile(r"^exams/(\d{2})/([A-Za-z0-9][A-Za-z0-9._-]*\.json)
 # as published in catalog.json). The quiz screen shows these beside the
 # academic-year chips: each section is an independent filter, and packs carry
 # a matching "section"/"sectionLabel" pair (see exam_section_for_dest).
-# Subjects 2, 6 and 9 were already published this way; 10 (physics) follows
-# the same shape for its term-2 units, with the general 2025 models tagged
-# as the final exam, exactly like the chemistry models.
+# Subjects 2, 6 and 9 were already published this way; 10 (physics) carries
+# the exact same chip list as chemistry (9) — including the term-1 units and
+# the midterm — with its term-2 unit packs tagged per unit and the general
+# 2025 models tagged as the final exam, exactly like the chemistry models.
 QUIZ_SECTIONS: dict[str, list[dict[str, object]]] = {
     "2": [
         {"label": "الكل", "id": "all"},
@@ -93,6 +94,10 @@ QUIZ_SECTIONS: dict[str, list[dict[str, object]]] = {
     ],
     "10": [
         {"label": "الكل", "id": "all"},
+        {"label": "الوحدة الأولى", "id": "t1_u1"},
+        {"label": "الوحدة الثانية", "id": "t1_u2"},
+        {"label": "الوحدة الثالثة", "id": "t1_u3"},
+        {"label": "اختبار نصف العام", "id": "midterm", "milestone": True},
         {"label": "الوحدة الرابعة", "id": "t2_u1"},
         {"label": "الوحدة الخامسة", "id": "t2_u2"},
         {"label": "الوحدة السادسة", "id": "t2_u3"},
@@ -281,7 +286,8 @@ def exam_section_for_dest(dest: str) -> tuple[str, str] | None:
     """Return the (section id, Arabic label) a pack belongs to, if any.
 
     Physics (10) packs are tagged here, mirroring the published chemistry
-    catalog: the three unit packs are the term-2 units 4/5/6, and every
+    catalog exactly: one single-model pack per model, named
+    physics-t2-unit{4,5,6}-2025-model-NN for the term-2 units, and every
     other physics pack is a general 2025 model, tagged as the final exam.
     Other subjects keep whatever section their published/manual entry
     already declares, so their metadata is left untouched.
@@ -290,11 +296,11 @@ def exam_section_for_dest(dest: str) -> tuple[str, str] | None:
     if subject_number != 10:
         return None
     slug = dest.rsplit("/", 1)[-1]
-    if "unit04" in slug:
+    if "t2-unit4" in slug or "unit04" in slug:
         return ("t2_u1", "الوحدة الرابعة")
-    if "unit05" in slug:
+    if "t2-unit5" in slug or "unit05" in slug:
         return ("t2_u2", "الوحدة الخامسة")
-    if "unit06" in slug:
+    if "t2-unit6" in slug or "unit06" in slug:
         return ("t2_u3", "الوحدة السادسة")
     return ("final_exam", "اختبار آخر العام")
 

@@ -20,8 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PACKS = ROOT / "store" / "packs"
 REVIEW = ROOT / "store" / "reviews" / "physics-unit04"
-OUT = PACKS / "physics-2025-unit04-models.json"
-DEST = "exams/10/physics-2025-unit04-models.json"
+UNIT_LABEL = "الوحدة الرابعة"
+UNIT_SLUG = "physics-t2-unit4"
 UNIT_AR = "الوحدة الرابعة: الأجهزة الإلكترونية"
 BUCKETS = ["غازات", "كاثود", "اسيلوسكوب", "رادار", "لاسلكي"]
 BUCKET_LESSON = {
@@ -200,7 +200,7 @@ def main():
             questions.append(q)
         models.append({
             "id": f"unit04-model-{k+1:02d}",
-            "title": f"النموذج {ORDINALS[k]}",
+            "title": f"{UNIT_LABEL} — النموذج {ORDINALS[k]}",
             "academic_year": "2025",
             "duration_seconds": None,
             "source_pdf": "نماذج_اختبارات_فيزياء_ثالث_ثانوي_2025م.pdf + كتاب الفيزياء للصف الثالث الثانوي (الوحدة الرابعة)",
@@ -217,21 +217,26 @@ def main():
             "questions": questions,
         })
 
-    pack = {
-        "kind": "shadowbooks_exam_models",
-        "schema_version": 1,
-        "subject_number": 10,
-        "title": "نماذج الوحدة الرابعة – الأجهزة الإلكترونية (فيزياء ثالث ثانوي 2025)",
-        "year": 2025,
-        "models": models,
-    }
-    OUT.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
+    # One single-model pack per model, exactly like the published chemistry
+    # unit packs: packTitle "الوحدة الرابعة — النموذج NN", model title
+    # "الوحدة الرابعة — النموذج الأول", section t2_u1 in the store catalog.
     sys.path.insert(0, str(ROOT / "scripts"))
     from build_store_catalog import parse_exam_model_pack
-    meta = parse_exam_model_pack(OUT, DEST)
-    print("Wrote", OUT, OUT.stat().st_size, "bytes")
-    print("Validated:", meta)
+    for k, model in enumerate(models):
+        filename = f"{UNIT_SLUG}-2025-model-{k + 1:02d}.json"
+        out = PACKS / filename
+        pack = {
+            "kind": "shadowbooks_exam_models",
+            "schema_version": 1,
+            "subject_number": 10,
+            "title": f"{UNIT_LABEL} — النموذج {k + 1:02d}",
+            "year": 2025,
+            "models": [model],
+        }
+        out.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        meta = parse_exam_model_pack(out, f"exams/10/{filename}")
+        print("Wrote", out, out.stat().st_size, "bytes")
+        print("Validated:", meta)
     for model in models:
         src = sum(1 for q in model["questions"] if q["source_model_number"] is not None)
         print(model["id"], "questions:", len(model["questions"]), "from-models:", src, "supplements:", 50 - src)

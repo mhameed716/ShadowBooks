@@ -1,0 +1,1682 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 10,
+  "title": "الوحدة الخامسة — النموذج 01",
+  "year": 2025,
+  "models": [
+    {
+      "id": "unit05-model-01",
+      "title": "الوحدة الخامسة — النموذج الأول",
+      "academic_year": "2025",
+      "duration_seconds": null,
+      "source_pdf": "نماذج_اختبارات_فيزياء_ثالث_ثانوي_2025م.pdf + كتاب الفيزياء للصف الثالث الثانوي (الوحدة الخامسة: الفيزياء الذرية)",
+      "source_pdf_sha256": "29de20e8534b17842534bd22f90635a990ff65d6aaa98b18f4359248afe659db",
+      "source_pdf_pages": [
+        3
+      ],
+      "answer_key_pdf_page": null,
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "نموذج من نماذج الوحدة الخامسة: الفيزياء الذرية: 50 سؤالًا (25 صح/خطأ + 25 اختيار من متعدد)، متوازنة على موضوعات الوحدة (بور، طاقة، طيف، انتقالات، كمومية).",
+        "الأسئلة مأخوذة من النماذج الأربعة والعشرين للفيزياء 2025 (موثقة برقم النموذج والسؤال الأصلي) مع أسئلة مكمّلة من دروس كتاب الفيزياء لسد النقص حتى 500 سؤال فريد للوحدة.",
+        "لكل سؤال تفسير للإجابة وموثع في الكتاب: الوحدة والدرس ورقم صفحة بداية الدرس في كتاب الفيزياء."
+      ],
+      "questions": [
+        {
+          "id": "u05-m01-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "في نموذج رذرفورد تدور الإلكترونات حول النواة دون أي تأثير للكهرومغناطيسية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عبارة غير صحيحة؛ الصواب كما يقرره الكتاب في درس النماذج الذرية ونظرية بوهر.",
+          "book_page_for_explanation": 117,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "تجربة رذرفورد والنظام النووي"
+        },
+        {
+          "id": "u05-m01-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "كمية التحرك الزاوي لإلكترون ذرة الهيدروجين في المدار 3 تساوي 3ħ.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كمية التحرك الزاوي مكماة: ل = نħ، ففي المدار 3 تكون 3ħ.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "يتناقص الفرق بين الأطوال الموجية لخطوط طيف ذرة الهيدروجين كلما اتجهنا نحو الموجات الأقصر.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 6,
+          "source_question_number": 15,
+          "answer_key_pdf_page": 9,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في سلاسل طيف الهيدروجين تقترب الخطوط من بعضها كلما قصر طولها الموجي حتى تتجمع عند حد السلسلة، كما تقرر صيغة ريدبرج.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 1,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "طول موجة الإشعاع المنبعث عند انتقال إلكترون الهيدروجين من المستوى 5 إلى المستوى 1 يساوي 950 أنجستروم تقريبًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاقة الانتقال 13.1 إ.ف، وλ = 12400/13.1 ≈ 950 أنجستروم.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "أقصى عدد من الإلكترونات في المستوى الرئيسي 5 يساوي 52 إلكترونًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب 2×5² = 50 إلكترونًا لا 52.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m01-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "عجز نموذج تومسون عن تفسير تشتت جسيمات ألفا الساقطة على صفيحة الذهب.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عبارة صحيحة وفق درس النماذج الذرية ونظرية بوهر في الكتاب.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نموذج تومسون الذري"
+        },
+        {
+          "id": "u05-m01-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "كمية التحرك الزاوي لإلكترون ذرة الهيدروجين في المدار 6 تساوي 6ħ.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كمية التحرك الزاوي مكماة: ل = نħ، ففي المدار 6 تكون 6ħ.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "أكبر عدد موجي لأقصر أطوال سلسلة بفوند يساوي 4388 سم⁻¹ تقريبًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "العدد الموجي الأعظم = 10^8/2.28e+04 ≈ 4388 سم⁻¹ لسلسلة بفوند.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "إذا امتص إلكترون ذرة الهيدروجين المستقرة طاقة مقدارها 13.2 إ.ف فإن الإلكترون ينتقل إلى المستوى السادس.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاقة الإثارة من الأرضي إلى 6 = 13.6(1 - 1/6²) = 13.2 إ.ف.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "ينقسم المستوى الرئيسي 3 في ذرة الهيدروجين إلى 4 مستويات فرعية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب: 3 مستويات فرعية للمستوى 3 لا 4.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m01-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "كان نموذج دالتون أول نموذج يصف تركيب الذرة من الداخل بإلكترونات في مدارات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عبارة غير صحيحة؛ الصواب كما يقرره الكتاب في درس النماذج الذرية ونظرية بوهر.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "سرعة إلكترون ذرة الهيدروجين في المدار 2 تساوي 1100000 م/ث تقريبًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "سرعة الإلكترون تتناسب عكسيًا مع ن: ع = 2.2×10⁶/ن، ففي المدار 2 تكون ≈ 1100000 م/ث.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "أعطت نظرية بوهر تفسيرًا مقبولًا لسلسلة بالمر وتنبأت باكتشاف سلاسل أخرى.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 14,
+          "source_question_number": 12,
+          "answer_key_pdf_page": 17,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "فسّرت نظرية بوهر خطوط سلسلة بالمر المرئية بدقة، وتنبأت بسلاسل أخرى في الأشعة فوق البنفسجية وتحت الحمراء اكتُشفت لاحقًا.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 3,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "طاقة الإشعاع المنبعث عند انتقال إلكترون ذرة الهيدروجين من المستوى 2 إلى المستوى 1 تساوي 10.2 إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "Δطا = 13.6(1/1² - 1/2²) = 10.2 إ.ف.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "اعتبر سومرفيلد مدارات الإلكترون حول النواة إهليجية القطع بشكل عام لا دائرية فقط.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كما يرد في تعديلات سومرفيلد على نظرية بوهر والأعداد الكمومية في الكتاب.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m01-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "عجزت نظرية بوهر عن تفسير انقسام خطوط الطيف في مجال كهربائي خارجي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عبارة صحيحة وفق درس النماذج الذرية ونظرية بوهر في الكتاب.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "طاقة إلكترون ذرة الهيدروجين في المستوى 4 تساوي -1.7 إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب طا = -13.6/16 ≈ -0.85 إ.ف لا -1.7.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "عجزت نظرية بوهر عن تفسير طيف الذرات الواقعة في مجال مغناطيسي خارجي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 16,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "فشلت نظرية بوهر البسيطة في تفسير انقسام الخطوط الطيفية عند تعريض الذرات لمجال مغناطيسي خارجي (تأثير زيمان).",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 9,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "ينبعث الإشعاع من الجسم الأسود الساخن نتيجة لاهتزاز جزيئات أو ذرات سطحه حسب مبدأ بلانك.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 30,
+          "source_question_number": 13,
+          "answer_key_pdf_page": 33,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإشعاع الحراري المنبعث من الجسم الأسود الساخن ينتج عن اهتزاز ذرات سطحه، وفسر بلانك توزيعه بتكميم الطاقة.",
+          "book_page_for_explanation": 119,
+          "review_status": "approved_for_app",
+          "source_model_number": 7,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "إشعاع الجسم الأسود ومبدأ بلانك في تكميم الطاقة"
+        },
+        {
+          "id": "u05-m01-q20",
+          "number": 20,
+          "type": "true_false",
+          "text": "كم المستويات الفرعية المناظرة للمستوى الرئيسي 8 يساوي 8 مستويات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المستوى 8 يقابله 8 قيمة للعدد الكمي السمتي ل (0 إلى 7).",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m01-q21",
+          "number": 21,
+          "type": "true_false",
+          "text": "استطاعت نظرية بوهر حساب أنصاف أقطار مدارات إلكترون ذرة الهيدروجين.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عبارة صحيحة وفق درس النماذج الذرية ونظرية بوهر في الكتاب.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q22",
+          "number": 22,
+          "type": "true_false",
+          "text": "نصف قطر المدار 3 لإلكترون ذرة الهيدروجين يساوي 4.77 أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "نق = ن² نق₁ = 3² × 0.53 ≈ 4.77 أنجستروم.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q23",
+          "number": 23,
+          "type": "true_false",
+          "text": "أقصر طول موجي في سلسلة براكت لطيف ذرة الهيدروجين يساوي 1.46e+04 أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "أقصر خط في سلسلة براكت (الانتقال إلى المستوى 4) طوله ≈ 1.46e+04 أنجستروم.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q24",
+          "number": 24,
+          "type": "true_false",
+          "text": "إذا امتص إلكترون ذرة الهيدروجين المستقرة طاقة مقدارها 13.1 إ.ف فإن الإلكترون ينتقل إلى المستوى الخامس.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاقة الإثارة من الأرضي إلى 5 = 13.6(1 - 1/5²) = 13.1 إ.ف.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q25",
+          "number": 25,
+          "type": "true_false",
+          "text": "أقصى عدد من الإلكترونات في المستوى الرئيسي 1 يساوي 4 إلكترونًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب 2×1² = 2 إلكترونًا لا 4.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m01-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "وفق فرضيات بوهر، يبقى الإلكترون في مداره ثابتًا لأنه .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "يشع طاقة باستمرار"
+            },
+            {
+              "number": 2,
+              "text": "تتغير كتلته"
+            },
+            {
+              "number": 3,
+              "text": "في مستوى طاقة مسموح محدد"
+            },
+            {
+              "number": 4,
+              "text": "تتحول حركته لخطية"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "في مستوى طاقة مسموح محدد",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المستويات المسموحة ثابتة الطاقة فلا يشع الإلكترون فيها.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "النسبة بين سرعة إلكترون الهيدروجين في المدار الأول إلى سرعته في المدار 2 تساوي .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "4 : 1"
+            },
+            {
+              "number": 2,
+              "text": "1 : 2"
+            },
+            {
+              "number": 3,
+              "text": "2 : 1"
+            },
+            {
+              "number": 4,
+              "text": "1 : 1"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "2 : 1",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "السرعة المدارية تتناسب عكسيًا مع رقم المدار، فالنسبة ع₁/ع = ن.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "إذا كان أقصر طول موجي في إحدى سلاسل طيف ذرة الهيدروجين يساوي 3647.05 أنجستروم ؛ فإن عدد الموجات في كل سنتيمتر = .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "12186.39"
+            },
+            {
+              "number": 2,
+              "text": "4387.1"
+            },
+            {
+              "number": 3,
+              "text": "6854.85"
+            },
+            {
+              "number": 4,
+              "text": "27419.39"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "27419.39",
+          "points": 2,
+          "source_pdf_page": 87,
+          "source_question_number": 34,
+          "answer_key_pdf_page": 89,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العدد الموجي لأقصر طول موجي λ يساوي 1 ÷ λ؛ فبـ λ = 3.65e+03 أنجستروم = 3647.05e-10 م يكون العدد الموجي = 10^8 ÷ 3.65e+03 ≈ 2.74e+04 سم⁻¹، وهو الخيار الصحيح.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 21,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "عند عودة إلكترون ذرة الهيدروجين المثارة إلى المستوى الثاني تنبعث أشعة تقع في منطقة الأمواج .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "فوق البنفسجية"
+            },
+            {
+              "number": 2,
+              "text": "تحت الحمراء البعيدة"
+            },
+            {
+              "number": 3,
+              "text": "تحت الحمراء"
+            },
+            {
+              "number": 4,
+              "text": "المرئية"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "المرئية",
+          "points": 2,
+          "source_pdf_page": 46,
+          "source_question_number": 28,
+          "answer_key_pdf_page": 49,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «المرئية». طاقة الفوتون المنبعث أو الممتص تساوي فرق طاقتي مستويي الانتقال: طا = 13.6(1/ن₁² - 1/ن₂²) إ.ف، وطول موجته من طا = 12400/λ(Å).",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": 11,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "أقصى عدد من الإلكترونات يمكن أن يحويه المستوى الرئيسي 3 يساوي .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "18"
+            },
+            {
+              "number": 2,
+              "text": "9"
+            },
+            {
+              "number": 3,
+              "text": "6"
+            },
+            {
+              "number": 4,
+              "text": "20"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "18",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "السعة = 2ن² = 2×3² = 18 إلكترونات.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m01-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "تستطيع نظرية بوهر تفسير طيف كل مما يأتي ما عدا .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "أطياف أيون الهيليوم المتأين"
+            },
+            {
+              "number": 2,
+              "text": "طيف الذرات متعددة الإلكترونات"
+            },
+            {
+              "number": 3,
+              "text": "سلسلة بالمر لذرة الهيدروجين"
+            },
+            {
+              "number": 4,
+              "text": "طاقة تأين ذرة الهيدروجين"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "طيف الذرات متعددة الإلكترونات",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الخيار الصحيح «طيف الذرات متعددة الإلكترونات» وفق فرضيات بوهر وحدود النماذج الذرية السابقة لها في الكتاب.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "يمكن حساب سرعة إلكترون ذرة الهيدروجين في أي مدار من العلاقة ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "ع₁² / ن"
+            },
+            {
+              "number": 2,
+              "text": "ع₁ / ن"
+            },
+            {
+              "number": 3,
+              "text": "ع₁ / ن²"
+            },
+            {
+              "number": 4,
+              "text": "ع₁² / ن²"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "ع₁ / ن",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 47,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «ع₁ / ن». يعتمد الحل على طاقة المستوى طا = -13.6/ن² إ.ف وكمية التحرك الزاوي المكماة ل إ = نħ ونصف قطر المدار نق = ن² نق₁ في ذرة الهيدروجين.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": 10,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين",
+          "image_mime_type": "image/jpeg",
+          "image_data_base64": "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"
+        },
+        {
+          "id": "u05-m01-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "عندما ينتقل إلكترون ذرة الهيدروجين من المستوى الثالث إلى المستوى الثاني؛ فإن طيف الإشعاع المنبعث ينتمي لسلسلة ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "ليمان"
+            },
+            {
+              "number": 2,
+              "text": "باشن"
+            },
+            {
+              "number": 3,
+              "text": "بالمر"
+            },
+            {
+              "number": 4,
+              "text": "بفوند"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "بالمر",
+          "points": 2,
+          "source_pdf_page": 55,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 57,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «بالمر». تُحدد سلسلة الطيف بالمستوى الذي ينتهي إليه الانتقال، وتحسب أطوالها الموجية من صيغة ريدبرج للعدد الموجي.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 13,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "طول موجة الضوء المنبعث من ذرة الهيدروجين عند انتقال الإلكترون من المستوى 4 إلى المستوى 2 يساوي ....... أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "5.84e+03"
+            },
+            {
+              "number": 2,
+              "text": "4.13e+03"
+            },
+            {
+              "number": 3,
+              "text": "4.86e+03"
+            },
+            {
+              "number": 4,
+              "text": "2.43e+03"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "4.86e+03",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "Δطا = 2.55 إ.ف فيكون λ = 12400/2.55 ≈ 4.86e+03 أنجستروم.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "اقترح العالم سمر فيلد بعض التعديلات لنموذج بوهر في ذرة الهيدروجين منها اعتبار مدارات الإلكترون حول النواة ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "قطوع دائرية"
+            },
+            {
+              "number": 2,
+              "text": "قطوع زائدة"
+            },
+            {
+              "number": 3,
+              "text": "قطوع مكافئة"
+            },
+            {
+              "number": 4,
+              "text": "قطوع ناقصة"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "قطوع ناقصة",
+          "points": 2,
+          "source_pdf_page": 39,
+          "source_question_number": 34,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "عدّل سومرفيلد نموذج بوهر باعتبار المدارات إهليجية القطع بشكل عام فتفرع كل مستوى رئيسي إلى مستويات فرعية. لذا فالخيار الصحيح هو «قطوع ناقصة».",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": 9,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m01-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "في نموذج تومسون تسمى الذرة نموذج .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "فطيرة البرقوق"
+            },
+            {
+              "number": 2,
+              "text": "النظام الشمسي"
+            },
+            {
+              "number": 3,
+              "text": "البطيخة الذرية الصلبة"
+            },
+            {
+              "number": 4,
+              "text": "النظام النووي"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "فطيرة البرقوق",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الخيار الصحيح «فطيرة البرقوق» وفق فرضيات بوهر وحدود النماذج الذرية السابقة لها في الكتاب.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نموذج تومسون الذري"
+        },
+        {
+          "id": "u05-m01-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "عدد المدارات الفرعية في المستوى الرئيسي الثالث في ذرة الهيدروجين يساوي .........",
+          "options": [
+            {
+              "number": 1,
+              "text": "2"
+            },
+            {
+              "number": 2,
+              "text": "3"
+            },
+            {
+              "number": 3,
+              "text": "4"
+            },
+            {
+              "number": 4,
+              "text": "1"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "3",
+          "points": 2,
+          "source_pdf_page": 30,
+          "source_question_number": 29,
+          "answer_key_pdf_page": 33,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "عدد المستويات الفرعية المناظرة للمستوى الرئيسي ن يساوي ن، بقيم للعدد الكمي السمتي ل من صفر إلى ن-1. لذا فالخيار الصحيح هو «3».",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": 7,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "المسؤول عن الإشعاعات الطيفية في ذرة الهيدروجين هو الإلكترون ..........",
+          "options": [
+            {
+              "number": 1,
+              "text": "الأكثر استقرارًا"
+            },
+            {
+              "number": 2,
+              "text": "الأقل نشاطًا وفاعلية"
+            },
+            {
+              "number": 3,
+              "text": "الأقل طاقة"
+            },
+            {
+              "number": 4,
+              "text": "الأكثر بعدًا من النواة"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "الأكثر بعدًا من النواة",
+          "points": 2,
+          "source_pdf_page": 55,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 57,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «الأكثر بعدًا من النواة». تُحدد سلسلة الطيف بالمستوى الذي ينتهي إليه الانتقال، وتحسب أطوالها الموجية من صيغة ريدبرج للعدد الموجي.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 13,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "الطيف الناتج من انتقال إلكترون ذرة الهيدروجين من مستوى طاقة أعلى إلى مستوى طاقة أدنى يسمى طيف ...",
+          "options": [
+            {
+              "number": 1,
+              "text": "امتصاص خطي"
+            },
+            {
+              "number": 2,
+              "text": "انبعاث خطي"
+            },
+            {
+              "number": 3,
+              "text": "انبعاث متصل"
+            },
+            {
+              "number": 4,
+              "text": "امتصاص مستمر"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "انبعاث خطي",
+          "points": 2,
+          "source_pdf_page": 83,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 85,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "طيف المصادر المتوهجة متصل لأنه يشع جميع الأطوال الموجية بلا فجوات، بخلاف الطيف الخطي للعناصر المثارة. لذا فالخيار الصحيح هو «انبعاث خطي».",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 20,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "أقصى عدد من الإلكترونات يمكن أن يحويه المستوى الرئيسي 5 يساوي .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "50"
+            },
+            {
+              "number": 2,
+              "text": "10"
+            },
+            {
+              "number": 3,
+              "text": "52"
+            },
+            {
+              "number": 4,
+              "text": "25"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "50",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "السعة = 2ن² = 2×5² = 50 إلكترونات.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m01-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "تختلف مستويات الطاقة في ذرة الهيدروجين بأنها .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "لا نهائية العدد في المدار الأول"
+            },
+            {
+              "number": 2,
+              "text": "متصلة القيم"
+            },
+            {
+              "number": 3,
+              "text": "متساوية التباعد"
+            },
+            {
+              "number": 4,
+              "text": "مكماة ومتباعدة تأخذ قيمًا محددة طا = -13.6/ن²"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "مكماة ومتباعدة تأخذ قيمًا محددة طا = -13.6/ن²",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاقات المستويات مكماة وقيمها -13.6/ن² إ.ف.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "نصف قطر المدار 3 لإلكترون ذرة الهيدروجين يساوي ....... أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "9.54"
+            },
+            {
+              "number": 2,
+              "text": "4.77"
+            },
+            {
+              "number": 3,
+              "text": "0.53"
+            },
+            {
+              "number": 4,
+              "text": "1.59"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "4.77",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "نق = ن² نق₁ = 3² × 0.53 ≈ 4.77 أنجستروم.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "إذا كان عدد الموجات في كل سنتيمتر لأقصر طول موجي في إحدى سلاسل طيف ذرة الهيدروجين يساوي 12186.39 ؛ فإن طول الموجة = ........ أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "22794.08"
+            },
+            {
+              "number": 2,
+              "text": "364.053"
+            },
+            {
+              "number": 3,
+              "text": "8205.869"
+            },
+            {
+              "number": 4,
+              "text": "14588.211"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "8205.869",
+          "points": 2,
+          "source_pdf_page": 15,
+          "source_question_number": 34,
+          "answer_key_pdf_page": 17,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العدد الموجي لأقصر طول موجي λ يساوي 1 ÷ λ؛ فبـ λ = 1.22e+04 أنجستروم = 12186.39e-10 م يكون العدد الموجي = 10^8 ÷ 1.22e+04 ≈ 8.21e+03 سم⁻¹، وهو الخيار الصحيح.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 3,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "طاقة الإشعاع المنبعث نتيجة انتقال إلكترون ذرة الهيدروجين من المستوى الرابع إلى المستوى الأول تساوي ..... إ. ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "13.75"
+            },
+            {
+              "number": 2,
+              "text": "12.57"
+            },
+            {
+              "number": 3,
+              "text": "12.75"
+            },
+            {
+              "number": 4,
+              "text": "13.57"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "12.75",
+          "points": 2,
+          "source_pdf_page": 71,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 73,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «12.75». طاقة الفوتون المنبعث أو الممتص تساوي فرق طاقتي مستويي الانتقال: طا = 13.6(1/ن₁² - 1/ن₂²) إ.ف، وطول موجته من طا = 12400/λ(Å).",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": 17,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "كم مستوى فرعيًا يقابل العدد الكمي الرئيسي ن = 1 في ذرة الهيدروجين؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "1"
+            },
+            {
+              "number": 2,
+              "text": "2"
+            },
+            {
+              "number": 3,
+              "text": "2"
+            },
+            {
+              "number": 4,
+              "text": "1"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "1",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عدد المستويات الفرعية = ن = 1.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m01-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "أول من أعلن نموذجًا نوويًا للذرة هو .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "تومسون"
+            },
+            {
+              "number": 2,
+              "text": "بوهر"
+            },
+            {
+              "number": 3,
+              "text": "دالتون"
+            },
+            {
+              "number": 4,
+              "text": "رذرفورد"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "رذرفورد",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الخيار الصحيح «رذرفورد» وفق فرضيات بوهر وحدود النماذج الذرية السابقة لها في الكتاب.",
+          "book_page_for_explanation": 117,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "تجربة رذرفورد والنظام النووي"
+        },
+        {
+          "id": "u05-m01-q47",
+          "number": 47,
+          "type": "multiple_choice",
+          "text": "إذا كانت كمية التحرك الزاوي لإلكترون ذرة الهيدروجين = (4ħ) فإن طاقة المدار الذي يتواجد فيه الإلكترون = .... إ. ف",
+          "options": [
+            {
+              "number": 1,
+              "text": "-0.54"
+            },
+            {
+              "number": 2,
+              "text": "-3.4"
+            },
+            {
+              "number": 3,
+              "text": "-0.85"
+            },
+            {
+              "number": 4,
+              "text": "-1.51"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "-0.85",
+          "points": 2,
+          "source_pdf_page": 15,
+          "source_question_number": 47,
+          "answer_key_pdf_page": 17,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "كمية التحرك الزاوي لإلكترون الهيدروجين مكماة: ل = نħ، ففي المدار 4 تساوي 4ħ، وهو الخيار الصحيح.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": 3,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q48",
+          "number": 48,
+          "type": "multiple_choice",
+          "text": "أقصر طول موجي في سلسلة باشن لطيف ذرة الهيدروجين يساوي ....... أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "8.21e+03"
+            },
+            {
+              "number": 2,
+              "text": "1.23e+04"
+            },
+            {
+              "number": 3,
+              "text": "5.74e+03"
+            },
+            {
+              "number": 4,
+              "text": "1.64e+04"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "8.21e+03",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "حد سلسلة باشن عند ≈ 8.21e+03 أنجستروم.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q49",
+          "number": 49,
+          "type": "multiple_choice",
+          "text": "إذا انتقل إلكترون ذرة الهيدروجين من المستوى الخامس إلى المستوى الثاني، فإن طاقة الإشعاع المنبعث = .... إ. ف",
+          "options": [
+            {
+              "number": 1,
+              "text": "2.86"
+            },
+            {
+              "number": 2,
+              "text": "3.4"
+            },
+            {
+              "number": 3,
+              "text": "1.51"
+            },
+            {
+              "number": 4,
+              "text": "2.55"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "2.86",
+          "points": 2,
+          "source_pdf_page": 83,
+          "source_question_number": 34,
+          "answer_key_pdf_page": 85,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «2.86». طاقة الفوتون المنبعث أو الممتص تساوي فرق طاقتي مستويي الانتقال: طا = 13.6(1/ن₁² - 1/ن₂²) إ.ف، وطول موجته من طا = 12400/λ(Å).",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": 20,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m01-q50",
+          "number": 50,
+          "type": "multiple_choice",
+          "text": "قيم العدد الكمي السمتي المسموحة في المستوى الرئيسي ن = 1 هي .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "من 1 إلى 1"
+            },
+            {
+              "number": 2,
+              "text": "من صفر إلى 1"
+            },
+            {
+              "number": 3,
+              "text": "من صفر إلى 0"
+            },
+            {
+              "number": 4,
+              "text": "من صفر إلى 2"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "من صفر إلى 0",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ل تأخذ القيم 0, 1, ..., 0 في المستوى 1.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        }
+      ]
+    }
+  ]
+}

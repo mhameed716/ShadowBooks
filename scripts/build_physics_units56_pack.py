@@ -8,7 +8,9 @@ models (physics-2025-model-01..24) with authored explanations
 textbook-based questions (supplements.jsonl) filling each bucket to
 50 TF + 50 MCQ. Every question carries explanation, book unit/lesson and
 the printed textbook page (book-pages.json).
-Titles are short: النموذج الأول ... النموذج العاشر.
+Output mirrors the published chemistry unit packs: one single-model pack
+per model (physics-t2-unit{5,6}-2025-model-NN.json) titled
+"الوحدة الخامسة — النموذج الأول" ... "الوحدة الخامسة — النموذج العاشر".
 """
 import hashlib
 import json
@@ -23,20 +25,18 @@ ORDINALS = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'ال�
 CONFIG = {
     5: {
         'unit_ar': 'الوحدة الخامسة: الفيزياء الذرية',
+        'unit_label': 'الوحدة الخامسة',
+        'slug': 'physics-t2-unit5',
         'buckets': ['بور', 'طاقة', 'طيف', 'انتقالات', 'كمومية'],
-        'out': PACKS / 'physics-2025-unit05-models.json',
-        'dest': 'exams/10/physics-2025-unit05-models.json',
-        'title': 'نماذج الوحدة الخامسة – الفيزياء الذرية (فيزياء ثالث ثانوي 2025)',
         'notes': [
             'ذلك نموذج من نماذج الوحدة الخامسة (الفيزياء الذرية).',
         ],
     },
     6: {
         'unit_ar': 'الوحدة السادسة: الإشعاع والمادة',
+        'unit_label': 'الوحدة السادسة',
+        'slug': 'physics-t2-unit6',
         'buckets': ['كهرو', 'حسابات', 'مليكان', 'سينية', 'ليزر'],
-        'out': PACKS / 'physics-2025-unit06-models.json',
-        'dest': 'exams/10/physics-2025-unit06-models.json',
-        'title': 'نماذج الوحدة السادسة – الإشعاع والمادة (فيزياء ثالث ثانوي 2025)',
         'notes': [],
     },
 }
@@ -156,7 +156,7 @@ def build_unit(unit):
         topic_names = '، '.join(buckets)
         models.append({
             'id': f'unit{unit:02d}-model-{k+1:02d}',
-            'title': f'النموذج {ORDINALS[k]}',
+            'title': f"{cfg['unit_label']} — النموذج {ORDINALS[k]}",
             'academic_year': '2025', 'duration_seconds': None,
             'source_pdf': f'نماذج_اختبارات_فيزياء_ثالث_ثانوي_2025م.pdf + كتاب الفيزياء للصف الثالث الثانوي ({cfg["unit_ar"]})',
             'source_pdf_sha256': source_model_sha(),
@@ -170,15 +170,20 @@ def build_unit(unit):
             'questions': questions,
         })
 
-    pack = {'kind': 'shadowbooks_exam_models', 'schema_version': 1, 'subject_number': 10,
-            'title': cfg['title'], 'year': 2025, 'models': models}
-    cfg['out'].write_text(json.dumps(pack, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-
+    # One single-model pack per model, exactly like the published chemistry
+    # unit packs (see build_physics_unit04_pack.py).
     sys.path.insert(0, str(ROOT / 'scripts'))
     from build_store_catalog import parse_exam_model_pack
-    meta = parse_exam_model_pack(cfg['out'], cfg['dest'])
-    print('Wrote', cfg['out'], cfg['out'].stat().st_size, 'bytes')
-    print('Validated:', meta)
+    for k, model in enumerate(models):
+        filename = f"{cfg['slug']}-2025-model-{k + 1:02d}.json"
+        out = PACKS / filename
+        pack = {'kind': 'shadowbooks_exam_models', 'schema_version': 1, 'subject_number': 10,
+                'title': f"{cfg['unit_label']} — النموذج {k + 1:02d}", 'year': 2025,
+                'models': [model]}
+        out.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        meta = parse_exam_model_pack(out, f'exams/10/{filename}')
+        print('Wrote', out, out.stat().st_size, 'bytes')
+        print('Validated:', meta)
     for model in models:
         src = sum(1 for q in model['questions'] if q['source_model_number'] is not None)
         print(model['id'], 'questions:', len(model['questions']), 'from-models:', src, 'supplements:', 50 - src)

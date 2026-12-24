@@ -1,0 +1,1684 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 10,
+  "title": "الوحدة السادسة — النموذج 06",
+  "year": 2025,
+  "models": [
+    {
+      "id": "unit06-model-06",
+      "title": "الوحدة السادسة — النموذج السادس",
+      "academic_year": "2025",
+      "duration_seconds": null,
+      "source_pdf": "نماذج_اختبارات_فيزياء_ثالث_ثانوي_2025م.pdf + كتاب الفيزياء للصف الثالث الثانوي (الوحدة السادسة: الإشعاع والمادة)",
+      "source_pdf_sha256": "29de20e8534b17842534bd22f90635a990ff65d6aaa98b18f4359248afe659db",
+      "source_pdf_pages": [
+        3
+      ],
+      "answer_key_pdf_page": null,
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "نموذج من نماذج الوحدة السادسة: الإشعاع والمادة: 50 سؤالًا (25 صح/خطأ + 25 اختيار من متعدد)، متوازنة على موضوعات الوحدة (كهرو، حسابات، مليكان، سينية، ليزر).",
+        "الأسئلة مأخوذة من النماذج الأربعة والعشرين للفيزياء 2025 (موثقة برقم النموذج والسؤال الأصلي) مع أسئلة مكمّلة من دروس كتاب الفيزياء لسد النقص حتى 500 سؤال فريد للوحدة.",
+        "لكل سؤال تفسير للإجابة وموثع في الكتاب: الوحدة والدرس ورقم صفحة بداية الدرس في كتاب الفيزياء."
+      ],
+      "questions": [
+        {
+          "id": "u06-m06-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "طاقة الفوتون تتناسب طرديًا مع تردد الضوء وفق hf.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "وفق معادلة آينشتاين طاحر = hf - W₀ ونتائج تجربة مليكان.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "إذا سقط ضوء طاقة فوتونه 6.2 إ.ف على سطح كاثود دالة شغله 2.9 إ.ف؛ فإن طاقة حركة الإلكترونات المنبعثة تساوي 3.3 إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاحر = hf - W₀ = 6.2 - 2.9 = 3.3 إ.ف.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "في تجربة مليكان إذا كان جهد الإيقاف لضوء ساقط على كاثود يساوي 3.3 فولت؛ فإن طاقة حركة الإلكترونات المنبعثة العظمى تساوي 3.3 إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاحر العظمى = ش×ج الإيقاف، وبالإلكترون فولط تساوي 3.3 إ.ف.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "لا تتأثر طاقة الأشعة السينية بفرق جهد الأنبوبة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كما يرد في درس الأشعة السينية وتوليدها في الكتاب.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m06-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "تنفذ نسبة صغيرة من الحزمة عبر المرآة النصف شفافة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من مبادئ توليد الليزر وتركيب ليزر الياقوت وخصائصه في الكتاب.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m06-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "طاقة الفوتون تتناسب عكسيًا مع تردد الضوء.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "وفق معادلة آينشتاين ونتائج تجربة مليكان في الظاهرة الكهروضوئية بالكتاب.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "إذا كانت طاقة حركة الإلكترونات المنبعثة من خلية كهروضوئية تساوي 2.54 إ.ف؛ فإن جهد الإيقاف للخلية يساوي 3.54 فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب جهد الإيقاف = 2.54 فولت لا 3.54 فولت.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "ينعدم التيار عند جهد الإيقاف السالب مهما كانت طاقة الإلكترونات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من نتائج تجربة مليكان: ميل المنحنى = h، والتقاطع = -W₀، وجهد الإيقاف يعتمد على التردد.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "أعلى تردد للأشعة السينية عند جهد أنبوبة 11000 فولت يزداد بازدياد الجهد فيقصر λmin عن قيمته عند جهد أقل.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كلما زاد الجهد زادت طاقة الإلكترونات فقصر λmin وازداد fmax.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m06-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "بلورة الياقوت تتميز بمستوى شبه مستقر طويل العمر.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كما يرد في مبادئ توليد أشعة الليزر وتركيب ليزر الياقوت وخصائصها في الكتاب.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m06-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "تزداد سرعة الإلكترونات المنبعثة بازدياد تردد الضوء الساقط.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "وفق معادلة آينشتاين طاحر = hf - W₀ ونتائج تجربة مليكان.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "إذا كانت دالة الشغل لمعدن تساوي 4.08 إ.ف؛ فإن أكبر طول موجي تحدث عنده الظاهرة الكهروضوئية يساوي تقريبًا 3.04e+03 أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "λ₀ = 12400/W₀ = 12400/4.08 ≈ 3.04e+03 أنجستروم.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "في تجربة مليكان إذا كان جهد الإيقاف لضوء ساقط على كاثود يساوي 2.8 فولت؛ فإن طاقة حركة الإلكترونات المنبعثة العظمى تساوي 2.8 إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاحر العظمى = ش×ج الإيقاف، وبالإلكترون فولط تساوي 2.8 إ.ف.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "أعلى تردد للأشعة السينية عند جهد أنبوبة 100000 فولت يزداد بازدياد الجهد فيقصر λmin عن قيمته عند جهد أقل.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كلما زاد الجهد زادت طاقة الإلكترونات فقصر λmin وازداد fmax.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m06-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "يحدث الانبعاث المستحث بلا شروط على مستويات الطاقة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من مبادئ توليد الليزر وتركيب ليزر الياقوت وخصائصه في الكتاب.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m06-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "تُسمى الإلكترونات المنبعثة من سطح فلز بالضوء بالإلكترونات الضوئية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "وفق معادلة آينشتاين ونتائج تجربة مليكان في الظاهرة الكهروضوئية بالكتاب.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "إذا كانت طاقة حركة الإلكترونات المنبعثة من خلية كهروضوئية تساوي 2 إ.ف؛ فإن جهد الإيقاف للخلية يساوي 3 فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب جهد الإيقاف = 2 فولت لا 3 فولت.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "ثابت العمود لمحور التردد في بياني مليكان يساوي دالة الشغل بإشارته السالبة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من نتائج تجربة مليكان للظاهرة الكهروضوئية كما وردت في الكتاب.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "تُستخدم الأشعة السينية في تصوير كسور العظام لنفاذها في الأنسجة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كما يرد في درس الأشعة السينية وتوليدها في الكتاب.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m06-q20",
+          "number": 20,
+          "type": "true_false",
+          "text": "في الانبعاث المستحث يولّد كل فوتون محفز فوتونًا مطابقًا له فيتضخم عدد الفوتونات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من مبادئ توليد الليزر وتركيب ليزر الياقوت وخصائصه في الكتاب.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m06-q21",
+          "number": 21,
+          "type": "true_false",
+          "text": "تتوقف شدة التيار عن الازدياد بزيادة شدة الضوء عند ثبات التردد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "وفق معادلة آينشتاين ونتائج تجربة مليكان في الظاهرة الكهروضوئية بالكتاب.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q22",
+          "number": 22,
+          "type": "true_false",
+          "text": "إذا سقط ضوء طاقة فوتونه 4.2 إ.ف على سطح كاثود دالة شغله 2.4 إ.ف؛ فإن طاقة حركة الإلكترونات المنبعثة تساوي 1.8 إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاحر = hf - W₀ = 4.2 - 2.4 = 1.8 إ.ف.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q23",
+          "number": 23,
+          "type": "true_false",
+          "text": "ينعدم تيار الخلية فورًا عند وضع فرق جهد صفري بين قطبيها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من نتائج تجربة مليكان للظاهرة الكهروضوئية كما وردت في الكتاب.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q24",
+          "number": 24,
+          "type": "true_false",
+          "text": "أقصر طول موجي للأشعة السينية عند فرق جهد أنبوبة 9000 فولت يساوي 2.07 أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب λmin = 12400/9000 ≈ 1.38 أنجستروم لا 2.07.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m06-q25",
+          "number": 25,
+          "type": "true_false",
+          "text": "عنصر الكروم هو المسؤول عن الانبعاث الليزري في بلورة الياقوت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كما يرد في مبادئ توليد أشعة الليزر وتركيب ليزر الياقوت وخصائصها في الكتاب.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m06-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "من استخدامات الخلية الكهروضوئية الآتي ما عدا .........",
+          "options": [
+            {
+              "number": 1,
+              "text": "تصوير كسور العظام"
+            },
+            {
+              "number": 2,
+              "text": "إنارة الشوارع آليًا"
+            },
+            {
+              "number": 3,
+              "text": "مقياس لشدة الإضاءة"
+            },
+            {
+              "number": 4,
+              "text": "فتح الأبواب تلقائيًا"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "تصوير كسور العظام",
+          "points": 2,
+          "source_pdf_page": 63,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 65,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "تصوير كسور العظام من استخدامات الأشعة السينية لنفاذها في الأنسجة وحجب العظام لها، لا من استخدامات الليزر. لذا فالخيار الصحيح هو «تصوير كسور العظام».",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 15,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "إذا سقط ضوء طاقته 5 إ.ف على سطح كاثود خلية كهروضوئية دالة شغله 2.2 إ.ف؛ فإن طاقة حركة الإلكترونات المنبعثة تساوي ....... إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "2.8"
+            },
+            {
+              "number": 2,
+              "text": "1.96"
+            },
+            {
+              "number": 3,
+              "text": "3.3"
+            },
+            {
+              "number": 4,
+              "text": "2.2"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "2.8",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاحر = hf - W₀ = 5 - 2.2 = 2.8 إ.ف.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "إذا كان جهد الإيقاف لخلية كهروضوئية يساوي 3.6 فولت؛ فإن طاقة حركة الإلكترونات المنبعثة = ....... إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "3.6"
+            },
+            {
+              "number": 2,
+              "text": "1.8"
+            },
+            {
+              "number": 3,
+              "text": "7.2"
+            },
+            {
+              "number": 4,
+              "text": "0.36"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "3.6",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاحر العظمى بالإلكترون فولط تساوي جهد الإيقاف بالفولط عدديًا.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "إذا كان فرق الجهد بين طرفي أنبوبة الأشعة السينية 2 × 10³ فولت؛ فإن أقصر طول موجي للأشعة المتولدة = ...... Å",
+          "options": [
+            {
+              "number": 1,
+              "text": "8.2"
+            },
+            {
+              "number": 2,
+              "text": "7.2"
+            },
+            {
+              "number": 3,
+              "text": "5.2"
+            },
+            {
+              "number": 4,
+              "text": "6.2"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "6.2",
+          "points": 2,
+          "source_pdf_page": 44,
+          "source_question_number": 49,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "من λmin = 12400/ج يكون ج = 12400 ÷ 2 ≈ 6200 فولت، وهو الخيار الصحيح.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": 10,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية",
+          "image_mime_type": "image/jpeg",
+          "image_data_base64": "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"
+        },
+        {
+          "id": "u06-m06-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "تقع أشعة ليزر الياقوت في منطقة .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "تحت الحمراء"
+            },
+            {
+              "number": 2,
+              "text": "فوق البنفسجية"
+            },
+            {
+              "number": 3,
+              "text": "المرئية الحمراء"
+            },
+            {
+              "number": 4,
+              "text": "السينية"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "المرئية الحمراء",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طولها الموجي نحو 6943 Å في الأحمر المرئي.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m06-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "لكي تحدث الظاهرة الكهروضوئية على سطح السيزيوم يجب أن يكون تردد الضوء الساقط .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "مساويًا لشدة الضوء"
+            },
+            {
+              "number": 2,
+              "text": "أكبر من طوله الموجي"
+            },
+            {
+              "number": 3,
+              "text": "أقل من التردد الحرج"
+            },
+            {
+              "number": 4,
+              "text": "أكبر من التردد الحرج لمعدن السيزيوم"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "أكبر من التردد الحرج لمعدن السيزيوم",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "شرط الانبعاث hf ≥ W₀ أي f ≥ f₀ للمعدن المعني.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "إذا سقط ضوء طاقته 6.2 إ.ف على سطح كاثود خلية كهروضوئية دالة شغله 2.9 إ.ف؛ فإن طاقة حركة الإلكترونات المنبعثة تساوي ....... إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "3.8"
+            },
+            {
+              "number": 2,
+              "text": "2.9"
+            },
+            {
+              "number": 3,
+              "text": "2.31"
+            },
+            {
+              "number": 4,
+              "text": "3.3"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "3.3",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاحر = hf - W₀ = 6.2 - 2.9 = 3.3 إ.ف.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "الزيادة في الجهد السالب لمصعد الخلية الكهروضوئية في تجربة مليكان تؤدي إلى نقص شدة التيار حتى تصل إلى الصفر عند .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "تيار التشبع"
+            },
+            {
+              "number": 2,
+              "text": "التردد الحرج"
+            },
+            {
+              "number": 3,
+              "text": "جهد الإيقاف"
+            },
+            {
+              "number": 4,
+              "text": "الجهد الحاجز"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "جهد الإيقاف",
+          "points": 2,
+          "source_pdf_page": 75,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 77,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "عند كفاية المجال لجذب كل الإلكترونات المنبعثة يصل تيار الخلية إلى قيمته العظمى (تيار التشبع) ويتوقف عن الزيادة مع الجهد. لذا فالخيار الصحيح هو «جهد الإيقاف».",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 18,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "يُطلى الهدف في أنبوبة الأشعة السينية عادة بفلز .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "الألومنيوم"
+            },
+            {
+              "number": 2,
+              "text": "الرصاص الخفيف"
+            },
+            {
+              "number": 3,
+              "text": "النحاس اللين"
+            },
+            {
+              "number": 4,
+              "text": "التنجستن"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "التنجستن",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "يُستخدم التنغستن لتحمل الحرارة العالية الناتجة عن اصطدام الإلكترونات.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m06-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "تتميز حزمة الليزر عن ضوء المصباح بأنها .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "متعددة الترددات"
+            },
+            {
+              "number": 2,
+              "text": "أوسع انتشارًا"
+            },
+            {
+              "number": 3,
+              "text": "منخفضة الشدة"
+            },
+            {
+              "number": 4,
+              "text": "متوازية مترابطة أحادية اللون عالية الشدة"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "متوازية مترابطة أحادية اللون عالية الشدة",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "خصائص الليزر الأساسية: التوازي والترابط وأحادية اللون والشدة.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m06-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "يصنع انتفاخ الخلية الكهروضوئية من الكوارتز لأنه يسمح بنفاذ الأشعة .........",
+          "options": [
+            {
+              "number": 1,
+              "text": "المرئية"
+            },
+            {
+              "number": 2,
+              "text": "فوق البنفسجية"
+            },
+            {
+              "number": 3,
+              "text": "الراديوية"
+            },
+            {
+              "number": 4,
+              "text": "تحت الحمراء"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "فوق البنفسجية",
+          "points": 2,
+          "source_pdf_page": 78,
+          "source_question_number": 29,
+          "answer_key_pdf_page": 81,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "يصنع انتفاخ الخلية من الكوارتز لأنه يسمح بنفاذ الأشعة فوق البنفسجية التي يمتصها الزجاج العادي. لذا فالخيار الصحيح هو «فوق البنفسجية».",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 19,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "أضيء سطح كاثود بضوء طوله 5000 Å فإذا كانت دالة الشغل = 2 إ.ف؛ فإن الطاقة الحركية للإلكترونات المنبعثة = ....... إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "0.48"
+            },
+            {
+              "number": 2,
+              "text": "1.08"
+            },
+            {
+              "number": 3,
+              "text": "2.48"
+            },
+            {
+              "number": 4,
+              "text": "0.288"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "0.48",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "hf = 12400/5000 = 2.48 إ.ف، وطاحر = 2.48 - 2 = 0.48 إ.ف.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "إذا كان جهد الإيقاف 2.4 فولت فإن طاقة حركة الإلكترونات العظمى = ....... إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "1.2"
+            },
+            {
+              "number": 2,
+              "text": "0.24"
+            },
+            {
+              "number": 3,
+              "text": "2.4"
+            },
+            {
+              "number": 4,
+              "text": "4.8"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "2.4",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاحر(إ.ف) = جهد الإيقاف(فولط).",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "تتميز خطوط الطيف الخطي للأشعة السينية بأنها .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "لا تتغير أبدًا"
+            },
+            {
+              "number": 2,
+              "text": "أطول من المتصل"
+            },
+            {
+              "number": 3,
+              "text": "تعتمد على الجهد فقط"
+            },
+            {
+              "number": 4,
+              "text": "تختلف باختلاف مادة الهدف"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "تختلف باختلاف مادة الهدف",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المميز يرتبط بمستويات ذرات الهدف.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m06-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "شرط حدوث الانبعاث المستحث هو .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "أي فوتون بأي طاقة"
+            },
+            {
+              "number": 2,
+              "text": "غياب المرآتين"
+            },
+            {
+              "number": 3,
+              "text": "وجود ذرات مثارة في مستوى أعلى وفوتون محفز مطابق"
+            },
+            {
+              "number": 4,
+              "text": "خفض الضغط للصفر"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "وجود ذرات مثارة في مستوى أعلى وفوتون محفز مطابق",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "وفق مبادئ توليد الانبعاث الليزري في الكتاب.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m06-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "تعتمد سرعة الإلكترونات المنبعثة على .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "طاقة فوتونات الضوء"
+            },
+            {
+              "number": 2,
+              "text": "درجة حرارة الكاثود"
+            },
+            {
+              "number": 3,
+              "text": "عدد فوتونات الضوء"
+            },
+            {
+              "number": 4,
+              "text": "شدة المجال المغناطيسي"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "طاقة فوتونات الضوء",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "سرعة الإلكترونات المنبعثة تتحدد حسب معادلة آينشتاين وطبيعة الفوتونات الساقطة.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "إذا كانت دالة الشغل للصوديوم = 2.46 إ. ف ؛ فإن التردد الحرج للصوديوم = ...... هرتز.",
+          "options": [
+            {
+              "number": 1,
+              "text": "3.94 × 10¹⁴"
+            },
+            {
+              "number": 2,
+              "text": "4.94 × 10¹⁴"
+            },
+            {
+              "number": 3,
+              "text": "6.94 × 10¹⁴"
+            },
+            {
+              "number": 4,
+              "text": "5.94 × 10¹⁴"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "5.94 × 10¹⁴",
+          "points": 2,
+          "source_pdf_page": 71,
+          "source_question_number": 48,
+          "answer_key_pdf_page": 73,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "التردد الحرج f₀ = W₀/h، وبـ W₀ = 2.46 إ.ف يكون f₀ ≈ 5.9×10¹⁴ هرتز، وهو الخيار الصحيح.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": 17,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية",
+          "image_mime_type": "image/jpeg",
+          "image_data_base64": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCACIB4EDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7+ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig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"
+        },
+        {
+          "id": "u06-m06-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "تحتوي دائرة مليكان على المكونات التالية ما عــدا ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "مغناطيس كهربائي"
+            },
+            {
+              "number": 2,
+              "text": "خلية كهروضوئية"
+            },
+            {
+              "number": 3,
+              "text": "مصدر جهد مستمر"
+            },
+            {
+              "number": 4,
+              "text": "جلفانومتر"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "مغناطيس كهربائي",
+          "points": 2,
+          "source_pdf_page": 11,
+          "source_question_number": 40,
+          "answer_key_pdf_page": 13,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «مغناطيس كهربائي». أثبتت تجارب مليكان العلاقة الخطية بين طاقة الحركة العظمى وتردد الضوء الساقط، وأن شدة تيار الخلية تتبع شدة الضوء وجهد المصعد حتى جهد الإيقاف.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 2,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "فرق الجهد اللازم تطبيقه بين طرفي أنبوبة الأشعة السينية لتوليد أشعة طولها الموجي 1.38 Å يساوي ....... فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "1.12e+04"
+            },
+            {
+              "number": 2,
+              "text": "7.19e+03"
+            },
+            {
+              "number": 3,
+              "text": "8.99e+03"
+            },
+            {
+              "number": 4,
+              "text": "4.49e+03"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "8.99e+03",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "V = 12400/1.38 ≈ 8.99e+03 فولت.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m06-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "ليزر الياقوت هو أحد ليزرات الحالة الصلبة وهو عبارة عن بلورة .......... مطعمة بمادة الكروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "أكسيد الأمونيوم"
+            },
+            {
+              "number": 2,
+              "text": "أكسيد الألومنيوم"
+            },
+            {
+              "number": 3,
+              "text": "هيدروكسيد الألومنيوم"
+            },
+            {
+              "number": 4,
+              "text": "هيدروكسيد الأمونيوم"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "أكسيد الألومنيوم",
+          "points": 2,
+          "source_pdf_page": 43,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "عنصر الكروم المطعم في بلورة الياقوت هو المسؤول عن مستويات طاقة الانبعاث الليزري، والياقوت يتميز بمستوى شبه مستقر. لذا فالخيار الصحيح هو «أكسيد الألومنيوم».",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": 10,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m06-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "تضاء عادة الخلية الكهروضوئية في جهاز جرس الإنذار بحزمة ضوئية غير مرئية من الأشعة .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "فوق البنفسجية"
+            },
+            {
+              "number": 2,
+              "text": "السينية"
+            },
+            {
+              "number": 3,
+              "text": "تحت الحمراء القريبة"
+            },
+            {
+              "number": 4,
+              "text": "تحت الحمراء البعيدة"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "فوق البنفسجية",
+          "points": 2,
+          "source_pdf_page": 59,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 61,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "تُستخدم الخلية الكهروضوئية مفتاحًا في جرس الإنذار: بحجب الضوء عن كاثودها ينقطع تيارها فيعمل الجرس. لذا فالخيار الصحيح هو «فوق البنفسجية».",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 14,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q47",
+          "number": 47,
+          "type": "multiple_choice",
+          "text": "إذا علمت أن دالة الشغل للبوتاسيوم 2 إ. ف ؛ فإن التردد الحرج للبوتاسيوم = ....... هرتز.",
+          "options": [
+            {
+              "number": 1,
+              "text": "4.83 × 10¹⁵"
+            },
+            {
+              "number": 2,
+              "text": "4.83 × 10¹⁴"
+            },
+            {
+              "number": 3,
+              "text": "4.83 × 10¹³"
+            },
+            {
+              "number": 4,
+              "text": "4.83 × 10¹⁶"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "4.83 × 10¹⁴",
+          "points": 2,
+          "source_pdf_page": 12,
+          "source_question_number": 50,
+          "answer_key_pdf_page": 13,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "التردد الحرج f₀ = W₀/h، وبـ W₀ = 2 إ.ف يكون f₀ ≈ 4.8×10¹⁴ هرتز، وهو الخيار الصحيح.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": 2,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q48",
+          "number": 48,
+          "type": "multiple_choice",
+          "text": "إذا قللنا فرق الجهد بين مصعد ومهبط الخلية الكهروضوئية حتى الصفر فإن شدة تيار الخلية ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "لا تتغير"
+            },
+            {
+              "number": 2,
+              "text": "تزداد"
+            },
+            {
+              "number": 3,
+              "text": "لا تنعدم"
+            },
+            {
+              "number": 4,
+              "text": "تصل إلى الصفر"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "لا تنعدم",
+          "points": 2,
+          "source_pdf_page": 27,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 29,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "شدة تيار الخلية تتناسب مع شدة الضوء الساقط (عدد الفوتونات)، بينما تحدد طاقة الإلكترونات بالتردد. لذا فالخيار الصحيح هو «لا تنعدم».",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 6,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m06-q49",
+          "number": 49,
+          "type": "multiple_choice",
+          "text": "جميع ما يأتي من مكونات أنبوب توليد الأشعة السينية ما عدا ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "كاثود"
+            },
+            {
+              "number": 2,
+              "text": "مصدر تيار متردد"
+            },
+            {
+              "number": 3,
+              "text": "درع واقي من الرصاص"
+            },
+            {
+              "number": 4,
+              "text": "آنود"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "مصدر تيار متردد",
+          "points": 2,
+          "source_pdf_page": 35,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 37,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «مصدر تيار متردد». أقصر طول موجي في الطيف المتصل للأشعة السينية λmin = 12400/ج(Å)، فهو يعتمد على جهد الأنبوبة لا على مادة الهدف، بينما يميز الطيف الخطي مادة الهدف.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": 8,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m06-q50",
+          "number": 50,
+          "type": "multiple_choice",
+          "text": "عدد الفوتونات في الانبعاث المستحث يتضاعف لأن كل فوتون .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "يحفز ذرة مثارة على إصدار فوتون مطابق"
+            },
+            {
+              "number": 2,
+              "text": "يتحول لإلكترون"
+            },
+            {
+              "number": 3,
+              "text": "يمتص فوتونًا آخر"
+            },
+            {
+              "number": 4,
+              "text": "ينقسم لاثنين"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "يحفز ذرة مثارة على إصدار فوتون مطابق",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "التحفيز المتسلسل يضخم عدد الفوتونات المطابقة.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1680 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 10,
+  "title": "الوحدة السادسة — النموذج 10",
+  "year": 2025,
+  "models": [
+    {
+      "id": "unit06-model-10",
+      "title": "الوحدة السادسة — النموذج العاشر",
+      "academic_year": "2025",
+      "duration_seconds": null,
+      "source_pdf": "نماذج_اختبارات_فيزياء_ثالث_ثانوي_2025م.pdf + كتاب الفيزياء للصف الثالث الثانوي (الوحدة السادسة: الإشعاع والمادة)",
+      "source_pdf_sha256": "29de20e8534b17842534bd22f90635a990ff65d6aaa98b18f4359248afe659db",
+      "source_pdf_pages": [
+        3
+      ],
+      "answer_key_pdf_page": null,
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "نموذج من نماذج الوحدة السادسة: الإشعاع والمادة: 50 سؤالًا (25 صح/خطأ + 25 اختيار من متعدد)، متوازنة على موضوعات الوحدة (كهرو، حسابات، مليكان، سينية، ليزر).",
+        "الأسئلة مأخوذة من النماذج الأربعة والعشرين للفيزياء 2025 (موثقة برقم النموذج والسؤال الأصلي) مع أسئلة مكمّلة من دروس كتاب الفيزياء لسد النقص حتى 500 سؤال فريد للوحدة.",
+        "لكل سؤال تفسير للإجابة وموثع في الكتاب: الوحدة والدرس ورقم صفحة بداية الدرس في كتاب الفيزياء."
+      ],
+      "questions": [
+        {
+          "id": "u06-m10-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "لا يحدث انبعاث إلكترونات مهما زادت شدة الضوء إذا كان تردده أقل من التردد الحرج للفلز.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "وفق معادلة آينشتاين ونتائج تجربة مليكان في الظاهرة الكهروضوئية بالكتاب.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "دالة الشغل هي أكبر طاقة لازمة لتحرير الإلكترون من سطح الفلز دون إكسابه طاقة حركية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 34,
+          "source_question_number": 16,
+          "answer_key_pdf_page": 37,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "دالة الشغل أقل (أدنى) طاقة لازمة لتحرير الإلكترون دون إكسابه طاقة حركية، لا أكبر طاقة.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": 8,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "تزداد طاقة الإلكترونات بازدياد الجهد السالب للمصعد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من نتائج تجربة مليكان: ميل المنحنى = h، والتقاطع = -W₀، وجهد الإيقاف يعتمد على التردد.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "عند فرق جهد 12500 فولت في أنبوبة الأشعة السينية يكون أقصر طول موجي منبعث 0.992 أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "λmin = 12400/12500 ≈ 0.992 Å.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m10-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "في الانبعاث المستحث يكون الفوتون المنبعث مطابقًا للفوتون المحفز طورًا واتجاهًا وترددًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كما يرد في مبادئ توليد أشعة الليزر وتركيب ليزر الياقوت وخصائصها في الكتاب.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m10-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "لكي تحدث الظاهرة الكهروضوئية يجب أن يكون تردد الضوء الساقط على سطح معدن أقل من التردد الحرج للمعدن.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 78,
+          "source_question_number": 14,
+          "answer_key_pdf_page": 81,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "لحدوث الانبعاث يجب أن يكون تردد الضوء الساقط أكبر من التردد الحرج للمعدن حتى يملك الفوتون طاقة دالة الشغل على الأقل.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 19,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "ميل الخط المستقيم في العلاقة البيانية بين تردد الضوء وطاقة حركة الإلكترونات المنبعثة يساوي دالة الشغل.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 26,
+          "source_question_number": 15,
+          "answer_key_pdf_page": 29,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "من معادلة آينشتاين طاحر = hf - W₀ ميل الخط البياني بين الطاقة الحركية والتردد يساوي ثابت بلانك h لا دالة الشغل.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": 6,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "يتوقف تيار الخلية عن الازدياد بزيادة شدة الضوء عند ثبات الجهد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من نتائج تجربة مليكان للظاهرة الكهروضوئية كما وردت في الكتاب.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "أقصر طول موجي للأشعة السينية عند فرق جهد أنبوبة 10000 فولت يساوي 1.86 أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب λmin = 12400/10000 ≈ 1.24 أنجستروم لا 1.86.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m10-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "سرعة أشعة الليزر أكبر من سرعة الأشعة السينية في الفراغ.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كما يرد في مبادئ توليد أشعة الليزر وتركيب ليزر الياقوت وخصائصها في الكتاب.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m10-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "تسمى الإلكترونات المنبعثة من سطح فلز عند سقوط ضوء عليه بالإلكترونات الضوئية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 82,
+          "source_question_number": 14,
+          "answer_key_pdf_page": 85,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإلكترونات المنبعثة من سطح فلز عند سقوط ضوء مناسب عليه تسمى الإلكترونات الضوئية (Photoelectrons).",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 20,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "إذا كانت دالة الشغل لمعدن تساوي 3 إ.ف؛ فإن أكبر طول موجي تحدث عنده الظاهرة الكهروضوئية يساوي تقريبًا 4.13e+03 أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "λ₀ = 12400/W₀ = 12400/3 ≈ 4.13e+03 أنجستروم.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "تتغير الطاقة الحركية العظمى بتغير تردد الضوء لا بشدته.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من نتائج تجربة مليكان للظاهرة الكهروضوئية كما وردت في الكتاب.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "أقصر طول موجي منبعث من أنبوبة أشعة سينية عند تطبيق فرق جهد 50000 فولت يساوي 0.248 أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "λmin = 12400/ج = 12400/50000 ≈ 0.248 أنجستروم.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m10-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "لا يحتاج الليزر إلى مرآتين لانعكاس الحزمة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من مبادئ توليد الليزر وتركيب ليزر الياقوت وخصائصه في الكتاب.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m10-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "عند زيادة تردد الضوء الساقط فوق الحرج تزداد طاقة حركة الإلكترونات المنبعثة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "وفق معادلة آينشتاين طاحر = hf - W₀ ونتائج تجربة مليكان.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "إذا كانت طاقة حركة الإلكترونات المنبعثة من خلية كهروضوئية تساوي 3.3 إ.ف؛ فإن جهد الإيقاف للخلية يساوي 4.3 فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب جهد الإيقاف = 3.3 فولت لا 4.3 فولت.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "يمر تيار كهربي في دائرة الخلية الكهروضوئية عند حجب الضوء الساقط عن كاثودها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 18,
+          "source_question_number": 16,
+          "answer_key_pdf_page": 21,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "بحجب الضوء عن كاثود الخلية يتوقف انبعاث الإلكترونات وينعدم التيار في دائرتها.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 4,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "أقصر طول موجي للأشعة السينية عند فرق جهد أنبوبة 20000 فولت يساوي 0.93 أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب λmin = 12400/20000 ≈ 0.62 أنجستروم لا 0.93.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m10-q20",
+          "number": 20,
+          "type": "true_false",
+          "text": "يمكن توجيه أشعة الليزر إلى مسافات بعيدة دون أن تتشتت بشكل كبير.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 22,
+          "source_question_number": 19,
+          "answer_key_pdf_page": 25,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "حزمة الليزر متوازية مترابطة فتبقى شدتها مركزة لمسافات بعيدة دون تشتت كبير.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": 5,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m10-q21",
+          "number": 21,
+          "type": "true_false",
+          "text": "عند نقص التردد عن الحرج لا تنبعث إلكترونات رغم زيادة الشدة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "وفق معادلة آينشتاين طاحر = hf - W₀ ونتائج تجربة مليكان.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q22",
+          "number": 22,
+          "type": "true_false",
+          "text": "إذا سقط ضوء طاقة فوتونه 4.8 إ.ف على سطح كاثود دالة شغله 2.1 إ.ف؛ فإن طاقة حركة الإلكترونات المنبعثة تساوي 2.7 إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاحر = hf - W₀ = 4.8 - 2.1 = 2.7 إ.ف.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q23",
+          "number": 23,
+          "type": "true_false",
+          "text": "يمر تيار في دائرة الخلية عند فرق جهد صفري بين المهبط والمصعد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من نتائج تجربة مليكان للظاهرة الكهروضوئية كما وردت في الكتاب.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q24",
+          "number": 24,
+          "type": "true_false",
+          "text": "أقصر طول موجي للأشعة السينية عند فرق جهد أنبوبة 50000 فولت يساوي 0.372 أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب λmin = 12400/50000 ≈ 0.248 أنجستروم لا 0.372.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m10-q25",
+          "number": 25,
+          "type": "true_false",
+          "text": "في عملية الانبعاث التلقائي يكون للفوتون المنبعث نفس تردد الفوتون الساقط.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 78,
+          "source_question_number": 16,
+          "answer_key_pdf_page": 81,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في الانبعاث التلقائي يبعث الذرات المثارة فوتونًا بطاقة مساوية لفرق المستويين أي نفس تردد الفوتون الممتص.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": 19,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m10-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "تتفق دائرة الخلية الكهروضوئية مع دائرة جرس الإنذار بإحدى المكونات التالية .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "بطارية"
+            },
+            {
+              "number": 2,
+              "text": "خلية كهروضوئية"
+            },
+            {
+              "number": 3,
+              "text": "مغناطيس"
+            },
+            {
+              "number": 4,
+              "text": "ساق معدني"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "بطارية",
+          "points": 2,
+          "source_pdf_page": 87,
+          "source_question_number": 38,
+          "answer_key_pdf_page": 89,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "تُستخدم الخلية الكهروضوئية مفتاحًا في جرس الإنذار: بحجب الضوء عن كاثودها ينقطع تيارها فيعمل الجرس. لذا فالخيار الصحيح هو «بطارية».",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 21,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "إذا سقط ضوء طاقته 4.2 إ.ف على سطح كاثود خلية كهروضوئية دالة شغله 2.4 إ.ف؛ فإن طاقة حركة الإلكترونات المنبعثة تساوي ....... إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "1.26"
+            },
+            {
+              "number": 2,
+              "text": "1.8"
+            },
+            {
+              "number": 3,
+              "text": "2.4"
+            },
+            {
+              "number": 4,
+              "text": "2.3"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "1.8",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاحر = hf - W₀ = 4.2 - 2.4 = 1.8 إ.ف.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "المقصود بجهد الإيقاف هو .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "جهد تشغيل الخلية"
+            },
+            {
+              "number": 2,
+              "text": "الجهد السالب الذي ينعدم عنده التيار"
+            },
+            {
+              "number": 3,
+              "text": "جهد تيار التشبع"
+            },
+            {
+              "number": 4,
+              "text": "فرق جهد المصدر الكلي"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "الجهد السالب الذي ينعدم عنده التيار",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عنده تعجز حتى أسرع الإلكترونات عن الوصول.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "إذا كان فرق الجهد بين طرفي أنبوبة الأشعة السينية (10⁴) فولت؛ فإن أعلى تردد للأشعة المتولدة = ..... هرتز.",
+          "options": [
+            {
+              "number": 1,
+              "text": "4.24 × 10¹⁷"
+            },
+            {
+              "number": 2,
+              "text": "2.42 × 10¹⁷"
+            },
+            {
+              "number": 3,
+              "text": "24.2 × 10¹⁷"
+            },
+            {
+              "number": 4,
+              "text": "4.24 × 10¹⁷"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "24.2 × 10¹⁷",
+          "points": 2,
+          "source_pdf_page": 28,
+          "source_question_number": 50,
+          "answer_key_pdf_page": 29,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «24.2 × 10¹⁷». أقصر طول موجي في الطيف المتصل للأشعة السينية λmin = 12400/ج(Å)، فهو يعتمد على جهد الأنبوبة لا على مادة الهدف، بينما يميز الطيف الخطي مادة الهدف.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": 6,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m10-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "الاستيطان ......... هو أحد شروط حدوث الانبعاث المستحث للأشعة الليزرية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "الطبيعي"
+            },
+            {
+              "number": 2,
+              "text": "العكسي"
+            },
+            {
+              "number": 3,
+              "text": "الصناعي"
+            },
+            {
+              "number": 4,
+              "text": "المستقر"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "العكسي",
+          "points": 2,
+          "source_pdf_page": 19,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 21,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الاستيطان العكسي يعني أن يكون عدد ذرات المستوى الأعلى شبه المستقر أكبر من عددها في المستوى الأدنى، وهو شرط الانبعاث المستحث الليزري. لذا فالخيار الصحيح هو «العكسي».",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": 4,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m10-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "أحد المكونات التالية ليس من مكونات دائرة الخلية الكهروضوئية ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "خلية كهروضوئية"
+            },
+            {
+              "number": 2,
+              "text": "الجلفانومتر"
+            },
+            {
+              "number": 3,
+              "text": "مغناطيس كهربائي"
+            },
+            {
+              "number": 4,
+              "text": "مصدر تيار مستمر"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "مغناطيس كهربائي",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 27,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «مغناطيس كهربائي». في الظاهرة الكهروضوئية تعتمد طاقة الإلكترون المنبعث على طاقة الفوتون hf، ولا يحدث الانبعاث إلا إذا تجاوز الترددُ الترددَ الحرج للفلز.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 9,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "إذا انبعثت إلكترونات من كاثود خلية كهروضوئية بطاقة حركية مقدارها 4.7 إ. ف ؛ فإن جهد الإيقاف = ...... فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "4.7"
+            },
+            {
+              "number": 2,
+              "text": "0.47"
+            },
+            {
+              "number": 3,
+              "text": "7.4"
+            },
+            {
+              "number": 4,
+              "text": "0.74"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "4.7",
+          "points": 2,
+          "source_pdf_page": 51,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 53,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "طاقة الحركة العظمى (إ.ف) تساوي عدديًا جهد الإيقاف بالفولط، فالجهد = 4.7 فولت، وهو الخيار الصحيح.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": 12,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "في تجربة مليكان إذا كان المجال الكهربائي بين مصعد ومهبط الخلية الكهروضوئية كافيًا لجذب كل الإلكترونات المنبعثة من المهبط فإن شدة تيار الخلية...",
+          "options": [
+            {
+              "number": 1,
+              "text": "تثبت"
+            },
+            {
+              "number": 2,
+              "text": "تزداد"
+            },
+            {
+              "number": 3,
+              "text": "تقل"
+            },
+            {
+              "number": 4,
+              "text": "تصل إلى الصفر"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "تثبت",
+          "points": 2,
+          "source_pdf_page": 23,
+          "source_question_number": 33,
+          "answer_key_pdf_page": 25,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "شدة تيار الخلية تتناسب مع شدة الضوء الساقط (عدد الفوتونات)، بينما تحدد طاقة الإلكترونات بالتردد. لذا فالخيار الصحيح هو «تثبت».",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 5,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "يعتمد أقصر طول موجي في الطيف المتصل للأشعة السينية على .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "تردد الضوء الساقط"
+            },
+            {
+              "number": 2,
+              "text": "شدة الضوء الساقط على الأنبوب"
+            },
+            {
+              "number": 3,
+              "text": "نوع مادة سطح الهدف"
+            },
+            {
+              "number": 4,
+              "text": "فرق الجهد المطبق بين طرفي الأنبوب"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "فرق الجهد المطبق بين طرفي الأنبوب",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من λmin = 12400/V يتضح اعتماده على الجهد فقط.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m10-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "في عملية الامتصاص المستحث تنتقل الذرة .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "لتبقى في مستواها"
+            },
+            {
+              "number": 2,
+              "text": "من المثار إلى الأرضي بإصدار فوتون"
+            },
+            {
+              "number": 3,
+              "text": "إلى فراغ بين المستويات"
+            },
+            {
+              "number": 4,
+              "text": "من المستوى الأرضي إلى مستوى مثار بامتصاص فوتون"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "من المستوى الأرضي إلى مستوى مثار بامتصاص فوتون",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الامتصاص يرفع الذرة لمستوى أعلى بطاقة الفوتون.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m10-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "طاقة الفوتون تتناسب طرديًا مع .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "شدته"
+            },
+            {
+              "number": 2,
+              "text": "زمن سقوطه"
+            },
+            {
+              "number": 3,
+              "text": "تردد الضوء"
+            },
+            {
+              "number": 4,
+              "text": "طوله الموجي"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "تردد الضوء",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طا = hf.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "تنعدم ........ في دائرة الخلية الكهروضوئية عندما يكون جهد المصعد مساويًا لجهد الإيقاف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "دالة الشغل"
+            },
+            {
+              "number": 2,
+              "text": "شدة التيار"
+            },
+            {
+              "number": 3,
+              "text": "شدة الضوء"
+            },
+            {
+              "number": 4,
+              "text": "طاقة الضوء الساقط"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "شدة التيار",
+          "points": 2,
+          "source_pdf_page": 7,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 9,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «شدة التيار». من معادلة آينشتاين: طاقة حركة الإلكترون العظمى = hf - W₀، وجهد الإيقاف = طاقة الحركة ÷ شحنة الإلكترون، والتردد الحرج = W₀/h.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": 1,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "إذا قل جهد المصعد السالب تدريجيًا في تجربة مليكان فإن شدة التيار .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "تزداد حتى تبلغ التشبع"
+            },
+            {
+              "number": 2,
+              "text": "تبقى صفرًا"
+            },
+            {
+              "number": 3,
+              "text": "تتناقص"
+            },
+            {
+              "number": 4,
+              "text": "تنعدم"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "تزداد حتى تبلغ التشبع",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تقليل الإعاقة يسمح بإلكترونات أكثر بالوصول للمصعد.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "من أجل إنتاج طول موجي 1.377 أنجستروم في أنبوب الأشعة السينية يجب أن يكون فرق الجهد بين طرفي الأنبوبة ......... فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "8021"
+            },
+            {
+              "number": 2,
+              "text": "7021"
+            },
+            {
+              "number": 3,
+              "text": "6021"
+            },
+            {
+              "number": 4,
+              "text": "9021"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "9021",
+          "points": 2,
+          "source_pdf_page": 79,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 81,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «9021». أقصر طول موجي في الطيف المتصل للأشعة السينية λmin = 12400/ج(Å)، فهو يعتمد على جهد الأنبوبة لا على مادة الهدف، بينما يميز الطيف الخطي مادة الهدف.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": 19,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m10-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "يُسمى تراكم الذرات في المستوى الأعلى على حساب الأدنى .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "التفريغ الغازي"
+            },
+            {
+              "number": 2,
+              "text": "الانبعاث التلقائي"
+            },
+            {
+              "number": 3,
+              "text": "الامتصاص المستحث"
+            },
+            {
+              "number": 4,
+              "text": "الاستيطان العكسي"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "الاستيطان العكسي",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "وفق مبادئ توليد الانبعاث الليزري في الكتاب.",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m10-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "عند اعتراض شخص طريق الأشعة الساقطة على الخلية الكهروضوئية المستخدمة في دائرة جرس الإنذار يحدث جميع ما يأتي ما عـــدا .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "ينعدم تيار الخلية"
+            },
+            {
+              "number": 2,
+              "text": "يصدر الجرس صوتا"
+            },
+            {
+              "number": 3,
+              "text": "يتمغنط المغناطيس الكهربائي"
+            },
+            {
+              "number": 4,
+              "text": "تغلق دائرة الجرس"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "يتمغنط المغناطيس الكهربائي",
+          "points": 2,
+          "source_pdf_page": 95,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 97,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "شدة تيار الخلية تتناسب مع شدة الضوء الساقط (عدد الفوتونات)، بينما تحدد طاقة الإلكترونات بالتردد. لذا فالخيار الصحيح هو «يتمغنط المغناطيس الكهربائي».",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 23,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "إذا كان جهد الإيقاف في خلية كهروضوئية 2.4 فولت فإن طاقة حركة الإلكترونات المنبعثة = ....... جول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "0"
+            },
+            {
+              "number": 2,
+              "text": "0"
+            },
+            {
+              "number": 3,
+              "text": "0"
+            },
+            {
+              "number": 4,
+              "text": "2.4"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "0",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاحر = ش×ج = 2.4 × 1.602×10⁻¹⁹ ≈ 0 جول.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "إذا ازداد تردد الضوء الساقط على كاثود الخلية عند ثبات شدته فإن .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "يزداد جهد الإيقاف"
+            },
+            {
+              "number": 2,
+              "text": "ثابت جهد الإيقاف"
+            },
+            {
+              "number": 3,
+              "text": "تنعدم الإلكترونات"
+            },
+            {
+              "number": 4,
+              "text": "يزداد تيار التشبع"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "يزداد جهد الإيقاف",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاحر العظمى تزداد مع f فيزداد جهد الإيقاف.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "أقصر طول موجي للأشعة السينية عند جهد 7000 فولت يساوي ....... أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "1.77"
+            },
+            {
+              "number": 2,
+              "text": "2.3"
+            },
+            {
+              "number": 3,
+              "text": "1.24"
+            },
+            {
+              "number": 4,
+              "text": "3.54"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "1.77",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "λmin = 12400/7000 ≈ 1.77 Å.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m10-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "أساس توليد أشعة الليزر هي عملية ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "الانبعاث التلقائي"
+            },
+            {
+              "number": 2,
+              "text": "الامتصاص المستحث"
+            },
+            {
+              "number": 3,
+              "text": "الامتصاص التلقائي"
+            },
+            {
+              "number": 4,
+              "text": "الانبعاث المستحث"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "الانبعاث المستحث",
+          "points": 2,
+          "source_pdf_page": 15,
+          "source_question_number": 39,
+          "answer_key_pdf_page": 17,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في الانبعاث المستحث يحفز الفوتون الساقط الذرة المثارة على إصدار فوتون مطابق له طورًا واتجاهًا وترددًا، فتتضخم الحزمة. لذا فالخيار الصحيح هو «الانبعاث المستحث».",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": 3,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        },
+        {
+          "id": "u06-m10-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "تتركب الخلية الكهروضوئية من المكونات التالية ما عدا ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "مهبط"
+            },
+            {
+              "number": 2,
+              "text": "انتفاخ من الكوارتز"
+            },
+            {
+              "number": 3,
+              "text": "قاعدة"
+            },
+            {
+              "number": 4,
+              "text": "مصعد"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "قاعدة",
+          "points": 2,
+          "source_pdf_page": 15,
+          "source_question_number": 37,
+          "answer_key_pdf_page": 17,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "يصنع انتفاخ الخلية من الكوارتز لأنه يسمح بنفاذ الأشعة فوق البنفسجية التي يمتصها الزجاج العادي. لذا فالخيار الصحيح هو «قاعدة».",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 3,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q47",
+          "number": 47,
+          "type": "multiple_choice",
+          "text": "إذا كان جهد الإيقاف في خلية كهروضوئية 1.2 فولت فإن طاقة حركة الإلكترونات المنبعثة = ....... جول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "1.2"
+            },
+            {
+              "number": 2,
+              "text": "0"
+            },
+            {
+              "number": 3,
+              "text": "0"
+            },
+            {
+              "number": 4,
+              "text": "0"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "0",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاحر = ش×ج = 1.2 × 1.602×10⁻¹⁹ ≈ 0 جول.",
+          "book_page_for_explanation": 149,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "معادلة آينشتاين للظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q48",
+          "number": 48,
+          "type": "multiple_choice",
+          "text": "دائرة تجربة مليكان بها المكونات التالية ما عدا .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "موزع جهد"
+            },
+            {
+              "number": 2,
+              "text": "مصدر تيار متردد"
+            },
+            {
+              "number": 3,
+              "text": "جلفانومتر"
+            },
+            {
+              "number": 4,
+              "text": "مفتاح مزدوج"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "مصدر تيار متردد",
+          "points": 2,
+          "source_pdf_page": 47,
+          "source_question_number": 34,
+          "answer_key_pdf_page": 49,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «مصدر تيار متردد». أثبتت تجارب مليكان العلاقة الخطية بين طاقة الحركة العظمى وتردد الضوء الساقط، وأن شدة تيار الخلية تتبع شدة الضوء وجهد المصعد حتى جهد الإيقاف.",
+          "book_page_for_explanation": 141,
+          "review_status": "approved_for_app",
+          "source_model_number": 11,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الظاهرة الكهروضوئية"
+        },
+        {
+          "id": "u06-m10-q49",
+          "number": 49,
+          "type": "multiple_choice",
+          "text": "أقصر طول موجي للأشعة السينية المنبعثة إذا كان فرق الجهد بين طرفي الأنبوبة 5000 فولت يساوي ....... أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "3.47"
+            },
+            {
+              "number": 2,
+              "text": "1.49"
+            },
+            {
+              "number": 3,
+              "text": "2.48"
+            },
+            {
+              "number": 4,
+              "text": "4.96"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "2.48",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "λmin = 12400/5000 ≈ 2.48 Å.",
+          "book_page_for_explanation": 153,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "الأشعة السينية"
+        },
+        {
+          "id": "u06-m10-q50",
+          "number": 50,
+          "type": "multiple_choice",
+          "text": "وظيفة مصباح الزينون في ليزر الياقوت ........ ذرات الكروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "تحلل"
+            },
+            {
+              "number": 2,
+              "text": "تأين"
+            },
+            {
+              "number": 3,
+              "text": "إثارة"
+            },
+            {
+              "number": 4,
+              "text": "تفكك"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "إثارة",
+          "points": 2,
+          "source_pdf_page": 11,
+          "source_question_number": 42,
+          "answer_key_pdf_page": 13,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "وظيفة مصباح الزينون في ليزر الياقوت ضخ وإثارة ذرات الكروم إلى المستويات العليا بطاقة ضوئية قوية. لذا فالخيار الصحيح هو «إثارة».",
+          "book_page_for_explanation": 160,
+          "review_status": "approved_for_app",
+          "source_model_number": 2,
+          "book_unit_ar": "الوحدة السادسة: الإشعاع والمادة",
+          "book_lesson_ar": "أشعة الليزر"
+        }
+      ]
+    }
+  ]
+}

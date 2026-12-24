@@ -89,8 +89,11 @@ class StoreCatalogContentTest(unittest.TestCase):
             self.assertEqual(["exams/01/quran-models.json"], [item["dest"] for item in generated["entries"]])
             self.assertRegex(generated["entries"][0]["added"], r"^\d{4}-\d{2}-\d{2}$")
             self.assertEqual(
-                ["all", "t2_u1", "t2_u2", "t2_u3", "final_exam"],
+                ["all", "t1_u1", "t1_u2", "t1_u3", "midterm", "t2_u1", "t2_u2", "t2_u3", "final_exam"],
                 [item["id"] for item in generated["quizSections"]["10"]],
+            )
+            self.assertEqual(
+                generated["quizSections"]["9"], generated["quizSections"]["10"]
             )
 
     def test_quran_model02_is_registered_as_a_repository_store_source(self) -> None:
@@ -187,26 +190,35 @@ class StoreCatalogContentTest(unittest.TestCase):
                 )
 
     def test_physics_unit_packs_carry_sections_and_short_model_titles(self) -> None:
-        short_titles = [
-            "النموذج الأول", "النموذج الثاني", "النموذج الثالث", "النموذج الرابع",
-            "النموذج الخامس", "النموذج السادس", "النموذج السابع", "النموذج الثامن",
-            "النموذج التاسع", "النموذج العاشر",
+        # Exactly like the published chemistry unit packs: one single-model
+        # pack per model, titled "<unit> — النموذج NN" with the model titled
+        # "<unit> — النموذج <ordinal>", tagged with the unit's section.
+        ordinates = [
+            "الأول", "الثاني", "الثالث", "الرابع", "الخامس",
+            "السادس", "السابع", "الثامن", "التاسع", "العاشر",
         ]
         expected = {
-            "physics-2025-unit04-models.json": ("t2_u1", "الوحدة الرابعة"),
-            "physics-2025-unit05-models.json": ("t2_u2", "الوحدة الخامسة"),
-            "physics-2025-unit06-models.json": ("t2_u3", "الوحدة السادسة"),
+            4: ("t2_u1", "الوحدة الرابعة"),
+            5: ("t2_u2", "الوحدة الخامسة"),
+            6: ("t2_u3", "الوحدة السادسة"),
         }
-        for filename, (section, label) in expected.items():
-            dest = f"exams/10/{filename}"
-            metadata = catalog_builder.parse_exam_model_pack(
-                ROOT / "store/packs" / filename,
-                dest,
-            )
-            self.assertEqual(10, metadata["subjectNumber"])
-            self.assertEqual(section, metadata["section"])
-            self.assertEqual(label, metadata["sectionLabel"])
-            self.assertEqual(short_titles, metadata["modelTitles"])
+        for unit, (section, label) in expected.items():
+            for number in range(1, 11):
+                filename = f"physics-t2-unit{unit}-2025-model-{number:02d}.json"
+                metadata = catalog_builder.parse_exam_model_pack(
+                    ROOT / "store/packs" / filename,
+                    f"exams/10/{filename}",
+                )
+                self.assertEqual(10, metadata["subjectNumber"])
+                self.assertEqual(section, metadata["section"])
+                self.assertEqual(label, metadata["sectionLabel"])
+                self.assertEqual(
+                    f"{label} — النموذج {number:02d}", metadata["packTitle"]
+                )
+                self.assertEqual(
+                    [f"{label} — النموذج {ordinates[number - 1]}"],
+                    metadata["modelTitles"],
+                )
 
     def test_physics_general_models_are_the_final_exam_section(self) -> None:
         metadata = catalog_builder.parse_exam_model_pack(
@@ -221,23 +233,22 @@ class StoreCatalogContentTest(unittest.TestCase):
         sections = catalog_builder.QUIZ_SECTIONS
         for subject in ("2", "6", "9", "10"):
             self.assertIn(subject, sections)
+        # Physics carries the exact chemistry chip list, verbatim.
+        self.assertEqual(sections["9"], sections["10"])
         physics = sections["10"]
         self.assertEqual(
-            ["all", "t2_u1", "t2_u2", "t2_u3", "final_exam"],
+            ["all", "t1_u1", "t1_u2", "t1_u3", "midterm", "t2_u1", "t2_u2", "t2_u3", "final_exam"],
             [item["id"] for item in physics],
         )
         self.assertEqual(
-            ["الكل", "الوحدة الرابعة", "الوحدة الخامسة", "الوحدة السادسة", "اختبار آخر العام"],
+            ["الكل", "الوحدة الأولى", "الوحدة الثانية", "الوحدة الثالثة",
+             "اختبار نصف العام", "الوحدة الرابعة", "الوحدة الخامسة",
+             "الوحدة السادسة", "اختبار آخر العام"],
             [item["label"] for item in physics],
         )
         self.assertEqual(
             [item["id"] for item in physics if item.get("milestone")],
-            ["final_exam"],
-        )
-        # The already-published chemistry definition is preserved verbatim.
-        self.assertEqual(
-            ["all", "t1_u1", "t1_u2", "t1_u3", "midterm", "t2_u1", "t2_u2", "t2_u3", "final_exam"],
-            [item["id"] for item in sections["9"]],
+            ["midterm", "final_exam"],
         )
 
     def test_manual_pack_section_must_match_quiz_sections_definition(self) -> None:
