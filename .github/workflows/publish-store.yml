@@ -7,6 +7,11 @@ name: Publish Store Content
 on:
   workflow_dispatch:
     inputs:
+      restore_exam_packs:
+        description: "Additively restore registered automatic exams only; preserve every live PDF, cover and metadata field"
+        type: boolean
+        required: false
+        default: false
       video_source_url:
         description: "Optional owner-provided HTTPS MP4 URL; only used in video-intake mode"
         type: string
@@ -41,7 +46,7 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ !inputs.video_intake_only }}
+    if: ${{ !inputs.video_intake_only && !inputs.restore_exam_packs }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -254,7 +259,7 @@ jobs:
           PY
 
   authorized_video_intake:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.video_intake_only }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.video_intake_only && !inputs.restore_exam_packs }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -293,3 +298,32 @@ jobs:
             build/video-intake/download.log
           if-no-files-found: warn
           retention-days: 3
+
+  restore_automatic_exams:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.restore_exam_packs && !inputs.video_intake_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out the current branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test additive recovery and automatic-exam catalog preservation
+        run: |
+          python -m unittest discover -s scripts -p 'test_exam_catalog_restoration.py'
+          python -m unittest discover -s scripts -p 'test_arabic_p*.py'
+          python -m unittest discover -s scripts -p 'test_build_store_catalog.py'
+      - name: Restore and verify registered exam files and catalog entries only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/restore_automatic_exam_store.py
+      - name: Keep the restoration verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: automatic-exam-restoration-report
+          path: build/exam-store-restoration/
+          if-no-files-found: warn
+          retention-days: 14

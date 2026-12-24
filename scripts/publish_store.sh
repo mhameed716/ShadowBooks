@@ -37,6 +37,21 @@ trap 'rm -f "$REMOTE_FILE"' EXIT
 gh api "repos/$REPO/releases/tags/$TAG" \
   --jq '.assets[] | "\(.name) \(.size) \(.digest // "")"' > "$REMOTE_FILE" || true
 
+# A PDF-only/old checkout must never silently remove existing quiz registrations.
+if grep -q '^catalog.json ' "$REMOTE_FILE"; then
+  previous_dir="$(mktemp -d)"
+  if ! gh release download "$TAG" --repo "$REPO" --pattern catalog.json --dir "$previous_dir"; then
+    rm -rf "$previous_dir"
+    echo "ERROR: cannot verify the live exam catalog; refusing a destructive publish." >&2
+    exit 1
+  fi
+  if ! python3 "$ROOT_DIR/scripts/guard_exam_catalog.py" "$previous_dir/catalog.json" "$CATALOG"; then
+    rm -rf "$previous_dir"
+    exit 1
+  fi
+  rm -rf "$previous_dir"
+fi
+
 # Assets are named by the catalog ("asset": f-<sha256(dest)>.<ext>), never by
 # the destination path itself; this fallback matters only for an unbuilt entry.
 asset_name() {
@@ -204,6 +219,11 @@ gh api "repos/$REPO/releases/tags/$TAG" --jq '.assets[].name' | LC_ALL=C sort -u
 removed=0
 while IFS= read -r orphan; do
   [[ -z "$orphan" ]] && continue
+  # Keep automatic-exam JSON and recovery snapshots unless explicitly retired in a separate review.
+  if [[ "$orphan" == f-*.json || "$orphan" == catalog-before-exam-restore-*.json ]]; then
+    echo "Preserving JSON recovery asset: $orphan"
+    continue
+  fi
   echo "Deleting orphaned asset: $orphan"
   if gh release delete-asset "$TAG" "$orphan" --repo "$REPO" --yes; then
     removed=$((removed + 1))
