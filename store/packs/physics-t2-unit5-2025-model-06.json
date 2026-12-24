@@ -1,0 +1,1680 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 10,
+  "title": "الوحدة الخامسة — النموذج 06",
+  "year": 2025,
+  "models": [
+    {
+      "id": "unit05-model-06",
+      "title": "الوحدة الخامسة — النموذج السادس",
+      "academic_year": "2025",
+      "duration_seconds": null,
+      "source_pdf": "نماذج_اختبارات_فيزياء_ثالث_ثانوي_2025م.pdf + كتاب الفيزياء للصف الثالث الثانوي (الوحدة الخامسة: الفيزياء الذرية)",
+      "source_pdf_sha256": "29de20e8534b17842534bd22f90635a990ff65d6aaa98b18f4359248afe659db",
+      "source_pdf_pages": [
+        3
+      ],
+      "answer_key_pdf_page": null,
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "نموذج من نماذج الوحدة الخامسة: الفيزياء الذرية: 50 سؤالًا (25 صح/خطأ + 25 اختيار من متعدد)، متوازنة على موضوعات الوحدة (بور، طاقة، طيف، انتقالات، كمومية).",
+        "الأسئلة مأخوذة من النماذج الأربعة والعشرين للفيزياء 2025 (موثقة برقم النموذج والسؤال الأصلي) مع أسئلة مكمّلة من دروس كتاب الفيزياء لسد النقص حتى 500 سؤال فريد للوحدة.",
+        "لكل سؤال تفسير للإجابة وموثع في الكتاب: الوحدة والدرس ورقم صفحة بداية الدرس في كتاب الفيزياء."
+      ],
+      "questions": [
+        {
+          "id": "u05-m06-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "أعلن بوهر نظريته لجميع الذرات بما فيها متعددة الإلكترونات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عبارة غير صحيحة؛ الصواب كما يقرره الكتاب في درس النماذج الذرية ونظرية بوهر.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "الكم من الطاقة حسب مبدأ بلانك يأخذ فقط قيمًا معينة تعطى بالعلاقة طا = نhf",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 26,
+          "source_question_number": 13,
+          "answer_key_pdf_page": 29,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "مبدأ بلانك ينص على أن طاقة الإشعاع تُتبادل على هيئة كمّات طا = نفh حيث ن عدد صحيح، وليست بقيم مستمرة.",
+          "book_page_for_explanation": 119,
+          "review_status": "approved_for_app",
+          "source_model_number": 6,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "إشعاع الجسم الأسود ومبدأ بلانك في تكميم الطاقة"
+        },
+        {
+          "id": "u05-m06-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "يعتبر طيف المصادر الضوئية المتوهجة طيفًا متصلًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 62,
+          "source_question_number": 14,
+          "answer_key_pdf_page": 65,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "المصادر الضوئية المتوهجة كالشمس والمصباح تشع طيفًا متصلًا يحوي جميع الأطوال الموجية بلا فجوات.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 15,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "طاقة الإشعاع المنبعث عند انتقال إلكترون ذرة الهيدروجين من المستوى 6 إلى المستوى 4 تساوي 0.472 إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "Δطا = 13.6(1/4² - 1/6²) = 0.472 إ.ف.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "من عيوب نظرية بوهر عجزها عن تفسير أطياف الذرات متعددة الإلكترونات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كما يرد في تعديلات سومرفيلد على نظرية بوهر والأعداد الكمومية في الكتاب.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m06-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "يسمى نموذج رذرفورد بالنظام النووي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 18,
+          "source_question_number": 13,
+          "answer_key_pdf_page": 21,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "سمي نموذج رذرفورد بالنظام النووي لتركز كتلة الذرة وشحنتها الموجبة في نواة صغيرة مركزية تحيط بها الإلكترونات.",
+          "book_page_for_explanation": 117,
+          "review_status": "approved_for_app",
+          "source_model_number": 4,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "تجربة رذرفورد والنظام النووي"
+        },
+        {
+          "id": "u05-m06-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "كمية التحرك الزاوي لإلكترون ذرة الهيدروجين في المدار 7 تساوي 8ħ.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب ل = نħ = 7ħ في المدار 7، لا 8ħ.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "يُفحص تحليل خطوط الطيف المختلفة للعناصر بجهاز المطياف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كما يرد في درس طيف ذرة الهيدروجين وطيف الجسم الأسود في الكتاب.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "طاقة الإشعاع المنبعث عند انتقال إلكترون ذرة الهيدروجين من المستوى 5 إلى المستوى 4 تساوي 0.306 إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "Δطا = 13.6(1/4² - 1/5²) = 0.306 إ.ف.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "أقصى عدد من الإلكترونات في المستوى الرئيسي 3 يساوي 18 إلكترونًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "سعة المستوى الرئيسي ن = 2ن²، وللمستوى 3 تساوي 18.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m06-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "في تشبيه تومسون للذرة بالبطيخة تمثل المادة الحمراء الشحنة الموجبة والبذور الإلكترونات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عبارة صحيحة وفق درس النماذج الذرية ونظرية بوهر في الكتاب.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نموذج تومسون الذري"
+        },
+        {
+          "id": "u05-m06-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "نصف قطر المدار 3 لإلكترون ذرة الهيدروجين يساوي 9.54 أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب نق = 3² × 0.53 ≈ 4.77 أنجستروم لا 9.54.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "الجزء المرئي من طيف الشمس يمثل جزءًا صغيرًا من طيف الشمس الكلي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 70,
+          "source_question_number": 13,
+          "answer_key_pdf_page": 73,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "يمثل الجزء المرئي جزءًا صغيرًا من طيف الشمس الكلي الممتد إلى الأشعة غير المرئية على جانبيه.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 17,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "طاقة الإشعاع المنبعث عند انتقال إلكترون ذرة الهيدروجين من المستوى 5 إلى المستوى 1 تساوي 16.3 إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب Δطا = 13.1 إ.ف لا 16.3 إ.ف.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "أكبر قيمة للعدد الكمي السمتي ل في المستوى الرئيسي 2 تساوي 1.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "قيم ل للمستوى 2 هي 0 إلى 1، فأكبرها 1.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m06-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "في نموذج رذرفورد تتوزع الشحنة الموجبة بانتظام في حجم الذرة كله.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عبارة غير صحيحة؛ الصواب كما يقرره الكتاب في درس النماذج الذرية ونظرية بوهر.",
+          "book_page_for_explanation": 117,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "تجربة رذرفورد والنظام النووي"
+        },
+        {
+          "id": "u05-m06-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "سرعة إلكترون ذرة الهيدروجين في المدار 3 تساوي 7.33e+05 م/ث تقريبًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "سرعة الإلكترون تتناسب عكسيًا مع ن: ع = 2.2×10⁶/ن، ففي المدار 3 تكون ≈ 7.33e+05 م/ث.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "لم تستطع نظرية بوهر تفسير الطيف الخطي المشاهد لسلسلة بالمر لذرة الهيدروجين.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 82,
+          "source_question_number": 12,
+          "answer_key_pdf_page": 85,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "فسّرت نظرية بوهر سلسلة بالمر المرئية بدقة، فالعبارة التي تنفي ذلك غير صحيحة.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 20,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "طاقة الإشعاع المنبعث عند انتقال إلكترون ذرة الهيدروجين من المستوى 4 إلى المستوى 2 تساوي 3.19 إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب Δطا = 2.55 إ.ف لا 3.19 إ.ف.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q20",
+          "number": 20,
+          "type": "true_false",
+          "text": "كم المستويات الفرعية المناظرة للمستوى الرئيسي 2 يساوي 3 مستويات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب 2 مستويات فرعية لا 3.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m06-q21",
+          "number": 21,
+          "type": "true_false",
+          "text": "تصور تومسون الذرة كالبطيخة، المادة الحمراء فيها هي الشحنات السالبة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 86,
+          "source_question_number": 12,
+          "answer_key_pdf_page": 89,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في تشبيه تومسون بالبطيخة المادة الحمراء هي الشحنة الموجبة الموزعة، والبذور السوداء هي الإلكترونات السالبة.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": 21,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نموذج تومسون الذري"
+        },
+        {
+          "id": "u05-m06-q22",
+          "number": 22,
+          "type": "true_false",
+          "text": "طاقة إلكترون ذرة الهيدروجين في المستوى 6 تساوي -0.756 إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب طا = -13.6/36 ≈ -0.378 إ.ف لا -0.756.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q23",
+          "number": 23,
+          "type": "true_false",
+          "text": "خطوط الامتصاص في طيف الهيدروجين تنطبق مع خطوط الانبعاث في مواضعها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كما يرد في درس طيف ذرة الهيدروجين وطيف الجسم الأسود في الكتاب.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q24",
+          "number": 24,
+          "type": "true_false",
+          "text": "طاقة الإشعاع المنبعث عند انتقال إلكترون ذرة الهيدروجين من المستوى 5 إلى المستوى 2 تساوي 3.57 إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب Δطا = 2.86 إ.ف لا 3.57 إ.ف.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q25",
+          "number": 25,
+          "type": "true_false",
+          "text": "أقصى عدد من الإلكترونات في المستوى الرئيسي 3 يساوي 20 إلكترونًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصواب 2×3² = 18 إلكترونًا لا 20.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m06-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "نجح ماكس بلانك في وضع علاقة رياضية تعبر تمامًا عن المنحنى التجريبي لإشعاع الجسم ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "الأحمر"
+            },
+            {
+              "number": 2,
+              "text": "البنفسجي"
+            },
+            {
+              "number": 3,
+              "text": "الأبيض"
+            },
+            {
+              "number": 4,
+              "text": "الأسود"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "الأسود",
+          "points": 2,
+          "source_pdf_page": 75,
+          "source_question_number": 32,
+          "answer_key_pdf_page": 77,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "مبدأ بلانك: الطاقة لا تُشع ولا تُمتص إلا على هيئة كمّات طا = نفh، وهو أساس تفسير آينشتاين وبوهر. لذا فالخيار الصحيح هو «الأسود».",
+          "book_page_for_explanation": 119,
+          "review_status": "approved_for_app",
+          "source_model_number": 18,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "إشعاع الجسم الأسود ومبدأ بلانك في تكميم الطاقة"
+        },
+        {
+          "id": "u05-m06-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "نصف قطر المدار 4 لإلكترون ذرة الهيدروجين يساوي ....... أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "17"
+            },
+            {
+              "number": 2,
+              "text": "8.48"
+            },
+            {
+              "number": 3,
+              "text": "2.12"
+            },
+            {
+              "number": 4,
+              "text": "0.53"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "8.48",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "نق = ن² نق₁ = 4² × 0.53 ≈ 8.48 أنجستروم.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "الجهاز الذي يستخدم لفحص وتحليل مختلف الأطوال الموجية لخطوط الطيف هو ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "المطياف"
+            },
+            {
+              "number": 2,
+              "text": "الإيكونوسكوب"
+            },
+            {
+              "number": 3,
+              "text": "التلسكوب"
+            },
+            {
+              "number": 4,
+              "text": "الكينوسكوب"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "المطياف",
+          "points": 2,
+          "source_pdf_page": 19,
+          "source_question_number": 36,
+          "answer_key_pdf_page": 21,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "المطياف يحلّل الضوء إلى أطوال موجية فيظهر الطيف الخطي أو المتصل لكل عنصر تبعًا لخطوطه المميزة. لذا فالخيار الصحيح هو «المطياف».",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 4,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "إذا انتقل إلكترون ذرة الهيدروجين من المستوى 3 إلى المستوى 2؛ فإن طاقة الإشعاع المنبعث تساوي ....... إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "0.889"
+            },
+            {
+              "number": 2,
+              "text": "1.89"
+            },
+            {
+              "number": 3,
+              "text": "1.51"
+            },
+            {
+              "number": 4,
+              "text": "2.27"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "1.89",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "Δطا = 13.6(1/2² - 1/3²) = 1.89 إ.ف.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "أكبر قيمة للعدد الكمي السمتي ل في المستوى الرئيسي 6 تساوي .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "4"
+            },
+            {
+              "number": 2,
+              "text": "7"
+            },
+            {
+              "number": 3,
+              "text": "6"
+            },
+            {
+              "number": 4,
+              "text": "5"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "5",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ل تتراوح من صفر إلى ن-1، فأكبرها 5.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m06-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "من إنجازات بوهر النظرية .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "تفسير تأثير زيمان"
+            },
+            {
+              "number": 2,
+              "text": "تفسير كل أطياف العناصر"
+            },
+            {
+              "number": 3,
+              "text": "التنبؤ بسلاسل طيفية لم تُكتشف بعد"
+            },
+            {
+              "number": 4,
+              "text": "إلغاء نموذج النواة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "التنبؤ بسلاسل طيفية لم تُكتشف بعد",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تنبأ بوهر بسلاسل ليمان وباشن وبراكت وغيرها.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "كمية التحرك الزاوي لإلكترون ذرة الهيدروجين في المدار السادس تساوي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "6ℏ"
+            },
+            {
+              "number": 2,
+              "text": "3h/ض"
+            },
+            {
+              "number": 3,
+              "text": "6h/ض"
+            },
+            {
+              "number": 4,
+              "text": "3ℏ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "3h/ض",
+          "points": 2,
+          "source_pdf_page": 92,
+          "source_question_number": 49,
+          "answer_key_pdf_page": 93,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "كمية التحرك الزاوي تتناسب طرديًا مع رقم المدار (ل = نħ)؛ والخيار الصحيح «3h/ض» يوافق هذه النسبة.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": 22,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "يتميز طيف العناصر الكيميائية المثارة بأنه طيف .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "خطي"
+            },
+            {
+              "number": 2,
+              "text": "متصل"
+            },
+            {
+              "number": 3,
+              "text": "أبيض"
+            },
+            {
+              "number": 4,
+              "text": "غير مرئي"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "خطي",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "العناصر المثارة تشع أطوالًا موجية محددة فتعطي خطوطًا منفصلة.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "إذا انتقل إلكترون ذرة هيدروجين من المستوى الثاني إلى المستوى الأول؛ فإن طاقة الإشعاع المنبعث = ...... إ.ف",
+          "options": [
+            {
+              "number": 1,
+              "text": "13.6"
+            },
+            {
+              "number": 2,
+              "text": "3.4"
+            },
+            {
+              "number": 3,
+              "text": "12.09"
+            },
+            {
+              "number": 4,
+              "text": "10.2"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "10.2",
+          "points": 2,
+          "source_pdf_page": 90,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 93,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «10.2». طاقة الفوتون المنبعث أو الممتص تساوي فرق طاقتي مستويي الانتقال: طا = 13.6(1/ن₁² - 1/ن₂²) إ.ف، وطول موجته من طا = 12400/λ(Å).",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": 22,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "اقترح العالم سمر فيلد بعض التعديلات لنموذج بوهر منها اعتبار أن مدارات الإلكترون حول النواة ........ بشكل عام.",
+          "options": [
+            {
+              "number": 1,
+              "text": "قطوع ناقصة"
+            },
+            {
+              "number": 2,
+              "text": "قطوع متكافئة"
+            },
+            {
+              "number": 3,
+              "text": "قطوع دائرية"
+            },
+            {
+              "number": 4,
+              "text": "قطوع زائدة"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "قطوع ناقصة",
+          "points": 2,
+          "source_pdf_page": 15,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 17,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "عدّل سومرفيلد نموذج بوهر باعتبار المدارات إهليجية القطع بشكل عام فتفرع كل مستوى رئيسي إلى مستويات فرعية. لذا فالخيار الصحيح هو «قطوع ناقصة».",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": 3,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m06-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "عند انتقال إلكترون الهيدروجين بين مستويين فإنه .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "يمتص أو يصدر فوتونًا بطاقة تساوي فرق الطاقتين"
+            },
+            {
+              "number": 2,
+              "text": "يفقد جزءًا من شحنته"
+            },
+            {
+              "number": 3,
+              "text": "تتغير كتلته"
+            },
+            {
+              "number": 4,
+              "text": "يتحرك بين المستويات تدريجيًا"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "يمتص أو يصدر فوتونًا بطاقة تساوي فرق الطاقتين",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الانتقال قفزة بين مستويات مكماة بفوتون محدد الطاقة.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "كمية التحرك الزاوي لإلكترون ذرة الهيدروجين في المدار 2 تساوي .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "4ħ"
+            },
+            {
+              "number": 2,
+              "text": "3ħ"
+            },
+            {
+              "number": 3,
+              "text": "1ħ"
+            },
+            {
+              "number": 4,
+              "text": "2ħ"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "2ħ",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ل = نħ = 2ħ في المدار 2.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "إذا كان أقصر طول موجي في إحدى سلاسل طيف ذرة الهيدروجين يساوي 913 أنجستروم؛ فإن عدد الموجات في كل سنتيمتر يساوي .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "1.32e+05"
+            },
+            {
+              "number": 2,
+              "text": "219356"
+            },
+            {
+              "number": 3,
+              "text": "109678"
+            },
+            {
+              "number": 4,
+              "text": "8.77e+04"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "109678",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "العدد الموجي = 10^8/913 ≈ 109678 سم⁻¹.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "طول موجة الضوء المنبعث من ذرة الهيدروجين عندما ينتقل الإلكترون من المدار الرابع إلى المدار الأول يساوي ...... أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "773"
+            },
+            {
+              "number": 2,
+              "text": "673"
+            },
+            {
+              "number": 3,
+              "text": "973"
+            },
+            {
+              "number": 4,
+              "text": "873"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "973",
+          "points": 2,
+          "source_pdf_page": 99,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 101,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «973». طاقة الفوتون المنبعث أو الممتص تساوي فرق طاقتي مستويي الانتقال: طا = 13.6(1/ن₁² - 1/ن₂²) إ.ف، وطول موجته من طا = 12400/λ(Å).",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": 24,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "سعة المستوى الرئيسي ن = 7 من الإلكترونات تساوي .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "98"
+            },
+            {
+              "number": 2,
+              "text": "96"
+            },
+            {
+              "number": 3,
+              "text": "14"
+            },
+            {
+              "number": 4,
+              "text": "100"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "98",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "السعة = 2ن² = 98 إلكترونات.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m06-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "العالم الذي وضع نظرية الكم القديمة لذرة الهيدروجين هو .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "رذرفورد"
+            },
+            {
+              "number": 2,
+              "text": "بوهر"
+            },
+            {
+              "number": 3,
+              "text": "سومرفيلد"
+            },
+            {
+              "number": 4,
+              "text": "تومسون"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "بوهر",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "العالم «بوهر» هو صاحب هذا الإسهام في تطور النموذج الذري.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "تتناسب كمية التحرك الزاوي ٕاللكترون ذرة الهيدروجين تناسبا طرديا مع .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "كتلة النواة"
+            },
+            {
+              "number": 2,
+              "text": "رقم المدار"
+            },
+            {
+              "number": 3,
+              "text": "ثابت بالنك"
+            },
+            {
+              "number": 4,
+              "text": "كتلة الذرة"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "رقم المدار",
+          "points": 2,
+          "source_pdf_page": 95,
+          "source_question_number": 31,
+          "answer_key_pdf_page": 97,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «رقم المدار». يعتمد الحل على طاقة المستوى طا = -13.6/ن² إ.ف وكمية التحرك الزاوي المكماة ل إ = نħ ونصف قطر المدار نق = ن² نق₁ في ذرة الهيدروجين.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": 23,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "إذا كان عدد الموجات في كل سنتيمتر لأقصر الأطوال الموجية في إحدى سلاسل طيف ذرة الهيدروجين يساوي 4387.1 ؛ فإن طول الموجة = ....... أنجستروم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "14588.211"
+            },
+            {
+              "number": 2,
+              "text": "3647.05"
+            },
+            {
+              "number": 3,
+              "text": "8205.869"
+            },
+            {
+              "number": 4,
+              "text": "22794.08"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "22794.08",
+          "points": 2,
+          "source_pdf_page": 11,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 13,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العدد الموجي لأقصر طول موجي λ يساوي 1 ÷ λ؛ فبـ λ = 4.39e+03 أنجستروم = 4387.1e-10 م يكون العدد الموجي = 10^8 ÷ 4.39e+03 ≈ 2.28e+04 سم⁻¹، وهو الخيار الصحيح.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 2,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "عند عودة إلكترون ذرة الهيدروجين من المستوى الخامس إلى المستوى الرابع ينبعث إشعاع يقع في منطقة الأمواج .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "تحت الحمراء القريبة"
+            },
+            {
+              "number": 2,
+              "text": "تحت الحمراء البعيدة"
+            },
+            {
+              "number": 3,
+              "text": "تحت الحمراء"
+            },
+            {
+              "number": 4,
+              "text": "فوق البنفسجية"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "تحت الحمراء القريبة",
+          "points": 2,
+          "source_pdf_page": 78,
+          "source_question_number": 28,
+          "answer_key_pdf_page": 81,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الإجابة الصحيحة «تحت الحمراء القريبة». طاقة الفوتون المنبعث أو الممتص تساوي فرق طاقتي مستويي الانتقال: طا = 13.6(1/ن₁² - 1/ن₂²) إ.ف، وطول موجته من طا = 12400/λ(Å).",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": 19,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "كم مستوى فرعيًا يقابل العدد الكمي الرئيسي ن = 4 في ذرة الهيدروجين؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "4"
+            },
+            {
+              "number": 2,
+              "text": "8"
+            },
+            {
+              "number": 3,
+              "text": "5"
+            },
+            {
+              "number": 4,
+              "text": "3"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "4",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عدد المستويات الفرعية = ن = 4.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        },
+        {
+          "id": "u05-m06-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "نموذج رذرفورد وطُوِّر نفسه وأصبح يعرف بالنظام ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "الجسيمي"
+            },
+            {
+              "number": 2,
+              "text": "الذري"
+            },
+            {
+              "number": 3,
+              "text": "الأيوني"
+            },
+            {
+              "number": 4,
+              "text": "النووي"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "النووي",
+          "points": 2,
+          "source_pdf_page": 7,
+          "source_question_number": 35,
+          "answer_key_pdf_page": 9,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "تجربة رذرفورد أثبتت أن معظم كتلة الذرة وشحنتها الموجبة متركزة في نواة صغيرة، فسمي نموذجه النظام النووي. لذا فالخيار الصحيح هو «النووي».",
+          "book_page_for_explanation": 117,
+          "review_status": "approved_for_app",
+          "source_model_number": 1,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "تجربة رذرفورد والنظام النووي"
+        },
+        {
+          "id": "u05-m06-q47",
+          "number": 47,
+          "type": "multiple_choice",
+          "text": "طاقة إلكترون ذرة الهيدروجين في المستوى 6 تساوي ....... إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "13.6"
+            },
+            {
+              "number": 2,
+              "text": "-0.756"
+            },
+            {
+              "number": 3,
+              "text": "-0.378"
+            },
+            {
+              "number": 4,
+              "text": "-0.189"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "-0.378",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طا = -13.6/ن² = -13.6/36 ≈ -0.378 إ.ف.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q48",
+          "number": 48,
+          "type": "multiple_choice",
+          "text": "إذا كان أقصر طول موجي في إحدى سلاسل طيف ذرة الهيدروجين يساوي 8205.869 أنجستروم؛ فإن عدد الموجات في كل سنتيمتر يساوي .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "27419.39"
+            },
+            {
+              "number": 2,
+              "text": "6854.85"
+            },
+            {
+              "number": 3,
+              "text": "12186.4"
+            },
+            {
+              "number": 4,
+              "text": "4387.1"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "12186.4",
+          "points": 2,
+          "source_pdf_page": 91,
+          "source_question_number": 32,
+          "answer_key_pdf_page": 93,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العدد الموجي لأقصر طول موجي λ يساوي 1 ÷ λ؛ فبـ λ = 8.21e+03 أنجستروم = 8205.869e-10 م يكون العدد الموجي = 10^8 ÷ 8.21e+03 ≈ 1.22e+04 سم⁻¹، وهو الخيار الصحيح.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 22,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "طيف ذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q49",
+          "number": 49,
+          "type": "multiple_choice",
+          "text": "إذا انتقل إلكترون ذرة الهيدروجين من المستوى 5 إلى المستوى 4؛ فإن طاقة الإشعاع المنبعث تساوي ....... إ.ف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "0.367"
+            },
+            {
+              "number": 2,
+              "text": "0.694"
+            },
+            {
+              "number": 3,
+              "text": "0.306"
+            },
+            {
+              "number": 4,
+              "text": "0.245"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "0.306",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "Δطا = 13.6(1/4² - 1/5²) = 0.306 إ.ف.",
+          "book_page_for_explanation": 121,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "نظرية بوهر لذرة الهيدروجين"
+        },
+        {
+          "id": "u05-m06-q50",
+          "number": 50,
+          "type": "multiple_choice",
+          "text": "عدد المدارات الفرعية في المستوى الرئيسي 4 لذرة الهيدروجين يساوي .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "3"
+            },
+            {
+              "number": 2,
+              "text": "8"
+            },
+            {
+              "number": 3,
+              "text": "5"
+            },
+            {
+              "number": 4,
+              "text": "4"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "4",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المستوى 4 ينقسم إلى 4 مستويات فرعية.",
+          "book_page_for_explanation": 136,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الخامسة: الفيزياء الذرية",
+          "book_lesson_ar": "عيوب نظرية بوهر ونموذج بوهر-سومرفيلد"
+        }
+      ]
+    }
+  ]
+}

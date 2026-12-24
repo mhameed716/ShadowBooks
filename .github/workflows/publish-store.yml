@@ -193,7 +193,22 @@ jobs:
                   else:
                       added += 1
 
-              if added == 0 and updated == 0:
+              # Retired combined physics unit packs (replaced by single-model
+              # packs mirroring chemistry) are dropped from the live catalog.
+              retired = {
+                  "exams/10/physics-2025-unit04-models.json",
+                  "exams/10/physics-2025-unit05-models.json",
+                  "exams/10/physics-2025-unit06-models.json",
+              }
+              removed = sum(
+                  1 for dest in retired if entries_by_dest.pop(dest, None) is not None
+              )
+
+              merged_sections = dict(catalog.get("quizSections") or {})
+              merged_sections.update(b.QUIZ_SECTIONS)
+              sections_changed = merged_sections != (catalog.get("quizSections") or {})
+
+              if added == 0 and updated == 0 and removed == 0 and not sections_changed:
                   print(f"All {skipped} local exam packs already match live catalog; nothing uploaded.")
                   sys.exit(0)
 
@@ -205,14 +220,12 @@ jobs:
               # Quiz section chips come from the catalog builder definition
               # (merged over the live ones) so a packs-only publish can add
               # a subject's sections without a full rebuild.
-              merged_sections = dict(catalog.get("quizSections") or {})
-              merged_sections.update(b.QUIZ_SECTIONS)
               out_catalog["quizSections"] = merged_sections
               catalog_path.write_text(
                   json.dumps(out_catalog, ensure_ascii=False, indent=1),
                   encoding="utf-8",
               )
-              print(f"Uploading catalog.json ({len(out_entries)} entries: +{added} added, ~{updated} updated, ={skipped} unchanged) ...")
+              print(f"Uploading catalog.json ({len(out_entries)} entries: +{added} added, ~{updated} updated, -{removed} retired, ={skipped} unchanged) ...")
               subprocess.run(
                   ["gh", "release", "upload", tag, str(catalog_path), "--clobber", "--repo", repo],
                   check=True,

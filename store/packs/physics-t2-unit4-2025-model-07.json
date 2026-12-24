@@ -1,0 +1,1680 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 10,
+  "title": "الوحدة الرابعة — النموذج 07",
+  "year": 2025,
+  "models": [
+    {
+      "id": "unit04-model-07",
+      "title": "الوحدة الرابعة — النموذج السابع",
+      "academic_year": "2025",
+      "duration_seconds": null,
+      "source_pdf": "نماذج_اختبارات_فيزياء_ثالث_ثانوي_2025م.pdf + كتاب الفيزياء للصف الثالث الثانوي (الوحدة الرابعة)",
+      "source_pdf_sha256": "29de20e8534b17842534bd22f90635a990ff65d6aaa98b18f4359248afe659db",
+      "source_pdf_pages": [
+        3
+      ],
+      "answer_key_pdf_page": null,
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "نموذج من نماذج الوحدة الرابعة (الأجهزة الإلكترونية): 50 سؤالًا (25 صح/خطأ + 25 اختيار من متعدد)، متوازنة على دروس الوحدة الخمسة.",
+        "الأسئلة مأخوذة من النماذج الأربعة والعشرين للفيزياء 2025 (موثقة برقم النموذج والسؤال الأصلي) مع أسئلة مكمّلة من دروس كتاب الفيزياء لسد النقص حتى 500 سؤال فريد للوحدة.",
+        "لكل سؤال تفسير للإجابة وموثع في الكتاب: الوحدة والدرس ورقم صفحة بداية الدرس في كتاب الفيزياء."
+      ],
+      "questions": [
+        {
+          "id": "u04-m07-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "العملية التي تعتبر عكس عملية إعادة الاتحاد في أنبوبة التفريغ هي عملية تأين الذرات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 70,
+          "source_question_number": 9,
+          "answer_key_pdf_page": 73,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "عملية التأين هي عكس إعادة الاتحاد لأنها تفكك الذرة المتعادلة إلى أيون موجب وإلكترون حر.",
+          "book_page_for_explanation": 82,
+          "review_status": "approved_for_app",
+          "source_model_number": 17,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "التوصيل الكهربائي في الغازات"
+        },
+        {
+          "id": "u04-m07-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "زاوية انحراف أشعة الكاثود في المجال الكهربائي لا تتأثر بشدة المجال.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "زيادة شدة المجال تزيد القوة على الإلكترونات فيزداد الانحراف.",
+          "book_page_for_explanation": 85,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "أنبوبة أشعة الكاثود"
+        },
+        {
+          "id": "u04-m07-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "كاشف الذبذبات عبارة عن أنبوبة أشعة الكاثود المجموعة الحارفة فيه تولد مجالين مغناطيسيين متعامدين.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 50,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 53,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "المجموعة الحارفة في كاشف الذبذبات ألواح تولد مجالين كهربائيين لا مغناطيسيين.",
+          "book_page_for_explanation": 86,
+          "review_status": "approved_for_app",
+          "source_model_number": 12,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "كاشف الذبذبات (الإسيلوسكوب)"
+        },
+        {
+          "id": "u04-m07-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "يمكن للرادار تحديد بُعد الهدف واتجاهه معًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الزمن يعطي البعد واتجاه الهوائي يعطي الاتجاه للهدف.",
+          "book_page_for_explanation": 88,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "الرادار"
+        },
+        {
+          "id": "u04-m07-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "تستقبل دائرة الرنين تردد الموجة الإذاعية إذا اتفق تردد دائرة الرنين مع تردد الموجة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 66,
+          "source_question_number": 5,
+          "answer_key_pdf_page": 69,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "شرط استقبال الموجة الإذاعية بدائرة الرنين اتفاق تردد الموجة مع تردد الدائرة الطبيعي.",
+          "book_page_for_explanation": 92,
+          "review_status": "approved_for_app",
+          "source_model_number": 16,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "الاستقبال الإذاعي"
+        },
+        {
+          "id": "u04-m07-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "الحاملات الموجبة في الغاز هي بروتونات حرة تنطلق من أنوية الذرات.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الحاملات الموجبة أيونات ذرات فقدت إلكتروناتها الخارجية، وليست بروتونات حرة.",
+          "book_page_for_explanation": 82,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "التوصيل الكهربائي في الغازات"
+        },
+        {
+          "id": "u04-m07-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "الأشعة السينية تتولد عند اصطدام أشعة الكاثود بهدف معدني.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عند توقف الإلكترونات السريعة فجأة في الهدف تتحول طاقتها جزئيًا إلى أشعة سينية.",
+          "book_page_for_explanation": 85,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "أنبوبة أشعة الكاثود"
+        },
+        {
+          "id": "u04-m07-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "المجموعة الحارفة في أنبوبة أشعة الكاثود المستخدمة في جهاز الإسيلوسكوب مكوَّنة من زوجين من الألواح المعدنية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 54,
+          "source_question_number": 13,
+          "answer_key_pdf_page": 57,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "مجموعة انحراف الإسيلوسكوب مكوّنة من زوجين من الألواح المعدنية المتعامدة تولدان مجالين كهربائيين.",
+          "book_page_for_explanation": 86,
+          "review_status": "approved_for_app",
+          "source_model_number": 13,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "كاشف الذبذبات (الإسيلوسكوب)"
+        },
+        {
+          "id": "u04-m07-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "سرعة موجات الرادار تساوي سرعة الضوء في الفراغ.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "موجات الرادار موجات كهرومغناطيسية فسرعتها سرعة الضوء.",
+          "book_page_for_explanation": 88,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "الرادار"
+        },
+        {
+          "id": "u04-m07-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "يُفصل (يكشف) الصوت عن الموجة المستقبلة في دائرة الكاشف بالراديو.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الكاشف يستخلص إشارة الصوت من الموجة الحاملة المعدلة.",
+          "book_page_for_explanation": 91,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "إرسال واستقبال الموجات اللاسلكية"
+        },
+        {
+          "id": "u04-m07-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "اتحاد أيون موجب مع إلكترون سالب في أنبوبة التفريغ لتكوين ذرة متعادلة يسمى بعملية إعادة الاتحاد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 18,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 21,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "هذا هو تعريف إعادة الاتحاد: يتحد الأيون الموجب مع إلكترون سالب فتتكون ذرة متعادلة.",
+          "book_page_for_explanation": 82,
+          "review_status": "approved_for_app",
+          "source_model_number": 4,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "التوصيل الكهربائي في الغازات"
+        },
+        {
+          "id": "u04-m07-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "يجذب الأنود الموجب الإلكترونات المنبعثة من الكاثود فيعجّلها نحو الشاشة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الأنود موجب فتنجذب إليه الإلكترونات السالبة وتتسارع في المجال الكهربائي باتجاه الشاشة.",
+          "book_page_for_explanation": 85,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "أنبوبة أشعة الكاثود"
+        },
+        {
+          "id": "u04-m07-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "عند زيادة تردد الجهد المجهول عن مدى مسح الجهاز تختفي الموجة من الشاشة تمامًا دائمًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "العبارة مطلقة غير صحيحة؛ تفقد الموجة استقرارها ووضوحها عند تجاوز مدى المسح وقد تبدو متداخلة لا مختفية دائمًا.",
+          "book_page_for_explanation": 86,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "كاشف الذبذبات (الإسيلوسكوب)"
+        },
+        {
+          "id": "u04-m07-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "موجات الرادار لا تتأثر بالظروف الجوية كالسحب والضباب.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الموجات الدقيقة تخترق السحب والضباب فلا تعيق عمل الرادار.",
+          "book_page_for_explanation": 88,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "الرادار"
+        },
+        {
+          "id": "u04-m07-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "يستقبل الراديو المحطات المختلفة بضبطه عند تردد الموجة الحاملة المطلوبة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "دائرة الرنين تضبط على تردد المحطة فتستقبل موجتها دون غيرها.",
+          "book_page_for_explanation": 91,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "إرسال واستقبال الموجات اللاسلكية"
+        },
+        {
+          "id": "u04-m07-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "تكون ذرات الغاز متعادلة كهربائيًّا عند درجة الحرارة العادية ولذلك يُعد الغاز عازلًا للكهرباء.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عند الظروف العادية لا توجد في الغاز جسيمات مشحونة حرة لأن ذراته متعادلة، فلا يمر فيه تيار كهربائي حتى تتأين ذراته.",
+          "book_page_for_explanation": 82,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "التوصيل الكهربائي في الغازات"
+        },
+        {
+          "id": "u04-m07-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "تنحرف أشعة الكاثود نحو القطب الموجب في المجال الكهربائي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "شحنة الإلكترون السالبة تنجذب إلى القطب الموجب فتنحرف الحزمة نحوه.",
+          "book_page_for_explanation": 85,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "أنبوبة أشعة الكاثود"
+        },
+        {
+          "id": "u04-m07-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "لا يمكن قياس زمن دورة إشارة مجهولة باستخدام الإسيلوسكوب.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المسافة الأفقية للدورة على أساس زمن معلوم تعطي زمن الدورة مباشرة.",
+          "book_page_for_explanation": 86,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "كاشف الذبذبات (الإسيلوسكوب)"
+        },
+        {
+          "id": "u04-m07-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "تتناسب سرعة الهدف المقدرة بالرادار مع تغير بعده مع الزمن.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من متابعة البعد لحظات متتالية تُحسب سرعة اقتراب الهدف أو ابتعاده.",
+          "book_page_for_explanation": 88,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "الرادار"
+        },
+        {
+          "id": "u04-m07-q20",
+          "number": 20,
+          "type": "true_false",
+          "text": "بعد كشف الموجة المكيفة في جهاز الراديو نحصل على الموجة الصوتية الأصلية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الكاشف يفصل الموجة الصوتية منخفضة التردد عن الموجة الحاملة فتصل عبر السماعة صوتًا واضحًا.",
+          "book_page_for_explanation": 92,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "الاستقبال الإذاعي"
+        },
+        {
+          "id": "u04-m07-q21",
+          "number": 21,
+          "type": "true_false",
+          "text": "تتناقص حاملات الشحنة الحرة في الغاز بازدياد عمليات إعادة الاتحاد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "إعادة الاتحاد تحول الأيونات والإلكترونات إلى ذرات متعادلة فتقل حاملات الشحنة الحرة.",
+          "book_page_for_explanation": 82,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "التوصيل الكهربائي في الغازات"
+        },
+        {
+          "id": "u04-m07-q22",
+          "number": 22,
+          "type": "true_false",
+          "text": "كلما زادت شدة مجال الانحراف الكهربائي قل انحراف أشعة الكاثود.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المجال الأقوى يزيد القوة الجانبية على الإلكترونات فيزداد انحرافها.",
+          "book_page_for_explanation": 85,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "أنبوبة أشعة الكاثود"
+        },
+        {
+          "id": "u04-m07-q23",
+          "number": 23,
+          "type": "true_false",
+          "text": "تتحكم أزرار التزامن في الظاهرة الفيزيائية المعروفة بتجميد الصورة على الشاشة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المزامنة تجعل بداية المسح متزامنة مع الإشارة فتثبت الصورة على الشاشة.",
+          "book_page_for_explanation": 86,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "كاشف الذبذبات (الإسيلوسكوب)"
+        },
+        {
+          "id": "u04-m07-q24",
+          "number": 24,
+          "type": "true_false",
+          "text": "جهاز المرسل في الرادار يولد تيارات متذبذبة عالية التردد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 10,
+          "source_question_number": 11,
+          "answer_key_pdf_page": 13,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "مرسل الرادار يولد تيارات متذبذبة عالية التردد تُشع موجات دقيقة تنعكس عن الأهداف وتصل صدىً للمستقبل.",
+          "book_page_for_explanation": 88,
+          "review_status": "approved_for_app",
+          "source_model_number": 2,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "الرادار"
+        },
+        {
+          "id": "u04-m07-q25",
+          "number": 25,
+          "type": "true_false",
+          "text": "الموجة الحاملة عالية التردد تنقل الإشارة الصوتية مسافات بعيدة عبر الهواء.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "التردد العالي يتيح انتشارًا واسعًا للموجة الحاملة عبر الفضاء.",
+          "book_page_for_explanation": 91,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "إرسال واستقبال الموجات اللاسلكية"
+        },
+        {
+          "id": "u04-m07-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "يُطلق على الذرة التي فقدت إلكترونًا أو أكثر:",
+          "options": [
+            {
+              "number": 1,
+              "text": "بروتون حر"
+            },
+            {
+              "number": 2,
+              "text": "أيون موجب"
+            },
+            {
+              "number": 3,
+              "text": "نيوترون"
+            },
+            {
+              "number": 4,
+              "text": "أيون سالب"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "أيون موجب",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "فقد الإلكترونات يجعل الشحنة الكلية موجبة فيتكون الأيون الموجب.",
+          "book_page_for_explanation": 82,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "التوصيل الكهربائي في الغازات"
+        },
+        {
+          "id": "u04-m07-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "تتأثر أشعة الكاثود بالمجال المغناطيسي لأنها:",
+          "options": [
+            {
+              "number": 1,
+              "text": "جسيمات متعادلة سريعة"
+            },
+            {
+              "number": 2,
+              "text": "موجات كهرومغناطيسية"
+            },
+            {
+              "number": 3,
+              "text": "جسيمات مشحونة متحركة"
+            },
+            {
+              "number": 4,
+              "text": "فوتونات"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "جسيمات مشحونة متحركة",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "قوة لورنتز تؤثر في الشحنات المتحركة فتحرف مسارها.",
+          "book_page_for_explanation": 85,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "أنبوبة أشعة الكاثود"
+        },
+        {
+          "id": "u04-m07-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "إذا ظهرت على شاشة الإسيلوسكوب موجة بارتفاع 6 أقسام وكانت حساسية الانحراف الرأسي 2V/div فإن القيمة العظمى للجهد تساوي:",
+          "options": [
+            {
+              "number": 1,
+              "text": "3 فولت"
+            },
+            {
+              "number": 2,
+              "text": "2 فولت"
+            },
+            {
+              "number": 3,
+              "text": "6 فولت"
+            },
+            {
+              "number": 4,
+              "text": "12 فولت"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "6 فولت",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الارتفاع الكامل 6 أقسام يعني القيمة العظمى 3 أقسام × 2 فولت/قسم = 6 فولت.",
+          "book_page_for_explanation": 86,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "كاشف الذبذبات (الإسيلوسكوب)"
+        },
+        {
+          "id": "u04-m07-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "يُستخدم الرادار في الملاحة الجوية من أجل:",
+          "options": [
+            {
+              "number": 1,
+              "text": "كشف الطائرات والعوائق وتجنب التصادم"
+            },
+            {
+              "number": 2,
+              "text": "قياس ضغط الهواء"
+            },
+            {
+              "number": 3,
+              "text": "شحن الطائرة"
+            },
+            {
+              "number": 4,
+              "text": "توليد الوقود"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "كشف الطائرات والعوائق وتجنب التصادم",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الرادار يكشف الأهداف المحيطة بالطائرة فيوجه الملاحة ويمنع التصادم.",
+          "book_page_for_explanation": 88,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "الرادار"
+        },
+        {
+          "id": "u04-m07-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "يُبث الصوت في التلفاز بتعديل:",
+          "options": [
+            {
+              "number": 1,
+              "text": "طور ثابت"
+            },
+            {
+              "number": 2,
+              "text": "لا تعديل"
+            },
+            {
+              "number": 3,
+              "text": "ترددي غالبًا"
+            },
+            {
+              "number": 4,
+              "text": "سعوي دائمًا"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "ترددي غالبًا",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الصوت التلفازي يُعدَّل تردديًا بينما تُعدَّل الصورة سعويًا.",
+          "book_page_for_explanation": 91,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "إرسال واستقبال الموجات اللاسلكية"
+        },
+        {
+          "id": "u04-m07-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "حاملات الشحنة الموجبة في الغاز المتأين هي:",
+          "options": [
+            {
+              "number": 1,
+              "text": "فوتونات"
+            },
+            {
+              "number": 2,
+              "text": "أيونات موجبة"
+            },
+            {
+              "number": 3,
+              "text": "بروتونات حرة"
+            },
+            {
+              "number": 4,
+              "text": "نيوترونات"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "أيونات موجبة",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الأيون الموجب ذرة فقدت إلكترونًا أو أكثر فأصبحت شحنتها الكلية موجبة.",
+          "book_page_for_explanation": 82,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "التوصيل الكهربائي في الغازات"
+        },
+        {
+          "id": "u04-m07-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "عند زيادة جهد التسريع إلى أربعة أمثاله تتضاعف سرعة الإلكترونات:",
+          "options": [
+            {
+              "number": 1,
+              "text": "نصف مرة"
+            },
+            {
+              "number": 2,
+              "text": "4 مرات"
+            },
+            {
+              "number": 3,
+              "text": "تبقى ثابتة"
+            },
+            {
+              "number": 4,
+              "text": "مرتين"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "مرتين",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "السرعة تتناسب مع جذر جهد التسريع فيضاعفها جهد أربعة أضعاف.",
+          "book_page_for_explanation": 85,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "أنبوبة أشعة الكاثود"
+        },
+        {
+          "id": "u04-m07-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "أي جهاز يُستخدم لدراسة تغيّر جهد متردد مجهول مع الزمن؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "الكينوسكوب"
+            },
+            {
+              "number": 2,
+              "text": "الرادار"
+            },
+            {
+              "number": 3,
+              "text": "الإسيلوسكوب"
+            },
+            {
+              "number": 4,
+              "text": "المطياف"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الإسيلوسكوب",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الإسيلوسكوب يدرس الجهد المتردد المجهول ويحدد تردده وفترته وسعته من الموجة الظاهرة.",
+          "book_page_for_explanation": 86,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "كاشف الذبذبات (الإسيلوسكوب)"
+        },
+        {
+          "id": "u04-m07-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "تظهر أهداف الرادار على الشاشة على هيئة:",
+          "options": [
+            {
+              "number": 1,
+              "text": "ألوان متغيرة"
+            },
+            {
+              "number": 2,
+              "text": "أرقام فقط"
+            },
+            {
+              "number": 3,
+              "text": "أصوات"
+            },
+            {
+              "number": 4,
+              "text": "بقع مضيئة في مواقعها النسبية"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "بقع مضيئة في مواقعها النسبية",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الشاشة ترسم مواضع الانعكاسات فتظهر الأهداف كنقاط مضيئة.",
+          "book_page_for_explanation": 88,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "الرادار"
+        },
+        {
+          "id": "u04-m07-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "تستخدم الدائرة المهتزة في بعض أجهزة ..........",
+          "options": [
+            {
+              "number": 1,
+              "text": "الإرسال اللاسلكي"
+            },
+            {
+              "number": 2,
+              "text": "الإرسال السلكي"
+            },
+            {
+              "number": 3,
+              "text": "الاستقبال اللاسلكي"
+            },
+            {
+              "number": 4,
+              "text": "الاستقبال السلكي"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "الإرسال اللاسلكي",
+          "points": 2,
+          "source_pdf_page": 10,
+          "source_question_number": 26,
+          "answer_key_pdf_page": 13,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الدائرة المهتزة تُستخدم في أجهزة الإرسال اللاسلكي لتوليد الموجات عالية التردد، لا في الإرسال أو الاستقبال السلكي.",
+          "book_page_for_explanation": 91,
+          "review_status": "approved_for_app",
+          "source_model_number": 2,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "إرسال واستقبال الموجات اللاسلكية"
+        },
+        {
+          "id": "u04-m07-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "العملية التي ينتقل فيها إلكترون الذرة إلى مستوى طاقة أعلى دون أن يغادر الذرة تسمى:",
+          "options": [
+            {
+              "number": 1,
+              "text": "الانبعاث الحراري"
+            },
+            {
+              "number": 2,
+              "text": "إعادة الاتحاد"
+            },
+            {
+              "number": 3,
+              "text": "التأين"
+            },
+            {
+              "number": 4,
+              "text": "الإثارة"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "الإثارة",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الإثارة صعود الإلكترون لمستوى أعلى بامتصاص طاقة مع بقائه داخل ذرته، بخلاف التأين الذي يغادره نهائيًّا.",
+          "book_page_for_explanation": 82,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "التوصيل الكهربائي في الغازات"
+        },
+        {
+          "id": "u04-m07-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "تُستخدم المجموعة الحارفة في أنبوبة أشعة الكاثود في:",
+          "options": [
+            {
+              "number": 1,
+              "text": "تسريع الإلكترونات نحو الشاشة"
+            },
+            {
+              "number": 2,
+              "text": "إنتاج الأشعة السينية"
+            },
+            {
+              "number": 3,
+              "text": "توليد مجالين كهربائيين متعامدين"
+            },
+            {
+              "number": 4,
+              "text": "تركيز حزمة الإلكترونات على الشاشة"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "تركيز حزمة الإلكترونات على الشاشة",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المجموعة الحارفة (أقطاب وينهت) تعمل كعدسة كهربائية تركز حزمة الإلكترونات المنبعثة من الكاثود وتضيّقها قبل سقوطها على الشاشة.",
+          "book_page_for_explanation": 85,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "أنبوبة أشعة الكاثود"
+        },
+        {
+          "id": "u04-m07-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "تتحرك النقطة المضيئة أفقيًّا بانتظام من اليسار إلى اليمين في الإسيلوسكوب بفعل:",
+          "options": [
+            {
+              "number": 1,
+              "text": "تيار مستمر"
+            },
+            {
+              "number": 2,
+              "text": "تيار متردد جيبي"
+            },
+            {
+              "number": 3,
+              "text": "مجال مغناطيسي ثابت"
+            },
+            {
+              "number": 4,
+              "text": "تيار متردد منشاري"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "تيار متردد منشاري",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "التيار المنشاري يزداد خطيًّا مع الزمن فينحرف الشعاع أفقيًّا بسرعة ثابتة من اليسار إلى اليمين.",
+          "book_page_for_explanation": 86,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "كاشف الذبذبات (الإسيلوسكوب)"
+        },
+        {
+          "id": "u04-m07-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "تحويل موجات الرادار المنعكسة إلى تيارات تأثيرية يتم في ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "هوائي المرسل"
+            },
+            {
+              "number": 2,
+              "text": "هوائي المستقبل"
+            },
+            {
+              "number": 3,
+              "text": "الكاشف"
+            },
+            {
+              "number": 4,
+              "text": "الهدف"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "هوائي المستقبل",
+          "points": 2,
+          "source_pdf_page": 59,
+          "source_question_number": 31,
+          "answer_key_pdf_page": 61,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "موجات الرادار المنعكسة تتحول إلى تيارات تأثيرية في ملف هوائي المستقبل الواقع في بؤرة القطع.",
+          "book_page_for_explanation": 88,
+          "review_status": "approved_for_app",
+          "source_model_number": 14,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "الرادار"
+        },
+        {
+          "id": "u04-m07-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "لاستقبال موجة لاسلكية ترددها f₀ يجب أن يكون تردد دائرة الرنين:",
+          "options": [
+            {
+              "number": 1,
+              "text": "أصغر من f₀"
+            },
+            {
+              "number": 2,
+              "text": "مساويًا لـ f₀"
+            },
+            {
+              "number": 3,
+              "text": "أكبر من f₀"
+            },
+            {
+              "number": 4,
+              "text": "يساوي صفرًا"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "مساويًا لـ f₀",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "يحدث الرنين وتكون الاستجابة قصوى فقط عند تساوي تردد الدائرة الطبيعي مع تردد الموجة المستقبلة.",
+          "book_page_for_explanation": 92,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "الاستقبال الإذاعي"
+        },
+        {
+          "id": "u04-m07-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "عندما تفقد ذرة الغاز إلكترونًا باصطدام إلكترون سريع بها فإنها تصبح:",
+          "options": [
+            {
+              "number": 1,
+              "text": "أيونًا موجبًا"
+            },
+            {
+              "number": 2,
+              "text": "ذرة مثارة"
+            },
+            {
+              "number": 3,
+              "text": "ذرة متعادلة"
+            },
+            {
+              "number": 4,
+              "text": "أيونًا سالبًا"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "أيونًا موجبًا",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "فقدان الذرة إلكترونًا يجعل شحنتها موجبة فتصبح أيونًا موجبًا ويصبح الإلكترون المفقود حامل شحنة سالبة حرًّا.",
+          "book_page_for_explanation": 82,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "التوصيل الكهربائي في الغازات"
+        },
+        {
+          "id": "u04-m07-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "تُطلى شاشة أنبوبة الكاثود بمادة:",
+          "options": [
+            {
+              "number": 1,
+              "text": "مغناطيسية"
+            },
+            {
+              "number": 2,
+              "text": "موصلة"
+            },
+            {
+              "number": 3,
+              "text": "فسفورية"
+            },
+            {
+              "number": 4,
+              "text": "عازلة شفافة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "فسفورية",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المادة الفسفورية تتوهج عند اصطدام الإلكترونات بها فتظهر الصورة.",
+          "book_page_for_explanation": 85,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "أنبوبة أشعة الكاثود"
+        },
+        {
+          "id": "u04-m07-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "الجزء المسؤول عن توليد التيار المنشاري في الإسيلوسكوب هو:",
+          "options": [
+            {
+              "number": 1,
+              "text": "مولد المسح الزمني"
+            },
+            {
+              "number": 2,
+              "text": "الشاشة الفلوريسية"
+            },
+            {
+              "number": 3,
+              "text": "الشبكة الحاكمة"
+            },
+            {
+              "number": 4,
+              "text": "الفتيلة"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "مولد المسح الزمني",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "مولد المسح الزمني يولد تيارًا منشاريًّا يحرّك النقطة أفقيًّا بانتظام منتظمًا على الشاشة.",
+          "book_page_for_explanation": 86,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "كاشف الذبذبات (الإسيلوسكوب)"
+        },
+        {
+          "id": "u04-m07-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "إذا كان زمن ذهاب وإياب موجات الرادار يساوي 0.4 ثانية؛ فإن بُعد الهدف ....... كيلو متر.",
+          "options": [
+            {
+              "number": 1,
+              "text": "6×10⁶"
+            },
+            {
+              "number": 2,
+              "text": "6×10⁴"
+            },
+            {
+              "number": 3,
+              "text": "6×10²"
+            },
+            {
+              "number": 4,
+              "text": "6×10³"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "6×10⁴",
+          "points": 2,
+          "source_pdf_page": 8,
+          "source_question_number": 48,
+          "answer_key_pdf_page": 9,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "البعد = سرعة الضوء × الزمن الكلي ÷ 2 = 3×10⁸ × 0.4 ÷ 2 = 6×10⁷ م = 6×10⁴ km.",
+          "book_page_for_explanation": 88,
+          "review_status": "approved_for_app",
+          "source_model_number": 1,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "الرادار"
+        },
+        {
+          "id": "u04-m07-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "تستخدم الدائرة المهتزة في بعض أجهزة ...........",
+          "options": [
+            {
+              "number": 1,
+              "text": "الإرسال اللاسلكي"
+            },
+            {
+              "number": 2,
+              "text": "الاستقبال السلكي"
+            },
+            {
+              "number": 3,
+              "text": "الإرسال السلكي"
+            },
+            {
+              "number": 4,
+              "text": "الاستقبال اللاسلكي"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "الإرسال اللاسلكي",
+          "points": 2,
+          "source_pdf_page": 82,
+          "source_question_number": 23,
+          "answer_key_pdf_page": 85,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الدائرة المهتزة تدخل في أجهزة الإرسال اللاسلكي لتوليد الموجات، لا في الأسلكي بأنواعه.",
+          "book_page_for_explanation": 91,
+          "review_status": "approved_for_app",
+          "source_model_number": 20,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "إرسال واستقبال الموجات اللاسلكية"
+        },
+        {
+          "id": "u04-m07-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "يربط قانون باشن بين جهد بدء التفريغ وكل من:",
+          "options": [
+            {
+              "number": 1,
+              "text": "حرارة الغاز وشدة المجال"
+            },
+            {
+              "number": 2,
+              "text": "شدة التيار وضغط الغاز"
+            },
+            {
+              "number": 3,
+              "text": "كتلة الذرة وعدد الإلكترونات"
+            },
+            {
+              "number": 4,
+              "text": "ضغط الغاز والمسافة بين القطبين"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "ضغط الغاز والمسافة بين القطبين",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "جهد الانهيار دالة في حاصل ضرب ضغط الغاز في البعد بين القطبين.",
+          "book_page_for_explanation": 82,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "التوصيل الكهربائي في الغازات"
+        },
+        {
+          "id": "u04-m07-q47",
+          "number": 47,
+          "type": "multiple_choice",
+          "text": "عند تطبيق مجال مغناطيسي عمودي على أشعة الكاثود فإنها:",
+          "options": [
+            {
+              "number": 1,
+              "text": "تتوقف"
+            },
+            {
+              "number": 2,
+              "text": "تنحرف في مسار دائري"
+            },
+            {
+              "number": 3,
+              "text": "تتسارع"
+            },
+            {
+              "number": 4,
+              "text": "تنتشر"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "تنحرف في مسار دائري",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "قوة لورنتز المغناطيسية تحرف الجسيم المشحون المتحرك في مسار منحني.",
+          "book_page_for_explanation": 85,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "أنبوبة أشعة الكاثود"
+        },
+        {
+          "id": "u04-m07-q48",
+          "number": 48,
+          "type": "multiple_choice",
+          "text": "يُحسب تردد إشارة من زمن دورتها T بالعلاقة:",
+          "options": [
+            {
+              "number": 1,
+              "text": "f = T²"
+            },
+            {
+              "number": 2,
+              "text": "f = 2T"
+            },
+            {
+              "number": 3,
+              "text": "f = T"
+            },
+            {
+              "number": 4,
+              "text": "f = 1/T"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "f = 1/T",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "التردد مقلوب الزمن الدوري: f = 1 ÷ T.",
+          "book_page_for_explanation": 86,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "كاشف الذبذبات (الإسيلوسكوب)"
+        },
+        {
+          "id": "u04-m07-q49",
+          "number": 49,
+          "type": "multiple_choice",
+          "text": "إذا كان زمن ذهاب وإياب موجات الرادار يساوي 0.042 ثانية؛ فإن بُعد الهدف ........ كيلو متر.",
+          "options": [
+            {
+              "number": 1,
+              "text": "6.3 × 10²"
+            },
+            {
+              "number": 2,
+              "text": "63 × 10³"
+            },
+            {
+              "number": 3,
+              "text": "6.3 × 10³"
+            },
+            {
+              "number": 4,
+              "text": "63 × 10⁵"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "6.3 × 10³",
+          "points": 2,
+          "source_pdf_page": 31,
+          "source_question_number": 47,
+          "answer_key_pdf_page": 33,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "البعد = 3×10⁸ × 0.042 ÷ 2 = 6.3×10⁶ م = 6.3×10³ km.",
+          "book_page_for_explanation": 88,
+          "review_status": "approved_for_app",
+          "source_model_number": 7,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "الرادار"
+        },
+        {
+          "id": "u04-m07-q50",
+          "number": 50,
+          "type": "multiple_choice",
+          "text": "الخطوة الأولى في جهاز استقبال الراديو هي:",
+          "options": [
+            {
+              "number": 1,
+              "text": "تسجيل الإشارة"
+            },
+            {
+              "number": 2,
+              "text": "تشغيل السماعة"
+            },
+            {
+              "number": 3,
+              "text": "تضخيم الصوت"
+            },
+            {
+              "number": 4,
+              "text": "استقبال الموجات بالهوائي"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "استقبال الموجات بالهوائي",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الهوائي أولًا يلتقط الموجات فيحولها إلى تيارات تأثيرية.",
+          "book_page_for_explanation": 91,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الرابعة: الأجهزة الإلكترونية",
+          "book_lesson_ar": "إرسال واستقبال الموجات اللاسلكية"
+        }
+      ]
+    }
+  ]
+}
