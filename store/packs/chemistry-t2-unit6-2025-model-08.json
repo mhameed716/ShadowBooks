@@ -1,0 +1,1698 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 9,
+  "title": "الوحدة السادسة — النموذج 08",
+  "section": "t2_u3",
+  "sectionLabel": "الوحدة السادسة",
+  "section_label": "الوحدة السادسة",
+  "year": 2025,
+  "models": [
+    {
+      "id": "unit06-model-08",
+      "title": "الوحدة السادسة — النموذج الثامن",
+      "section": "t2_u3",
+      "sectionLabel": "الوحدة السادسة",
+      "section_label": "الوحدة السادسة",
+      "academic_year": "2025",
+      "duration_seconds": null,
+      "source_pdf": "نماذج_اختبارات_الكيمياء_ثالث_ثانوي_2025م.pdf + كتاب الكيمياء للصف الثالث الثانوي (الوحدة السادسة: الكيمياء الحيوية)",
+      "source_pdf_sha256": "25643a36c97590d252074155d41800065632fa8aef6c65a6a6a4775129e3a236",
+      "source_pdf_pages": [
+        30,
+        34,
+        42,
+        54,
+        58,
+        66,
+        90
+      ],
+      "answer_key_pdf_page": null,
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "نموذج من نماذج الوحدة السادسة: الكيمياء الحيوية: 50 سؤالًا (25 صح/خطأ + 25 اختيار من متعدد)، متوازنة على دروس الوحدة (مقدمة الكيمياء الحيوية، الكربوهيدرات، البروتينات، الليبيدات، الفيتامينات، الإنزيمات).",
+        "الأسئلة مأخوذة من النماذج الأربعة والعشرين للكيمياء 2025 (موثقة برقم النموذج والسؤال الأصلي) مع أسئلة مكمّلة من دروس كتاب الكيمياء لسد النقص (600 سؤال فريد للوحدة)، وبعض الأسئلة مرفقة بصورة من المصدر.",
+        "لكل سؤال تفسير للإجابة وموثع في الكتاب: الوحدة والدرس ورقم صفحة بداية الدرس في كتاب الكيمياء."
+      ],
+      "questions": [
+        {
+          "id": "u06-m08-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "تحدث التفاعلات الحيوية بضغط وحرارة معملية عالية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الإنزيمات تخفض طاقتها بظروف معتدلة.",
+          "book_page_for_explanation": 105,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "مقدمة الكيمياء الحيوية"
+        },
+        {
+          "id": "u06-m08-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "تتكون الكربوهيدرات من (C ، H ، O ، N).",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 58,
+          "source_question_number": 17,
+          "answer_key_pdf_page": 61,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الكربوهيدرات تتكون من C وH وO فقط، فوجود النيتروجين N في الصيغة يجعل العبارة خطأ.",
+          "book_page_for_explanation": 106,
+          "review_status": "approved_for_app",
+          "source_model_number": 14,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الكربوهيدرات",
+          "image_mime_type": "image/png",
+          "image_data_base64": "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"
+        },
+        {
+          "id": "u06-m08-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "تكاثف الجلايسين مع الألانين يعطي الألانين ثنائي الببتيد (جلاينيل ألانين).",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "حمضان أمينيان يعطيان ثنائي ببتيد.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "البروتينات"
+        },
+        {
+          "id": "u06-m08-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "الهدرجة تزيد التشبع في الحمض الدهني.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الهدرجة بـH2/Ni تحوّل غير المشبع إلى مشبع.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الليبيدات"
+        },
+        {
+          "id": "u06-m08-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "فيتامين A مهم لصحة العين.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "جدول 6-2: A للعين.",
+          "book_page_for_explanation": 118,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الفيتامينات"
+        },
+        {
+          "id": "u06-m08-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "الإنزيمات تتأثر بدرجة الحرارة والرقم الهيدروجيني pH.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "بعضها حامضي وبعضها قاعدي وبعضها متعادل.",
+          "book_page_for_explanation": 119,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الإنزيمات"
+        },
+        {
+          "id": "u06-m08-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "الجزيئات الحيوية الكبيرة تُبنى من وحدات صغيرة متكررة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "وحدات البناء أساس البوليمرات الحيوية.",
+          "book_page_for_explanation": 105,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "مقدمة الكيمياء الحيوية"
+        },
+        {
+          "id": "u06-m08-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "المجموعة الوظيفية في الفركتوز ألدهيد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 30,
+          "source_question_number": 19,
+          "answer_key_pdf_page": 33,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "المجموعة الوظيفية في الفركتوز كيتون، أما الجلوكوز فمجموعته ألدهيد.",
+          "book_page_for_explanation": 106,
+          "review_status": "approved_for_app",
+          "source_model_number": 7,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الكربوهيدرات"
+        },
+        {
+          "id": "u06-m08-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "المجموعة الوظيفية القاعدية في الحموض الأمينية -NH₂.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 90,
+          "source_question_number": 20,
+          "answer_key_pdf_page": 93,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "المجموعة الوظيفية القاعدية في الحمض الأميني هي الأمين -NH2، والحمضية هي -COOH.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": 22,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "البروتينات",
+          "image_mime_type": "image/png",
+          "image_data_base64": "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"
+        },
+        {
+          "id": "u06-m08-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "تذوب الليبيدات في الماء.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 66,
+          "source_question_number": 16,
+          "answer_key_pdf_page": 69,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الليبيدات لا تذوب في الماء ولكنها تذوب في المذيبات العضوية مثل البنزين والأيثر.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 16,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الليبيدات"
+        },
+        {
+          "id": "u06-m08-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "فيتامين E يقاس بالملي جرام كالمائية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "E دهني يقاس بالوحدات العالمية.",
+          "book_page_for_explanation": 118,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الفيتامينات"
+        },
+        {
+          "id": "u06-m08-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "الجزء غير البروتيني للإنزيم يسمى التميم Coenzyme.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الإنزيم المساعد/التميم غير بروتيني.",
+          "book_page_for_explanation": 119,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الإنزيمات"
+        },
+        {
+          "id": "u06-m08-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "تتكون البروتينات من أحماض أمينية مرتبطة بروابط ببتيدية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ربط ببتيدي بين الأحماض الأمينية.",
+          "book_page_for_explanation": 105,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "مقدمة الكيمياء الحيوية"
+        },
+        {
+          "id": "u06-m08-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "البروتينات هي أهم مصادر الطاقة الكيميائية في الكائنات الحية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تأكسد الكربوهيدرات يمد الجسم بأكثر من نصف الطاقة التي يحتاجها.",
+          "book_page_for_explanation": 106,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الكربوهيدرات"
+        },
+        {
+          "id": "u06-m08-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "المجموعة الوظيفية المسؤولة عن الخواص الحمضية في الحموض الأمينية -NH₂.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 54,
+          "source_question_number": 20,
+          "answer_key_pdf_page": 57,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "المسؤولة عن الخواص الحمضية هي مجموعة الكربوكسيل -COOH وليست مجموعة الأمين -NH2 القاعدية.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": 13,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "البروتينات",
+          "image_mime_type": "image/png",
+          "image_data_base64": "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"
+        },
+        {
+          "id": "u06-m08-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "التصبن هو تحلل النشا باليود.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "التصبن مع الصودا الكاوية يعطي الصابون.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الليبيدات"
+        },
+        {
+          "id": "u06-m08-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "يتوفر فيتامين B12 بكثرة في الخضار الورقية.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "B12 غير متوفر في النباتات ويوجد حيوانيًا.",
+          "book_page_for_explanation": 118,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الفيتامينات"
+        },
+        {
+          "id": "u06-m08-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "الإنزيمات تزيد سرعة التفاعلات الحيوية مقارنة بالمعمل.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "بطاقة أقل وبسرعة عالية جدًا.",
+          "book_page_for_explanation": 119,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الإنزيمات"
+        },
+        {
+          "id": "u06-m08-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "تتكون الكربوهيدرات من الكربون والهيدروجين والنيتروجين.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الكربوهيدرات مركبات من C وH وO وصيغتها العامة CnH2nOn.",
+          "book_page_for_explanation": 106,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الكربوهيدرات"
+        },
+        {
+          "id": "u06-m08-q20",
+          "number": 20,
+          "type": "true_false",
+          "text": "الرابطة الببتيدية تتكون بفقد H2.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تكاثف الحمضين يفقد ماء ويكون -C(=O)-N(H)-.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "البروتينات"
+        },
+        {
+          "id": "u06-m08-q21",
+          "number": 21,
+          "type": "true_false",
+          "text": "الزيوت سائلة في درجة حرارة الغرفة والدهون صلبة فيها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "زيوت غير مشبعة/قصيرة سائلة، دهون مشبعة/طويلة صلبة.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الليبيدات"
+        },
+        {
+          "id": "u06-m08-q22",
+          "number": 22,
+          "type": "true_false",
+          "text": "باختزال الجلوكوز بملغم الصوديوم ينتج كحول أولي هو السوربيتول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الاختزال يعطي كحولًا أوليًا (سوربيتول).",
+          "book_page_for_explanation": 106,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الكربوهيدرات"
+        },
+        {
+          "id": "u06-m08-q23",
+          "number": 23,
+          "type": "true_false",
+          "text": "الحموض الأمينية أحادية الأمينو والكربوكسيل متعادلة في تفاعلاتها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 34,
+          "source_question_number": 16,
+          "answer_key_pdf_page": 37,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الحمض الأميني ذو مجموعة أمينو واحدة ومجموعة كربوكسيل واحدة متعادل في تفاعلاته لطبيعته المترددة.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": 8,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "البروتينات"
+        },
+        {
+          "id": "u06-m08-q24",
+          "number": 24,
+          "type": "true_false",
+          "text": "بالتحلل المائي تنتج الليبيدات أحماضًا دهنية وجليسرول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تحلل مائي بالإنزيمات الهاضمة أو الحموض القوية.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الليبيدات"
+        },
+        {
+          "id": "u06-m08-q25",
+          "number": 25,
+          "type": "true_false",
+          "text": "تُقسم الكربوهيدرات إلى أحادية ومحدودة وعديدة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "أصناف الكربوهيدرات: أحادية ومحدودة (Oligosaccharides) وعديدة.",
+          "book_page_for_explanation": 106,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الكربوهيدرات"
+        },
+        {
+          "id": "u06-m08-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "يدخل النيتروجين في ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "الدهون النقية"
+            },
+            {
+              "number": 2,
+              "text": "البروتينات والأحماض الأمينية"
+            },
+            {
+              "number": 3,
+              "text": "النشا"
+            },
+            {
+              "number": 4,
+              "text": "الجليسرول"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "البروتينات والأحماض الأمينية",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "N يميز البروتينات عن الكربوهيدرات.",
+          "book_page_for_explanation": 105,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "مقدمة الكيمياء الحيوية"
+        },
+        {
+          "id": "u06-m08-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "السكريات العديدة ...... فهلنج.",
+          "options": [
+            {
+              "number": 1,
+              "text": "تختزله"
+            },
+            {
+              "number": 2,
+              "text": "تذيب"
+            },
+            {
+              "number": 3,
+              "text": "لا تختزل"
+            },
+            {
+              "number": 4,
+              "text": "تختزل بقوة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "لا تختزل",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "العديدة ليس لها قدرة اختزال ولا تختزل فهلنج.",
+          "book_page_for_explanation": 106,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الكربوهيدرات"
+        },
+        {
+          "id": "u06-m08-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "يوجد الكبريت والفسفور في البروتين ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "دائمًا بنسب كبيرة"
+            },
+            {
+              "number": 2,
+              "text": "بنسبة 16%"
+            },
+            {
+              "number": 3,
+              "text": "أحيانًا بنسب ضئيلة"
+            },
+            {
+              "number": 4,
+              "text": "لا يوجد أبدًا"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "أحيانًا بنسب ضئيلة",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "أحيانًا S وP بنسب ضئيلة وN بنسبة 16%.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "البروتينات"
+        },
+        {
+          "id": "u06-m08-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "من الدهون الصلبة ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "زيت الذرة"
+            },
+            {
+              "number": 2,
+              "text": "سمن الأبقار والزبد"
+            },
+            {
+              "number": 3,
+              "text": "زيت الزيتون"
+            },
+            {
+              "number": 4,
+              "text": "زيت القطن"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "سمن الأبقار والزبد",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "دهون صلبة: سمن أبقار وسمن صناعي وزبد.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الليبيدات"
+        },
+        {
+          "id": "u06-m08-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "فيتامين يسهل امتصاصه ويخرج بالبول ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "D"
+            },
+            {
+              "number": 2,
+              "text": "A"
+            },
+            {
+              "number": 3,
+              "text": "B"
+            },
+            {
+              "number": 4,
+              "text": "E"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "B",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المائية سهلة الامتصاص والإخراج.",
+          "book_page_for_explanation": 118,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الفيتامينات"
+        },
+        {
+          "id": "u06-m08-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "اسم آخر للإنزيم المساعد ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "الببتيد"
+            },
+            {
+              "number": 2,
+              "text": "التميم Coenzyme"
+            },
+            {
+              "number": 3,
+              "text": "الجليسرول"
+            },
+            {
+              "number": 4,
+              "text": "الألبومين"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "التميم Coenzyme",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "غير البروتيني يسمى تميمًا.",
+          "book_page_for_explanation": 119,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الإنزيمات"
+        },
+        {
+          "id": "u06-m08-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "عملية الأيض في الخلية تشمل ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "البناء فقط"
+            },
+            {
+              "number": 2,
+              "text": "البناء والهدم"
+            },
+            {
+              "number": 3,
+              "text": "التنفس فقط"
+            },
+            {
+              "number": 4,
+              "text": "الهدم فقط"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "البناء والهدم",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عمليتا الأيض معًا.",
+          "book_page_for_explanation": 105,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "مقدمة الكيمياء الحيوية"
+        },
+        {
+          "id": "u06-m08-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "سكر يتكون من وحدتي )جلوكوز + فركتوز( ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "السكروز"
+            },
+            {
+              "number": 2,
+              "text": "النشا"
+            },
+            {
+              "number": 3,
+              "text": "اللاكتوز"
+            },
+            {
+              "number": 4,
+              "text": "المالتوز"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "السكروز",
+          "points": 2,
+          "source_pdf_page": 30,
+          "source_question_number": 29,
+          "answer_key_pdf_page": 33,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "السكروز يتكون من وحدة جلوكوز ووحدة فركتوز، وهو سكر القصب الموجود في القصب والبنجر.",
+          "book_page_for_explanation": 106,
+          "review_status": "approved_for_app",
+          "source_model_number": 7,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الكربوهيدرات"
+        },
+        {
+          "id": "u06-m08-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "الصيغة العامة للحمض الأميني ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "NH2-CH(R)-COOH"
+            },
+            {
+              "number": 2,
+              "text": "CH3COOH"
+            },
+            {
+              "number": 3,
+              "text": "R-OH"
+            },
+            {
+              "number": 4,
+              "text": "R-NH2 فقط"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "NH2-CH(R)-COOH",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "اختلاف الأحماض باختلاف المجموعة R.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "البروتينات"
+        },
+        {
+          "id": "u06-m08-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "أكثر المواد إنتاجًا للطاقة عند احتراقها داخل جسم الإنسان .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "البروتينات"
+            },
+            {
+              "number": 2,
+              "text": "الكربوهيدرات"
+            },
+            {
+              "number": 3,
+              "text": "الليبيدات"
+            },
+            {
+              "number": 4,
+              "text": "الفيتامينات"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الليبيدات",
+          "points": 2,
+          "source_pdf_page": 42,
+          "source_question_number": 27,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الليبيدات أكثر المواد إنتاجًا للطاقة عند احتراقها: طاقتها تعادل ضعف طاقة الكربوهيدرات أو البروتينات.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": 10,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الليبيدات"
+        },
+        {
+          "id": "u06-m08-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "مصدر غني بفيتامين A ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "البرتقال"
+            },
+            {
+              "number": 2,
+              "text": "زيت كبد الحوت"
+            },
+            {
+              "number": 3,
+              "text": "الزبيب الأسود"
+            },
+            {
+              "number": 4,
+              "text": "الليمون"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "زيت كبد الحوت",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "مصادر A: زيت كبد الحوت والزبدة والحليب وصفار البيض.",
+          "book_page_for_explanation": 118,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الفيتامينات"
+        },
+        {
+          "id": "u06-m08-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "العامل الحفاز الحيوي يسمى ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "الإنزيم"
+            },
+            {
+              "number": 2,
+              "text": "التميم فقط"
+            },
+            {
+              "number": 3,
+              "text": "البروتين فقط"
+            },
+            {
+              "number": 4,
+              "text": "الجليسرول"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "الإنزيم",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الإنزيم عامل حفاز حيوي.",
+          "book_page_for_explanation": 119,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الإنزيمات"
+        },
+        {
+          "id": "u06-m08-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "يدرس علم الكيمياء الحيوية ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "بصريات العدسات"
+            },
+            {
+              "number": 2,
+              "text": "تركيب المركبات الحية ووظائفها"
+            },
+            {
+              "number": 3,
+              "text": "جيولوجيا الصخور"
+            },
+            {
+              "number": 4,
+              "text": "ميكانيكا الكم"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "تركيب المركبات الحية ووظائفها",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "كيمياء الحياة.",
+          "book_page_for_explanation": 105,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "مقدمة الكيمياء الحيوية"
+        },
+        {
+          "id": "u06-m08-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "أي مركب له صيغة الكربوهيدرات العامة وليس منها؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "الفركتوز"
+            },
+            {
+              "number": 2,
+              "text": "النشا"
+            },
+            {
+              "number": 3,
+              "text": "حمض الخليك C2H4O2"
+            },
+            {
+              "number": 4,
+              "text": "الجلوكوز"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "حمض الخليك C2H4O2",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "بعض المركبات تطابق الصيغة العامة CnH2nOn ولا تُعد كربوهيدرات مثل حمض الخليك.",
+          "book_page_for_explanation": 106,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الكربوهيدرات"
+        },
+        {
+          "id": "u06-m08-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "من البروتينات النباتية ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "اللحم"
+            },
+            {
+              "number": 2,
+              "text": "الفول والفاصوليا والبازلا"
+            },
+            {
+              "number": 3,
+              "text": "اللبن"
+            },
+            {
+              "number": 4,
+              "text": "البيض"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "الفول والفاصوليا والبازلا",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "النباتية من البقوليات كالفول والفاصوليا والبازلا.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "البروتينات"
+        },
+        {
+          "id": "u06-m08-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "الدهون الصلبة غنية بـ ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "قصيرة غير مشبعة"
+            },
+            {
+              "number": 2,
+              "text": "C3 فقط"
+            },
+            {
+              "number": 3,
+              "text": "أحادية فقط"
+            },
+            {
+              "number": 4,
+              "text": "أحماض مشبعة طويلة أكثر من 10C"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "أحماض مشبعة طويلة أكثر من 10C",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "جدول 6-1: دهون صلبة مشبعة/طويلة.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الليبيدات"
+        },
+        {
+          "id": "u06-m08-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "فيتامين ذائب في الماء ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "C"
+            },
+            {
+              "number": 2,
+              "text": "D"
+            },
+            {
+              "number": 3,
+              "text": "E"
+            },
+            {
+              "number": 4,
+              "text": "A"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "C",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "B وC مائية، A وE وD دهنية.",
+          "book_page_for_explanation": 118,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الفيتامينات"
+        },
+        {
+          "id": "u06-m08-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "بعض الإنزيمات تعمل في وسط ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "كل الأوساط"
+            },
+            {
+              "number": 2,
+              "text": "حامضي فقط"
+            },
+            {
+              "number": 3,
+              "text": "قاعدي فقط"
+            },
+            {
+              "number": 4,
+              "text": "متعادل فقط"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "حامضي فقط",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تنوع الأوساط المثلى للإنزيمات.",
+          "book_page_for_explanation": 119,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الإنزيمات"
+        },
+        {
+          "id": "u06-m08-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "المجموعة الوظيفية للجلوكوز ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "إيثير"
+            },
+            {
+              "number": 2,
+              "text": "إستر"
+            },
+            {
+              "number": 3,
+              "text": "ألدهيد"
+            },
+            {
+              "number": 4,
+              "text": "كيتون"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "ألدهيد",
+          "points": 2,
+          "source_pdf_page": 54,
+          "source_question_number": 27,
+          "answer_key_pdf_page": 57,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "المجموعة الوظيفية في الجلوكوز ألدهيد، وهو ما يميزه عن الفركتوز ذي المجموعة الكيتونية.",
+          "book_page_for_explanation": 106,
+          "review_status": "approved_for_app",
+          "source_model_number": 13,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الكربوهيدرات"
+        },
+        {
+          "id": "u06-m08-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "أبسط حمض أميني هو ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "الأرجنين"
+            },
+            {
+              "number": 2,
+              "text": "الجلايسين"
+            },
+            {
+              "number": 3,
+              "text": "الألانين"
+            },
+            {
+              "number": 4,
+              "text": "الأسبارتيك"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "الجلايسين",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الجلايسين مشتق من الأسيتيك بإحلال الأمين على كربون ألفا.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "البروتينات"
+        },
+        {
+          "id": "u06-m08-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "تذوب الليبيدات في ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "حمض الهيدروكلوريك المخفف"
+            },
+            {
+              "number": 2,
+              "text": "الماء"
+            },
+            {
+              "number": 3,
+              "text": "المحلول الملحي"
+            },
+            {
+              "number": 4,
+              "text": "البنزين والأيثر"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "البنزين والأيثر",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "مذيبات عضوية كالبنزين والأيثر.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الليبيدات"
+        },
+        {
+          "id": "u06-m08-q47",
+          "number": 47,
+          "type": "multiple_choice",
+          "text": "تصنيف الكربوهيدرات إلى ثلاثة أصناف رئيسة هي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "أحادية ومحدودة وعديدة"
+            },
+            {
+              "number": 2,
+              "text": "مختزلة وغير مختزلة"
+            },
+            {
+              "number": 3,
+              "text": "مشبعة وغير مشبعة"
+            },
+            {
+              "number": 4,
+              "text": "أحادية وثنائية وثلاثية"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "أحادية ومحدودة وعديدة",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "أصناف الكربوهيدرات: أحادية ومحدودة (Oligosaccharides) وعديدة.",
+          "book_page_for_explanation": 106,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الكربوهيدرات"
+        },
+        {
+          "id": "u06-m08-q48",
+          "number": 48,
+          "type": "multiple_choice",
+          "text": "أهمية البروتينات للجسم ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "بناء الخلايا وتنظيم الأيض"
+            },
+            {
+              "number": 2,
+              "text": "إنتاج الطاقة فقط"
+            },
+            {
+              "number": 3,
+              "text": "حمل الأكسجين"
+            },
+            {
+              "number": 4,
+              "text": "تخزين الدهون"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "بناء الخلايا وتنظيم الأيض",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "البروتينات لبناء الخلايا وتنظيم عمليات الأيض.",
+          "book_page_for_explanation": 112,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "البروتينات"
+        },
+        {
+          "id": "u06-m08-q49",
+          "number": 49,
+          "type": "multiple_choice",
+          "text": "من الزيوت الثابتة النباتية ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "البرافين"
+            },
+            {
+              "number": 2,
+              "text": "القرفة"
+            },
+            {
+              "number": 3,
+              "text": "الديزل"
+            },
+            {
+              "number": 4,
+              "text": "زيت القطن"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "زيت القطن",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ثابتة نباتية: ذرة وقطن وزيتون.",
+          "book_page_for_explanation": 115,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الليبيدات"
+        },
+        {
+          "id": "u06-m08-q50",
+          "number": 50,
+          "type": "multiple_choice",
+          "text": "سمّي الجلوكوز كربوهيدرات قديمًا لاعتقاد وجود ...... بالماء.",
+          "options": [
+            {
+              "number": 1,
+              "text": "نيتروجين"
+            },
+            {
+              "number": 2,
+              "text": "رابطة هيدروجين"
+            },
+            {
+              "number": 3,
+              "text": "أكسجين زائد"
+            },
+            {
+              "number": 4,
+              "text": "رابطة كربون-ماء C6(H2O)6"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "رابطة كربون-ماء C6(H2O)6",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "اعتقدوا C6(H2O)6 بوجود رابطة كربون وماء فسموه كربو-هيدرات.",
+          "book_page_for_explanation": 106,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة السادسة: الكيمياء الحيوية",
+          "book_lesson_ar": "الكربوهيدرات"
+        }
+      ]
+    }
+  ]
+}
