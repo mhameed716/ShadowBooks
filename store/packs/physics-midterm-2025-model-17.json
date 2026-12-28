@@ -1,0 +1,1688 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 10,
+  "title": "اختبار نصف العام — النموذج 17",
+  "section": "midterm",
+  "sectionLabel": "اختبار نصف العام",
+  "section_label": "اختبار نصف العام",
+  "year": 2025,
+  "models": [
+    {
+      "id": "midterm-model-17",
+      "title": "اختبار نصف العام — النموذج السابع عشر",
+      "section": "midterm",
+      "sectionLabel": "اختبار نصف العام",
+      "section_label": "اختبار نصف العام",
+      "academic_year": "2025",
+      "duration_seconds": null,
+      "source_pdf": "نماذج_اختبارات_فيزياء_ثالث_ثانوي_2025م.pdf + كتاب الفيزياء للصف الثالث الثانوي (الوحدة الأولى + الوحدة الثانية + الوحدة الثالثة)",
+      "source_pdf_sha256": "29de20e8534b17842534bd22f90635a990ff65d6aaa98b18f4359248afe659db",
+      "source_pdf_pages": [
+        3
+      ],
+      "answer_key_pdf_page": null,
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "نموذج من نماذج اختبار نصف العام للفيزياء 2025: 50 سؤالًا (25 صح/خطأ + 25 اختيار من متعدد) مخلوطة من أسئلة الوحدة الأولى والوحدة الثانية والوحدة الثالثة.",
+        "الأسئلة مجمّعة دون تكرار من نماذج وحدات الفصل الدراسي الأول المنشورة في المتجر (الوحدة الأولى: كمية التحرك والمقذوفات، والوحدة الثانية: التيار المتردد، والوحدة الثالثة: الإلكترونيات)، وموثقة برقم النموذج والسؤال الأصلي وموضعها في الكتاب.",
+        "لكل سؤال تفسير للإجابة وموثع في الكتاب: الوحدة والدرس ورقم صفحة بداية الدرس في كتاب الفيزياء."
+      ],
+      "questions": [
+        {
+          "id": "midterm-m17-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "ملفان حث كل منهما 0.4 هنري وُصلا على التوازي مع مصدر متردد؛ فإن الحث الكلي يكافئ 0.2 هنري.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "على التوازي يكون الحث الكلي نصف حث كل منهما للتساوي: 1/حث ك = 1/حث1 + 1/حث2.",
+          "book_page_for_explanation": 54,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "المفاعلة الحثية للتيار المتردد في عدة ملفات متصلة معًا"
+        },
+        {
+          "id": "midterm-m17-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "في الترانزستور نوع (NPN) يكون اتجاه التيار من القاعدة إلى الباعث.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 74,
+          "source_question_number": 7,
+          "answer_key_pdf_page": 77,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في ترانزستور NPN يسري التيار الاصطلاحي من القاعدة إلى الباعث (وتنطلق الإلكترونات من الباعث)؛ فالعبارة صحيحة.",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "source_model_number": 18,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الترانزستور"
+        },
+        {
+          "id": "midterm-m17-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "تعتمد السرعة المدارية لقمر صناعي على كتلة القمر نفسه.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "العبارة خاطئة؛ كتلة القمر تلغي من معادلة القوة المركزية فلا تعتمد السرعة المدارية عليها.",
+          "book_page_for_explanation": 14,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "حركة الأقمار الصناعية حول الأرض"
+        },
+        {
+          "id": "midterm-m17-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "عند استبدال مكثف سعته 45 ميكروفاراد بآخر سعته 15 ميكروفاراد على التوالي مع مصباح ومصدر متردد تزداد إضاءة المصباح.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تقليل السعة يرفع المفاعلة السعوية فيقل التيار فتقل الإضاءة لا تزداد.",
+          "book_page_for_explanation": 40,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "دائرة مكثف يتصل بمصدر تيار متردد"
+        },
+        {
+          "id": "midterm-m17-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "يقوم محول الخفض برفع جهد التيار المتردد الداخل إلى دائرة التقويم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الخافض يقلل الجهد لا يرفعه.",
+          "book_page_for_explanation": 71,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدام الوصلة الثنائية في تقويم التيار المتردد"
+        },
+        {
+          "id": "midterm-m17-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "تظل كمية التحرك الخطي لجسم ثابتة إذا زادت كتلته إلى الضعف وقلت سرعته إلى النصف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 62,
+          "source_question_number": 1,
+          "answer_key_pdf_page": 65,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "مضاعفة الكتلة وتنصيف السرعة يعطيان (2ك)(ع/2)=ك ع، فتظل كمية التحرك كما هي.",
+          "book_page_for_explanation": 5,
+          "review_status": "approved_for_app",
+          "source_model_number": 15,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "كمية التحرك والتصادم في بعدين"
+        },
+        {
+          "id": "midterm-m17-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "يتناسب تردد الرنين تناسبًا عكسيًا مع الجذر التربيعي لمعامل الحث الذاتي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "f₀ ∝ 1/√حث.",
+          "book_page_for_explanation": 51,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "دائرة الرنين"
+        },
+        {
+          "id": "midterm-m17-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "الزرنيخ من الشوائب المانحة للإلكترونات عند تطعيم السيليكون النقي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ذرة الزرنيخ خماسية التكافؤ تحرر إلكترونها الخامس.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "midterm-m17-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "يتحرك المقذوف في الهواء بمسار منحني (قطع مكافئ) عند إهمال مقاومة الهواء.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الحركة الناتجة عن مركبتين: أفقية منتظمة ورأسية متعجلة تعطي مسارًا مكافئًا.",
+          "book_page_for_explanation": 18,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "حركة المقذوفات"
+        },
+        {
+          "id": "midterm-m17-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "يزداد تردد رنين دائرة بزيادة سعة مكثفها مع ثبات الحث.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "يقل التردد بزيادة السعة.",
+          "book_page_for_explanation": 51,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "دائرة الرنين"
+        },
+        {
+          "id": "midterm-m17-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "يزداد التوصيل الكهربائي لأشباه الموصلات النقية بارتفاع درجة حرارتها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 42,
+          "source_question_number": 9,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "بارتفاع درجة حرارة شبه الموصل النقي تزداد الطاقة الحرارية فتتحرر إلكترونات أكثر من روابطها ويزداد توصيله الكهربائي.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": 10,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "midterm-m17-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "إذا تنصفت كتلة جسم وتنصفت سرعته فإن كمية تحركه تصبح ربع قيمتها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "p=(ك/2)(ع/2)=p/4.",
+          "book_page_for_explanation": 5,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "كمية التحرك والتصادم في بعدين"
+        },
+        {
+          "id": "midterm-m17-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "يخزن الملف الحثي الطاقة في مجاله المغناطيسي ثم يعيدها إلى الدائرة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "طاقة الملف تخزن مغناطيسيًا وترجع عند تغير التيار دون فقد حراري مثاليًا.",
+          "book_page_for_explanation": 45,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "ملف حثي متصل بدائرة مصدر تيار متردد"
+        },
+        {
+          "id": "midterm-m17-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "في التكبير بالقاعدة المشتركة تيار الخرج أصغر بقليل من تيار الباعث الداخل.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المجمع أصغر من الباعث بجزء القاعدة الضئيل.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "midterm-m17-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "كلما ارتفع مدار القمر قلّ زمنه الدوري.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "العبارة خاطئة؛ الزمن الدوري يزداد مع نصف قطر المدار وفق T ∝ نق^(3/2).",
+          "book_page_for_explanation": 14,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "حركة الأقمار الصناعية حول الأرض"
+        },
+        {
+          "id": "midterm-m17-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "تستخدم المحولات لخفض أو رفع القوة الدافعة الكهربائية للتيار المتردد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 26,
+          "source_question_number": 3,
+          "answer_key_pdf_page": 29,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "المحول يعمل بالحث المتبادل بين ملفين، فيغيّر القوة الدافعة الكهربائية للتيار المتردد رفعًا أو خفضًا دون تغيير التردد.",
+          "book_page_for_explanation": 30,
+          "review_status": "approved_for_app",
+          "source_model_number": 6,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "التيار المتردد"
+        },
+        {
+          "id": "midterm-m17-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "تتساوى طاقة خرجَي تقويم نصف الموجة وتقويم موجة كاملة لنفس المصدر والحمل تمامًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الموجة الكاملة تستغل النصفين فطاقتها أكبر.",
+          "book_page_for_explanation": 71,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدام الوصلة الثنائية في تقويم التيار المتردد"
+        },
+        {
+          "id": "midterm-m17-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "تظل كمية التحرك الخطي لصاروخ ثابتة إذا نقصت كتلته إلى النصف وزادت سرعته إلى الضعف.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 78,
+          "source_question_number": 1,
+          "answer_key_pdf_page": 81,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "نقص الكتلة إلى النصف مع زيادة السرعة إلى الضعف يبقي حاصل الضرب ك×ع ثابتًا.",
+          "book_page_for_explanation": 9,
+          "review_status": "approved_for_app",
+          "source_model_number": 19,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "الصواريخ ذاتية الدفع"
+        },
+        {
+          "id": "midterm-m17-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "إذا كانت المفاعلة الحثية في دائرة معاوقة 75 أوم والمفاعلة السعوية 25 أوم فإن زاوية فرق الطور موجبة والتأثير العام حثي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "غلبة الحثية (م حث أكبر من م سع) تجعل زاوية الطور موجبة.",
+          "book_page_for_explanation": 47,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "دائرة مقاومة أومية وملف حثي ومكثف متصلة معًا على التوالي بمصدر تيار كهربائي متردد"
+        },
+        {
+          "id": "midterm-m17-q20",
+          "number": 20,
+          "type": "true_false",
+          "text": "مقوم الموجة الكاملة يستخدم طاقة نصفَي الدورة بينما نصف الموجة يستخدم نصفًا واحدًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الكاملة تستغل الدورة كلها ونصف الموجة نصفها.",
+          "book_page_for_explanation": 71,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدام الوصلة الثنائية في تقويم التيار المتردد"
+        },
+        {
+          "id": "midterm-m17-q21",
+          "number": 21,
+          "type": "true_false",
+          "text": "سرعة الإفلات من الأرض تساوي السرعة المدارية القريبة من سطحها.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "العبارة خاطئة؛ سرعة الإفلات عند نفس البعد تساوي √2 مرة السرعة المدارية الدائرية.",
+          "book_page_for_explanation": 12,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "سرعة الإفلات من الجاذبية"
+        },
+        {
+          "id": "midterm-m17-q22",
+          "number": 22,
+          "type": "true_false",
+          "text": "تتناسب المفاعلة الحثية لملف طرديًا مع تردد التيار المتردد المار فيه.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "م حث = ω حث = 2π f حث فتتناسب طرديًا مع التردد.",
+          "book_page_for_explanation": 46,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "المفاعلة الحثية"
+        },
+        {
+          "id": "midterm-m17-q23",
+          "number": 23,
+          "type": "true_false",
+          "text": "في القاعدة المشتركة لا يعكس التكبير طور الإشارة الداخلة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "فرق الطور صفر في القاعدة المشتركة.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "midterm-m17-q24",
+          "number": 24,
+          "type": "true_false",
+          "text": "تعمل الصواريخ ذاتية الدفع وفق مبدأ حفظ كمية التحرك الخطي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 70,
+          "source_question_number": 3,
+          "answer_key_pdf_page": 73,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "اندفاع الغازات الساخنة إلى الخلف واندفاع الصاروخ إلى الأمام تطبيق مباشر لمبدأ حفظ كمية التحرك الخطي للنظام الكلي.",
+          "book_page_for_explanation": 9,
+          "review_status": "approved_for_app",
+          "source_model_number": 17,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "الصواريخ ذاتية الدفع"
+        },
+        {
+          "id": "midterm-m17-q25",
+          "number": 25,
+          "type": "true_false",
+          "text": "أهم ما يميز أشباه الموصلات النقية نقصان توصيلها مع ارتفاع الحرارة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "توصيلها يزداد مع الحرارة بخلاف المعادن.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "midterm-m17-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "في دائرة باعث مشترك إذا كان تيار المجمع 96 مللي أمبير وتيار القاعدة 4 مللي أمبير فإن معامل تكبير التيار يساوي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "28"
+            },
+            {
+              "number": 2,
+              "text": "12"
+            },
+            {
+              "number": 3,
+              "text": "24"
+            },
+            {
+              "number": 4,
+              "text": "48"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "24",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "β = تC ÷ تB = 96 ÷ 4 = 24.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "midterm-m17-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "جسيم كتلته 3 كجم يدور بنصف قطر 4 م حول محور ثابت؛ فما عزم قصوره الدوراني؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "12 كجم·م²"
+            },
+            {
+              "number": 2,
+              "text": "96 كجم·م²"
+            },
+            {
+              "number": 3,
+              "text": "48 كجم·م²"
+            },
+            {
+              "number": 4,
+              "text": "51 كجم·م²"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "48 كجم·م²",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "I = ك نق² = 3×4² = 48 كجم·م².",
+          "book_page_for_explanation": 17,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "كمية التحرك الزاوي"
+        },
+        {
+          "id": "midterm-m17-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "في دائرة رنين عند تردد الرنين كانت المعاوقة 25 أوم وشدة التيار 8 أمبير؛ فإن جهد المصدر ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "33 فولت"
+            },
+            {
+              "number": 2,
+              "text": "17 فولت"
+            },
+            {
+              "number": 3,
+              "text": "8 فولت"
+            },
+            {
+              "number": 4,
+              "text": "200 فولت"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "200 فولت",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ج = ت × Z = 8 × 25 = 200 فولت.",
+          "book_page_for_explanation": 51,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "دائرة الرنين"
+        },
+        {
+          "id": "midterm-m17-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "إذا كان معامل تكبير التيار = 8 وتيار المجمع = 200 مللي أمبير ؛ فإن تيار القاعدة = ...... مللي أمبير.",
+          "options": [
+            {
+              "number": 1,
+              "text": "185"
+            },
+            {
+              "number": 2,
+              "text": "800"
+            },
+            {
+              "number": 3,
+              "text": "160"
+            },
+            {
+              "number": 4,
+              "text": "25"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "25",
+          "points": 2,
+          "source_pdf_page": 54,
+          "source_question_number": 29,
+          "answer_key_pdf_page": 57,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "تيار القاعدة = تيار المجمع ÷ معامل تكبير التيار = 200 ÷ 8 = 25 مللي أمبير.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": 13,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "midterm-m17-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "إذا أصبحت كتلة كوكب 4 أمثال قيمتها وبقي نصف قطره ثابتًا، فكيف تتغير سرعة الإفلات منه؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "تبقى ثابتة"
+            },
+            {
+              "number": 2,
+              "text": "تصبح أربعة أمثال"
+            },
+            {
+              "number": 3,
+              "text": "تتضاعف (تصبح ضعفين)"
+            },
+            {
+              "number": 4,
+              "text": "تتضاعف"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "تتضاعف (تصبح ضعفين)",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ع ∝ √ك، فزيادة الكتلة 4 مرات تضاعف السرعة",
+          "book_page_for_explanation": 12,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "سرعة الإفلات من الجاذبية"
+        },
+        {
+          "id": "midterm-m17-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "زاوية فرق الطور بين الجهد والتيار في دائرة ملف حثي متصل بمصدر تيار متردد تساوي .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "90 راديان"
+            },
+            {
+              "number": 2,
+              "text": "90 درجة"
+            },
+            {
+              "number": 3,
+              "text": "180 درجة"
+            },
+            {
+              "number": 4,
+              "text": "- 90 راديان"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "90 درجة",
+          "points": 2,
+          "source_pdf_page": 14,
+          "source_question_number": 26,
+          "answer_key_pdf_page": 17,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "زاوية فرق الطور بين الجهد والتيار في دائرة ملف حثي متصل بمصدر متردد تساوي 90 درجة؛ فالجهد يتقدم على التيار بربع دورة.",
+          "book_page_for_explanation": 45,
+          "review_status": "approved_for_app",
+          "source_model_number": 3,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "ملف حثي متصل بدائرة مصدر تيار متردد"
+        },
+        {
+          "id": "midterm-m17-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "إذا طُعّم سيليكون نقي بعنصر خماسي التكافؤ فإن حاملات الشحنة السائدة ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "أيونات سالبة ثابتة"
+            },
+            {
+              "number": 2,
+              "text": "إلكترونات حرة"
+            },
+            {
+              "number": 3,
+              "text": "فجوات"
+            },
+            {
+              "number": 4,
+              "text": "جسيمات متعادلة"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "إلكترونات حرة",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الشائبة المانحة توفر الإلكترونات السائدة.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "midterm-m17-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "ما مقدار كمية التحرك الخطي لجسم كتلته 4 كجم يتحرك بسرعة 6 م/ث؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "28"
+            },
+            {
+              "number": 2,
+              "text": "30"
+            },
+            {
+              "number": 3,
+              "text": "10"
+            },
+            {
+              "number": 4,
+              "text": "24"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "24",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "p = ك×ع = 4×6 = 24 كجم·م/ث.",
+          "book_page_for_explanation": 5,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "كمية التحرك والتصادم في بعدين"
+        },
+        {
+          "id": "midterm-m17-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "في دائرة رنين حث ملفها 10 مللي هنري وسعة مكثفها 25 ميكروفاراد؛ فإن تردد الرنين يساوي ...... هرتز.",
+          "options": [
+            {
+              "number": 1,
+              "text": "450"
+            },
+            {
+              "number": 2,
+              "text": "637"
+            },
+            {
+              "number": 3,
+              "text": "159"
+            },
+            {
+              "number": 4,
+              "text": "318"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "318",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تردد الرنين f₀ = 1/(2π√(حث سع)) = 1/(2π√(10×10⁻³ × 25×10⁻⁶)) ≈ 318 هرتز.",
+          "book_page_for_explanation": 51,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "دائرة الرنين"
+        },
+        {
+          "id": "midterm-m17-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "في دائرة قاعدة مشتركة إذا كان معامل تكبير الجهد = 3000 ، وجهد المجمع 60 فولت؛ فإن جهد الباعث = .... فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "2"
+            },
+            {
+              "number": 2,
+              "text": "20"
+            },
+            {
+              "number": 3,
+              "text": "1.8"
+            },
+            {
+              "number": 4,
+              "text": "0.02"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "0.02",
+          "points": 2,
+          "source_pdf_page": 58,
+          "source_question_number": 28,
+          "answer_key_pdf_page": 61,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في القاعدة المشتركة جهد الدخول (الباعث) = جهد المجمع ÷ معامل تكبير الجهد = 60 ÷ 3000 = 0.02 فولت.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": 14,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "midterm-m17-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "جسم عزم قصوره الدوراني 10 كجم·م² وسرعته الزاوية 2 راد/ث؛ فما كمية تحركه الزاوي؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "23 كجم·م²/ث"
+            },
+            {
+              "number": 2,
+              "text": "40 كجم·م²/ث"
+            },
+            {
+              "number": 3,
+              "text": "20 كجم·م²/ث"
+            },
+            {
+              "number": 4,
+              "text": "10 كجم·م²/ث"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "20 كجم·م²/ث",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ل = Iω = 10×2 = 20 كجم·م²/ث.",
+          "book_page_for_explanation": 17,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "كمية التحرك الزاوي"
+        },
+        {
+          "id": "midterm-m17-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "في دائرة مهتزة حث ملفها 0.01 هنري وسعة مكثفها 25 ميكروفاراد؛ فإن تردد الذبذبات المتولدة يساوي ...... هرتز.",
+          "options": [
+            {
+              "number": 1,
+              "text": "450"
+            },
+            {
+              "number": 2,
+              "text": "159"
+            },
+            {
+              "number": 3,
+              "text": "637"
+            },
+            {
+              "number": 4,
+              "text": "318"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "318",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تردد الدائرة المهتزة = 1/(2π√(حث سع)) = 1/(2π√(0.01 × 25×10⁻⁶)) ≈ 318 هرتز.",
+          "book_page_for_explanation": 52,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "الدائرة المهتزة"
+        },
+        {
+          "id": "midterm-m17-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "ترانزستور تيار قاعدته 10 مللي أمبير وتيار باعثه 210 مللي أمبير؛ فإن تيار مجمعه يساوي ...... مللي أمبير.",
+          "options": [
+            {
+              "number": 1,
+              "text": "630"
+            },
+            {
+              "number": 2,
+              "text": "400"
+            },
+            {
+              "number": 3,
+              "text": "200"
+            },
+            {
+              "number": 4,
+              "text": "210"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "200",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تC = تE − تB = 210 − 10 = 200 مللي أمبير.",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الترانزستور"
+        },
+        {
+          "id": "midterm-m17-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "كلما كان مدار القمر الصناعي قريبا من سطح الأرض تزداد جميع الكميات التالية للقمر الصناعي ما عــدا ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "قوة الطرد المركزي"
+            },
+            {
+              "number": 2,
+              "text": "قوة الجذب المركزي"
+            },
+            {
+              "number": 3,
+              "text": "سرعته المدارية"
+            },
+            {
+              "number": 4,
+              "text": "زمنه الدوري"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "زمنه الدوري",
+          "points": 2,
+          "source_pdf_page": 98,
+          "source_question_number": 21,
+          "answer_key_pdf_page": 101,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "اقتراب المدار يزيد السرعة المدارية وقوتي الجذب والطرد، لكنه يقلل الزمن الدوري؛ لذا الزمن الدوري هو المستثنى.",
+          "book_page_for_explanation": 14,
+          "review_status": "approved_for_app",
+          "source_model_number": 24,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "حركة الأقمار الصناعية حول الأرض"
+        },
+        {
+          "id": "midterm-m17-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "يولد التيار المتردد عند مروره في ملف حثي .........",
+          "options": [
+            {
+              "number": 1,
+              "text": "مجالًا كهربائيًا ثابتًا"
+            },
+            {
+              "number": 2,
+              "text": "مجالًا مغناطيسيًا ثابتًا"
+            },
+            {
+              "number": 3,
+              "text": "مجالًا كهربائيًا متغيرًا"
+            },
+            {
+              "number": 4,
+              "text": "مجالًا مغناطيسيًا متغيرًا"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "مجالًا مغناطيسيًا متغيرًا",
+          "points": 2,
+          "source_pdf_page": 50,
+          "source_question_number": 25,
+          "answer_key_pdf_page": 53,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "التيار المتردد المار في ملف يولد حوله مجالًا مغناطيسيًا متغيرًا بتغير التيار، وهو أساس عمل الملف الحثي والمحول.",
+          "book_page_for_explanation": 45,
+          "review_status": "approved_for_app",
+          "source_model_number": 12,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "ملف حثي متصل بدائرة مصدر تيار متردد"
+        },
+        {
+          "id": "midterm-m17-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "شبه الموصل النقي المضاف إليه شوائب ثالثية التكافؤ تكون فيه حاملات الشحنة .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "السائدة إلكترونات"
+            },
+            {
+              "number": 2,
+              "text": "الأساسية إلكترونات"
+            },
+            {
+              "number": 3,
+              "text": "غير السائدة فجوات"
+            },
+            {
+              "number": 4,
+              "text": "الأساسية فجوات"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "الأساسية فجوات",
+          "points": 2,
+          "source_pdf_page": 98,
+          "source_question_number": 26,
+          "answer_key_pdf_page": 101,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "شبه الموصل النقي المضاف إليه شوائب ثلاثية التكافؤ يصبح موجبًا P وحاملات الشحنة الأساسية فيه فجوات.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": 24,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "midterm-m17-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "صاروخ كتلته بعد فصل الغازات 50 كجم أطلق غازات كتلتها 4 كجم بسرعة 750 م/ث إلى الخلف؛ فما سرعة الصاروخ الناتجة (بإهمال القوى الخارجية)؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "30 م/ث"
+            },
+            {
+              "number": 2,
+              "text": "60 م/ث"
+            },
+            {
+              "number": 3,
+              "text": "55.56 م/ث"
+            },
+            {
+              "number": 4,
+              "text": "120 م/ث"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "60 م/ث",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تساوي مقداري كمية التحرك: 50×ع = 4×750، فيكون ع = 60 م/ث.",
+          "book_page_for_explanation": 9,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "الصواريخ ذاتية الدفع"
+        },
+        {
+          "id": "midterm-m17-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "في دائرة المعاوقة إذا كانت زاوية الطور سالبة فجميع ما يأتي صحيح ما عدا .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "الجهد متأخر عن التيار"
+            },
+            {
+              "number": 2,
+              "text": "التيار متأخر عن الجهد"
+            },
+            {
+              "number": 3,
+              "text": "م حت > م سع"
+            },
+            {
+              "number": 4,
+              "text": "التأثير العام سعوي"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "التيار متأخر عن الجهد",
+          "points": 2,
+          "source_pdf_page": 95,
+          "source_question_number": 44,
+          "answer_key_pdf_page": 97,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في دائرة المعاوقة ذات زاوية الطور السالبة (تأثير سعوي غالب) يتقدم الجهد على التيار، فعبارة تأخر التيار عن الجهد هي المستثناة.",
+          "book_page_for_explanation": 47,
+          "review_status": "approved_for_app",
+          "source_model_number": 23,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "دائرة مقاومة أومية وملف حثي ومكثف متصلة معًا على التوالي بمصدر تيار كهربائي متردد"
+        },
+        {
+          "id": "midterm-m17-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "منطقة القاعدة في الترانزستور تتميز بأنها ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "عازلة تمامًا"
+            },
+            {
+              "number": 2,
+              "text": "رقيقة صغيرة المساحة قليلة الشوائب"
+            },
+            {
+              "number": 3,
+              "text": "سميكة كبيرة المساحة كثيرة الشوائب"
+            },
+            {
+              "number": 4,
+              "text": "معدنية موصلة"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "رقيقة صغيرة المساحة قليلة الشوائب",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "القاعدة رقيقة صغيرة قليلة الشوائب حتى يمر معظم التيار للمجمع.",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الترانزستور"
+        },
+        {
+          "id": "midterm-m17-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "يتحرك المقذوف في الاتجاه الأفقي بسرعة منتظمة حسب قانون نيوتن ....",
+          "options": [
+            {
+              "number": 1,
+              "text": "الثاني"
+            },
+            {
+              "number": 2,
+              "text": "للجذب العام"
+            },
+            {
+              "number": 3,
+              "text": "الثالث"
+            },
+            {
+              "number": 4,
+              "text": "الأول"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "الأول",
+          "points": 2,
+          "source_pdf_page": 46,
+          "source_question_number": 21,
+          "answer_key_pdf_page": 49,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "ثبات السرعة الأفقية لعدم وجود قوة أفقية هو تطبيق لقانون نيوتن الأول (القصور الذاتي).",
+          "book_page_for_explanation": 18,
+          "review_status": "approved_for_app",
+          "source_model_number": 11,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "حركة المقذوفات"
+        },
+        {
+          "id": "midterm-m17-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "من مكونات الدينامو التي لا يمر فيه التيار المتولد .......",
+          "options": [
+            {
+              "number": 1,
+              "text": "المغناطيس"
+            },
+            {
+              "number": 2,
+              "text": "الملف"
+            },
+            {
+              "number": 3,
+              "text": "الحلقتان"
+            },
+            {
+              "number": 4,
+              "text": "الفرشتان"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "المغناطيس",
+          "points": 2,
+          "source_pdf_page": 74,
+          "source_question_number": 23,
+          "answer_key_pdf_page": 77,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "المغناطيس من مكونات الدينامو التي لا يمر فيها التيار المتولد؛ فهو يوفر المجال المغناطيسي الذي يدور فيه الملف.",
+          "book_page_for_explanation": 30,
+          "review_status": "approved_for_app",
+          "source_model_number": 18,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "التيار المتردد"
+        },
+        {
+          "id": "midterm-m17-q47",
+          "number": 47,
+          "type": "multiple_choice",
+          "text": "البلورة السالبة N عند سريان تيار أمامي جهدها ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "موجبًا"
+            },
+            {
+              "number": 2,
+              "text": "مساويًا لجهد الحاجز"
+            },
+            {
+              "number": 3,
+              "text": "متعادل الشحنة"
+            },
+            {
+              "number": 4,
+              "text": "سالبًا"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "سالبًا",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "N سالبة الجهد في التوصيل الأمامي.",
+          "book_page_for_explanation": 67,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الوصلة الثنائية"
+        },
+        {
+          "id": "midterm-m17-q48",
+          "number": 48,
+          "type": "multiple_choice",
+          "text": "يمكن حساب كمية التحرك الزاوي من العلاقات التالية ما عدا ....",
+          "options": [
+            {
+              "number": 1,
+              "text": "ك نق × ω"
+            },
+            {
+              "number": 2,
+              "text": "ك × ع × نق"
+            },
+            {
+              "number": 3,
+              "text": "ω × I"
+            },
+            {
+              "number": 4,
+              "text": "ك نق² × ω"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "ك نق × ω",
+          "points": 2,
+          "source_pdf_page": 67,
+          "source_question_number": 38,
+          "answer_key_pdf_page": 69,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العلاقة ك نق ω خاطئة لأنها ينقصها عامل نق؛ فالصحيح ل = Iω = ك ع نق = ك نق²ω.",
+          "book_page_for_explanation": 17,
+          "review_status": "approved_for_app",
+          "source_model_number": 16,
+          "book_unit_ar": "الوحدة الأولى: كمية التحرك والمقذوفات",
+          "book_lesson_ar": "كمية التحرك الزاوي",
+          "image_mime_type": "image/jpeg",
+          "image_data_base64": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCACHB4QDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7+ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK8Ztv2rvgFeeCbzxdb+Pd+jWcwgnuv7LvRsclABsMO4/6xOQCOfY17BbXdveQmW2k3oDtJwRz+P1oAmooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiud8X+OvCvgPSV1PxZqn9n2rdJPIkl/iVekaserr+dc54Y+O3wq8ZeK7Xw34b8U/bdUu9/k2/2G5j37EZ2+Z4wowqseT2oA9FooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA5Obx7pafFKy8FQSWk9xcxO7Ol2peNlEhKGMDOR5fPIxn2rrK+I31TUdH/AOCsvhfRbu5uo7O9g1C7xLKyR7THf7flPBHyDB/wr7XkubeG1+0zXEUcOAfNdwFwenPTuKAJaK+R/gl+0Pda7+2L4++F2qPNcJJrt3aabJc6uZQiW7XbHyYWX7pWNchTgDHXAr64oAKKKKACivJvjH8e/Cvwi8Oy311daPf3wtrqWLTpNWjtpZpIFB8pQQxLMWC8AkEjg9K+bvDP/BSCz13xto+iaj8KYNIs7++gtZ9SuPEg8u0jeRVaZ82yjagJY5YDA6jrQB91UVj+F/FGh+MPDVvrvh7VdP1Oxn3bLiwukuYm2uyHDoSDyrD6gjtWxQBynj7x5pHw+0Sw1PWbiyhivb+PT4jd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18E6xc+F/iBBe65FYzSada3Gj6gI5rkRsYkYmFcKX2g/MvB6jrXGfsrfELxt8V/2gtZ+IfiHSdLtrDVNDkEc1gGRGkimt4QAjyM4GI2znuPQivof/hRPwQ/6I38P/wDwnrP/AON10ugeDfCHhSFYfC3hXRNEjVWRU0yxitgFLbiAEUcFuSPXmgDbooooAKKKKACiiigAr4g+PPjbwx8Of+Cq/wANfGXjLU/7N0Sw8KP9pu/Jkm8vzBqUafJGrMcu6jgHrk8ZNfb9cv4k+Gvw68Y6rHqfi/wD4X1++jiECXWq6VBdSpGCWCB5EJCgsxxnGWJ70AbunanY6ratcWE/nRK+wttK84BxyB6irdQ29ra2cRitLaGBCdxWJAoJ9cD6CpqACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr5A/a+/wCTp/2Y/wDsa2/9LNOr6/rH1jwn4V8Q6rpep6/4Z0fVb7SZfP066vrKOeWykyrb4XdSY2yiHKkHKqewoA2K8t+Pfh7xj4q+EGueHvB2kRajdaho9/ZeW8qRHfLBsQAu6gZJPJ4HfFepUUAfkB/wxL+07/0TL/ytaf8A/JFH/DEv7Tv/AETL/wArWn//ACRX6/0UAfN37JXws8efDL4baXpXjjQv7Lu4LS6ikj+1Qz7We7MijMTsDlTnr+tfSNFFABXyB8PP+UyXxY/7FSD/ANFaXX1/WPb+E/Ctn4yu/F9p4Z0eDxDeRCC61iKyjW7njAQBHmC72XEcfBJHyL6CgDYooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK8A/an/5or/2VXQ//a9e/wBZ+q6Foeu/Yv7b0bT9S+wXcd/Z/bbdJvs1xHnZNHuB2SLk4cYIycGgDQooooAK/Oj4dfswfHLQfjprHiHVfA/2fTbjTvIin/tOzfc+YeNqzFh9xuSMcfSv0XooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/2Q=="
+        },
+        {
+          "id": "midterm-m17-q49",
+          "number": 49,
+          "type": "multiple_choice",
+          "text": "ملف دينامو فيه: ن = 100 لفة، طوله = 15 سم، عرضه = 10 سم، س = ب = 0.7 تسلا، f = 3000 دورة/دقيقة؛ فإن قع = ..... فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "110"
+            },
+            {
+              "number": 2,
+              "text": "330"
+            },
+            {
+              "number": 3,
+              "text": "220"
+            },
+            {
+              "number": 4,
+              "text": "440"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "330",
+          "points": 2,
+          "source_pdf_page": 91,
+          "source_question_number": 44,
+          "answer_key_pdf_page": 93,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "قع = ن س ب ω، ومساحة الملف س = 0.15 × 0.10 = 0.015 م² وω = 2π×50، فيكون قع = 100 × 0.015 × 0.7 × 2π×50 ≈ 330 فولت.",
+          "book_page_for_explanation": 30,
+          "review_status": "approved_for_app",
+          "source_model_number": 22,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "التيار المتردد"
+        },
+        {
+          "id": "midterm-m17-q50",
+          "number": 50,
+          "type": "multiple_choice",
+          "text": "في دائرة توالي مقاومة أومية 11 أوم ومفاعلة حثية 150 أوم ومفاعلة سعوية 90 أوم يمر تيار شدته 1 أمبير؛ فإن جهد مصدر التيار المتردد يساوي ...... فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "90"
+            },
+            {
+              "number": 2,
+              "text": "11"
+            },
+            {
+              "number": 3,
+              "text": "150"
+            },
+            {
+              "number": 4,
+              "text": "61"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "61",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المعاوقة = √(11² + (150−90)²) = 61 أوم، وجهد المصدر = 1 × 61 = 61 فولت.",
+          "book_page_for_explanation": 47,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثانية: التيار المتردد (المتناوب)",
+          "book_lesson_ar": "دائرة مقاومة أومية وملف حثي ومكثف متصلة معًا على التوالي بمصدر تيار كهربائي متردد"
+        }
+      ]
+    }
+  ]
+}
