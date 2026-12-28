@@ -1,0 +1,1686 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 10,
+  "title": "الوحدة الثالثة — النموذج 09",
+  "section": "t1_u3",
+  "sectionLabel": "الوحدة الثالثة",
+  "section_label": "الوحدة الثالثة",
+  "year": 2025,
+  "models": [
+    {
+      "id": "unit03-model-09",
+      "title": "الوحدة الثالثة — النموذج التاسع",
+      "section": "t1_u3",
+      "sectionLabel": "الوحدة الثالثة",
+      "section_label": "الوحدة الثالثة",
+      "academic_year": "2025",
+      "duration_seconds": null,
+      "source_pdf": "نماذج_اختبارات_فيزياء_ثالث_ثانوي_2025م.pdf + كتاب الفيزياء للصف الثالث الثانوي (الوحدة الثالثة: الإلكترونيات)",
+      "source_pdf_sha256": "29de20e8534b17842534bd22f90635a990ff65d6aaa98b18f4359248afe659db",
+      "source_pdf_pages": [
+        3
+      ],
+      "answer_key_pdf_page": null,
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "نموذج من نماذج الوحدة الثالثة: الإلكترونيات: 50 سؤالًا (25 صح/خطأ + 25 اختيار من متعدد)، متوازنة على موضوعات الوحدة (أشباه، وصلة، استخدامات، ترانزستور، تقويم).",
+        "الأسئلة مأخوذة من النماذج الأربعة والعشرين للفيزياء 2025 (موثقة برقم النموذج والسؤال الأصلي) مع أسئلة مكمّلة من دروس كتاب الفيزياء لسد النقص حتى 500 سؤال فريد للوحدة.",
+        "لكل سؤال تفسير للإجابة وموثع في الكتاب: الوحدة والدرس ورقم صفحة بداية الدرس في كتاب الفيزياء."
+      ],
+      "questions": [
+        {
+          "id": "u03-m09-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "ترتبط ذرة الزرنيخ مع خمس ذرات مجاورة في بلورة شبه الموصل السالبة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ترتبط مع أربع ذرات فقط لا خمس.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "u03-m09-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "يمر في الوصلة الثنائية عكسيًا تيار كبير مساوٍ للتيار الأمامي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "العكسي ضئيل جدًا (إشباع) لا مساوٍ للأمامي.",
+          "book_page_for_explanation": 67,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الوصلة الثنائية"
+        },
+        {
+          "id": "u03-m09-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "في القاعدة المشتركة معامل تكبير التيار أكبر من الواحد بكثير.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "أقل من الواحد في القاعدة المشتركة.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "u03-m09-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "تيار المجمع يساوي مجموع تياري الباعث والقاعدة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المساوي لمجموعهما هو تيار الباعث تE.",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الترانزستور"
+        },
+        {
+          "id": "u03-m09-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "في تقويم الموجة الكاملة يُحذف نصف الموجة السالب تمامًا ولا يستخدم.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "النصف السالب يُعكس ويستخدم في الموجة الكاملة.",
+          "book_page_for_explanation": 71,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدام الوصلة الثنائية في تقويم التيار المتردد"
+        },
+        {
+          "id": "u03-m09-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "بزيادة درجة حرارة أشباه الموصلات النقية تزداد قدرتها على توصيل التيار الكهربائي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الحرارة تحرر إلكترونات أكثر من روابطها فتزداد القدرة على التوصيل.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "u03-m09-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "سمك منطقة الاستنزاف في وصلة ثنائية يساوي 20 ميكرومتر تقريبًا.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "السمك نحو 2 ميكرومتر لا 20.",
+          "book_page_for_explanation": 67,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الوصلة الثنائية"
+        },
+        {
+          "id": "u03-m09-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "نسبة تيار المجمع إلى تيار الباعث في القاعدة المشتركة بين الصفر والواحد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "α بين 0 و1 في القاعدة المشتركة.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "u03-m09-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "للترانزستور ثلاث بلورات متجاورة إحداها رقيقة جدا وهي القاعدة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "القاعدة رقيقة بين الباعث والمجمع في الترانزستور.",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الترانزستور"
+        },
+        {
+          "id": "u03-m09-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "في تقويم الموجة الكاملة يعكس أحد الثنائيات اتجاه نصف الموجة السالب ليمر في اتجاه الحمل.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "عكس اتجاه النصف السالب يوحد اتجاه الخرج.",
+          "book_page_for_explanation": 71,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدام الوصلة الثنائية في تقويم التيار المتردد"
+        },
+        {
+          "id": "u03-m09-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "حاملات الشحنة غير السائدة في البلورة الموجبة هي الإلكترونات الحرة القليلة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الإلكترونات الحرارية قليلة في النوع P فهي غير سائدة.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "u03-m09-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "بعد تكون الجهد الحاجز بالتحام البلورتين تصبح N موجبة وP سالبة عند الوصلة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "انتقال الشحنات يجعل N موجبة وP سالبة عند الوصلة.",
+          "book_page_for_explanation": 67,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الوصلة الثنائية"
+        },
+        {
+          "id": "u03-m09-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "في طريقة التكبير بالباعث المشترك تكون النسبة بين تيار القاعدة إلى تيار المجمع أقل من الواحد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 22,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 25,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في التكبير بالباعث المشترك تيار القاعدة أصغر بكثير من تيار المجمع، فنسبة تيار القاعدة إلى تيار المجمع 1/β أقل من الواحد الصحيح؛ فالعبارة صحيحة.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": 5,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "u03-m09-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "تيار القاعدة أكبر من تيار الباعث في الترانزستور.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تيار الباعث أكبر التيارات والقاعدة أصغرها.",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الترانزستور"
+        },
+        {
+          "id": "u03-m09-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "يعمل الثنائي كمقوم يحول التيار المتردد إلى تيار نابض في اتجاه واحد.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "هذا هو أساس عمل المقومات بالثنائي.",
+          "book_page_for_explanation": 71,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدام الوصلة الثنائية في تقويم التيار المتردد"
+        },
+        {
+          "id": "u03-m09-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "أهم ما يميز أشباه الموصلات النقية نقصان توصيلها مع ارتفاع الحرارة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "توصيلها يزداد مع الحرارة بخلاف المعادن.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "u03-m09-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "تتكون الوصلة الثنائية من بلورتين من شبه موصل غير نقي من النوع الموجب.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 98,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 101,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "الوصلة الثنائية تتكون من بلورة موجبة P وأخرى سالبة N؛ فعبارة كون البلورتين من النوع الموجب خطأ.",
+          "book_page_for_explanation": 67,
+          "review_status": "approved_for_app",
+          "source_model_number": 24,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الوصلة الثنائية"
+        },
+        {
+          "id": "u03-m09-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "الباعث هو مدخل الإشارة عند التكبير بالقاعدة المشتركة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المشتركة قاعدة والمدخل باعث والخرج مجمع.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "u03-m09-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "في رمز الترانزستور يوضع السهم على الباعث ويشير إلى البلورة السالبة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 82,
+          "source_question_number": 8,
+          "answer_key_pdf_page": 85,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "يوضع السهم على الباعث في رمز الترانزستور ويشير إلى البلورة السالبة عند تمثيل التيار الاصطلاحي؛ فالعبارة صحيحة.",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "source_model_number": 20,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الترانزستور"
+        },
+        {
+          "id": "u03-m09-q20",
+          "number": 20,
+          "type": "true_false",
+          "text": "قد يوضع محول الخفض بين مصدر متردد ودائرة تقويم نصف الموجة لضبط جهد الدخل.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ضبط جهد الدخل قبل الثنائي وظيفة الخافض.",
+          "book_page_for_explanation": 71,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدام الوصلة الثنائية في تقويم التيار المتردد"
+        },
+        {
+          "id": "u03-m09-q21",
+          "number": 21,
+          "type": "true_false",
+          "text": "ذرة الزرنيخ خماسية التكافؤ ترتبط مع خمس ذرات من ذرات شبه الموصل النقي في البلورة السالبة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 6,
+          "source_question_number": 8,
+          "answer_key_pdf_page": 9,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "ذرة الزرنيخ خماسية التكافؤ ترتبط في البلورة مع أربع ذرات مجاورة فقط، ويتبقى إلكترونها الخامس حرًا مانحًا للبلورة إلكترونات سالبة؛ فالارتباط بخمس ذرات خطأ.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": 1,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "u03-m09-q22",
+          "number": 22,
+          "type": "true_false",
+          "text": "لا يتأثر عرض منطقة الاستنزاف بشدة الجهد المطبق عكسيًا على الوصلة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "يزداد عرضه مع ازدياد الجهد العكسي.",
+          "book_page_for_explanation": 67,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الوصلة الثنائية"
+        },
+        {
+          "id": "u03-m09-q23",
+          "number": 23,
+          "type": "true_false",
+          "text": "لا يستخدم الترانزستور إلا في تكبير الجهد فقط.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "يستخدم كمكبر تيار وقدرة ومفتاح ومذبذب أيضًا.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "u03-m09-q24",
+          "number": 24,
+          "type": "true_false",
+          "text": "يبين السهم على الباعث اتجاه التيار الاصطلاحي في الترانزستور.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "سهم الباعث يحدد اتجاه التيار الاصطلاحي ونوعه.",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الترانزستور"
+        },
+        {
+          "id": "u03-m09-q25",
+          "number": 25,
+          "type": "true_false",
+          "text": "يتحول التيار المتردد في تقويم نصف الموجة إلى تيار مستمر ثابت القيمة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الخرج مستمر نابض لا ثابت القيمة.",
+          "book_page_for_explanation": 71,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدام الوصلة الثنائية في تقويم التيار المتردد"
+        },
+        {
+          "id": "u03-m09-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "تتميز أشباه الموصلات النقية عند رفع درجة حراراتها بأن ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "مقاومتها تقل"
+            },
+            {
+              "number": 2,
+              "text": "توصيلها يقل"
+            },
+            {
+              "number": 3,
+              "text": "مقاومتها تزداد"
+            },
+            {
+              "number": 4,
+              "text": "روابطها التساهمية تزداد"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "مقاومتها تقل",
+          "points": 2,
+          "source_pdf_page": 58,
+          "source_question_number": 26,
+          "answer_key_pdf_page": 61,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "عند رفع درجة حرارة أشباه الموصلات النقية تتحرر إلكترونات أكثر فتقل مقاومتها الكهربائية.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": 14,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "u03-m09-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "لا يمر تيار عند الانحياز العكسي للوصلة الثنائية لان ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "كبر مقاومة الوصلة واتساع حاجز الجهد"
+            },
+            {
+              "number": 2,
+              "text": "تقارب الحاملات السائدة عند الوصلة"
+            },
+            {
+              "number": 3,
+              "text": "صغر مقاومة الوصلة"
+            },
+            {
+              "number": 4,
+              "text": "تناقص الجهد الحاجز"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "كبر مقاومة الوصلة واتساع حاجز الجهد",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المقاومة العكسية كبيرة لاتساع منطقة الاستنزاف.",
+          "book_page_for_explanation": 67,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الوصلة الثنائية"
+        },
+        {
+          "id": "u03-m09-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "في دائرة باعث مشترك إذا كان تيار المجمع 210 مللي أمبير وتيار القاعدة 7 مللي أمبير فإن معامل تكبير التيار يساوي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "37"
+            },
+            {
+              "number": 2,
+              "text": "15"
+            },
+            {
+              "number": 3,
+              "text": "60"
+            },
+            {
+              "number": 4,
+              "text": "30"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "30",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "β = تC ÷ تB = 210 ÷ 7 = 30.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "u03-m09-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "نوع بلورة قاعدة ترانزستور PNP هو ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "معدن"
+            },
+            {
+              "number": 2,
+              "text": "P"
+            },
+            {
+              "number": 3,
+              "text": "N"
+            },
+            {
+              "number": 4,
+              "text": "P وN معًا"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "N",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "قاعدة PNP سالبة N بين باعث ومجمع موجبين.",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الترانزستور"
+        },
+        {
+          "id": "u03-m09-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "إشارة الخرج بعد تقويم نصف الموجة تتميز بأنها ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "ثابتة القيمة"
+            },
+            {
+              "number": 2,
+              "text": "أحادية الاتجاه نصف موجية"
+            },
+            {
+              "number": 3,
+              "text": "متعاكسة الاتجاهين"
+            },
+            {
+              "number": 4,
+              "text": "موجبة وسالبة معًا"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "أحادية الاتجاه نصف موجية",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "النبضات موجبة أحادية الاتجاه.",
+          "book_page_for_explanation": 71,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدام الوصلة الثنائية في تقويم التيار المتردد"
+        },
+        {
+          "id": "u03-m09-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "المادة التي تمتلك عدد كبير من الإلكترونات حرة الحركة هي .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "الزجاج"
+            },
+            {
+              "number": 2,
+              "text": "الخشب"
+            },
+            {
+              "number": 3,
+              "text": "البورسيلين"
+            },
+            {
+              "number": 4,
+              "text": "النحاس"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "النحاس",
+          "points": 2,
+          "source_pdf_page": 6,
+          "source_question_number": 27,
+          "answer_key_pdf_page": 9,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "المادة الغنية بالإلكترونات حرة الحركة في الظروف الاعتيادية هي النحاس؛ فمعادن التوصيل فيها إلكترونات حرة كثيرة الحركة.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": 1,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "u03-m09-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "عند مرور التيار الأمامي في الوصلة الثنائية تكون جهود البلورتين ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "جهدان سالبان"
+            },
+            {
+              "number": 2,
+              "text": "جهد P سالب وجهد N موجب"
+            },
+            {
+              "number": 3,
+              "text": "جهد P موجب وجهد N سالب"
+            },
+            {
+              "number": 4,
+              "text": "جهدان موجبان"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "جهد P موجب وجهد N سالب",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الانحياز الأمامي: P موجبة وN سالبة.",
+          "book_page_for_explanation": 67,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الوصلة الثنائية"
+        },
+        {
+          "id": "u03-m09-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "في دائرة باعث مشترك إذا كان جهد الدخول 0.05 فولت وجهد المجمع 40 فولت؛ فإن معامل تكبير الجهد = ...........",
+          "options": [
+            {
+              "number": 1,
+              "text": "400"
+            },
+            {
+              "number": 2,
+              "text": "2000"
+            },
+            {
+              "number": 3,
+              "text": "20"
+            },
+            {
+              "number": 4,
+              "text": "800"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "800",
+          "points": 2,
+          "source_pdf_page": 38,
+          "source_question_number": 28,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "معامل تكبير الجهد = 40 ÷ 0.05 = 800.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": 9,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "u03-m09-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "أصغر التيارات الثلاثة في الترانزستور هو ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "تيار الباعث"
+            },
+            {
+              "number": 2,
+              "text": "تيار المجمع"
+            },
+            {
+              "number": 3,
+              "text": "تيار القاعدة"
+            },
+            {
+              "number": 4,
+              "text": "تتساوى جميعًا"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "تيار القاعدة",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "القاعدة تأخذ الجزء الأصغر من تيار الباعث.",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الترانزستور"
+        },
+        {
+          "id": "u03-m09-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "إذا كان جهد مصدر متردد عاليًا قبل تقويمه فإننا نستخدم ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "محول رفع الجهد"
+            },
+            {
+              "number": 2,
+              "text": "محول خفض الجهد"
+            },
+            {
+              "number": 3,
+              "text": "مقاومة متغيرة فقط"
+            },
+            {
+              "number": 4,
+              "text": "مكثفًا فقط"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "محول خفض الجهد",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الجهد العالي يُخفض قبل التقويم.",
+          "book_page_for_explanation": 71,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدام الوصلة الثنائية في تقويم التيار المتردد"
+        },
+        {
+          "id": "u03-m09-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "كل ذرة في بلورة السيليكون النقي تتصف بالتالي ما عــدا ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "تحاط بثمانية إلكترونات"
+            },
+            {
+              "number": 2,
+              "text": "ترتبط مع 4 ذرات مجاورة"
+            },
+            {
+              "number": 3,
+              "text": "ترتبط مع 5 ذرات مجاورة"
+            },
+            {
+              "number": 4,
+              "text": "تحاط بأربع روابط تساهمية"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "ترتبط مع 5 ذرات مجاورة",
+          "points": 2,
+          "source_pdf_page": 86,
+          "source_question_number": 27,
+          "answer_key_pdf_page": 89,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "كل ذرة في بلورة السيليكون النقي ترتبط مع أربع ذرات مجاورة بأربع روابط تساهمية، فعبارة ارتباطها بخمس ذرات مجاورة هي المستثناة.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": 21,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "u03-m09-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "أي مما يأتي يمنع مرور التيار في الوصلة الثنائية؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "جعل N متصلة بالقطب السالب"
+            },
+            {
+              "number": 2,
+              "text": "رفع الجهد الأمامي فوق الحاجز"
+            },
+            {
+              "number": 3,
+              "text": "تضييق منطقة الاستنزاف"
+            },
+            {
+              "number": 4,
+              "text": "جعل البلورة P متصلة بالقطب السالب"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "جعل البلورة P متصلة بالقطب السالب",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "اتصال P بالسالب عكسي فيمنع التيار.",
+          "book_page_for_explanation": 67,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الوصلة الثنائية"
+        },
+        {
+          "id": "u03-m09-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "في دائرة باعث مشترك إذا كان جهد الدخول 0.1 فولت وجهد الخروج 30 فولت فإن معامل تكبير الجهد يساوي ......",
+          "options": [
+            {
+              "number": 1,
+              "text": "300"
+            },
+            {
+              "number": 2,
+              "text": "3000"
+            },
+            {
+              "number": 3,
+              "text": "150"
+            },
+            {
+              "number": 4,
+              "text": "600"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "300",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "معامل تكبير الجهد = جهد الخروج ÷ جهد الدخول = 30 ÷ 0.1 = 300.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "u03-m09-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "كل ما يأتي أسباب لمرور الجزء الأكبر من تيار الباعث باتجاه المجمع ما عدا ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "كثرة شوائب المجمع"
+            },
+            {
+              "number": 2,
+              "text": "صغر مساحة المجمع"
+            },
+            {
+              "number": 3,
+              "text": "كبر مساحة المجمع"
+            },
+            {
+              "number": 4,
+              "text": "صغر مقاومة المجمع"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "صغر مساحة المجمع",
+          "points": 2,
+          "source_pdf_page": 23,
+          "source_question_number": 29,
+          "answer_key_pdf_page": 25,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "يمر الجزء الأكبر من تيار الباعث إلى المجمع لكبر مساحته وصغر مقاومته وكثرة شوائبه؛ فصغر مساحة المجمع هو المستثنى.",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "source_model_number": 5,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الترانزستور"
+        },
+        {
+          "id": "u03-m09-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "يمر النصف الموجب فقط في تقويم نصف الموجة لأن الثنائي ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "لا يسمح بالتيار العكسي"
+            },
+            {
+              "number": 2,
+              "text": "يخزن الشحنة"
+            },
+            {
+              "number": 3,
+              "text": "يغير التردد"
+            },
+            {
+              "number": 4,
+              "text": "يكبر الجهد"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "لا يسمح بالتيار العكسي",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الثنائي أحادي الاتجاه فيمرر نصفًا واحدًا.",
+          "book_page_for_explanation": 71,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدام الوصلة الثنائية في تقويم التيار المتردد"
+        },
+        {
+          "id": "u03-m09-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "ذرات الجاليوم المضافة إلى بلورة سيليكون تعمل عمل ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "موصلات معدنية"
+            },
+            {
+              "number": 2,
+              "text": "عوازل تامة"
+            },
+            {
+              "number": 3,
+              "text": "مستقبلات للإلكترونات"
+            },
+            {
+              "number": 4,
+              "text": "مانحات للإلكترونات"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "مستقبلات للإلكترونات",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الجاليوم مستقبل يلتقط إلكترونات وينشئ فجوات.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "u03-m09-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "يمر تيار خلال الوصلة الثنائية عند تحقق التالي ما عدا .........",
+          "options": [
+            {
+              "number": 1,
+              "text": "جهد البلورة P سالبًا"
+            },
+            {
+              "number": 2,
+              "text": "التوصيل أمامي"
+            },
+            {
+              "number": 3,
+              "text": "التغلب على الجهد الحاجز"
+            },
+            {
+              "number": 4,
+              "text": "جهد البلورة P موجبًا"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "جهد البلورة P سالبًا",
+          "points": 2,
+          "source_pdf_page": 54,
+          "source_question_number": 27,
+          "answer_key_pdf_page": 57,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "يمر التيار عند التوصيل الأمامي مع جهد P موجبًا والتغلب على الحاجز؛ فجهد البلورة P سالبًا عكسي لا يمر معه تيار وهو المطلوب استثناؤه.",
+          "book_page_for_explanation": 67,
+          "review_status": "approved_for_app",
+          "source_model_number": 13,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الوصلة الثنائية"
+        },
+        {
+          "id": "u03-m09-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "إذا كان معامل تكبير التيار = 8 وتيار المجمع = 200 مللي أمبير ؛ فإن تيار القاعدة = ...... مللي أمبير.",
+          "options": [
+            {
+              "number": 1,
+              "text": "185"
+            },
+            {
+              "number": 2,
+              "text": "25"
+            },
+            {
+              "number": 3,
+              "text": "800"
+            },
+            {
+              "number": 4,
+              "text": "160"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "25",
+          "points": 2,
+          "source_pdf_page": 54,
+          "source_question_number": 29,
+          "answer_key_pdf_page": 57,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "تيار القاعدة = تيار المجمع ÷ معامل تكبير التيار = 200 ÷ 8 = 25 مللي أمبير.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": 13,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "u03-m09-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "في ترانزستور تيار مجمعه 117 مللي أمبير وتيار باعثه 120 مللي أمبير؛ فإن تيار قاعدته يساوي ...... مللي أمبير.",
+          "options": [
+            {
+              "number": 1,
+              "text": "120"
+            },
+            {
+              "number": 2,
+              "text": "3"
+            },
+            {
+              "number": 3,
+              "text": "6"
+            },
+            {
+              "number": 4,
+              "text": "237"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "3",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تB = تE − تC = 120 − 117 = 3 مللي أمبير.",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الترانزستور"
+        },
+        {
+          "id": "u03-m09-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "إذا كان تردد التيار المتردد الداخل إلى مقوم موجة كاملة 90 هرتز فإن تردد النبضات الناتجة يساوي ...... هرتز.",
+          "options": [
+            {
+              "number": 1,
+              "text": "45"
+            },
+            {
+              "number": 2,
+              "text": "90"
+            },
+            {
+              "number": 3,
+              "text": "180"
+            },
+            {
+              "number": 4,
+              "text": "360"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "180",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "في الموجة الكاملة كل نصف دورة يعطي نبضة، فالتردد الناتج = 2 × 90 = 180 هرتز.",
+          "book_page_for_explanation": 71,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدام الوصلة الثنائية في تقويم التيار المتردد"
+        },
+        {
+          "id": "u03-m09-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "يكون السيليكون عازل تمامًا للكهرباء عند درجة ...........",
+          "options": [
+            {
+              "number": 1,
+              "text": "273° مئوية"
+            },
+            {
+              "number": 2,
+              "text": "الصفر المئوي"
+            },
+            {
+              "number": 3,
+              "text": "الصفر المطلق"
+            },
+            {
+              "number": 4,
+              "text": "273° مطلقة"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "الصفر المطلق",
+          "points": 2,
+          "source_pdf_page": 62,
+          "source_question_number": 26,
+          "answer_key_pdf_page": 65,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "عند درجة الصفر المطلق لا تمتلك ذرات السيليكون طاقة حرارية لتحرير إلكتروناتها فيكون عازلًا تمامًا للكهرباء.",
+          "book_page_for_explanation": 62,
+          "review_status": "approved_for_app",
+          "source_model_number": 15,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "أشباه الموصلات"
+        },
+        {
+          "id": "u03-m09-q47",
+          "number": 47,
+          "type": "multiple_choice",
+          "text": "البلورة السالبة N عند سريان تيار أمامي جهدها ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "مساويًا لجهد الحاجز"
+            },
+            {
+              "number": 2,
+              "text": "سالبًا"
+            },
+            {
+              "number": 3,
+              "text": "متعادل الشحنة"
+            },
+            {
+              "number": 4,
+              "text": "موجبًا"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "سالبًا",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "N سالبة الجهد في التوصيل الأمامي.",
+          "book_page_for_explanation": 67,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الوصلة الثنائية"
+        },
+        {
+          "id": "u03-m09-q48",
+          "number": 48,
+          "type": "multiple_choice",
+          "text": "في دائرة باعث مشترك إذا كان تيار القاعدة 50 ميكرو أمبير ومقاومة الدخول 2000 أوم فإن جهد الدخول يساوي ...... فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "0.1"
+            },
+            {
+              "number": 2,
+              "text": "0.01"
+            },
+            {
+              "number": 3,
+              "text": "0.2"
+            },
+            {
+              "number": 4,
+              "text": "1"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "0.1",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "جهد الدخول = تB × مقاومة الدخول = 50 ميكرو أمبير × 2000 = 0.1 فولت.",
+          "book_page_for_explanation": 74,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدامات الترانزستور"
+        },
+        {
+          "id": "u03-m09-q49",
+          "number": 49,
+          "type": "multiple_choice",
+          "text": "من العلاقة تE = تB + تC يستنتج أن ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "تB = تE − تC"
+            },
+            {
+              "number": 2,
+              "text": "تC = تB − تE"
+            },
+            {
+              "number": 3,
+              "text": "تB = تE + تC"
+            },
+            {
+              "number": 4,
+              "text": "تE = تB − تC"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "تB = تE − تC",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "بإعادة الترتيب تB = تE − تC.",
+          "book_page_for_explanation": 72,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "الترانزستور"
+        },
+        {
+          "id": "u03-m09-q50",
+          "number": 50,
+          "type": "multiple_choice",
+          "text": "في تقويم الموجة الكاملة يُستغل ........",
+          "options": [
+            {
+              "number": 1,
+              "text": "لا شيء"
+            },
+            {
+              "number": 2,
+              "text": "النصف السالب فقط"
+            },
+            {
+              "number": 3,
+              "text": "النصف الموجب فقط"
+            },
+            {
+              "number": 4,
+              "text": "كلا نصفي دورة التيار المتردد"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "كلا نصفي دورة التيار المتردد",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الموجة الكاملة تستغل النصفين.",
+          "book_page_for_explanation": 71,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الإلكترونيات",
+          "book_lesson_ar": "استخدام الوصلة الثنائية في تقويم التيار المتردد"
+        }
+      ]
+    }
+  ]
+}
