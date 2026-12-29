@@ -1,0 +1,1691 @@
+{
+  "kind": "shadowbooks_exam_models",
+  "schema_version": 1,
+  "subject_number": 9,
+  "title": "الوحدة الثالثة — النموذج 03",
+  "section": "t1_u3",
+  "sectionLabel": "الوحدة الثالثة",
+  "section_label": "الوحدة الثالثة",
+  "year": 2025,
+  "models": [
+    {
+      "id": "unit03-model-03",
+      "title": "الوحدة الثالثة — النموذج الثالث",
+      "section": "t1_u3",
+      "sectionLabel": "الوحدة الثالثة",
+      "section_label": "الوحدة الثالثة",
+      "academic_year": "2025",
+      "duration_seconds": null,
+      "source_pdf": "نماذج_اختبارات_الكيمياء_ثالث_ثانوي_2025م.pdf + كتاب الكيمياء للصف الثالث الثانوي (الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال)",
+      "source_pdf_sha256": "25643a36c97590d252074155d41800065632fa8aef6c65a6a6a4775129e3a236",
+      "source_pdf_pages": [
+        26,
+        34,
+        38,
+        42,
+        78,
+        86
+      ],
+      "answer_key_pdf_page": null,
+      "review_status": "approved_for_app",
+      "app_delivery_status": "store_asset",
+      "review_notes_ar": [
+        "نموذج من نماذج الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال: 50 سؤالًا (25 صح/خطأ + 25 اختيار من متعدد)، متوازنة على دروس الوحدة (الأكسدة والاختزال وأعداد التأكسد، الخلايا الجلفانية وجهد الاختزال القطبي، مزايا السلسلة الكهروكيميائية، بعض الخلايا الجلفانية وخلايا الوقود، خلايا التحليل الكهربي وتطبيقاته وقانونا فاراداي، تفاعلات غير مرغوبة للتأكسد (التآكل)).",
+        "الأسئلة مأخوذة من النماذج الأربعة والعشرين للكيمياء 2025 (موثقة برقم النموذج والسؤال الأصلي) مع أسئلة مكمّلة من دروس كتاب الكيمياء لسد النقص (600 سؤال فريد للوحدة).",
+        "لكل سؤال تفسير للإجابة وموثع في الكتاب: الوحدة والدرس ورقم صفحة بداية الدرس في كتاب الكيمياء."
+      ],
+      "questions": [
+        {
+          "id": "u03-m03-q01",
+          "number": 1,
+          "type": "true_false",
+          "text": "عدد تأكسد الهيدروجين +1 في جميع مركباته دون استثناء.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "−1 في هيدريدات الفلزات.",
+          "book_page_for_explanation": 43,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "الأكسدة والاختزال وأعداد التأكسد"
+        },
+        {
+          "id": "u03-m03-q02",
+          "number": 2,
+          "type": "true_false",
+          "text": "المصعد في الخلية الجلفانية هو القطب السالب.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 26,
+          "source_question_number": 11,
+          "answer_key_pdf_page": 29,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "المصعد في الخلية الجلفانية هو القطب السالب؛ إذ تتأكسد عنده المادة وتفقد الإلكترونات إلى الدائرة الخارجية.",
+          "book_page_for_explanation": 48,
+          "review_status": "approved_for_app",
+          "source_model_number": 6,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "الخلايا الجلفانية وجهد الاختزال القطبي"
+        },
+        {
+          "id": "u03-m03-q03",
+          "number": 3,
+          "type": "true_false",
+          "text": "جهد أكسدة Li⁺/Li يساوي −3.04 فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "جهد أكسدته +3.04 (عكس الاختزال).",
+          "book_page_for_explanation": 53,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "مزايا السلسلة الكهروكيميائية"
+        },
+        {
+          "id": "u03-m03-q04",
+          "number": 4,
+          "type": "true_false",
+          "text": "ناتج خلية الوقود غاز سام ملوث.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الناتج ماء نقي غير ملوث.",
+          "book_page_for_explanation": 54,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "بعض الخلايا الجلفانية وخلايا الوقود"
+        },
+        {
+          "id": "u03-m03-q05",
+          "number": 5,
+          "type": "true_false",
+          "text": "الأيونات ذات جهود الاختزال الأكبر تحدث لها عملية أكسدة في خلايا التحليل الكهربائي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 86,
+          "source_question_number": 8,
+          "answer_key_pdf_page": 89,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة غير صحيحة؛ فالأيونات ذات جهود الاختزال الأكبر تُختزل أولًا عند المهبط لا تتأكسد.",
+          "book_page_for_explanation": 58,
+          "review_status": "approved_for_app",
+          "source_model_number": 21,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "خلايا التحليل الكهربي وتطبيقاته وقانونا فاراداي"
+        },
+        {
+          "id": "u03-m03-q06",
+          "number": 6,
+          "type": "true_false",
+          "text": "لا تتكون خلية موضعية أبدًا على سطح حديد رطب.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "السطح الرطب خلايا موضعية أصل الصدأ.",
+          "book_page_for_explanation": 65,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "تفاعلات غير مرغوبة للتأكسد (التآكل)"
+        },
+        {
+          "id": "u03-m03-q07",
+          "number": 7,
+          "type": "true_false",
+          "text": "العامل المؤكسد: مادة تكتسب إلكترونًا أو أكثر في التفاعل الكيميائي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 26,
+          "source_question_number": 9,
+          "answer_key_pdf_page": 29,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العامل المؤكسد مادة تكتسب إلكترونًا أو أكثر في التفاعل الكيميائي فتختزل نفسها وتؤكسد غيرها.",
+          "book_page_for_explanation": 43,
+          "review_status": "approved_for_app",
+          "source_model_number": 6,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "الأكسدة والاختزال وأعداد التأكسد"
+        },
+        {
+          "id": "u03-m03-q08",
+          "number": 8,
+          "type": "true_false",
+          "text": "يُكتب رمز خلية دانييل Zn/Zn²⁺ // Cu²⁺/Cu.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المصعد يسارًا والمهبط يمينًا والقنطرة بخطين مائلين.",
+          "book_page_for_explanation": 48,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "الخلايا الجلفانية وجهد الاختزال القطبي"
+        },
+        {
+          "id": "u03-m03-q09",
+          "number": 9,
+          "type": "true_false",
+          "text": "يتوسط السلسلة الكهروكيميائية قطب الخارصين.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 38,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 41,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة غير صحيحة؛ فالذي يتوسط السلسلة الكهروكيميائية هو قطب الهيدروجين القياسي وجهده صفر مرجعًا، والخارصين أعلى منه.",
+          "book_page_for_explanation": 53,
+          "review_status": "approved_for_app",
+          "source_model_number": 9,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "مزايا السلسلة الكهروكيميائية"
+        },
+        {
+          "id": "u03-m03-q10",
+          "number": 10,
+          "type": "true_false",
+          "text": "جهد بطارية الزئبق يساوي 1.5 فولت كالبطارية الجافة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الزئبق 1.3 فولت والجافة 1.5.",
+          "book_page_for_explanation": 54,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "بعض الخلايا الجلفانية وخلايا الوقود"
+        },
+        {
+          "id": "u03-m03-q11",
+          "number": 11,
+          "type": "true_false",
+          "text": "يقل جهد اختزال الأيونات السالبة بزيادة تركيز المحلول.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 34,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 37,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "يقل جهد اختزال الأيونات السالبة بزيادة تركيز المحلول وفق عوامل التحليل الكهربائي للمحاليل.",
+          "book_page_for_explanation": 58,
+          "review_status": "approved_for_app",
+          "source_model_number": 8,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "خلايا التحليل الكهربي وتطبيقاته وقانونا فاراداي"
+        },
+        {
+          "id": "u03-m03-q12",
+          "number": 12,
+          "type": "true_false",
+          "text": "حماية الحديد بالطلاء أقل كفاءة من الجلفنة عند خدش الطلاء.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الزنك يحمي المخدوش والطلاء العادي لا.",
+          "book_page_for_explanation": 65,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "تفاعلات غير مرغوبة للتأكسد (التآكل)"
+        },
+        {
+          "id": "u03-m03-q13",
+          "number": 13,
+          "type": "true_false",
+          "text": "عدد تأكسد الكروم في ثنائي كرومات البوتاسيوم K₂Cr₂O₇ يساوي 6.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "بتطبيق قواعد أعداد التأكسد: الكروم في ثنائي كرومات البوتاسيوم K₂Cr₂O₇ = 6.",
+          "book_page_for_explanation": 43,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "الأكسدة والاختزال وأعداد التأكسد"
+        },
+        {
+          "id": "u03-m03-q14",
+          "number": 14,
+          "type": "true_false",
+          "text": "جهد الخلية القياسي لزوج (Fe/Cu) يساوي تقريبًا 0.79 فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "E° = E°(كاثود) − E°(أنود) = 0.79 V.",
+          "book_page_for_explanation": 48,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "الخلايا الجلفانية وجهد الاختزال القطبي"
+        },
+        {
+          "id": "u03-m03-q15",
+          "number": 15,
+          "type": "true_false",
+          "text": "أيون الفضة مؤكسد أقوى من أيون النحاس.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "+0.80 مقابل +0.34.",
+          "book_page_for_explanation": 53,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "مزايا السلسلة الكهروكيميائية"
+        },
+        {
+          "id": "u03-m03-q16",
+          "number": 16,
+          "type": "true_false",
+          "text": "أثناء شحن مركم الرصاص يتكون الرصاص وPbO₂ من كبريتات الرصاص.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الشحن يعكس التفريغ.",
+          "book_page_for_explanation": 54,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "بعض الخلايا الجلفانية وخلايا الوقود"
+        },
+        {
+          "id": "u03-m03-q17",
+          "number": 17,
+          "type": "true_false",
+          "text": "يوضع الفلز المراد تنقيته مصعدًا في خلايا التحليل الكهربائي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 86,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 89,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "في تنقية الفلزات بالتحليل الكهربائي يوضع الفلز المراد تنقيته (غير النقي) مصعدًا فيذوب وتترسب أيوناته النقية على المهبط.",
+          "book_page_for_explanation": 58,
+          "review_status": "approved_for_app",
+          "source_model_number": 21,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "خلايا التحليل الكهربي وتطبيقاته وقانونا فاراداي"
+        },
+        {
+          "id": "u03-m03-q18",
+          "number": 18,
+          "type": "true_false",
+          "text": "تُستخدم الجلفنة لحماية مواسير المياه وأبراج الحديد من التآكل.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "تطبيق شائع للحماية بالزنك.",
+          "book_page_for_explanation": 65,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "تفاعلات غير مرغوبة للتأكسد (التآكل)"
+        },
+        {
+          "id": "u03-m03-q19",
+          "number": 19,
+          "type": "true_false",
+          "text": "يتوسط السلسلة الكهروكيميائية قطب الهيدروجين القياسي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": 78,
+          "source_question_number": 10,
+          "answer_key_pdf_page": 81,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "يتوسط السلسلة قطب الهيدروجين القياسي (2H⁺ + 2e⁻ ⇌ H₂) وجهده القياسي صفر.",
+          "book_page_for_explanation": 53,
+          "review_status": "approved_for_app",
+          "source_model_number": 19,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "مزايا السلسلة الكهروكيميائية"
+        },
+        {
+          "id": "u03-m03-q20",
+          "number": 20,
+          "type": "true_false",
+          "text": "يُشحن مركم الرصاص بتيار متردد منزلي مباشرة.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "يُشحن بتيار مستمر من مصدر أكبر جهدًا.",
+          "book_page_for_explanation": 54,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "بعض الخلايا الجلفانية وخلايا الوقود"
+        },
+        {
+          "id": "u03-m03-q21",
+          "number": 21,
+          "type": "true_false",
+          "text": "الكتل الأوزان المكافئة بالكمية نفسها تتناسب مع أوزانها المكافئة (قانون فاراداي الثاني).",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "نص قانون فاراداي الثاني للأقطاب المتوالية.",
+          "book_page_for_explanation": 58,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "خلايا التحليل الكهربي وتطبيقاته وقانونا فاراداي"
+        },
+        {
+          "id": "u03-m03-q22",
+          "number": 22,
+          "type": "true_false",
+          "text": "جهد الاختزال القياسي لقطب Fe²⁺/Fe يساوي −0.45 فولت.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من جدول (3-2): Fe²⁺/Fe = −0.45 V.",
+          "book_page_for_explanation": 53,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "مزايا السلسلة الكهروكيميائية"
+        },
+        {
+          "id": "u03-m03-q23",
+          "number": 23,
+          "type": "true_false",
+          "text": "التفاعل الكلي للبطارية القاعدية: Zn + 2MnO₂ + H₂O ⟶ Zn(OH)₂ + Mn₂O₃.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "صح",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "معادلة البطارية القاعدية الكلية.",
+          "book_page_for_explanation": 54,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "بعض الخلايا الجلفانية وخلايا الوقود"
+        },
+        {
+          "id": "u03-m03-q24",
+          "number": 24,
+          "type": "true_false",
+          "text": "يتم توصيل المادة المراد طلاؤها بالقطب الموجب للبطارية في خلية التحليل الكهربائي.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": 42,
+          "source_question_number": 13,
+          "answer_key_pdf_page": 45,
+          "answer_status": "transcribed_from_answer_key",
+          "explanation": "العبارة غير صحيحة؛ فالمادة المراد طلاؤها توصل بالقطب السالب للبطارية مهبطًا.",
+          "book_page_for_explanation": 58,
+          "review_status": "approved_for_app",
+          "source_model_number": 10,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "خلايا التحليل الكهربي وتطبيقاته وقانونا فاراداي"
+        },
+        {
+          "id": "u03-m03-q25",
+          "number": 25,
+          "type": "true_false",
+          "text": "الفلز الأعلى في جهود الاختزال هو الأقوى اختزالًا كأيون.",
+          "options": [
+            {
+              "number": 1,
+              "text": "صح"
+            },
+            {
+              "number": 2,
+              "text": "خطأ"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "خطأ",
+          "points": 1,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الأعلى جهدَ اختزال (F₂) أيونه الأضعف اختزالًا؛ والفلز الأقوى اختزالًا في الأسفل Li.",
+          "book_page_for_explanation": 53,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "مزايا السلسلة الكهروكيميائية"
+        },
+        {
+          "id": "u03-m03-q26",
+          "number": 26,
+          "type": "multiple_choice",
+          "text": "المادة التي تتأكسد في تفاعل Fe + 2Ag⁺ ⟶ Fe²⁺ + 2Ag هي .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "Ag⁺"
+            },
+            {
+              "number": 2,
+              "text": "Fe"
+            },
+            {
+              "number": 3,
+              "text": "لا شيء"
+            },
+            {
+              "number": 4,
+              "text": "الماء"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "Fe",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "Fe فقد إلكترونات فتأكسد.",
+          "book_page_for_explanation": 43,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "الأكسدة والاختزال وأعداد التأكسد"
+        },
+        {
+          "id": "u03-m03-q27",
+          "number": 27,
+          "type": "multiple_choice",
+          "text": "في الخلية الجلفانية المكونة من (Zn/Zn²⁺) مصعدًا و(Fe³⁺/Fe³⁺) مهبطًا يكون E° تقريبًا .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "−0.72"
+            },
+            {
+              "number": 2,
+              "text": "0.36"
+            },
+            {
+              "number": 3,
+              "text": "0.72"
+            },
+            {
+              "number": 4,
+              "text": "1.44"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "0.72",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "E° = E°(مهبط) − E°(مصعد) = 0.72 فولت.",
+          "book_page_for_explanation": 48,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "الخلايا الجلفانية وجهد الاختزال القطبي"
+        },
+        {
+          "id": "u03-m03-q28",
+          "number": 28,
+          "type": "multiple_choice",
+          "text": "قيمة ΔE° لخلية (Cu/Cl₂) تساوي ..... فولت",
+          "options": [
+            {
+              "number": 1,
+              "text": "−1.02"
+            },
+            {
+              "number": 2,
+              "text": "0"
+            },
+            {
+              "number": 3,
+              "text": "1.02"
+            },
+            {
+              "number": 4,
+              "text": "0.51"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "1.02",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ΔE° = E°(مهبط) − E°(مصعد) = 1.02 فولت.",
+          "book_page_for_explanation": 53,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "مزايا السلسلة الكهروكيميائية"
+        },
+        {
+          "id": "u03-m03-q29",
+          "number": 29,
+          "type": "multiple_choice",
+          "text": "من نواتج خلية الوقود .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "أحماض مركزة ضارة"
+            },
+            {
+              "number": 2,
+              "text": "ماء نقي صالح للشرب"
+            },
+            {
+              "number": 3,
+              "text": "غازات سامة ملوثة"
+            },
+            {
+              "number": 4,
+              "text": "تنفد بسرعة وتتوقف"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "ماء نقي صالح للشرب",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "مزايا الوقود النظيفة المستمرة.",
+          "book_page_for_explanation": 54,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "بعض الخلايا الجلفانية وخلايا الوقود"
+        },
+        {
+          "id": "u03-m03-q30",
+          "number": 30,
+          "type": "multiple_choice",
+          "text": "عند المصعد في التحليل الكهربي تحدث عملية .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "تبلور"
+            },
+            {
+              "number": 2,
+              "text": "أكسدة"
+            },
+            {
+              "number": 3,
+              "text": "تعادل"
+            },
+            {
+              "number": 4,
+              "text": "اختزال"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "أكسدة",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الأنيونات تفقد إلكترونات.",
+          "book_page_for_explanation": 58,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "خلايا التحليل الكهربي وتطبيقاته وقانونا فاراداي"
+        },
+        {
+          "id": "u03-m03-q31",
+          "number": 31,
+          "type": "multiple_choice",
+          "text": "أي مما يأتي يسرّع صدأ الحديد؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "التخزين في جو خامل"
+            },
+            {
+              "number": 2,
+              "text": "رش الماء الملحي على السطح"
+            },
+            {
+              "number": 3,
+              "text": "الحفظ في هواء جاف"
+            },
+            {
+              "number": 4,
+              "text": "طلاء السطح بالزيت"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "رش الماء الملحي على السطح",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الأملاح إلكتروليت يسرّع الخلية.",
+          "book_page_for_explanation": 65,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "تفاعلات غير مرغوبة للتأكسد (التآكل)"
+        },
+        {
+          "id": "u03-m03-q32",
+          "number": 32,
+          "type": "multiple_choice",
+          "text": "عدد تأكسد المنجنيز في ثاني أكسيد المنجنيز MnO₂ يساوي .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "3"
+            },
+            {
+              "number": 2,
+              "text": "4"
+            },
+            {
+              "number": 3,
+              "text": "7"
+            },
+            {
+              "number": 4,
+              "text": "2"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "4",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "بتطبيق قواعد أعداد التأكسد تكون القيمة 4.",
+          "book_page_for_explanation": 43,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "الأكسدة والاختزال وأعداد التأكسد"
+        },
+        {
+          "id": "u03-m03-q33",
+          "number": 33,
+          "type": "multiple_choice",
+          "text": "أثناء عمل خلية دانييل يزداد تركيز .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "Zn²⁺ في محلول المصعد"
+            },
+            {
+              "number": 2,
+              "text": "Cu²⁺ في محلول المهبط"
+            },
+            {
+              "number": 3,
+              "text": "الماء"
+            },
+            {
+              "number": 4,
+              "text": "الإلكترونات في المحلول"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "Zn²⁺ في محلول المصعد",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ذوبان Zn يكثر أيوناته.",
+          "book_page_for_explanation": 48,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "الخلايا الجلفانية وجهد الاختزال القطبي"
+        },
+        {
+          "id": "u03-m03-q34",
+          "number": 34,
+          "type": "multiple_choice",
+          "text": "قيمة ΔE° لخلية (Li/Cu) تساوي ..... فولت",
+          "options": [
+            {
+              "number": 1,
+              "text": "3.38"
+            },
+            {
+              "number": 2,
+              "text": "0"
+            },
+            {
+              "number": 3,
+              "text": "−3.38"
+            },
+            {
+              "number": 4,
+              "text": "1.69"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "3.38",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ΔE° = E°(مهبط) − E°(مصعد) = 3.38 فولت.",
+          "book_page_for_explanation": 53,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "مزايا السلسلة الكهروكيميائية"
+        },
+        {
+          "id": "u03-m03-q35",
+          "number": 35,
+          "type": "multiple_choice",
+          "text": "نصف تفاعل مهبط مركم الرصاص عند التفريغ هو .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "Pb + SO₄²⁻ ⟶ PbSO₄ + 2e⁻"
+            },
+            {
+              "number": 2,
+              "text": "PbO₂ ⟶ Pb + O₂"
+            },
+            {
+              "number": 3,
+              "text": "PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ ⟶ PbSO₄ + 2H₂O"
+            },
+            {
+              "number": 4,
+              "text": "Pb²⁺ + 2e⁻ ⟶ Pb"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ ⟶ PbSO₄ + 2H₂O",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "يُختزَل PbO₂ إلى PbSO₄.",
+          "book_page_for_explanation": 54,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "بعض الخلايا الجلفانية وخلايا الوقود"
+        },
+        {
+          "id": "u03-m03-q36",
+          "number": 36,
+          "type": "multiple_choice",
+          "text": "كتلة الفضة Ag من محلول Ag⁺ المترسبة بتمرير 0.25 فاراد تساوي ..... جم",
+          "options": [
+            {
+              "number": 1,
+              "text": "27"
+            },
+            {
+              "number": 2,
+              "text": "81"
+            },
+            {
+              "number": 3,
+              "text": "13.5"
+            },
+            {
+              "number": 4,
+              "text": "54"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "27",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "m = 0.25 × 108 = 27 جم (قانون فاراداي).",
+          "book_page_for_explanation": 58,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "خلايا التحليل الكهربي وتطبيقاته وقانونا فاراداي"
+        },
+        {
+          "id": "u03-m03-q37",
+          "number": 37,
+          "type": "multiple_choice",
+          "text": "يُحفظ قضيب حديد في زيت معدني لمنع صدئه لأن الزيت .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "يذيب الصدأ"
+            },
+            {
+              "number": 2,
+              "text": "يعزل الماء والأكسجين عن السطح"
+            },
+            {
+              "number": 3,
+              "text": "يزيد الأكسجين"
+            },
+            {
+              "number": 4,
+              "text": "يولد حرارة"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "يعزل الماء والأكسجين عن السطح",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "العزل يقطع شرطي الخلية الموضعية.",
+          "book_page_for_explanation": 65,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "تفاعلات غير مرغوبة للتأكسد (التآكل)"
+        },
+        {
+          "id": "u03-m03-q38",
+          "number": 38,
+          "type": "multiple_choice",
+          "text": "عدد تأكسد النتروجين في ثاني أكسيد النيتروجين NO₂ يساوي .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "3"
+            },
+            {
+              "number": 2,
+              "text": "5"
+            },
+            {
+              "number": 3,
+              "text": "2"
+            },
+            {
+              "number": 4,
+              "text": "4"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "4",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "بتطبيق قواعد أعداد التأكسد تكون القيمة 4.",
+          "book_page_for_explanation": 43,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "الأكسدة والاختزال وأعداد التأكسد"
+        },
+        {
+          "id": "u03-m03-q39",
+          "number": 39,
+          "type": "multiple_choice",
+          "text": "أي مما يأتي لا يعمل تلقائيًا كخلية جلفانية (Cu/H)؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "(H/Cu)"
+            },
+            {
+              "number": 2,
+              "text": "لا هذا ولا ذاك"
+            },
+            {
+              "number": 3,
+              "text": "كلاهما يعمل"
+            },
+            {
+              "number": 4,
+              "text": "(Cu/H)"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "(Cu/H)",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "جهد (Cu/H) سالب فلا يحدث تلقائيًا.",
+          "book_page_for_explanation": 48,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "الخلايا الجلفانية وجهد الاختزال القطبي"
+        },
+        {
+          "id": "u03-m03-q40",
+          "number": 40,
+          "type": "multiple_choice",
+          "text": "جهد الاختزال القياسي لقطب Fe³⁺/Fe يساوي ..... فولت",
+          "options": [
+            {
+              "number": 1,
+              "text": "−0.54"
+            },
+            {
+              "number": 2,
+              "text": "0.46"
+            },
+            {
+              "number": 3,
+              "text": "0.04"
+            },
+            {
+              "number": 4,
+              "text": "−0.04"
+            }
+          ],
+          "correct_option_number": 4,
+          "correct_answer_text": "−0.04",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "من جدول (3-2): Fe³⁺/Fe = −0.04 V.",
+          "book_page_for_explanation": 53,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "مزايا السلسلة الكهروكيميائية"
+        },
+        {
+          "id": "u03-m03-q41",
+          "number": 41,
+          "type": "multiple_choice",
+          "text": "أي مما يأتي مادة مهبط في بطارية الزئبق؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "HgO"
+            },
+            {
+              "number": 2,
+              "text": "PbO₂"
+            },
+            {
+              "number": 3,
+              "text": "MnO₂"
+            },
+            {
+              "number": 4,
+              "text": "NH₄Cl"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "HgO",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "أكسيد الزئبق هو المهبط.",
+          "book_page_for_explanation": 54,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "بعض الخلايا الجلفانية وخلايا الوقود"
+        },
+        {
+          "id": "u03-m03-q42",
+          "number": 42,
+          "type": "multiple_choice",
+          "text": "كتلة الصوديوم Na من مصهوره المترسبة بتمرير 2 فاراد تساوي ..... جم",
+          "options": [
+            {
+              "number": 1,
+              "text": "46"
+            },
+            {
+              "number": 2,
+              "text": "23"
+            },
+            {
+              "number": 3,
+              "text": "92"
+            },
+            {
+              "number": 4,
+              "text": "138"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "46",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "m = 2 × 23 = 46 جم (قانون فاراداي).",
+          "book_page_for_explanation": 58,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "خلايا التحليل الكهربي وتطبيقاته وقانونا فاراداي"
+        },
+        {
+          "id": "u03-m03-q43",
+          "number": 43,
+          "type": "multiple_choice",
+          "text": "العامل المؤكسد في خلية صدأ الحديد هو .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "الأكسجين"
+            },
+            {
+              "number": 2,
+              "text": "الحديد"
+            },
+            {
+              "number": 3,
+              "text": "الماء"
+            },
+            {
+              "number": 4,
+              "text": "ثاني أكسيد الكربون"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "الأكسجين",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الأكسجين يكتسب الإلكترونات.",
+          "book_page_for_explanation": 65,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "تفاعلات غير مرغوبة للتأكسد (التآكل)"
+        },
+        {
+          "id": "u03-m03-q44",
+          "number": 44,
+          "type": "multiple_choice",
+          "text": "قيمة ΔE° لخلية (H/Cl₂) تساوي ..... فولت",
+          "options": [
+            {
+              "number": 1,
+              "text": "0.68"
+            },
+            {
+              "number": 2,
+              "text": "−1.36"
+            },
+            {
+              "number": 3,
+              "text": "1.36"
+            },
+            {
+              "number": 4,
+              "text": "0"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "1.36",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ΔE° = E°(مهبط) − E°(مصعد) = 1.36 فولت.",
+          "book_page_for_explanation": 53,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "مزايا السلسلة الكهروكيميائية"
+        },
+        {
+          "id": "u03-m03-q45",
+          "number": 45,
+          "type": "multiple_choice",
+          "text": "أي مما يأتي يُعاد شحنه كهربائيًا بعد التفريغ؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "بطارية الزئبق"
+            },
+            {
+              "number": 2,
+              "text": "مركم الرصاص"
+            },
+            {
+              "number": 3,
+              "text": "البطارية الجافة"
+            },
+            {
+              "number": 4,
+              "text": "البطارية القاعدية"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "مركم الرصاص",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "المركم وحده ثانوي قابل للشحن.",
+          "book_page_for_explanation": 54,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "بعض الخلايا الجلفانية وخلايا الوقود"
+        },
+        {
+          "id": "u03-m03-q46",
+          "number": 46,
+          "type": "multiple_choice",
+          "text": "التفاعل الكلي للتحليل الكهربي لمحلول NaCl المشبع هو .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "2H₂O + 2Cl⁻ ⟶ Cl₂ + H₂ + 2OH⁻"
+            },
+            {
+              "number": 2,
+              "text": "H₂O ⟶ H₂ + O₂"
+            },
+            {
+              "number": 3,
+              "text": "NaCl + H₂O ⟶ NaOH + HCl"
+            },
+            {
+              "number": 4,
+              "text": "2NaCl ⟶ 2Na + Cl₂"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "2H₂O + 2Cl⁻ ⟶ Cl₂ + H₂ + 2OH⁻",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ينتج Cl₂ وH₂ وNaOH من المحلول المشبع.",
+          "book_page_for_explanation": 58,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "خلايا التحليل الكهربي وتطبيقاته وقانونا فاراداي"
+        },
+        {
+          "id": "u03-m03-q47",
+          "number": 47,
+          "type": "multiple_choice",
+          "text": "أي الأزواج الآتية لا يحدث تلقائيًا؟",
+          "options": [
+            {
+              "number": 1,
+              "text": "Cu مع Zn²⁺"
+            },
+            {
+              "number": 2,
+              "text": "Fe مع Cu²⁺"
+            },
+            {
+              "number": 3,
+              "text": "Zn مع Cu²⁺"
+            },
+            {
+              "number": 4,
+              "text": "Fe مع Ag⁺"
+            }
+          ],
+          "correct_option_number": 1,
+          "correct_answer_text": "Cu مع Zn²⁺",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "Cu + Zn²⁺ غير تلقائي (ΔE° سالبة).",
+          "book_page_for_explanation": 53,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "مزايا السلسلة الكهروكيميائية"
+        },
+        {
+          "id": "u03-m03-q48",
+          "number": 48,
+          "type": "multiple_choice",
+          "text": "نصف تفاعل مهبط خلية الوقود هو .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "2H₂ + O₂ ⟶ 2H₂O"
+            },
+            {
+              "number": 2,
+              "text": "O₂ + 2H₂O + 4e⁻ ⟶ 4OH⁻"
+            },
+            {
+              "number": 3,
+              "text": "4OH⁻ ⟶ O₂ + 2H₂O + 4e⁻"
+            },
+            {
+              "number": 4,
+              "text": "2H₂ + 4OH⁻ ⟶ 4H₂O + 4e⁻"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "O₂ + 2H₂O + 4e⁻ ⟶ 4OH⁻",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "اختزال الأكسجين عند المهبط.",
+          "book_page_for_explanation": 54,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "بعض الخلايا الجلفانية وخلايا الوقود"
+        },
+        {
+          "id": "u03-m03-q49",
+          "number": 49,
+          "type": "multiple_choice",
+          "text": "في الطلاء الكهربائي يوصل الجسم المراد طلاؤه بـ .....",
+          "options": [
+            {
+              "number": 1,
+              "text": "القطب الموجب (مصعدًا)"
+            },
+            {
+              "number": 2,
+              "text": "القطب السالب (مهبطًا)"
+            },
+            {
+              "number": 3,
+              "text": "القنطرة الملحية"
+            },
+            {
+              "number": 4,
+              "text": "مصدر حرارة"
+            }
+          ],
+          "correct_option_number": 2,
+          "correct_answer_text": "القطب السالب (مهبطًا)",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "الجسم مهبط تترسب عليه طبقة فلز الطلاء.",
+          "book_page_for_explanation": 58,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "خلايا التحليل الكهربي وتطبيقاته وقانونا فاراداي"
+        },
+        {
+          "id": "u03-m03-q50",
+          "number": 50,
+          "type": "multiple_choice",
+          "text": "قيمة ΔE° لخلية (Li/H) تساوي ..... فولت",
+          "options": [
+            {
+              "number": 1,
+              "text": "1.52"
+            },
+            {
+              "number": 2,
+              "text": "−3.04"
+            },
+            {
+              "number": 3,
+              "text": "3.04"
+            },
+            {
+              "number": 4,
+              "text": "0"
+            }
+          ],
+          "correct_option_number": 3,
+          "correct_answer_text": "3.04",
+          "points": 2,
+          "source_pdf_page": null,
+          "source_question_number": null,
+          "answer_key_pdf_page": null,
+          "answer_status": "supplement_from_textbook",
+          "explanation": "ΔE° = E°(مهبط) − E°(مصعد) = 3.04 فولت.",
+          "book_page_for_explanation": 53,
+          "review_status": "approved_for_app",
+          "source_model_number": null,
+          "book_unit_ar": "الوحدة الثالثة: الطاقة الكهربائية وتفاعلات الأكسدة والاختزال",
+          "book_lesson_ar": "مزايا السلسلة الكهروكيميائية"
+        }
+      ]
+    }
+  ]
+}
